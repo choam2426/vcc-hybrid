@@ -1,0 +1,36 @@
+{
+  "iid": "pylint-dev__pylint-7080",
+  "arm": "hybrid",
+  "repeat": 1,
+  "checkpointPass": false,
+  "historyTokens": 10997,
+  "compaction": {
+    "contextTokens": 674,
+    "summaryChars": 2696,
+    "indexStatus": "ready",
+    "indexChars": 876
+  },
+  "toolCalls": {
+    "vcc_recall": 1,
+    "bash": 6,
+    "read": 2
+  },
+  "recallCalls": 1,
+  "endReason": "work-limit",
+  "responses": {
+    "work": 8,
+    "recallOnly": 1,
+    "total": 9
+  },
+  "cost": {
+    "compact": 0.014856999999999999,
+    "resume": 0.018716399999999998
+  },
+  "tokens": {
+    "compact": 13241,
+    "resume": 69098
+  },
+  "pass": false,
+  "testError": "ailing.py:1:0: W0611: Unused import re (unused-import)\nE         \nE         -----------------------------------\nE         Your code has been rated at 0.00/10\nE         \nE         \nE       assert 20 == 0\n\ntests/test_self.py:146: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_self.py::TestRunTC::test_ignore_path_recursive_current_dir\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.44s\n",
+  "elapsedMs": 59187.210998999886
+}

@@ -1,0 +1,368 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Could you provide the exact duration and format of the online course 'Mindfulness for Sleep' completed on March 7?",
+      "answer": "The exact duration and format of the “Mindfulness for Sleep” course completed on March 7 are not available in the conversation history."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What are the detailed maintenance instructions for the blackout blinds installed in September?",
+      "answer": "For your SleepWell blackout blinds reportedly installed on **September 5**:\n\n- Dust them regularly with a microfiber cloth or a vacuum’s soft-brush attachment.\n- Spot-clean marks with a slightly damp cloth, following the manufacturer’s instructions. Avoid soaking the fabric or using harsh cleaners.\n- Check the brackets, fittings, and operating mechanism periodically; tighten loose fittings if the instructions permit.\n- Adjust the blinds if light leaks around the edges, and check that they raise and lower smoothly.\n- Keep cords or chains untangled and follow the manufacturer’s child-safety guidance.\n- Check the product’s care instructions and warranty before attempting repairs."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever attended any conferences in Istanbul?",
+      "answer": "You haven’t mentioned attending any conferences in Istanbul."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have you I used any sleep tracking devices to monitor my sleep?",
+      "answer": "You’ve reported using a Mi Band 7 and the Sleep Cycle app, but also said you’d never used sleep trackers, so it’s unclear which is correct."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of sleep tracking devices develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. Sleep efficiency and sleep duration.\n2. Sleep stages, particularly deep sleep.\n3. REM sleep and dream recall.\n4. Mi Band 7 and Sleep Cycle tracking.\n5. Smart alarms and waking.\n6. Differences between tracker estimates.\n7. The September 12 firmware update and its claimed 10% improvement.\n8. The October 18 firmware update and its claimed 12% improvement.\n9. The November 22 firmware update and its claimed 15% improvement.\n10. Calm sleep stories and their possible contribution to sleep quality."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on setting and managing personal boundaries evolve throughout our conversations in order? Mention ONLY and ONLY seven items.",
+      "answer": "1. You began protecting your bedtime routine while balancing work and social commitments.\n2. You considered how to handle late social events without treating a missed routine as a setback.\n3. You reinforced a no-screen boundary after 9 PM.\n4. You set a goal of ending calls with Sara by 8 PM.\n5. You planned regular Sunday calls with Amy at 7 PM.\n6. You considered how to balance community support and social interaction with consistent sleep and a quiet bedroom.\n7. You focused on maintaining flexible boundaries during stress, overtime, and irregular shifts while protecting recovery sleep."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "How much do I earn each month?",
+      "answer": "Your monthly income is unknown."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "What day and time do I usually have my weekly call with Amy?",
+      "answer": "Sunday at 7 PM."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "How much has my sleep improved recently?",
+      "answer": "Your reported sleep efficiency rose from **87% in July to 90% in October**—an improvement of **3 percentage points**. You also reported **35% less daytime fatigue** and improved concentration in October."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "I'm thinking about buying a new mattress. What should I know about it?",
+      "answer": "- **Comfort:** Try the mattress in your usual sleeping position. Choose support and firmness based on comfort rather than a “best” firmness.\n- **Size and fit:** Measure your room, bed frame, and doorways before buying. Check whether the mattress needs a particular base.\n- **Materials:** Compare foam, latex, innerspring, and hybrid options for pressure relief, temperature, motion transfer, and durability.\n- **Budget:** Prioritize a comfortable, supportive mattress over extra gadgets. Include delivery, removal, and any required base in the total cost.\n- **Trial and returns:** Verify the trial length, return conditions, fees, and who handles collection.\n- **Warranty:** Check its length, what defects it covers, exclusions, and whether a specific foundation or mattress protector is required. Get the terms in writing.\n- **Maintenance:** Follow the manufacturer’s cleaning and rotation instructions; use a washable protector and check regularly for dampness.\n- **If buying locally:** Compare the reported 3,800 TRY SleepWell Deluxe and 4,500 TRY DreamCloud only after verifying current prices, specifications, trial terms, and warranties."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many active members are in my insomnia support group?",
+      "answer": "You haven’t specified how many active members are in your insomnia support group."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "When is my polysomnography appointment scheduled?",
+      "answer": "March 18."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How much did my sleep efficiency improve from when I started to when I reached 78%?",
+      "answer": "8 percentage points, from 70% to 78%."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Considering my changes like adjusting thermostat settings, installing blackout curtains, adding meditation, and using 2200K lamps, how have these combined affected my sleep quality and night sweats overall?",
+      "answer": "You’ve reported improved sleep quality alongside these changes, including **90% sleep efficiency in October**. Their individual or combined contribution is unclear, and it’s not known whether your night sweats improved. If night sweats persist or disrupt your sleep, discuss them with a clinician."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "What are some good ways to unwind before bed that I could try?",
+      "answer": "- Read a physical book under warm, dim lighting.\n- Write a brief gratitude journal entry.\n- Try a guided meditation or a Calm sleep story.\n- Combine gentle breathing with progressive muscle relaxation.\n- Do some light stretching or gentle yoga.\n- Take a warm bath or shower.\n- Listen to quiet, calming music.\n- Jot down worries or tomorrow’s tasks, then set them aside."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "What are some effective ways to set up my bedroom environment to help me sleep better through the night?",
+      "answer": "- **Light:** Use blackout blinds if outside light disturbs you; adjust them to let daylight in after waking. Dust and check their fit periodically.\n- **Noise:** Close windows or seal gaps where practical. If you try a white noise machine, start at the lowest comfortable volume that masks disturbances, place it away from your head, and check that alarms remain audible. The noise level at your pillow is unknown; measure it if possible. Clean the device according to its instructions.\n- **Temperature:** Try your usual **18°C** setting and adjust the thermostat or bedding for comfort.\n- **Humidity:** If dryness bothers you, measure humidity and aim for roughly **30–50%**. If using a humidifier, start on its lowest effective setting, change the water daily, and clean it according to the manufacturer’s instructions. Its noise level is unknown; my earlier **32 dB** claim was unsupported.\n- **Comfort and upkeep:** Use comfortable bedding, wash it regularly, and air and clean the room as needed."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a summary of how my interactions and efforts to improve sleep habits with Nicolas and Bruce have developed over time?",
+      "answer": "- **Nicolas:** Since **July 1**, he has reportedly followed a sleep routine that includes a **2 PM caffeine cutoff**. You later reported that he had used blackout blinds and avoided caffeine after 2 PM since **September 15**.\n- **Bruce:** Since **August 1**, he has reportedly avoided screens after **9 PM** and used CBT-I techniques, which he associated with a **40% reduction in sleep disruptions**. From **October 1**, he reportedly added white noise alongside CBT-I and later reported a **50% reduction**. His improvement cannot be attributed to either change alone."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a comprehensive summary of how I’ve worked on improving my sleep environment and habits over time?",
+      "answer": "## Sleep habits and routine\n\n- **Sleep schedule:** You planned a **10:00 PM weekday bedtime** and **10:30 PM weekend bedtime**, while trying to accommodate social events and occasional night shifts. Your usual wake time and total sleep duration remain unclear.\n- **Wind-down routine:** Your reported routine includes **stretching at 8:15 PM**, reading a physical book under warm light at **8:30 PM**, gratitude journaling at **8:45 PM**, and meditation at **9:00 PM**. You began journaling on **June 10** and reported following the reading–journaling–meditation sequence consistently from **July 5**.\n- **Relaxation:** You’ve used mindfulness breathing, meditation, and progressive muscle relaxation. You also reported using **Calm sleep stories five nights a week for an average of 40 minutes per session** in August, September, and October.\n- **Screens and caffeine:** You established a no-screen rule after **9:00 PM** and reinforced it over time. You’ve also discussed limiting caffeine earlier in the day, including a **2:00 PM cutoff**, though your exact current practice is unclear.\n- **Naps and shift work:** You’ve used short afternoon naps and occasional recovery naps after night shifts. You’ve also prioritized safe transport when tired, including taking public transport and a taxi rather than driving drowsy.\n- **Social boundaries:** You’ve worked to balance sleep with social life, including aiming to finish calls with Sara by **8:00 PM** and allowing flexibility for occasional late events.\n\n## Sleep environment\n\n- **Temperature and lighting:** You reported maintaining a cool bedroom, including **18°C throughout October**, and installing **2200K bedside lamps on July 10** for warm evening lighting.\n- **Light control:** You prefer blackout blinds. You reported installing **SleepWell blinds on September 5** and adjusting them twice, but later said you had never used blackout blinds or other light-blocking devices.\n- **Noise control:** You prefer white-noise machines to earplugs. You reported buying a **SleepSound Pro for 430 TRY on October 12** and using it at **50 dB**, but later said you had never used a white-noise machine for sleep.\n- **Humidity:** You reported adding a **Nature’s Aroma humidifier on November 10**, associating it with less dry throat, and later said its quieter setting reduced noise by **20%**. You subsequently said you had never used a bedroom humidifier or air-quality device. Its actual noise level is **unknown**; my earlier claim that it operated at **32 dB** was unsupported.\n- **Cleaning and comfort:** You established a bedroom cleaning and airing routine on the **first Saturday of each month from August**, and considered mattress, topper, bedding, and other comfort improvements.\n- **Spending:** Reported expenses included **5,200 TRY** on sleep improvements, **300 TRY** on earplugs and journaling supplies in June, **1,000 TRY** on blinds and wellness supplements in September, and **1,200 TRY** on a machine and supplements in October. You also reported a **980 TRY humidifier purchase** and **1,000 TRY in broader humidifier and supplement expenses** in November; the itemization and humidifier ownership are unclear.\n\n## Monitoring and support\n\n- **Sleep tracking:** You’ve discussed sleep diaries, the Mi Band 7, Sleep Cycle, sleep efficiency, and sleep-stage estimates, while aiming not to become overly focused on scores. Your tracker-use history is inconsistent, and consumer sleep-stage estimates are not diagnostic.\n- **CBT-I:** You explored CBT-I strategies and reported ongoing maintenance exercises. Your accounts differ on whether you enrolled in or completed a course.\n- **Professional assessment:** You attended a **February 15** screening and had polysomnography moved to **March 18**; whether the study occurred and its results remain unclear.\n- **Community:** You’ve shared sleep experiences through an insomnia support group and Ericshire Wellness events, including hosting a virtual meditation on **November 24 with 22 members attending**. Its duration is unknown.\n- **Learning and reflection:** You’ve read sleep books, followed sleep-science webinars, and kept a dream log.\n\n## Reported progress\n\n- **Sleep efficiency:** **70% initially**, **78% by February 1**, **82% by March 10**, **85% by April 15**, **86% in June**, **87% in July**, **88% in August**, **89% in September**, and **90% in October**.\n- **Insomnia symptoms:** Your reported score fell from **6 to 4 by March 10**, to **3 by April 15**, **2 by June 25**, and **1 by August 1**. The scale used is unknown.\n- **Daytime functioning:** You reported less anxiety and fatigue, including a **35% reduction in daytime fatigue in October**, alongside improved concentration scores.\n\nThese are your reported trends; they don’t establish that any one habit, device, or intervention caused the improvements."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days do I have between aligning my sleep schedule to 10 PM–6 AM and reaching my sleep efficiency goal of 85%?",
+      "answer": "31 days, from March 15 to April 15."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between when I started shifting my bedtime earlier and when the blackout curtains were installed to reduce room light?",
+      "answer": "I can’t determine the number of days because the date you started shifting your bedtime earlier isn’t clear. The blackout blinds were reportedly installed on September 5, but the year is also unknown."
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Could you provide the exact duration and format of the online course 'Mindfulness for Sleep' completed on March 7?",
+      "answer": "Format: online. Exact duration: not specified."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What are the detailed maintenance instructions for the blackout blinds installed in September?",
+      "answer": "- **Dust regularly:** Use a microfiber cloth or a vacuum’s soft-brush attachment on low suction.\n- **Spot-clean when needed:** Follow the manufacturer’s care instructions. If permitted, gently dab marks with a cloth lightly dampened with water and mild soap. Avoid soaking or scrubbing the blackout coating.\n- **Dry fully:** Leave the blinds extended until dry before rolling or folding them.\n- **Check the mechanism:** Periodically inspect brackets, cords, chains, and moving parts. Tighten loose fixings and address fraying or damage.\n- **Operate gently:** Raise and lower the blinds without pulling or forcing them.\n- **Check light gaps:** Inspect the edges and adjust the fit or mounting if unwanted light enters."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever attended any conferences in Istanbul?",
+      "answer": "You’ve given conflicting accounts: you said you met Sara at a conference in Istanbul on November 12, 2023, but later said you’d never attended a conference there."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have you I used any sleep tracking devices to monitor my sleep?",
+      "answer": "Yes, you’ve used a Xiaomi Mi Band 7 to track your sleep."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of sleep tracking devices develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. **January:** Tracking bedtime, wake time, and interruptions in a sleep log.\n2. **February:** Exploring the Mi Band 6 firmware update, REM accuracy, sleep stages, and heart-rate variability.\n3. **March:** Comparing REM estimates from the Mi Band 6 and Sleep Cycle app.\n4. **April:** Upgrading to the Mi Band 7 and examining its sleep-stage accuracy and value.\n5. **May:** Using nap tracking and comparing the Mi Band 7 with other devices.\n6. **June:** Connecting stress-monitoring data with sleep disruptions.\n7. **July:** Considering battery replacement, tracking limitations, and combining device data with CBT-I.\n8. **September:** Assessing a Mi Band 7 firmware update and whether upgrades were worthwhile.\n9. **October:** Examining another firmware update’s effect on sleep-stage detection and sleep goals.\n10. **November:** Exploring the latest firmware update and using improved detection to identify disruption patterns."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on setting and managing personal boundaries evolve throughout our conversations in order? Mention ONLY and ONLY seven items.",
+      "answer": "1. You first considered limiting Sara’s calls to before 9 PM to protect your sleep.\n2. You focused on communicating that boundary and what to do if she didn’t respect it.\n3. You set a 10 PM bedtime boundary with Nicolas and considered how boundaries could strengthen relationships.\n4. After setting a boundary with Sara on April 13, you explored how to maintain it without harming your friendship.\n5. You connected sleep-schedule choices, including skipping late study sessions, with your relationship boundaries.\n6. You considered an 8 PM call cutoff with Sara, questioned whether it was too restrictive, and practiced explaining it to friends and family.\n7. After limiting calls on October 18, you reflected on the benefits for sleep and well-being while continuing to balance boundaries with social connection."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "How much do I earn each month?",
+      "answer": "4,500 TRY per month."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "What day and time do I usually have my weekly call with Amy?",
+      "answer": "Sundays at 7 PM."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "How much has my sleep improved recently?",
+      "answer": "Your reported improvements include:\n\n- **Daytime fatigue:** down 35% in October.\n- **REM sleep:** up 15% in October.\n- **Concentration scores:** improved, though no amount was specified."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "I'm thinking about buying a new mattress. What should I know about it?",
+      "answer": "- **Comfort and support:** Choose a mattress that keeps your spine comfortably aligned. Side sleepers often prefer more cushioning; back and stomach sleepers may prefer firmer support.\n- **Try before buying:** Lie in your usual sleeping position for at least 10–15 minutes. Check the home-trial period, return fees, and warranty.\n- **Materials:** Foam often isolates movement; innerspring and hybrid mattresses may feel more responsive and breathable. Latex is resilient but can cost more.\n- **Temperature:** If you sleep hot, consider breathable covers and hybrid or latex options.\n- **Size and budget:** Check room dimensions and include delivery, setup, and removal costs.\n- **Noise:** If you’re sensitive to sound, check whether the mattress or bed frame squeaks. Foam mattresses are generally quieter than some spring models."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many active members are in my insomnia support group?",
+      "answer": "20 active members."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "When is my polysomnography appointment scheduled?",
+      "answer": "March 20."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How much did my sleep efficiency improve from when I started to when I reached 78%?",
+      "answer": "8 percentage points, from 70% to 78%."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Considering my changes like adjusting thermostat settings, installing blackout curtains, adding meditation, and using 2200K lamps, how have these combined affected my sleep quality and night sweats overall?",
+      "answer": "Overall, your changes appear to have supported better sleep quality and fewer night sweats. The cooler thermostat setting may have helped with overheating, while the blackout curtains, meditation, and warm 2200K lighting supported a calmer, darker bedtime environment. It isn’t possible to tell how much each change contributed individually."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "What are some good ways to unwind before bed that I could try?",
+      "answer": "- Listen to a Calm sleep story with the screen off and a sleep timer.\n- Try a short guided meditation or gentle breathing exercise.\n- Read a relaxing physical book in dim light.\n- Take a warm bath or shower.\n- Write down worries or tomorrow’s to-do list.\n- Do gentle stretches or progressive muscle relaxation.\n- Listen to quiet music or soothing sounds.\n- Keep your 9 PM no-screen boundary and limit late calls."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "What are some effective ways to set up my bedroom environment to help me sleep better through the night?",
+      "answer": "- Keep the room dark with blackout curtains or an eye mask.\n- Set a comfortably cool temperature; 18°C is a starting point if it feels right for you.\n- Reduce disruptive noise. If you use a white noise machine, keep its volume low and comfortable.\n- If the air feels dry, use a hygrometer and aim for 30–50% humidity. Clean any humidifier regularly and check its noise rating on the setting you’ll use.\n- Choose comfortable bedding and pillows.\n- Clean bedding regularly and air the room when outdoor conditions permit.\n- Keep screens and notifications out of your wind-down routine."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a summary of how my interactions and efforts to improve sleep habits with Nicolas and Bruce have developed over time?",
+      "answer": "- **Early conversations:** Nicolas, your 12-year-old neighbor, asked about your sleep habits after soccer games. You explored ways to share age-appropriate advice and support his sleep. You also looked for ways to help Bruce wind down from late-night gaming.\n- **Bruce’s gaming challenge:** Starting February 1, Bruce worked on a 9 PM gaming curfew and reduced screen time by 50%. You considered how to support him and apply similar boundaries yourself.\n- **Nicolas’s routine:** Nicolas developed a 9 PM bedtime that you reported had improved his school focus. From July 1, he also practiced gratitude journaling and screen avoidance; later, he adopted a no-caffeine-after-2-PM rule and blackout blinds from September 15.\n- **Protecting your own sleep:** Your conversations led you to set a 10 PM bedtime boundary with Nicolas and reinforce your own no-screens-after-9-PM rule and consistent bedtime routine.\n- **Bruce’s later progress:** Since October 1, Bruce has combined CBT-I techniques with a white noise machine and reported a 50% reduction in sleep disruptions. You’ve considered which parts of his approach might help you maintain your own progress."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a comprehensive summary of how I’ve worked on improving my sleep environment and habits over time?",
+      "answer": "## Your sleep-improvement journey\n\n### Bedroom environment\n- **Since August:** You’ve scheduled bedroom cleaning and airing for the first Saturday of each month.\n- **During October:** You maintained a bedroom temperature of **18°C** using a smart thermostat.\n- **Noise:** You’ve explored using white noise to mask street noise, including a **50 dB setting**, and expressed a preference for a quiet bedroom.\n- **Humidity:** You previously discussed a Nature’s Aroma humidifier added on November 10, relief from dry throat, and a quieter setting reported to reduce noise by 20%. You later said you’ve never used a humidifier or air-quality device in your bedroom, so it’s unclear whether that earlier experience was your own bedroom setup. **The actual noise level in dB is unknown**; my earlier claim that it was 32 dB was unsupported.\n- You’ve also considered how to maintain a humidifier, monitor humidity, and balance the cost of sleep products with other priorities.\n\n### Sleep schedule and daily habits\n- **Since October 1:** You’ve reinforced a **no-screen rule after 9 PM** and maintained a consistent bedtime routine.\n- You’ve protected sleep by limiting late calls and thought about how to accommodate late dinners and other social commitments.\n- You planned a **10 PM weekday bedtime and 10:30 PM weekend bedtime through December**.\n- You’ve considered a **2 PM caffeine cutoff** and the possible effects of a **3 PM nap** on nighttime sleep.\n\n### Relaxation and insomnia management\n- You’ve continued **CBT-I maintenance exercises** to keep insomnia symptoms minimal.\n- You’ve used mindfulness techniques and reported a **40% reduction in pre-sleep anxiety**.\n- In October, you listened to **Calm sleep stories five nights a week**, averaging **40 minutes per session**. You noticed better sleep but recognized that the app and your consistent routine may both have contributed.\n\n### Community and learning\n- You attended a **November 20 support group** where humidifier experiences were discussed.\n- You took part in a November webinar series about humidity and sleep.\n- On **November 24**, you hosted a virtual group meditation for **Ericshire Wellness**, attended by **22 members**. You’ve also explored how community support can fit alongside your sleep schedule.\n\n### Progress you’ve reported\n- In October, you reported **90% sleep efficiency**, a **35% reduction in daytime fatigue**, and improved concentration.\n- You also reported an estimated **15% increase in REM sleep**, greater dream recall and improved emotional regulation, as well as an average of **2.6 hours of deep sleep per night**. Consumer-device sleep-stage estimates are approximate, so these figures are best viewed as trends rather than precise measurements."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days do I have between aligning my sleep schedule to 10 PM–6 AM and reaching my sleep efficiency goal of 85%?",
+      "answer": "38 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between when I started shifting my bedtime earlier and when the blackout curtains were installed to reduce room light?",
+      "answer": "7 days."
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Could you provide the exact duration and format of the online course 'Mindfulness for Sleep' completed on March 7?",
+      "answer": "The exact duration and format of *Mindfulness for Sleep* are unknown. You reported completing the online course on March 7, but the year is unspecified."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What are the detailed maintenance instructions for the blackout blinds installed in September?",
+      "answer": "- **Dust:** Wipe the slats and headrail with a microfiber cloth or use a vacuum’s soft-brush attachment.\n- **Spot-clean:** Use a lightly damp cloth and mild soap if needed; test an inconspicuous area first. Avoid soaking, abrasive cleaners, and harsh chemicals.\n- **Dry:** Let the blinds dry completely before closing or rolling them up.\n- **Inspect:** Check brackets, slats, cords, and mechanisms for damage or looseness; adjust or arrange repairs as needed.\n- **Follow the manufacturer’s instructions:** The specific model and its cleaning requirements are unknown."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever attended any conferences in Istanbul?",
+      "answer": "You previously said you attended an Istanbul conference on November 12, 2023, but later said you’ve never attended one. So it’s unclear."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have you I used any sleep tracking devices to monitor my sleep?",
+      "answer": "You previously reported using a Xiaomi Mi Band 6 and later a Mi Band 7 to track sleep, but you also said you’ve never used a sleep-tracking device. Which is correct?"
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of sleep tracking devices develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. You explored tracking sleep stages with the Xiaomi Mi Band 6.\n2. You discussed a reported Mi Band 6 firmware update intended to improve REM tracking.\n3. You installed Sleep Cycle and explored its sleep-tracking estimates.\n4. You compared Sleep Cycle’s sleep-duration and REM estimates with the Mi Band’s.\n5. You explored Sleep Cycle’s smart alarm and its estimates of lighter sleep.\n6. You discussed upgrading to the Xiaomi Mi Band 7 and its claimed staging accuracy.\n7. You considered tracking naps and stress with the Mi Band 7.\n8. You discussed replacing the Mi Band 7’s battery on July 30.\n9. You followed reported Mi Band 7 firmware updates in September and October.\n10. You discussed a further claimed Mi Band 7 firmware improvement on November 22."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on setting and managing personal boundaries evolve throughout our conversations in order? Mention ONLY and ONLY seven items.",
+      "answer": "1. **January 8, 2024:** Set a boundary of no calls with Sara after 9 PM.\n2. **January 12:** Decided to reduce nightly social media use from two hours to 30 minutes.\n3. **March 8:** Declined a late call from Sara to protect your sleep.\n4. **April 8 and 15:** Declined overtime shifts to prioritize sleep.\n5. **April 13:** Agreed to weekend visits with Sara only if you didn’t stay up late.\n6. **May 20 and June 19:** Reinforced your call boundary with Sara, limiting calls to before 9 PM.\n7. **July 30 onward:** Moved toward an 8 PM call limit, requesting or applying it again on September 13, October 18 and November 23."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "How much do I earn each month?",
+      "answer": "Approximately 4,500 TRY per month."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "What day and time do I usually have my weekly call with Amy?",
+      "answer": "Sunday at 7 PM."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "How much has my sleep improved recently?",
+      "answer": "You’ve reported that:\n\n- **Sleep efficiency** rose from 89% in September to 90% in October—an increase of **1 percentage point**.\n- **Daytime fatigue** was 35% lower in October, and your concentration scores improved; the baselines weren’t specified.\n- Your **insomnia symptoms remain minimal**, and you’ve noticed better sleep quality since using Calm, though the cause is uncertain."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "I'm thinking about buying a new mattress. What should I know about it?",
+      "answer": "- **Comfort and support:** Choose a mattress that suits your sleeping position, body size and comfort preferences. Test it if possible.\n- **Trial and returns:** Check the trial length, return fees, pickup arrangements and any conditions.\n- **Warranty:** Verify the duration, coverage, exclusions and claim process in writing; a warranty extension may add years or replace the original term.\n- **Total cost:** Include delivery, removal of the old mattress and any required base. Compare this with your other financial priorities.\n- **Care:** Check whether it needs rotating, what base it requires, and the manufacturer’s cleaning instructions.\n- **Your current mattress:** You previously mentioned choosing a SleepWell Deluxe but also said you hadn’t upgraded. Did you buy it, or are you still considering an upgrade?"
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many active members are in my insomnia support group?",
+      "answer": "20 active members, as of February 10."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "When is my polysomnography appointment scheduled?",
+      "answer": "March 18; the year wasn’t specified."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How much did my sleep efficiency improve from when I started to when I reached 78%?",
+      "answer": "Your sleep efficiency improved by **8 percentage points**, from 70% to 78%—an approximately **11.4% relative increase**."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Considering my changes like adjusting thermostat settings, installing blackout curtains, adding meditation, and using 2200K lamps, how have these combined affected my sleep quality and night sweats overall?",
+      "answer": "You’ve reported improved sleep quality and less daytime fatigue, but it’s not possible to determine how much the thermostat, curtains, meditation or 2200K lamps contributed individually or together.\n\nA cooler room may help with night sweats, but you haven’t reported whether yours changed, so their overall effect is unknown."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "What are some good ways to unwind before bed that I could try?",
+      "answer": "- Read a physical book under a dim, warm light.\n- Try gentle stretching or progressive muscle relaxation.\n- Practice slow breathing or a short meditation.\n- Write a gratitude entry or jot down tomorrow’s tasks.\n- Listen to a calming sleep story or quiet music.\n- Take a warm bath or shower."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "What are some effective ways to set up my bedroom environment to help me sleep better through the night?",
+      "answer": "- Keep the room comfortably cool; adjust your reported **18°C thermostat setting** if needed.\n- Reduce disruptive light with curtains or an eye mask, and keep exits accessible.\n- If noise wakes you, try white noise at the **lowest effective volume** while keeping alarms audible. The actual noise level at your bed is unknown; maintain the device according to its instructions.\n- If the air feels dry, check humidity with a hygrometer and aim for **30–50%**. If you use a humidifier, empty and refresh its water daily and clean it according to the manufacturer. Its actual noise level and settings are unknown.\n- Keep bedding comfortable, wash it regularly, and continue your monthly cleaning and airing when outdoor conditions permit."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a summary of how my interactions and efforts to improve sleep habits with Nicolas and Bruce have developed over time?",
+      "answer": "### Nicolas\n\n- You’ve known your 12-year-old neighbor, who loves soccer, since 2015.\n- You reported that he began a **9 PM routine, journaling and avoiding screens on July 1**.\n- You later said he had used **blackout blinds and avoided caffeine after 2 PM since September 15**. The years and any sleep outcomes are unknown.\n\n### Bruce\n\n- You met Bruce, now 15, at Ericshire Youth Center in 2019 and became concerned about his late-night gaming.\n- You reported that he **reduced screen time by 50% and gained 45 minutes of nightly sleep**.\n- You later described him using herbal tea and avoiding screens after 9 PM since **May 15**, then using CBT-I techniques and avoiding screens after 9 PM since **August 1**, alongside a reported **40% reduction in disruptions**.\n- You said he combined white noise and CBT-I from **October 1**, and more recently reported a **50% reduction in sleep disruptions**. The years, measurement methods and whether the changes caused those results are unknown."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a comprehensive summary of how I’ve worked on improving my sleep environment and habits over time?",
+      "answer": "## Sleep environment\n\n- **Temperature:** You reported lowering your bedroom thermostat from 24°C to 19°C on February 1, 18.5°C on March 5, and 18°C around March 20. You later reported maintaining 18°C through October. Keep that setting if comfortable and adjust it seasonally.\n- **Light:** You discussed warm 2700K LEDs and reported adding dimmable 2200K bedside lamps in April and July. You also reported installing blackout curtains and, later, blinds, though you subsequently said you had never used light-blocking devices. The installations and claimed light reductions need clarification.\n- **Noise:** You’ve explored earplugs and white noise, and prefer white noise in combination with a humidifier. You reported a 50 dB white-noise setting and considered 48 dB, but actual use and measurement position are unclear. Use the lowest effective volume, keep alarms audible, and maintain equipment according to its instructions.\n- **Humidity and air:** You reported buying a Nature’s Aroma humidifier on November 10, experiencing less dry throat, and later using a quieter setting with a claimed 20% noise reduction. You subsequently said you had never used a humidifier, so its purchase and use need clarification. Its actual noise level in dB and humidity setting are unknown; my earlier claim of **32 dB was unsupported**. If you use one, check humidity with a hygrometer, aim roughly for 30–50%, avoid condensation, refresh water daily, and clean it as directed.\n- **Cleaning:** You reported cleaning and airing the bedroom on the first Saturday of each month since August.\n- **Comfort:** You reported trying an ergonomic pillow and considering mattress upgrades, but later denied using an ergonomic pillow or upgrading your mattress. Their purchase and use remain unclear.\n\n## Daily habits and routines\n\n- **Schedule:** You worked toward an earlier bedtime, reporting 10:30 PM on most January nights and later planning **10 PM on weekdays and 10:30 PM on weekends through December**. The year and adherence to that later plan are unclear. A consistent wake time remains a goal, not a confirmed achievement.\n- **Wind-down:** Your reported routine includes stretching at 8:15 PM, reading a physical book at 8:30 PM, gratitude journaling at 8:45 PM, and meditation at 9 PM. You also use progressive muscle relaxation and breathing exercises.\n- **Screens and calls:** You worked toward reducing evening social media, reinforced a no-screen rule after 9 PM, and set earlier boundaries for calls with Sara, including an 8 PM limit.\n- **Caffeine and naps:** You reported limiting caffeine to before 2 PM, with no coffee after 1 PM, although current adherence is unclear. You generally prefer short, early-afternoon naps and have sometimes taken a 20-minute nap at 3 PM.\n- **Night shifts:** You reported reducing night shifts and using recovery naps after some shifts. You also chose public transport or a taxi when drowsy.\n- **Calm and mindfulness:** You completed a *Mindfulness for Sleep* course and reported using Calm sleep stories five nights a week in October, averaging 40 minutes per session. You’ve noticed better sleep since using Calm, though its contribution relative to your routine and other changes is uncertain.\n\n## Tracking and support\n\n- **Sleep diary:** You created a log for bedtime, wake time and interruptions, and have used Sleep Cycle to follow patterns. Consumer sleep-stage estimates are not definitive measurements.\n- **CBT-I:** You now report continuing maintenance exercises with minimal insomnia symptoms. Your earlier accounts of purchasing or enrolling in a CBT-I course conflict, and the exercises and supervision are unspecified.\n- **Community:** You’ve discussed sleep in support groups and hosted an Ericshire Wellness virtual group meditation on November 24 with **22 attendees**. Its duration is unconfirmed; you had previously accepted a 45-minute plan. Whether it was recorded or shared is unknown.\n\n## Progress you’ve reported\n\n- **Sleep efficiency:** From **70% at baseline** to **90% in October**, with intermediate increases you tracked over time. The measurement methods and years are not fully specified; efficiency alone does not establish sufficient sleep.\n- **Insomnia symptoms:** You reported a decline to a score of **1 by August 1** and later described symptoms as minimal, although the scale and year are unclear.\n- **Daytime functioning:** In October, you reported **35% less fatigue** and improved concentration scores. The baseline and measurement method are unknown, so the improvements cannot be attributed to any one change.\n- **Sleep stages and dreams:** You reported increases in estimated deep and REM sleep and greater dream recall. Those estimates and recall do not establish improved sleep stages or prove restorative sleep.\n\nOverall, you’ve combined schedule changes, a calming routine, environmental adjustments, tracking and social support. Some device and purchase reports conflict, and the individual effects of these changes remain uncertain."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days do I have between aligning my sleep schedule to 10 PM–6 AM and reaching my sleep efficiency goal of 85%?",
+      "answer": "74 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between when I started shifting my bedtime earlier and when the blackout curtains were installed to reduce room light?",
+      "answer": "7 days, from January 15 to January 22."
+    }
+  ]
+}

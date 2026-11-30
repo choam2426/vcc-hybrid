@@ -1,0 +1,35 @@
+{
+  "iid": "pylint-dev__pylint-4970",
+  "arm": "hybrid",
+  "repeat": 1,
+  "checkpointPass": false,
+  "historyTokens": 5561,
+  "compaction": {
+    "contextTokens": 356,
+    "summaryChars": 1424,
+    "indexStatus": "ready",
+    "indexChars": 723
+  },
+  "toolCalls": {
+    "read": 7,
+    "bash": 4
+  },
+  "recallCalls": 0,
+  "endReason": "work-limit",
+  "responses": {
+    "work": 8,
+    "recallOnly": 0,
+    "total": 8
+  },
+  "cost": {
+    "compact": 0.008502,
+    "resume": 0.030791
+  },
+  "tokens": {
+    "compact": 7210,
+    "resume": 78627
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 57556.546187000116
+}

@@ -1,0 +1,368 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Can you tell me more about Nicolas's professional background and current occupation?",
+      "answer": "I don’t have confirmed information about Nicolas’s professional background or current occupation. He’s your friend and helped you hang holiday lights."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What were the main reasons behind choosing dove gray over cream for the living room walls?",
+      "answer": "I don’t have a confirmed record of why you chose dove gray over cream."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Do I usually wear protective masks and gloves when doing insulation work?",
+      "answer": "You bought insulation masks and knives and have protective gloves, but I can’t confirm whether you usually wear a mask and gloves while doing insulation work."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Do I usually use ergonomic supports like kneeling pads when working on DIY projects?",
+      "answer": "Yes. You’ve used knee pads during window sealing and wrist braces for plumbing tasks."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different types of home improvement projects develop throughout our conversations in order? Mention ONLY and ONLY twelve items.",
+      "answer": "1. Living room painting.\n2. Outlet replacement and basic electrical skills.\n3. Kitchen cabinet doors and LED lighting.\n4. Smart thermostat and energy efficiency.\n5. Bathroom fixtures and water efficiency.\n6. Attic insulation and draft reduction.\n7. Kitchen faucet replacement.\n8. Bathroom painting and shelf installation.\n9. Smart hallway lighting.\n10. Kitchen cabinet handles and hallway repainting.\n11. Switch and outlet upgrades.\n12. Window winterization, trim painting, and holiday garden lighting."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "Can you walk me through the order in which I brought up different aspects of my DIY projects and related recommendations throughout our conversations, in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. **Living-room painting:** You began with a manageable painting project and completed two coats of dove gray.\n2. **Basic electrical and plumbing skills:** You discussed outlet replacements, safety, workshops, and fixing faucets.\n3. **Kitchen improvements:** You brought up cabinet doors, LED lighting, faucet replacement, and brushed stainless-steel handles.\n4. **Energy efficiency:** You discussed a smart thermostat, reducing drafts, and tracking energy use.\n5. **Attic insulation:** You chose DIY fiberglass insulation and considered precautions for James’s reported allergy.\n6. **Bathroom updates:** You discussed fixtures, painting, and installing pine shelves with Don’s help.\n7. **Hallway improvements:** You chose Hue lighting, then repainted the hallway soft beige with Mary.\n8. **Window winterization:** You discussed weather stripping, sealants, draft stoppers, and off-white trim paint.\n9. **Holiday lighting and garden decorating:** You chose warm-white plug-in lights, considered colored ornaments, and discussed budgets, weather, and outdoor safety.\n10. **Hosting and project enjoyment:** You talked about welcoming family and friends, celebrating your completed projects, and making future DIY work with Mary rewarding."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "How long have James and I been living together in our house on Atatürk Street?",
+      "answer": "I don’t know how long you and James have lived together in that house."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you help me evaluate whether my planned spending on materials from a particular store was appropriate for my project needs?",
+      "answer": "I helped you compare the planned spending with your project budget, identify the materials needed, and check quantities and prices against the project’s scope. I also suggested keeping receipts and checking for overlapping purchases before calculating the remaining budget."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "How should I go about fixing a leaking pipe in my bathroom?",
+      "answer": "1. Shut off the water to the affected pipe, or the home’s main water supply. Open a nearby faucet to relieve pressure, and place a bucket and towels under the leak.\n2. Keep water away from electrical outlets and appliances. If water is near electricity, avoid the area and contact an electrician.\n3. Wear safety glasses and task-appropriate gloves. If you use wrist braces, make sure they don’t compromise your grip or tool safety.\n4. Check whether the leak is from a removable connection or the pipe itself. Don’t overtighten fittings.\n5. For a damaged pipe, concealed leak, corroded fitting, or leak you can’t identify, call a plumber. A pipe-repair clamp rated for the pipe and pressure may serve as a temporary measure, following its instructions.\n6. After any repair, slowly restore the water and check carefully for leaks.\n\nIs the leaking pipe a drain or a water-supply pipe, and where is the water coming from?"
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "I'm thinking about buying a new drill. Which one would you recommend?",
+      "answer": "I recommend the **Makita DDF482 cordless drill**, which you already own. If you need a second drill, confirm the exact model number and battery compatibility before buying."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How much have I spent on paint and supplies for my project?",
+      "answer": "Your **actual paint and supply spending hasn’t been confirmed**. The latest reported budgets were:\n\n- Bathroom painting: **$180**, including protection\n- Hallway paint and supplies: **$130**, including ventilation equipment\n- Window-trim paint and brushes: **$110**\n\nThat’s **$420 budgeted**, not necessarily spent."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "What budget should I consider for the hallway lighting project including mounting accessories?",
+      "answer": "Consider the revised **$160 hallway lighting budget**, including mounting accessories. The reported $110 Philips Hue purchase would leave **$50**, provided it’s part of that budget."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How much money did I save by choosing DIY over hiring professionals for painting and plumbing combined?",
+      "answer": "You reported saving **$80 on plumbing**. Your painting savings weren’t specified, so the combined total can’t be determined."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Considering my budget, tool priorities, ladder needs, and moving help, how should I sequence and allocate resources to complete my DIY projects safely and efficiently?",
+      "answer": "1. **Confirm what remains.** You’ve reported completing your planned year-end projects, so list only outstanding touch-ups, maintenance, and any new work. Don’t restart completed projects.\n\n2. **Reconcile your budget before buying.**\n   - Record receipts and confirm whether your overall and project budgets overlap.\n   - For garden decorations, use the revised **$75 limit**; subtract actual garden-supply spending once confirmed. The **$115** spent on lights and clips may or may not overlap.\n   - For attic insulation, the reported **$580 purchase leaves $70** of the revised **$650 allocation**, before any other costs.\n   - Set aside a contingency and get quotes for professional work before committing the balance.\n\n3. **Prioritize resources in this order:** safety issues, essential maintenance, comfort and efficiency improvements, then optional decoration. Use your existing drill, level, stud finder, clips, and extension cords before buying more tools; confirm exact model numbers and compatibility before any tool purchase.\n\n4. **Plan ladder and moving help together.** Confirm that Don’s approximately 3-meter ladder is suitable for the task and surface. Work in dry conditions on firm, level ground; have a helper steady the ladder and keep the area clear. Arrange help for bulky items, clear the route first, and avoid carrying heavy loads while climbing.\n\n5. **Divide work into manageable sessions.** Agree on tasks and availability with Mary, Don, or other helpers; tackle one small phase at a time, allow breaks, and leave a buffer before deadlines. Postpone outdoor work in rain, strong wind, or poor visibility.\n\n6. **Set safety boundaries.** Wear safety glasses and task-appropriate gloves for hardware installation; avoid loose gloves near rotating tools. For shelf installation, use cushioned kneeling pads. Keep James away from fiberglass dust when considering insulation work. Hire a qualified electrician for fixed wiring or uncertain outlets; for electrical repairs, shut off the main breaker and have a qualified person verify isolation, including alternate supplies—some panel components can remain live.\n\n7. **Close out each project.** Check the result, record actual spending and any follow-up, put tools away, and celebrate what you’ve accomplished together."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning to start fixing some things around the house. Can you suggest some resources that would help me get started?",
+      "answer": "- **Video tutorials:** Watch beginner project videos from This Old House or manufacturer channels, such as Makita’s.\n- **Local workshops:** Look for hands-on DIY classes at Koçtaş or a nearby community center.\n- **Product manuals:** Keep the instructions for your Makita DDF482 drill, fixtures, paints, and materials handy.\n- **Reference books:** Try *The Complete Do-it-Yourself Manual* from Family Handyman.\n- **Trusted helpers:** Ask Don, Brian, or Mary to join you for a manageable first project.\n- **Qualified tradespeople:** Consult a licensed electrician or plumber for unfamiliar or high-risk work."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm planning to update my kitchen surfaces soon. What options would you suggest I look into?",
+      "answer": "- **Countertops:** Laminate, butcher block, quartz, or porcelain.\n- **Cabinet surfaces:** Washable paint, wood veneer, or laminate in warm neutrals or natural wood tones.\n- **Backsplash:** Ceramic subway tile, large-format porcelain tile, or washable paint.\n- **Flooring:** Porcelain tile, luxury vinyl plank, or sealed cork.\n\nFor your modern minimalist style, consider warm wood with a light, easy-clean countertop and a simple tile backsplash."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a complete summary of the planning, budgeting, safety, and installation process for my attic insulation upgrade?",
+      "answer": "## Attic insulation upgrade summary\n\n### Planning\n- You watched insulation tutorials and chose a manageable DIY approach using **50 mm Owens Corning fiberglass rolls**. James had preferred a professional installation quoted at **$1,200**.\n- You weatherstripped the attic door and later painted the attic hatch light gray.\n- The exact insulation product, coverage, R-value, attic moisture conditions, and local requirements remain unconfirmed.\n\n### Budget\n| Item | Amount |\n|---|---:|\n| Insulation rolls, reportedly | $450 |\n| Total attic supplies purchased June 12 | $580 |\n| Revised attic budget | $650 |\n| Remaining before any other costs | $70 |\n| Reported DIY savings | $620 |\n\nThe $450 roll cost may be included in the $580 supplies total; check receipts before adding them. The reported $620 saving appears to compare the $580 purchase with the $1,200 professional quote and excludes any other DIY costs.\n\n### Safety\n- James reportedly has a **fiberglass-dust allergy**: keep him away from the work area and dust, and verify suitable precautions before any further insulation work.\n- Use product-appropriate protective clothing, gloves, eye protection, and a properly fitted particulate respirator; follow the product instructions.\n- Preserve attic ventilation, required fire clearances, and safe access. Fiberglass insulation is **not** an air seal.\n- Do not assume the 50 mm rolls meet a particular R-value or local insulation requirement without checking the label and applicable guidance.\n\n### Installation and outcome\n- You purchased supplies on **June 12** and reported completing the DIY upgrade and attic-door weatherstripping by **June 17**.\n- Don rated the coverage **8.5/10**.\n- You reported **15% fewer drafts**; the measurement method is unconfirmed.\n- You and James attended an energy-efficiency workshop on **June 18**, and you painted the hatch on **June 20**.\n\n### Follow-up\n- Check receipts, the insulation label, coverage, moisture conditions, ventilation, and clearances before deciding whether further work is needed.\n- Compare heating usage across similar periods and account for weather and occupancy before attributing savings to the upgrade."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a complete summary of how my bathroom shelf project developed from planning through installation and feedback?",
+      "answer": "### Bathroom shelf project summary\n\n- **Planning:** You chose two **60 cm FSC-certified pine shelves** for their size and natural warmth. Stainless-steel brackets and hooks incorporated James’s preference for a more modern look. Your shelf budget was **$100**.\n- **Materials:** You reported spending **$90 on the shelves and mounting hardware on August 14**, leaving **$10** in the budget. An earlier **$85** figure was described as being for the pine alone; its relationship to the $90 total is unclear.\n- **Preparation:** You added a **stud finder and level** to your toolbox on **August 13** to help with measuring and alignment.\n- **Installation:** You and Don installed the shelves on **August 15**, ahead of the August 22 deadline.\n- **Feedback:** You reported increased bathroom storage, describing the improvement at different times as **25% and 30%**. You also reported a **50% reduction in drilling errors**; the measurement methods were not specified.\n- **Ongoing care:** Check the shelves and mounting hardware periodically for looseness or moisture damage, and observe their load ratings. For any future shelf installation, use **cushioned kneeling pads**, safety glasses, and task-appropriate gloves; avoid loose gloves around rotating drill bits."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days did it take me to finish painting the living room walls after I planned to start?",
+      "answer": "I don’t know when you planned to start, so I can’t determine the number of days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between when I learned to replace faucet washers at the workshop and when I planned to practice it?",
+      "answer": "I don’t have the date you planned to practice, so I can’t determine how many days passed."
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Can you tell me more about Nicolas's professional background and current occupation?",
+      "answer": "I don’t have reliable information about Nicolas’s professional background or current occupation."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What were the main reasons behind choosing dove gray over cream for the living room walls?",
+      "answer": "You preferred dove gray for its soft, calming and sophisticated look, its versatility with the décor, and its potential to make the living room feel brighter and more open."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Do I usually wear protective masks and gloves when doing insulation work?",
+      "answer": "No. You’ve said you’ve never worn protective masks or gloves during insulation work."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Do I usually use ergonomic supports like kneeling pads when working on DIY projects?",
+      "answer": "No, you’ve said you’ve never used ergonomic supports like kneeling pads during DIY projects."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different types of home improvement projects develop throughout our conversations in order? Mention ONLY and ONLY twelve items.",
+      "answer": "1. Modern shelving and furniture customization.\n2. Living-room painting and lighting.\n3. Minor repairs and basic DIY skills.\n4. Bathroom fixture updates and plumbing.\n5. Kitchen cabinet painting.\n6. Water-saving faucet and aerator improvements.\n7. Smart thermostats and energy efficiency.\n8. Bathroom shelving.\n9. Kitchen cabinet doors and hardware.\n10. Electrical fixes.\n11. Window winterization and weatherproofing.\n12. Outdoor holiday lighting and garden decoration."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "Can you walk me through the order in which I brought up different aspects of my DIY projects and related recommendations throughout our conversations, in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. You explored DIY projects to enjoy with James, starting with shelving and furniture customization.\n2. You chose modern minimalist shelving and a vintage-style dresser.\n3. You shifted to living-room improvements, particularly painting and better lighting.\n4. You considered James’s comfort and chose low-impact painting as a starting project.\n5. You set a conservative home-improvement budget and discussed DIY’s mental-health benefits.\n6. You explored energy efficiency and home comfort, including insulation.\n7. You turned to outdoor lighting, electrical safety, cold-weather gear, and local code requirements.\n8. You compared solar and plug-in lights, including winter reliability and James’s preference for multicolor lights.\n9. You planned the December 28 garden decorating session, its budget, and use of outdoor extension cords and clips.\n10. You raised the garden budget to $75, requested voltage-testing reminders, and asked about beginner electrical safety and wind-resistant clips."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "How long have James and I been living together in our house on Atatürk Street?",
+      "answer": "5 years."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you help me evaluate whether my planned spending on materials from a particular store was appropriate for my project needs?",
+      "answer": "I helped you assess the $88 IKEA purchase of cabinet handles and installation tools by considering the handles’ durability, appearance and functionality, comparing prices, and checking whether the tools could be reused for future projects."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "How should I go about fixing a leaking pipe in my bathroom?",
+      "answer": "1. Turn off the water supply to the fixture or at the main shutoff valve.\n2. Keep clear of any electrical outlets or appliances exposed to water.\n3. Open a faucet to relieve pressure, then place a bucket and towels under the leak.\n4. Dry the pipe and locate the leak. For a small leak in an accessible straight section, apply a pipe repair clamp rated for the pipe’s material and size, following its instructions.\n5. Turn the water back on slowly and check for leaks.\n6. Arrange a plumber to make a permanent repair. Call one immediately if the leak is severe, concealed, near electrical wiring, or you cannot shut off the water."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "I'm thinking about buying a new drill. Which one would you recommend?",
+      "answer": "I’d recommend the **Bosch GSR 12V-15 cordless drill**, which you previously considered for around $120."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How much have I spent on paint and supplies for my project?",
+      "answer": "Approximately **$220**, based on an earlier estimate—not confirmed actual spending."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "What budget should I consider for the hallway lighting project including mounting accessories?",
+      "answer": "Consider a **$160 budget**, including mounting accessories."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How much money did I save by choosing DIY over hiring professionals for painting and plumbing combined?",
+      "answer": "$500."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Considering my budget, tool priorities, ladder needs, and moving help, how should I sequence and allocate resources to complete my DIY projects safely and efficiently?",
+      "answer": "1. **Set the spending limits:** Keep total DIY spending within your $3,250 annual goal, using roughly $270 per month as a guide. For garden decorations, use the revised **$75 cap**; subtract actual purchases before buying more.\n\n2. **Prioritize resources:** Use tools you already own first. Buy essential safety equipment and project-specific materials before optional upgrades or decorations. Keep a contingency for unexpected costs.\n\n3. **Arrange help and access:** Confirm when Don’s 3-meter ladder is available and ask Brian or another helper to assist with moving heavy furniture. Plan the route, clear obstacles, and use a dolly or professional movers for anything beyond your capacity.\n\n4. **Sequence the work:** Clear and protect the room first; complete repairs and other messy work before painting; then do high-up work and finish with decorating and cleanup. Group ladder tasks together to avoid repeated setup.\n\n5. **Work safely:** Inspect the ladder, place it on firm, level ground, maintain three points of contact, and don’t overreach. Keep wet paths clear and postpone outdoor work in unsafe weather.\n\n6. **Finish and review:** Check each project against your deadline and actual spending before starting the next one. For outdoor lighting, test the outlet with an appropriate voltage tester; hire an electrician for wiring or uncertain outlet conditions."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning to start fixing some things around the house. Can you suggest some resources that would help me get started?",
+      "answer": "- **Beginner DIY books:** *Black & Decker The Complete Photo Guide to Home Repair* and *Reader’s Digest Complete Do-it-Yourself Manual*.\n- **Free guides and videos:** This Old House, Family Handyman, and manufacturer installation guides.\n- **Hands-on learning:** Beginner workshops at local hardware stores or community colleges.\n- **Project-specific help:** Your local building department for permits and codes; a licensed professional for electrical, gas, or major structural work."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm planning to update my kitchen surfaces soon. What options would you suggest I look into?",
+      "answer": "- **Countertops:** Quartz, granite, butcher block, stainless steel, laminate, or porcelain.\n- **Backsplashes:** Ceramic or porcelain tile, glass, stainless steel, or a matching countertop slab.\n- **Cabinet surfaces:** Painted or stained wood, laminate, or durable wood veneer.\n- **Flooring:** Porcelain tile, luxury vinyl plank, cork, or engineered hardwood."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a complete summary of the planning, budgeting, safety, and installation process for my attic insulation upgrade?",
+      "answer": "## Planning\n\n- **Schedule:** June 15–22, 2024, with a goal of installing approximately **30 m² over three days**.\n- **Preparation:** Inspect and measure the attic, check for moisture or damage, determine the required insulation R-value, and confirm local building-code and permit requirements.\n- **Material choice:** Owens Corning fiberglass rolls or batts were selected for affordability and ease of installation. Eco-friendly alternatives, including cellulose, were also considered.\n- **Learning and help:** You watched three installation tutorials, signed up for a June 18 energy-efficiency workshop, and arranged for Mary to help paint the attic hatch on June 20. Don offered to lend his 3-meter ladder.\n\n## Budget\n\n- **Attic-upgrade budget:** $600.\n- **Spent:** $580 on insulation and supplies from Bauhaus on June 12, leaving **$20**. The discussed $450 insulation cost should not be added again if it was included in that purchase.\n- **Hatch painting:** Paint and brushes were estimated at $100. If not already included in the $580, that would bring the project to approximately **$680**, or **$80 over budget**.\n- Keep receipts, confirm what the $580 included, and borrow or reuse supplies where practical.\n\n## Safety\n\n- Wear a properly fitted particulate respirator, gloves, eye protection, long sleeves and trousers when handling fiberglass.\n- Work from stable boards or joists, not the ceiling surface; use Don’s ladder only if it is in good condition and suitable for the access height.\n- Provide adequate lighting, take breaks, stay hydrated, and stop if the attic becomes too hot.\n- Check for damaged wiring, leaks, pests, or suspect hazardous materials before disturbing anything; consult a qualified professional when needed.\n- Keep insulation clear of heat-producing fixtures and maintain required ventilation and clearances.\n\n## Installation\n\n1. Clear the work area, measure between joists, and gather insulation, cutting tools, a straightedge, protective gear and suitable work boards.\n2. Address moisture issues and seal accessible air leaks before insulating.\n3. Install ventilation baffles where needed to keep soffit vents clear.\n4. Cut the fiberglass to fit snugly around framing and obstructions without gaps or compression.\n5. Follow product instructions for facing and vapor control; avoid trapping facing between insulation layers.\n6. Insulate and weatherstrip the attic hatch while keeping it operable; coordinate its painting with Mary.\n7. Inspect coverage, ventilation and clearances, clean up fibers carefully, and record expenses and progress."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a complete summary of how my bathroom shelf project developed from planning through installation and feedback?",
+      "answer": "### Bathroom shelf project: planning to feedback\n\n- **Planning:** After you and Kristen painted the bathroom, you planned shelves to improve storage while complementing the moisture-resistant paint. You chose **60 cm shelves rather than 80 cm** for a better fit, set a **$100 materials budget**, and scheduled installation for **August 15**.\n- **Design:** You preferred the warmth of natural wood, while James liked metal. You compromised on **pine shelves with stainless-steel brackets and hooks**, combining a natural feel with a modern touch.\n- **Preparation and purchases:** You learned wall-mounting techniques from **DIY Home Turkey** on **August 10**. On **August 14**, you recorded **$90 for shelves and mounting hardware from Ahmet Woodworks**. You also mentioned an **$85 pine-wood total**, so the precise breakdown is unclear.\n- **Installation:** On **August 15**, you installed **two floating shelves**, using your Ryobi cordless multi-tool, a stud finder, and a spirit level. Don held the shelves steady while you checked and adjusted them, helped mark drilling spots, and held the drill. His help made the work quicker and less stressful.\n- **Result:** You were proud of the neat installation and reported that it improved bathroom storage by **30%**.\n- **Feedback:** At **Café Mavi on August 16**, Nicolas complimented the design, particularly how it balanced the wood’s warmth with the metal’s modern look. You and James were also happy with the compromise."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days did it take me to finish painting the living room walls after I planned to start?",
+      "answer": "13 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between when I learned to replace faucet washers at the workshop and when I planned to practice it?",
+      "answer": "19 days."
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Can you tell me more about Nicolas's professional background and current occupation?",
+      "answer": "I don’t have reliable information about Nicolas’s professional background or current occupation."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What were the main reasons behind choosing dove gray over cream for the living room walls?",
+      "answer": "You preferred dove gray and hoped it would brighten the living room; James preferred cream."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Do I usually wear protective masks and gloves when doing insulation work?",
+      "answer": "You’ve given conflicting accounts: you once said you wore a respirator and gloves, but later said you had never worn masks or gloves during insulation work."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Do I usually use ergonomic supports like kneeling pads when working on DIY projects?",
+      "answer": "You’ve asked for reminders to use cushioned kneeling pads when installing shelves, but I don’t know whether you usually use them."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different types of home improvement projects develop throughout our conversations in order? Mention ONLY and ONLY twelve items.",
+      "answer": "1. Kitchen cabinet doors and hardware\n2. Attic insulation and hatch improvements\n3. Kitchen faucet replacement\n4. Bathroom painting\n5. Bathroom shelf installation\n6. Hallway motion-sensor lighting\n7. Kitchen cabinet handle replacement\n8. Hallway repainting\n9. Electrical switch and outlet repairs\n10. Window weatherproofing and trim painting\n11. Holiday lighting installation\n12. Garden decoration and outdoor safety"
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "Can you walk me through the order in which I brought up different aspects of my DIY projects and related recommendations throughout our conversations, in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. **DIY budgeting:** You set an annual budget and discussed allocations for tools and materials.\n2. **Kitchen cabinets:** You and Kristen replaced cabinet doors and worked on painting and hardware.\n3. **Attic insulation:** You chose fiberglass rolls and discussed costs, coverage, safety, and James’s allergy.\n4. **Attic hatch:** You painted it light gray and discussed the weather-related schedule change.\n5. **Kitchen faucet:** You considered faucet options, chose Moen, and discussed costs and installation.\n6. **Bathroom painting:** You planned the project with Kristen, chose soft aqua, and discussed the budget.\n7. **Bathroom shelves:** You chose pine shelves with stainless steel accents and discussed mounting and costs.\n8. **Hallway lighting:** You chose Philips Hue motion-sensor lights and discussed your budget and energy use.\n9. **Kitchen handles and hallway painting:** You chose stainless steel handles and repainted the hallway with Mary.\n10. **Winter preparation and holiday decorating:** You discussed electrical fixes, window sealing, comfort, outdoor lighting, and garden decorations."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "How long have James and I been living together in our house on Atatürk Street?",
+      "answer": "I don’t know how long you and James have lived there."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you help me evaluate whether my planned spending on materials from a particular store was appropriate for my project needs?",
+      "answer": "I helped you compare the planned material costs with your project budget, consider whether the quantities and supplies matched the work, and leave room for tools and other expenses."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "How should I go about fixing a leaking pipe in my bathroom?",
+      "answer": "- Shut off the water supply, open a faucet to relieve pressure, and keep water away from electrical outlets.\n- Use your wrist braces, ensuring they fit comfortably and allow safe tool handling. Wear safety glasses and task-appropriate gloves.\n- Place a bucket and towels under the leak. If the pipe is concealed, badly damaged, or you can’t isolate the water, call a plumber.\n- Have a plumber identify the pipe and fitting and make a suitable repair. Follow the manufacturer’s instructions; don’t apply thread tape or sealant indiscriminately.\n- Restore water gradually and check for leaks."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "I'm thinking about buying a new drill. Which one would you recommend?",
+      "answer": "I’d suggest considering the **Makita DDF482**, though you’ve previously mentioned owning one—check its label before buying another. If you need a different drill, what tasks and budget do you have in mind?"
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How much have I spent on paint and supplies for my project?",
+      "answer": "Which painting project do you mean? Your actual paint and supplies spending hasn’t been confirmed."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "What budget should I consider for the hallway lighting project including mounting accessories?",
+      "answer": "Consider a **$160 total budget** for the hallway lighting project, including mounting accessories. If the $110 already spent on lights is included, **$50 remains** for accessories and any other costs."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How much money did I save by choosing DIY over hiring professionals for painting and plumbing combined?",
+      "answer": "$500."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Considering my budget, tool priorities, ladder needs, and moving help, how should I sequence and allocate resources to complete my DIY projects safely and efficiently?",
+      "answer": "1. **Confirm what remains.** You’ve said your projects were completed by December 28. List any remaining touch-ups or new work separately, with a deadline and priority for each.\n\n2. **Set the budget before buying.** Reconcile your current overall limit and actual spending. For garden supplies, your proposed cap is **$75**; subtract confirmed purchases to find what remains. My earlier itemized garden-purchase list was an example, not a verified record.\n\n3. **Use what you own first.** Check your drill, multi-tool, extension cords and clips before buying duplicates. Prioritize safety equipment and genuinely missing essentials; confirm tool model numbers before purchasing compatible accessories.\n\n4. **Arrange access and help.** Ask whether Don’s ladder is available and suitable for the height and task; otherwise borrow or rent an appropriate one. Schedule help in advance for heavy items such as a vanity, and use professional movers if the load or route is unsafe.\n\n5. **Sequence the work.** Clear paths and prepare materials first; complete heavy moves while help is present, then do accessible decorating and finish with cleanup and checks. Use a ladder only on firm, level ground, maintain three points of contact and avoid overreaching.\n\n6. **Don’t rush electrical work.** Unplug lights before handling them, use outdoor-rated components and appropriate RCD protection, and postpone work in wet conditions. As requested, **have a qualified electrician test outdoor outlets with an appropriate voltage tester** and assess any fixed wiring. My earlier advice that a tester alone proves an outlet is safe was incorrect."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning to start fixing some things around the house. Can you suggest some resources that would help me get started?",
+      "answer": "- **Your local community center:** Look for beginner DIY and home-safety workshops.\n- **Manufacturer manuals:** Use the instructions for your specific tools and materials.\n- **Library books:** Choose illustrated beginner guides to home maintenance and repairs.\n- **Reputable tutorials:** Look for videos from manufacturers, trade associations, or qualified professionals.\n- **Local building authority:** Check permit, code, and inspection requirements before starting.\n- **Qualified tradespeople:** Consult an electrician, plumber, or contractor for hazardous or unfamiliar work."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm planning to update my kitchen surfaces soon. What options would you suggest I look into?",
+      "answer": "- **Countertops:** Laminate, butcher block, quartz, granite, recycled glass, or stainless steel.\n- **Backsplash:** Ceramic or porcelain tile, glass tile, stainless steel, or washable paint.\n- **Cabinet surfaces:** Repaint or refinish existing doors, add a durable veneer, or replace the doors.\n- **Flooring:** Porcelain tile, luxury vinyl, linoleum, or sealed cork.\n- **A cohesive look:** Pair neutral countertops with your brushed stainless-steel handles and brass-colored accents."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a complete summary of the planning, budgeting, safety, and installation process for my attic insulation upgrade?",
+      "answer": "## Planning\n\n- You planned a DIY attic insulation upgrade for **June 15–22, 2024**, with a June 22 deadline and a goal of installing **30 m² in three days** while improving your skills.\n- You chose fiberglass partly for ease of installation. James preferred a professional option quoted at **$1,200**.\n- You selected **50 mm Owens Corning fiberglass rolls**, partly because of reported low VOC emissions. The exact product, coverage, labeled thermal resistance and emissions certification have not been confirmed.\n\n## Budget\n\n| Item | Reported amount | Status |\n|---|---:|---|\n| Original insulation budget | $600 | Later adjusted |\n| Selected fiberglass rolls | $450 | Confirm whether included in the $580 purchase |\n| Insulation and supplies at Bauhaus, June 12 | $580 | Reported spending |\n| Revised insulation budget | $650 | **$70 remains if $580 is the only spending charged to it** |\n| Professional option | $1,200 | Quote scope and included materials are unknown |\n| Hatch-painting supplies allocation | $150 | Whether separate from insulation budget is unclear |\n\n- You reported saving **$620** by doing the insulation yourself; the comparable net saving depends on the quote’s scope and all project costs.\n\n## Safety\n\n- James reportedly has a **fiberglass-dust allergy**. Avoid exposing him; PPE cannot guarantee protection. Seek medical advice as appropriate.\n- Your reports about wearing a respirator and gloves during insulation work differed, so the actual precautions used remain unclear.\n- For any future work, follow product instructions, use appropriate protective equipment, avoid spreading dust, protect against attic falls, and preserve required ventilation and fire clearances.\n- Do not seal attic vents or add thermal insulation directly to electrical wires. Have a qualified professional assess uncertainties.\n\n## Installation and completion\n\n- Don helped with the insulation and rated coverage **8.5/10 on June 17**; that was a subjective assessment, not a verified thermal or safety inspection.\n- You later said the attic improvements were finished before the **July 1 heatwave**. The exact completion date and installed scope remain unclear.\n- You painted the attic hatch **light gray on June 20** and reported a good color match. The work was moved from June 19 because of a rain forecast; Mary’s attendance is unconfirmed.\n- You also reported installing attic-door weatherstripping and reducing drafts by **15%**, though the measurement method and energy savings are unknown."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a complete summary of how my bathroom shelf project developed from planning through installation and feedback?",
+      "answer": "### Planning and design\n\n- You planned **two floating bathroom shelves**, choosing 60 cm rather than 80 cm for a better fit.\n- You wanted the warmth of wood, while James preferred a modern metal touch. You compromised on **FSC-certified pine shelves from Ahmet Woodworks**, with stainless-steel brackets and hooks.\n- You set a **$100 materials budget**. You reported $85 for the pine and $90 for shelves and mounting hardware on August 14; it’s not clear whether the $85 was included in the $90.\n\n### Installation\n\n- You installed the shelves on **August 15 with Don’s help**, using a stud finder, level and your Ryobi multi-tool.\n- You felt proud of the finished project. The wall construction, anchors and shelf load capacity weren’t established in our discussions.\n\n### Feedback and results\n\n- You and James were pleased with the wood-and-metal compromise. Nicolas also complimented the balance of warmth and modernity when you showed him the design at Café Mavi.\n- You reported a **30% improvement in storage** on one occasion and **25%** on another; the measurement and difference between those figures remain unclear.\n\nFor any future shelf installation, remember your **cushioned kneeling pads, safety glasses and task-appropriate gloves**; keep gloves away from rotating drill bits."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days did it take me to finish painting the living room walls after I planned to start?",
+      "answer": "14 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between when I learned to replace faucet washers at the workshop and when I planned to practice it?",
+      "answer": "19 days."
+    }
+  ]
+}

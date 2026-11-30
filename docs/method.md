@@ -1,0 +1,56 @@
+# Method
+
+`vcc-hybrid` compacts a conversation into two views: a rule-based summary, produced by `pi-vcc`, and a **state index** written by a model. The summary tells the model what was discussed; the index records what holds now and which source message supports it. A line might read `Release date — moved to Monday; Friday plan cancelled (#412)`. Recent conversation stays uncompacted, and older messages remain available through recall. This document describes the method as implemented in the Pi extension and the benchmark adapter.
+
+## One compaction
+
+1. The compactor selects the boundary and summarizes the older messages without calling a model. Smart tail retention is on; it does not exclude any message type or track commands.
+2. The writer reads the previous index and the source messages newly covered by this compaction. It does **not** see the rule-based summary. It rewrites the whole index, one line per topic, citing source message numbers (`#N`). The budget is 8K tokens, estimated as 32,000 characters; truncation keeps the last complete line that fits. Text after `/compact` other than `keep:N` becomes the writer's `focus`. Without a focus the request matches the benchmark prompt.
+3. Pi stores the result with the compaction entry. On the current branch the extension inserts the latest index as a hidden `[Evidence Index]` message immediately after the summary. The model can use both before deciding whether to recall the source.
+
+The latest usable index comes from a `vcc-hybrid` compaction with `details.hybridMemory` on the branch. Its `coveredThrough` marker identifies the start of the next update; the end is just before the new compaction boundary. A failed write or a compaction handled by Pi need not leave a permanent gap. For messages no longer projected by Pi, the writer applies the branch's `context_edit` entries so removed or replaced content stays that way.
+
+## Recent conversation left uncompacted
+
+The extension normally retains whole user turns. Its thresholds scale with Pi's `compaction.keepRecentTokens`, including model overrides. If the last user turn is no larger than one quarter of that setting, the compactor adds turns up to five quarters. If the retained turns exceed 2.5 times that upper threshold, it cuts back to the upper threshold. At Pi's default of 20K tokens, these thresholds are **5K, 25K and 62.5K**. Because it keeps whole turns, the retained part can exceed `keepRecentTokens`. An explicit `/compact keep:N` retains the last N user turns without this automatic adjustment.
+
+Pi checks its own `keepRecentTokens` boundary *before* dispatching manual `/compact`. If even the previously retained turns plus subsequent messages are too short, Pi never calls the extension. It reports “Already compacted” if the last entry was a compaction, otherwise “Nothing to compact”.
+
+## Recall and forks
+
+Use `/vcc-hybrid state` to inspect the index and `/vcc-hybrid recall <query>` to search the source yourself. The model uses `vcc_hybrid_recall`: answer from visible evidence if it settles the question; if a missing detail could change the answer and a source number is known, expand that message; otherwise search for the missing or conflicting evidence. Search excludes calls to the recall tool itself under both its installed name and the bench name `vcc_recall`. Merging summaries also strips stale recall instructions referring to the other name.
+
+`#N` refers to a message's ordinal in the session file. Pi copies only the active branch to a fork, which can change ordinals when other branches exist. At fork startup the extension records the original ordinals in a `vcc-hybrid-refs` entry **only if they changed**. Compaction and recall both use this mapping, and new messages count from the next number in the original file. A fork made before the extension was installed does not have this mapping.
+
+## Writer settings and limits
+
+By default the writer uses the current session model and thinking level, as in the benchmarks. Set `vccHybrid.model` (`provider/model`) or `vccHybrid.thinking` (a Pi thinking level) in global or project `settings.json` to override them. A malformed setting, unknown model or missing authentication is reported, not silently replaced with the session default. Only `timeoutMs`, `maxRetries` and `maxRetryDelayMs` from Pi's `retry.provider` settings are forwarded.
+
+A request has a 600-second timeout and allows two retries on HTTP 429. Waiting ends on timeout or cancellation even if the provider ignores the abort signal. Writer usage, including usage from failed responses, counts toward Pi's compaction cost.
+
+When the writer's window is smaller than the session's, or failed updates have accumulated, the writer can process several consecutive batches. For the input estimate, subtract 16K output tokens from `contextWindow`, divide by 1.15, then allow for the system prompt and an 8K index. A single oversized message is split into pieces with the same source number. The writer advances the coverage marker only after the last piece of a message. If not even one piece fits, the update fails with `context-limit`.
+
+## Failure handling and notifications
+
+| Event | Result |
+|---|---|
+| Summary generation throws | Warn and let Pi perform its default compaction. |
+| Nothing or too little to compact | On overflow or retry, defer to Pi; otherwise warn and cancel. |
+| User aborts | Cancel compaction. |
+| Writer model cannot be resolved | Compact with the `pi-vcc` summary only and warn. |
+| Index update fails | Keep the previous index and coverage marker and warn. For a multi-batch update, retain the completed progress. |
+| Compaction succeeds | Report retained turns, index status and size. |
+| `/pi-vcc` is registered separately | Warn at session start. Uninstall the separate package. |
+| Invalid `vccHybrid` settings | Warn at session start. |
+
+## Implementation and trade-offs
+
+The [benchmark adapter](../bench/hybrid-compaction.mjs) wraps the `pi-vcc` extension at runtime. The [installable extension](../extension/index.ts) is a separate implementation: it does not modify another installed extension or depend on `@sting8k/pi-vcc` at runtime. Its [vendored code](../extension/vcc/) derives from `pi-vcc` 0.12.0 ([MIT notice](../extension/vcc/LICENSE)) and supplies the boundary, summary and recall (`vccCompact`, `registerRecallTool`, `runRecallCommand`, `parseKeepAndPrompt`). It does not supply `pi-vcc`'s configuration, `/tree` summaries, resume automation, statistics or debug logging. [state.ts](../extension/state.ts) owns writer selection, prompts, batching, storage and context insertion. The entry point owns commands, notifications and failure policy.
+
+Writing the index is synchronous: the first answer after compaction sees the new state, at the expense of latency. In BEAM the writer input had a median of 112K tokens and a maximum of 283K; median output was 7.2K tokens and median writer time was 132 seconds. Changing the writer changes the measured configuration. Upstream `pi-vcc` changes are not picked up automatically.
+
+## Verification
+
+- **Unit tests** (`npm test`): [state tests](../test/state.test.mjs) use in-memory Pi sessions and a fake model to check writer selection, request shape, coverage after failure and context edits, focus, budget, splitting (including partial failures), 429 retries, usage, cancellation and context insertion. [Extension tests](../test/extension.test.mjs) check failure handling and notifications, settings and retry options, hooks, command and tool registration, exclusion of recall's own calls and source numbers after forking a branched session.
+- **Bench equivalence**: [test/bench-equivalence.mjs](../test/bench-equivalence.mjs) replays branches immediately before stored compactions. It compares summary, boundary and details with the stored compaction, writer request and index with the bench adapter using a fake model, and answer context with the bench's index insertion. It also compares the tool definition and search, range, expansion and file-list results with `pi-vcc`. The checks matched for 1,834 compactions and 6,077 recall comparisons, allowing the tool-name change and the `compactor: "vcc-hybrid"` marker. The original session files are **not distributed**; the published result JSON cannot run this check.
+- **Real-model end-to-end tests**: the [RPC harness](../test/e2e/) stages an installable package in an isolated Pi configuration. It disables skills, context files, prompt templates and MCP and sets a 45K-token compaction threshold. Runs use temporary working directories; scenario assertions and transcripts (including the index at each compaction) are both reviewed. The 11 scenarios cover compaction during a repository repair, changed requirements, standing instructions, contradictions, recalling details absent from the index, facts never mentioned, reopening a session, forking, automatic and manual compaction, long tool output and aborting compaction. The repair must actually compact during work. Terra passed 11/11; DeepSeek Flash and Claude Sonnet each passed scenarios 1, 2, 3 and 5 (4/4). Repeat checks passed for Terra 1, 7, 8 and 11 and Sonnet 1. These are recorded results, not tests invoked by `npm test`.

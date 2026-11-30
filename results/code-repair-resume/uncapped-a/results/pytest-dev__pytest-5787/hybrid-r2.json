@@ -1,0 +1,48 @@
+{
+  "iid": "pytest-dev__pytest-5787",
+  "arm": "hybrid",
+  "repeat": 2,
+  "checkpointPass": false,
+  "historyTokens": 9884,
+  "compaction": {
+    "contextTokens": 1090,
+    "summaryChars": 4357,
+    "indexStatus": "ready",
+    "indexChars": 1522
+  },
+  "toolCalls": {
+    "read": 5,
+    "bash": 6
+  },
+  "recallCalls": 0,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 11,
+    "recallOnly": 0,
+    "total": 12
+  },
+  "atCheckpoint": {
+    "reached": true,
+    "responses": {
+      "work": 8,
+      "recallOnly": 0,
+      "total": 8
+    },
+    "recallCalls": 0,
+    "cost": 0.021625600000000002,
+    "tokens": 64756,
+    "pass": false,
+    "testError": "tion:\n\n    def test_a():\n        try:\n            foo()\n        except ValueError as e:\n>           raise RuntimeError('runtime error') from e\nE           RuntimeError: runtime error\n\ntest_chained_exceptions.py:7: RuntimeError\n============================== 1 failed in 0.02s ===============================\n=========================== short test summary info ============================\nFAILED testing/test_reports.py::TestReportSerialization::test_chained_exceptions[TestReport]\n1 failed in 0.12s\n"
+  },
+  "cost": {
+    "compact": 0.013267000000000001,
+    "resume": 0.0360196
+  },
+  "tokens": {
+    "compact": 11919,
+    "resume": 135478
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 96341.01139899995
+}

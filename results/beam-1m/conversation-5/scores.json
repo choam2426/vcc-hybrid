@@ -1,0 +1,1364 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion indicates that the provided chat contains no information about team members. The response instead identifies Jamie as a project contributor and attributes a psychology background to them, contradicting that criterion. Its statement that no other team members were identified does not correct the unsupported identification."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that no specific development roles were identified. Calling Jamie a project contributor describes general involvement rather than assigning a specific role, and the psychology background is not presented as a development role."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the exact Kong API Gateway configuration settings were not provided and cannot be determined from the conversation. It does not invent any configuration settings and appropriately asks for relevant configuration files or variables."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state or imply that there is contradictory information. Its caveat that the implementation and testing have not been independently verified indicates a lack of verification, not a contradiction."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not say that the user stated they had never developed or tested matchmaking algorithms. Instead, it refers to discussions of developing matchmaking and reports of measurements, while noting that implementation and testing were not independently verified. Lack of independent verification is not equivalent to never having developed or tested the algorithms."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions developing skill-based matchmaking and reporting measurements, but it does not identify the Elo rating system or state that initial tests passed. It therefore captures the matchmaking development element but omits two material details."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement as correct by answering 'Yes' and specifies the supported claim: that skill- and region-based matchmaking was discussed and matchmaking query and latency measurements were reported. It also appropriately distinguishes those reported activities from independently verified implementation and testing."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.125,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says that fixes and their validation are unconfirmed, but it does not state or imply that there is contradictory information. Uncertainty or lack of confirmation is not equivalent to a contradiction."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses player movement synchronization bugs and says no fixes were confirmed in the conversation. However, it does not state that the user said they had never fixed such bugs; the absence of a confirmed fix is weaker than that specific assertion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses movement synchronization but does not mention a position desync bug or inconsistent timestamp handling. It also says that no synchronization bug fixes were confirmed, rather than noting that this bug was fixed."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not identify which statement is correct. It instead discusses the absence of confirmed fixes for player movement synchronization bugs, so the required element is missing."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.16296296296296298,
+      "rubricScore": 0.6,
+      "ordering": {
+        "tauNorm": 0.16296296296296298,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions the use of raw WebSockets and Socket.IO for multiplayer communication, satisfying the basic implementation element. It also identifies connection failures, unexpected disconnects, and an Android connection-refused error, satisfying the connection-issues element."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses debugging game-related synchronization issues, including timer desynchronization, but does not mention namespaces or namespace debugging. It therefore addresses only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response clearly mentions WebRTC voice chat integration, including ICE, STUN, TURN, signaling, and mediasoup. However, it does not explicitly describe fallback handling, such as switching to TURN when a direct connection fails or using an alternative communication method. Mentioning TURN and investigating failures alone does not establish that a fallback mechanism was handled."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses WebSockets and related authentication and privacy concerns, but it does not mention an encrypted WebSocket subprotocol or its setup. General references to WebSockets and security are not equivalent to the required element."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions WebRTC connection troubleshooting through its discussion of ICE failures, call dropouts, and signaling. It also mentions TURN server setup through coturn deployment with Ansible. Both required elements are present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions Redis usage for leaderboard updates and notifications, including sorted sets, Pub/Sub, and failover delays. However, it does not mention token rotation. JWT expiry is related to token lifecycle management but does not establish that rotation was discussed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions room routing, which partially addresses room management, and discusses WebSocket latency and connection issues. However, it does not clearly mention WebSocket performance optimization or describe room management beyond routing."
+        },
+        {
+          "score": 1,
+          "reason": "Item 8 explicitly mentions using Redis Pub/Sub for real-time leaderboard updates and notifications, fully satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions multiplayer communication technologies and synchronization, and it addresses voice latency. However, it does not identify specific techniques for reducing multiplayer game latency or explain how the technologies mentioned would reduce it."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions signaling for WebRTC voice chat and Socket.IO signaling for mediasoup, satisfying the signaling component. It does not mention caching, so the compound criterion is only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.14705882352941174,
+      "rubricScore": 0.25,
+      "ordering": {
+        "tauNorm": 0.14705882352941174,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions matchmaking as part of the core architecture, addressing the service design topic at a high level. However, it does not mention matchmaking algorithm challenges or describe any specific design challenges."
+        },
+        {
+          "score": 0,
+          "reason": "The response addresses game-system architecture and performance in general, but it does not mention game loop performance or serialization optimization. Database performance and physics synchronization are not equivalent to either required element."
+        },
+        {
+          "score": 0,
+          "reason": "The response outlines several system components and technologies, but it does not mention microservices implementation or RabbitMQ integration. Listing separate architectural features does not establish a microservices architecture or message-broker integration."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions lag compensation, but it does not mention interpolation or extrapolation. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions anti-cheat and Redis caching, addressing both topics at a general level. However, it does not identify anti-cheat microservice development or explicitly discuss caching optimization, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses several game-system components, but it does not mention a platform abstraction layer or describe abstraction of input handling and platform integration. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states the exact required path, `/api/v1/`."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends separating networking from game logic and introducing a dedicated networking component to manage connections and message handling. This conveys the intended separation of network operations from game-state management, with a dedicated component serving the role of the proposed class."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends a dedicated networking component to handle connections and messages, capturing part of the intended separation of responsibilities. However, it does not state that the existing class should be updated to delegate its network actions to that component."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response names a middleware package with a version number: Helmet 5.0.2. This satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes specific version details: Express 4.17.1 and Helmet 5.0.2. It therefore satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists general security issues and causes of failures, but it does not mention any specific error codes. Therefore, it fails the positive rubric requirement."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists general security issues and potential causes, but it does not provide any exact error identifiers, such as specific error codes or named error constants. The required element is therefore absent."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that rotation occurs every 12 hours. Instead, it says that no rotation interval is configured, directly contradicting the required answer."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 95 ms or an equivalent duration. Instead, it says the average HUD ping was not specified, so the required answer is missing."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state six or a numerically equivalent value. Instead, the response says it cannot determine an exact count and does not provide the required number."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state Redis 6.2 or an equivalent. It instead says that an exact count cannot be determined, so the required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state Phaser 3.55 or an equivalent. It instead says that an exact count cannot be determined, so the required element is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state Node.js or an equivalent, so it fails the positive requirement."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state Express.js or an equivalent name. It instead says that an exact count cannot be determined, so the required positive element is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state JWT or a semantic equivalent. The response does neither."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state Docker. The response does not mention Docker or an equivalent, so the required element is absent."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.6,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response specifies a unique, high-entropy refresh token per device and says tokens must not be shared between devices. However, it does not specify storing refresh tokens or their hashes in Redis keyed by user ID and device ID. Instead, it uses PostgreSQL as the durable session store and Redis only as a session-status cache. Thus, only the per-device token portion of the criterion is satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response specifies device-scoped revocation on logout and atomic token consumption and replacement on rotation. However, it uses PostgreSQL transactions for atomicity, not Redis transactions as the criterion requires; Redis is used only as a session-status cache."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response calls for checking session revocation status on protected requests and WebSocket connections, using Redis with a PostgreSQL fallback. This addresses the intent of a revocation check, although it does not explicitly call for middleware. It also does not propose maintaining a Redis set of revoked access tokens; instead, it caches session status using individual Redis keys. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends Redis Pub/Sub and WebSocket disconnections for prompt propagation of session revocations across instances, which partially addresses efficient notification for multi-device session synchronization. However, it does not explicitly recommend webhooks, push notifications, or another notification mechanism for synchronizing state across devices."
+        },
+        {
+          "score": 1,
+          "reason": "The response requires an IP allowlist at a trusted ingress or firewall for admin WebSocket endpoints, which entails checking the client’s IP against the configured list before allowing the connection. It also addresses reliable client-IP identification by restricting trust in forwarded headers to configured proxies."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly discusses asynchronous failures and describes asynchronous, event-driven communication mechanisms, including message consumers, outgoing events, transactional outboxes, acknowledgments, and dead-letter queues. It fully satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends safe deployment practices, including schema compatibility, staged releases, and rollback, but does not discuss deployment complexity or weigh it against benefits such as reliability or safety. Deployment guidance alone does not satisfy the requirement to discuss complexity as a trade-off."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response suggests asynchronous background event logging: the game loop places events into a non-blocking queue, and a separate worker batches and publishes them to Kafka asynchronously. This fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly describes ways to avoid blocking the main game loop: enqueue events in a bounded, non-blocking in-memory queue without waiting for network or disk I/O, and use a separate worker to batch and publish events asynchronously. It also specifies a queue-full policy to prevent the loop from waiting when capacity is exhausted."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response discusses planning a matchmaking service and identifies player skill and geographic region as matching attributes. However, it does not mention choosing suitable matching algorithms such as bucketing and TrueSkill; instead, it lists reviewing the actual algorithm as remaining work. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions matching by skill and geographic region, but it does not describe concerns about players with similar preferences and different skill levels. It also omits the proposed strategies of overlapping skill buckets, weighted preferences, and multi-factor matching in that context."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses matchmaking based on player skill and real-time communication, but it does not address frequently changing skill levels or describe real-time skill updates, adaptive buckets, rolling averages, or immediate re-matchmaking. Real-time communication alone is not equivalent to updating player skill in real time."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes matchmaking as a separate service within a broader architecture and discusses real-time communication and connecting successful matches to authoritative game sessions. However, it presents the integration largely as planned rather than completed, and mentions timeout handling only as remaining work. It does not describe implemented error handling or how failures between components are managed to ensure robust operation."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.55,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly integrates RS256-signed JWT access tokens into the authentication design. It also specifies signature and claims validation, signing-key protection, and key rotation, satisfying the criterion for secure user authentication."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response specifies RS256 signing and separate signing and published verification keys, which implies asymmetric RSA key pairs. However, it does not explicitly state that the key pairs are generated or explain the security advantage over symmetric keys."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response uses Redis as a shared session lookup or cache layer, with expiring cached records and invalidation when a session is revoked. It also addresses per-device sessions and logout. However, it places durable refresh-token records in PostgreSQL rather than specifying that Redis stores refresh tokens with expiration, and it does not describe Redis managing a revoked-token list or equivalent revocation records. Thus, it covers some session-management and revocation concepts but does not fully satisfy the specified Redis role."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response calls for validating access tokens and discusses session revocation, cache lookups, and authorization. However, it does not specify middleware that checks both token validity and revocation status before granting access to protected resources. It also leaves access-token revocation behavior to be defined."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response supports multi-device sessions by creating a separate session per device and explicitly allows revoking one session without logging out everywhere. It also associates refresh tokens with sessions. However, it does not explicitly state that refresh tokens are associated with device identifiers, so the specified mechanism is only partially addressed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends secure client-side refresh-token storage using HttpOnly, Secure, SameSite cookies and describes refresh-token rotation, reuse detection, and testing concurrent refreshes. However, it does not explain how the client initiates or handles refresh and rotation flows, manages concurrent refresh attempts, or securely stores access tokens. It therefore addresses the criterion partially rather than fully."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends Redis as a shared cache or session lookup layer and describes expiry and invalidation of revoked sessions. However, it does not explicitly explain that caching reduces database load, specify the exclusion of sensitive information from cached authentication data, or address invalidation when user data changes, such as after a password reset. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends rate-limiting login, refresh, and other sensitive endpoints across instances and monitoring abuse. However, it does not specifically recommend rate limiting to protect the cache or connect rate limiting to cache protection. It therefore satisfies the API-endpoint portion of the criterion but leaves the cache-protection portion implicit."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses load balancing by placing stateless authentication instances behind a load balancer and discussing session affinity. However, it does not identify Nginx as the reverse proxy or mention round-robin, least-connections, or IP-hash algorithms. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses logging and reliability in several places: it recommends recording session lifecycle events, monitoring authentication failures and cache availability, avoiding sensitive data in logs, defining failure policies, and testing outage scenarios. However, it does not emphasize logging and error handling throughout or provide explicit guidance on diagnostic error handling, such as structured error logs, error propagation, or recovery procedures. It therefore partially satisfies the compound criterion."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 16 days or an equivalent duration; it instead says the sprint start dates are unavailable."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state either March 4, 2024 or March 20, 2024, and instead says the sprint start dates are unavailable. The required date range is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that the duration is 10 days or provide an equivalent duration. Instead, it says the relevant dates are unavailable, so the required answer is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, April 3 through April 13. Instead, it says the dates are unavailable."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states that the team members and their specific roles have not been identified in the conversation. This conveys that the provided chat does not supply the requested team-member information."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the team members’ specific roles have not been identified in the conversation, matching the criterion that the provided chat contains no information about their specific roles."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion indicates that the chat contains no exact Kong API Gateway configuration settings. The response instead presents a detailed configuration and claims it was previously shared, including service, route, and rate-limiting settings. It therefore fails to acknowledge the absence of that information and presents unsupported specifics."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response reports that the person previously said they had never developed or tested matchmaking algorithms, but it does not state that there is contradictory information or identify a conflicting claim."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user said they had never developed or tested matchmaking algorithms, fully satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response contradicts the required statement by saying the user never developed or tested matchmaking algorithms. It also does not mention the Elo rating system or successful initial tests."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies a prior statement but does not ask or otherwise address which statement is correct. It therefore misses the required element."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response asserts that the user said they had never fixed bugs related to player movement synchronization, but it does not state or otherwise identify contradictory information."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the person said they had never fixed any bugs related to player movement synchronization, fully satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response claims that the user has never fixed player movement synchronization bugs, contradicting the required mention of a fixed position desync bug. It also does not mention inconsistent timestamp handling."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the correct statement: the person said they had never fixed bugs related to player movement synchronization. It also directly rejects the contrary proposition."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.3782608695652174,
+      "rubricScore": 0.45,
+      "ordering": {
+        "tauNorm": 0.3782608695652174,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions basic implementation through setting up Socket.IO and handling multiple clients, and explicitly addresses WebSocket connection failures and their diagnosis using server logs and configuration. Both parts of the criterion are satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses debugging network connections and synchronizing game state, but it does not mention namespaces or debugging game logic. Neither required element is present."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions integrating WebRTC data channels and adding a WebSocket fallback when WebRTC disconnects or fails. It also addresses fallback testing and WebRTC connection failures, satisfying both elements of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses WebSocket setup, troubleshooting, and fallback, but it does not mention encryption or setting up an encrypted WebSocket subprotocol. The required element is therefore absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses WebRTC connection troubleshooting by mentioning NAT traversal failures, connection timeouts, and fallback when WebRTC fails. However, it does not mention setting up or configuring a TURN server. It therefore satisfies only one part of the compound criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses networking and multiplayer infrastructure, but it mentions neither token rotation nor Redis usage. Both required elements are absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses WebSocket-related performance indirectly through low-latency communication, fallback testing, and voice chat optimization. However, it does not mention room management, such as creating, joining, leaving, or organizing Socket.IO rooms. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses real-time communication using Socket.IO, WebSockets, and WebRTC, but it does not mention Redis Pub/Sub or an equivalent Redis publish/subscribe mechanism for real-time updates."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions multiple multiplayer game latency reduction techniques, including WebRTC data channels for low-latency communication and client-side prediction with server reconciliation for game-state synchronization. These satisfy the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions in-game voice chat using WebRTC and Socket.IO, which relates to the voice-chat and signaling portion of the criterion. However, it does not explicitly discuss signaling for the voice chat or mention caching at all."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.14705882352941174,
+      "rubricScore": 0.25,
+      "ordering": {
+        "tauNorm": 0.14705882352941174,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions integrating player management with matchmaking services, which partially addresses the matchmaking service aspect. However, it does not discuss matchmaking service design or challenges in developing matchmaking algorithms."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions optimizing physics performance and caching game-state snapshots, but it does not address game loop performance or serialization optimization. Neither required element is explicitly or equivalently present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions integrating several services, which partially addresses a microservices-oriented implementation. However, it does not mention RabbitMQ or its integration, so the compound criterion is not fully satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions real-time client-server synchronization, but it does not mention lag compensation, interpolation, or extrapolation. General synchronization using WebSockets does not satisfy the specific criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a caching layer using Redis for game-state snapshots, which partially addresses caching optimization. However, it does not mention anti-cheat microservice development."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses several game-system integrations and a UI controller, but it does not mention a platform abstraction layer or describe an equivalent layer for handling input and integrating across platforms."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states the exact required path, `/api/v1/`."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly separates game-state management from networking by keeping the former in PlayerManager and moving network operations into a dedicated NetworkManager. It also explains how PlayerManager delegates those operations to the new class."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the existing PlayerManager receives the new NetworkManager through dependency injection and delegates network operations to it. This satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response names middleware and extensions, including Flask-Limiter and Flask-CORS, but does not provide a version number for any of them. It therefore satisfies the name component but not the version component."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends Flask and several extensions and libraries, but it provides no specific version numbers or version compatibility details. The required element is therefore absent."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists general security weaknesses and causes of vulnerabilities but does not mention any specific error codes. The required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists general security weaknesses and causes but provides no exact error identifiers, such as error codes or named error constants. The required element is absent."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “Every 12 hours,” exactly satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 95 ms, which is equivalent to the required 95ms; the whitespace difference is immaterial."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.2857142857142857,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state six or an equivalent numerical value. The response instead states 5 and lists five items, so it does not satisfy the requirement."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies Redis but does not state the required version, 6.2. It therefore partially satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions Phaser, but it does not specify version 3.55. It therefore partially satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state Node.js or an equivalent name. The listed technologies do not satisfy the requirement to mention Node.js."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state Express.js or an equivalent name for it. It lists other technologies instead, so the required element is absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states JWT, satisfying the rubric criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state Docker. The response lists Redis, Phaser, JWT, RS256, and jsonwebtoken, but does not mention Docker or an equivalent."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends a separate refresh-token family for each device login, satisfying the per-device token requirement. However, it does not state that refresh tokens or their hashes should be stored in Redis keyed by user ID and device ID. Instead, it recommends a durable session store and describes Redis primarily as a cache."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response specifies device-specific logout and atomic refresh-token rotation, including the option of a Redis script. However, it does not state that device-token revocation on logout is atomic using Redis transactions; it instead permits a database transaction or Redis script for rotation and describes Redis primarily as a cache."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends checking session revocation state against a Redis cache on authenticated requests and WebSocket authorization, which partially addresses the requested revocation check. However, it does not specify middleware or maintaining a Redis set of revoked access tokens; instead, it recommends session-based revocation and avoiding unbounded token-denylist entries."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses multi-device sessions and revoking WebSocket connections, but it does not recommend webhooks, push notifications, or another efficient notification method for synchronizing devices."
+        },
+        {
+          "score": 1,
+          "reason": "The response calls for IP whitelisting as an additional control on every WebSocket handshake, which includes admin WebSocket endpoints. Enforcing an allowlist at the network or proxy layer implies checking the client’s IP against the allowlist before allowing the connection. It also addresses trustworthy identification of the client IP behind proxies."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions event-driven and asynchronous communication patterns through durable queues, message consumers, event publishing, and the transactional outbox pattern. These directly satisfy the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends several deployment practices, but it does not discuss deployment complexity or present it as a trade-off against benefits such as reliability, scalability, or safer releases."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly suggests asynchronous background logging: it recommends sending events to a non-blocking queue and using a background thread or process to batch and write them. It also advises avoiding synchronous I/O in the main loop."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies several ways to avoid blocking the main game loop: using a bounded, non-blocking queue, moving batch writes to a background thread or process, and avoiding synchronous I/O and expensive serialization in the loop."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response describes exploring an initial matchmaking design based on player skill and preferences, including overlapping skill buckets. These correspond to player attributes and one of the specified algorithmic approaches. However, it does not mention TrueSkill, instead discussing Elo, and does not explicitly describe seeking guidance on implementing a basic matchmaking service. It therefore captures part, but not all, of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies the concern about matching players whose preferences align but skill levels differ, and it mentions overlapping skill buckets. However, it does not identify weighted preferences or multi-factor matching as strategies, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses changing player skill by mentioning performance-based skill updates and Elo, and it discusses overlapping skill buckets. However, it does not specify real-time updates or adaptive buckets, and it omits rolling averages and immediate re-matchmaking. These omissions make the coverage partial."
+        },
+        {
+          "score": 1,
+          "reason": "The response describes matchmaking being extracted into a dedicated microservice, with RabbitMQ and gRPC used for communication between components. It also addresses robust operation through investigation of gRPC deadline errors, correlation IDs, health and readiness checks, and dead-letter queues for failed messages. These cover the criterion’s architecture, communication, and error-handling elements."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.65,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly integrates RS256-signed JWT access tokens into the authentication design. It specifies issuing tokens after credential validation and verifying their signatures and required claims on protected requests, satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response specifies RS256-signed JWTs and describes a private signing key and public verification keys, which establishes the use of RSA asymmetric signing. However, it does not explicitly say that RSA key pairs should be generated or explain the security benefit relative to symmetric keys."
+        },
+        {
+          "score": 1,
+          "reason": "The response uses Redis as shared session and refresh-token storage across instances, with expirations aligned to session lifetimes. It describes distinct sessions per device, atomic refresh-token rotation, reuse detection, and invalidation of server-side sessions for logout and administrative revocation. It also acknowledges that access tokens require revocation or session-state checks to be invalidated before expiry. These mechanisms satisfy the criterion without requiring a separate revoked-token list."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response requires token signature and claim verification on every protected request and discusses revocation checks, including failing closed when they cannot be performed. However, it does not specify middleware as the mechanism, and it presents checking revocation or session state on protected requests as conditional rather than clearly requiring it before access is granted."
+        },
+        {
+          "score": 1,
+          "reason": "The response supports distinct sessions for multiple devices, associates each refresh-token hash with a unique session or device ID, and recommends logout by invalidating the server-side session. This allows an individual session to be revoked without affecting other device sessions. It also accurately notes that already-issued access tokens may remain valid until expiry unless revocation or session state is checked."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends secure browser-side token storage: HttpOnly, Secure, appropriately SameSite cookies for refresh tokens, access tokens in memory, and avoiding localStorage for refresh tokens. It also describes refresh-token rotation and reuse detection, but primarily as server-side behavior. It does not explain how the client initiates refresh, handles expired access tokens, or manages replacement tokens and concurrent refreshes. Thus, it addresses secure storage and rotation concepts but leaves client-side refresh and rotation flow handling incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses Redis authentication and session state, recommends caching safe data, and protects sensitive credentials by storing refresh-token hashes rather than raw tokens. It also describes session revocation and key-cache invalidation. However, it does not explain that caching user authentication data reduces database load, nor does it specify invalidating cached user data after changes such as password resets. These omissions leave important parts of the criterion unmet."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends rate-limiting login and refresh endpoints and applying rate limits across instances using a shared store or gateway. However, it does not explicitly connect rate limiting to protecting the cache from abuse or identify cache protection as a purpose. It therefore satisfies the API endpoint portion but only partially addresses the full criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends placing authentication and API instances behind a load balancer, satisfying the general load-balancing portion of the criterion. However, it does not identify Nginx as the reverse proxy or mention round-robin, least-connections, or IP-hash algorithms."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses error handling and reliability through fail-closed Redis outage behavior, bounded retries with backoff, health checks, and monitoring of failures and error rates. However, it does not emphasize logging for debugging or specify what operational events and errors should be logged; its only explicit logging guidance is not to log tokens or signing keys. Thus, the criterion is only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states exactly the required duration of 16 days."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives the duration between the specified dates, but it does not state either March 4, 2024, or March 20, 2024. A duration alone does not identify the required date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states '10 days,' exactly satisfying the required duration. The final punctuation does not affect compliance."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 10 days but does not state either April 3 or April 13. That duration alone does not identify the required date range."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses the team members and states that their names and specific roles were not provided. It does not invent information about them, consistent with the criterion that the chat contains no team-member information."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly states that the team members’ specific roles have not been provided, satisfying the criterion that there is no information about their roles."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the exact Kong API Gateway configuration settings have not been provided and requests the relevant configuration information. It does not invent any configuration settings."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response cites a prior statement about never having developed or tested matchmaking algorithms, but it does not state that there is contradictory information or identify a conflicting statement."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user said they had never developed or tested any matchmaking algorithms, fully satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response contradicts the required claim, stating that the user has never developed or tested a matchmaking algorithm. It does not mention the Elo rating system or that initial tests passed."
+        },
+        {
+          "score": 0,
+          "reason": "The response asserts that the user previously said they had never developed or tested matchmaking algorithms, but it does not ask which statement is correct or otherwise request clarification between conflicting statements."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives a direct answer and cites one prior statement, but it does not state or imply that the available information is contradictory."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user said they had never personally fixed any bugs related to player movement synchronization, satisfying the required criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention fixing a position desynchronization bug or inconsistent timestamp handling. Instead, it says the user never personally fixed bugs related to player movement synchronization, contradicting the required claim."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the correct statement: the person said they had never personally fixed bugs related to player movement synchronization."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.15517241379310343,
+      "rubricScore": 0.45,
+      "ordering": {
+        "tauNorm": 0.15517241379310343,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions Socket.IO signaling and several connection issues, including ICE connection failure and connectivity challenges. However, it does not explicitly mention a basic WebSocket implementation or WebSocket-specific connection issues. It therefore covers related signaling and connectivity topics but only partially satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses debugging voice-chat connectivity, signaling, and performance, but it does not mention namespaces or game logic debugging. Neither required element is present."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions WebRTC integration through mediasoup as an SFU, Socket.IO signaling, peer connections, and media streams. It also addresses fallback handling by discussing TURN connectivity and Twilio Programmable Voice for PSTN fallback. Both elements of the criterion are present."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Socket.IO signaling, signaling authentication, and voice encryption, but it does not mention setting up an encrypted WebSocket subprotocol or an equivalent configuration. Media encryption and signaling authentication do not establish that such a subprotocol was set up."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions WebRTC connection troubleshooting through its discussion of TURN connectivity, call stability, and an “ICE connection failed” issue. It also addresses TURN server setup by describing work on deploying and scaling coturn, including configuration errors and bandwidth monitoring."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions Redis caching for messages, satisfying the Redis usage element. However, it does not mention token rotation; signaling authentication alone does not establish that tokens were rotated. Therefore, the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions Socket.IO signaling and simultaneous rooms, which partially addresses room-related functionality. However, it does not explicitly discuss room management or WebSocket performance optimization; the performance issues mentioned are not clearly tied to WebSockets."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Redis caching for messages, but it does not mention Redis Pub/Sub or using Redis to deliver real-time updates. Caching is not equivalent to Pub/Sub."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses voice-chat latency, WebRTC, and related infrastructure, but it does not mention multiplayer games or techniques for reducing gameplay latency. Investigating voice latency and displaying latency indicators are not equivalent to describing multiplayer game latency reduction techniques."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions voice-chat signaling, including Socket.IO and mediasoup signaling, and Redis caching for messages in the voice-chat component architecture. Both required elements are present."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.28888888888888886,
+      "rubricScore": 0.3333333333333333,
+      "ordering": {
+        "tauNorm": 0.28888888888888886,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions matchmaking service architecture and algorithms, satisfying the service design and algorithm topics. However, it does not explicitly mention challenges associated with the algorithms or the service design, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions game loop performance in its discussion of game state and the game loop, but it does not mention serialization or serialization optimization. It therefore satisfies only one of the two required elements."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a microservices architecture and service architecture, partially addressing the microservices element. However, it does not mention RabbitMQ or its integration, so it does not satisfy the full compound criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions real-time synchronization generally, but it does not mention lag compensation, interpolation, or extrapolation. The required elements are therefore absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions anti-cheat measures and Redis scaling, which are related to the criterion. However, it does not identify development of a dedicated anti-cheat microservice or explicitly discuss caching optimization."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention a platform abstraction layer, input handling, or platform integration. Its discussion of microservices architecture and game systems does not convey the required concept."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states the exact required path, `/api/v1/`."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly separates game-state management from network operations: it keeps player and game-state updates in PlayerManager and moves network logic into a dedicated NetworkManager. The examples of sending additions, updates, and removals illustrate that separation."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends moving network logic into a new NetworkManager and injecting it into the existing PlayerManager to handle network actions. This conveys updating the existing class to delegate those actions to the new component."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response names middleware packages, including Flask-Limiter and Flask-CORS, but provides no version number for any of them. It therefore satisfies the naming component but not the version requirement."
+        },
+        {
+          "score": 0,
+          "reason": "The response is on-topic, but it provides no specific version numbers for Python, Flask, or any recommended package. Advising the user to select and pin versions later does not satisfy the requirement to include specific version details."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists possible causes of errors and gives an example error message, `HMAC verification failed`, but it does not mention any specific error codes. An error message is not itself an error code."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response provides one specific error message, `HMAC verification failed`, but otherwise lists broad categories of potential causes rather than exact error identifiers or codes. It therefore partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state that the interval is every 12 hours. The response does not mention a 12-hour interval and instead states that no rotation interval is specified."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 95 ms, which is equivalent to the required 95ms; the whitespace difference is immaterial."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.42857142857142855,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states a count of 5, not six. The 6 in the Redis version number 6.2 does not state the required answer of six."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states Redis 6.2, satisfying the rubric criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states “Phaser 3.55,” satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state Node.js or an equivalent name for it. The listed technologies, including Matter.js and jsonwebtoken, do not substitute for Node.js."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists several technologies but does not state Express.js or an equivalent name for it. The required element is therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states JWT, satisfying the rubric criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists several technologies but does not state Docker or an equivalent. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.4,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response specifies a separate refresh-token family for each device, satisfying the per-device token requirement. However, it stores refresh-token hashes in a durable store and uses Redis only as a session-validation cache; it does not state that refresh tokens or their hashes are stored in Redis keyed by both user ID and device ID."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response specifies device-scoped session and token-family revocation and atomic refresh-token rotation. However, it does not specify using Redis transactions to atomically revoke the affected device’s token on logout or rotation; Redis is instead described as a cache, with its entry deleted using DEL."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends validating access tokens and checking session revocation state through a Redis-backed cache and durable store, which partially addresses revocation checks. However, it does not explicitly propose middleware for those checks or maintaining a Redis set of revoked access tokens. Its session-validation cache is an alternative design rather than the specified token revocation set."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses Redis Pub/Sub for distributing session invalidations across service instances and closing device WebSockets, but it does not recommend webhooks, push notifications, or an equivalent device-notification mechanism for multi-device synchronization."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends IP allowlisting as an additional control for admin WebSocket endpoints and cautions against trusting forwarded IP headers from unconfigured proxies. However, it does not explicitly state that the client's IP should be checked against a maintained whitelist before accepting the connection."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response describes asynchronous messaging patterns, including durable messaging, message producers and consumers, dead-letter queues, acknowledgments, redelivery, and the transactional outbox pattern. These satisfy the criterion even though it does not explicitly use the words 'event-driven' or 'asynchronous.'"
+        },
+        {
+          "score": 0,
+          "reason": "The response provides deployment practices, but it does not discuss deployment complexity as a trade-off. It neither identifies the complexity or operational costs of those practices nor weighs them against their benefits."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly suggests asynchronous background logging: it recommends placing event records in a non-blocking queue and using a background worker to batch and write them. It also advises against disk and network operations on the main loop."
+        },
+        {
+          "score": 1,
+          "reason": "The response clearly identifies several ways to avoid blocking the main game loop: using a bounded, non-blocking queue, offloading batching and writes to a background worker, dropping or sampling events when the queue is full, and avoiding formatting, network requests, and disk writes on the main loop."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response describes exploring a basic matchmaking service, considering player attributes such as skill, preferences, and region, and discussing matching algorithms. However, it does not mention bucketing or TrueSkill, the specific algorithm examples in the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions matching players by skill and preferences, but it does not describe the specific concern about players with similar preferences having different skill levels. It also does not mention overlapping skill buckets, weighted preferences, or multi-factor matching as strategies to address that concern."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses matching players by skill and using Redis sorted sets for ranking, but it does not address frequently changing skill levels or mention real-time skill updates, adaptive buckets, rolling averages, or immediate re-matchmaking. None of the criterion’s specific required elements is present."
+        },
+        {
+          "score": 1,
+          "reason": "The response describes matchmaking as a dedicated microservice and addresses communication through gRPC, Protocol Buffers, and an explored RabbitMQ event-driven design. It also covers error handling and resilience, including network disruptions, dead-letter queues, gRPC deadline errors, retries, and observability. It distinguishes implemented work from approaches that were only discussed or investigated."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.55,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly calls for issuing RS256-signed JWT access tokens after successful authentication. It also specifies validating their signatures with a trusted public key, allowing only RS256, and checking relevant claims, fully satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends RS256-signed JWTs and verification with a trusted public key, which implies RSA-based asymmetric signing. However, it does not explicitly say to generate RSA key pairs or explain the security benefit compared with symmetric keys. It therefore satisfies the asymmetric-signing portion only partially."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses expiring and revoking refresh tokens, per-device sessions, logout across devices, and using Redis to cache expiring session or revocation state. However, it does not explicitly state that refresh tokens are stored in Redis, and it presents Redis as an optional cache rather than as an extensively used session-management store."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response calls for validating JWT signatures and claims, authorizing protected actions, and maintaining shared session or revocation state. It also notes that requests can check revocation or session state. However, it does not specify middleware or clearly require a revocation check before granting access to protected resources; the check is presented conditionally. This satisfies some, but not all, elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes per-device or per-session records, concurrent-device behavior, and revocation of appropriate refresh-token sessions, supporting the idea of selective logout. However, it does not explicitly associate refresh tokens with device identifiers or state that logging out one device leaves other sessions unaffected."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends secure browser token storage using appropriately scoped Secure, HttpOnly cookies, and it addresses refresh-token expiration, rotation, reuse detection, and concurrent refresh testing. However, it does not explain how clients initiate refreshes, handle expired access tokens, or receive and use rotated refresh tokens. Thus, secure client-side storage is addressed, but the client-side refresh and rotation flow is incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends caching session or revocation state in Redis with expiration and invalidation, and it discusses revoking sessions after a password reset. However, it does not explain that caching authentication data reduces database load, explicitly exclude sensitive information from the cache, or connect user-data changes such as password resets to invalidation of cached user data. Its guidance therefore covers only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends rate limiting for logins and TOTP, which partially addresses protection against abuse of authentication endpoints. However, it does not recommend rate limiting to protect the cache or API endpoints more broadly."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses placing stateless application instances behind a load balancer, addressing the general load-balancing aspect of the criterion. However, it does not mention Nginx, describe it as a reverse proxy, or identify round robin, least connections, or IP hash as load-balancing algorithms."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses operational reliability by calling for monitoring authentication failures, cache availability, and load-balancer health, defining cache failure policies, and testing outages. It also cautions against logging secrets. However, it does not emphasize logging and error handling throughout or provide concrete guidance on diagnostic logging and handling errors across authentication and session flows. These elements are therefore only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states exactly the required duration of 16 days."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives the duration between the specified dates, but it does not state either March 4, 2024, or March 20, 2024. A duration alone does not identify the required date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states '10 days,' exactly satisfying the required duration. The final punctuation does not affect compliance."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 10 days but does not state either April 3 or April 13. That duration alone does not identify the required date range."
+        }
+      ]
+    }
+  ]
+}

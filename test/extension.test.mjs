@@ -1,0 +1,357 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { DEFAULT_COMPACTION_SETTINGS, SessionManager } from "@earendil-works/pi-coding-agent";
+import { appendTurns, assistant, jiti, model, registry, session, user } from "./helpers.mjs";
+
+const { default: vccHybrid } = await jiti.import("../extension/index.ts");
+
+function load({ settings = {}, commands = [] } = {}) {
+  const handlers = {};
+  const tools = {};
+  const registered = {};
+  const appended = [];
+  vccHybrid({
+    on: (name, handler) => { handlers[name] = handler; },
+    registerTool: (tool) => { tools[tool.name] = tool; },
+    registerCommand: (name, command) => { registered[name] = command; },
+    registerEntryRenderer: () => {},
+    getSettings: () => settings,
+    getCommands: () => commands,
+    appendEntry: (type, data) => appended.push({ type, data }),
+  });
+  return { handlers, tools, commands: registered, appended };
+}
+
+function context(manager, reg, overrides = {}) {
+  const notes = [];
+  return {
+    notes,
+    ctx: {
+      sessionManager: manager,
+      hasUI: true,
+      ui: { notify: (message, level) => notes.push({ message, level }) },
+      model: model(),
+      thinkingLevel: "medium",
+      modelRegistry: reg,
+      ...overrides,
+    },
+  };
+}
+
+const fileOps = () => ({ read: new Set(), written: new Set(), edited: new Set() });
+
+function compactEvent(manager, { reason = "manual", willRetry = false, customInstructions, signal, preparation } = {}) {
+  return {
+    type: "session_before_compact",
+    preparation: preparation ?? { tokensBefore: 50_000, previousSummary: undefined, fileOps: fileOps(), settings: DEFAULT_COMPACTION_SETTINGS },
+    branchEntries: manager.getBranch(),
+    customInstructions,
+    reason,
+    willRetry,
+    signal: signal ?? new AbortController().signal,
+  };
+}
+
+describe("compaction", () => {
+  it("compacts with the vcc summary and a state index, and reports both", async () => {
+    const { manager } = session(6);
+    const reg = registry(() => "- subject0 — decided (#0)");
+    const { handlers } = load();
+    const { ctx, notes } = context(manager, reg);
+    const result = await handlers.session_before_compact(compactEvent(manager, { customInstructions: "keep:1 next is deployment" }), ctx);
+
+    assert.match(result.compaction.summary, /vcc_hybrid_recall/);
+    assert.equal(result.compaction.details.compactor, "vcc-hybrid");
+    assert.equal(result.compaction.details.hybridMemory.status, "ready");
+    assert.equal(reg.calls[0].input.focus, "next is deployment");
+    assert.equal(reg.calls[0].options.reasoning, "medium");
+    assert.equal(notes.length, 1);
+    assert.equal(notes[0].level, "info");
+    assert.match(notes[0].message, /kept 1\/6 turns.*state index ready/);
+  });
+
+  it("scales the kept tail with Pi's keepRecentTokens", async () => {
+    const manager = SessionManager.inMemory();
+    for (let i = 0; i < 40; i++) {
+      manager.appendMessage(user(`question ${i} ${"q".repeat(1000)}`));
+      manager.appendMessage(assistant(`answer ${i} ${"a".repeat(3000)}`));
+    }
+    const { handlers } = load();
+    const keptTurns = async (keepRecentTokens) => {
+      const { ctx } = context(manager, registry(() => "- x"));
+      const preparation = { tokensBefore: 40_000, previousSummary: undefined, fileOps: fileOps(), settings: { ...DEFAULT_COMPACTION_SETTINGS, keepRecentTokens } };
+      const { compaction } = await handlers.session_before_compact(compactEvent(manager, { preparation }), ctx);
+      const branch = manager.getBranch();
+      return branch.slice(branch.findIndex((e) => e.id === compaction.firstKeptEntryId)).filter((e) => e.message?.role === "user").length;
+    };
+    assert.equal(DEFAULT_COMPACTION_SETTINGS.keepRecentTokens, 20_000);
+    assert.equal(await keptTurns(20_000), 24);
+    assert.equal(await keptTurns(10_000), 12);
+    assert.equal(await keptTurns(2_000), 1);
+  });
+
+  it("uses the configured state model", async () => {
+    const { manager } = session(4);
+    const mini = model({ id: "mini", reasoning: false });
+    const reg = registry(() => "- x", { models: [mini] });
+    const { handlers } = load({ settings: { vccHybrid: { model: "test/mini" } } });
+    const { ctx } = context(manager, reg);
+    await handlers.session_before_compact(compactEvent(manager), ctx);
+    assert.equal(reg.calls[0].model, mini);
+  });
+
+  it("compacts without a state index when the state model cannot be used", async () => {
+    const { manager } = session(4);
+    const reg = registry(() => "- x");
+    const { handlers } = load({ settings: { vccHybrid: { model: "test/missing" } } });
+    const { ctx, notes } = context(manager, reg);
+    const result = await handlers.session_before_compact(compactEvent(manager), ctx);
+    assert.equal(reg.calls.length, 0);
+    assert.equal(result.compaction.details.hybridMemory, undefined);
+    assert.equal(notes[0].level, "warning");
+    assert.match(notes[0].message, /state index skipped: vccHybrid\.model "test\/missing" is not a known model/);
+  });
+
+  it("skips the state index when vccHybrid settings have the wrong type, instead of using the session model", async () => {
+    for (const vccHybrid of [{ model: 42 }, { thinking: "medum" }, "test/mini"]) {
+      const { manager } = session(4);
+      const reg = registry(() => "- x");
+      const { handlers } = load({ settings: { vccHybrid } });
+      const { ctx, notes } = context(manager, reg);
+      const result = await handlers.session_before_compact(compactEvent(manager), ctx);
+      assert.equal(reg.calls.length, 0);
+      assert.equal(result.compaction.details.hybridMemory, undefined);
+      assert.match(notes[0].message, /state index skipped: vccHybrid/);
+    }
+  });
+
+  it("passes only Pi's provider retry settings to the state request", async () => {
+    const { manager } = session(4);
+    const reg = registry(() => "- x");
+    const { handlers } = load({ settings: { retry: { provider: { maxRetries: 1, timeoutMs: 5000, headers: { x: "y" }, env: { K: "v" } } } } });
+    const { ctx } = context(manager, reg);
+    await handlers.session_before_compact(compactEvent(manager), ctx);
+    const { signal: _s, ...options } = reg.calls[0].options;
+    assert.deepEqual(options, { maxRetries: 1, timeoutMs: 5000, reasoning: "medium", cacheRetention: "none" });
+  });
+
+  it("keeps the previous index and warns when the state request fails", async () => {
+    const { manager } = session(4);
+    const { handlers } = load();
+    const reg = registry(() => { throw new Error("server error"); });
+    const { ctx, notes } = context(manager, reg);
+    const result = await handlers.session_before_compact(compactEvent(manager), ctx);
+    assert.equal(result.compaction.details.hybridMemory.status, "failed");
+    assert.equal(notes[0].level, "warning");
+    assert.match(notes[0].message, /not updated \(generation-error\)/);
+  });
+
+  it("falls back to Pi's compaction when the summary throws", async () => {
+    const { manager } = session(4);
+    const { handlers } = load();
+    const { ctx, notes } = context(manager, registry(() => "- x"));
+    const result = await handlers.session_before_compact(compactEvent(manager, { preparation: { tokensBefore: 50_000 } }), ctx);
+    assert.equal(result, undefined);
+    assert.equal(notes[0].level, "warning");
+    assert.match(notes[0].message, /summary failed .*Pi's default compaction/);
+  });
+
+  it("cancels a manual compaction with nothing to compact, but leaves overflow and retries to Pi", async () => {
+    const { manager } = session(1);
+    const { handlers } = load();
+    const { ctx, notes } = context(manager, registry(() => "- x"));
+    assert.deepEqual(await handlers.session_before_compact(compactEvent(manager), ctx), { cancel: true });
+    assert.equal(notes[0].level, "warning");
+    assert.equal(await handlers.session_before_compact(compactEvent(manager, { reason: "overflow" }), ctx), undefined);
+    assert.equal(await handlers.session_before_compact(compactEvent(manager, { willRetry: true }), ctx), undefined);
+  });
+
+  it("cancels when the user aborts during the state request", async () => {
+    const { manager } = session(4);
+    const controller = new AbortController();
+    const { handlers } = load();
+    const reg = registry(() => {
+      controller.abort();
+      return "- x";
+    });
+    const { ctx } = context(manager, reg);
+    assert.deepEqual(await handlers.session_before_compact(compactEvent(manager, { signal: controller.signal }), ctx), { cancel: true });
+  });
+
+  it("stays quiet without a UI", async () => {
+    const { manager } = session(4);
+    const { handlers } = load();
+    const { ctx, notes } = context(manager, registry(() => "- x"), { hasUI: false });
+    await handlers.session_before_compact(compactEvent(manager), ctx);
+    assert.equal(notes.length, 0);
+  });
+});
+
+describe("context", () => {
+  it("adds the latest state index after the compaction summary", async () => {
+    const { manager } = session(4);
+    const { handlers } = load();
+    const { ctx } = context(manager, registry(() => "- latest"));
+    const { compaction } = await handlers.session_before_compact(compactEvent(manager), ctx);
+    manager.appendCompaction(compaction.summary, compaction.firstKeptEntryId, compaction.tokensBefore, compaction.details, true);
+    appendTurns(manager, 4, 1);
+    const { messages } = manager.buildSessionProjection();
+    const { messages: out } = handlers.context({ messages }, ctx);
+    const at = out.findIndex((m) => m.role === "compactionSummary");
+    assert.equal(out[at + 1].customType, "vcc-hybrid-memory-index");
+    assert.equal(out[at + 1].content, "[Evidence Index]\n- latest");
+  });
+});
+
+describe("session start", () => {
+  it("warns when pi-vcc is also installed", () => {
+    const { manager } = session(1);
+    const { handlers } = load({ commands: [{ name: "pi-vcc", source: "extension" }] });
+    const { ctx, notes } = context(manager, registry(() => ""));
+    handlers.session_start({}, ctx);
+    assert.match(notes[0].message, /pi-vcc is also installed/);
+  });
+
+  it("does not mistake a prompt template named pi-vcc for the extension", () => {
+    const { manager } = session(1);
+    const { handlers } = load({ commands: [{ name: "pi-vcc", source: "prompt" }] });
+    const { ctx, notes } = context(manager, registry(() => ""));
+    handlers.session_start({}, ctx);
+    assert.equal(notes.length, 0);
+  });
+
+  it("warns when the configured state model cannot be used", () => {
+    const { manager } = session(1);
+    const { handlers } = load({ settings: { vccHybrid: { model: "test/mini" } } });
+    const { ctx, notes } = context(manager, registry(() => "", { models: [model({ id: "mini" })], auth: () => false }));
+    handlers.session_start({}, ctx);
+    assert.match(notes[0].message, /has no configured credentials; compaction will skip the state index/);
+  });
+
+  it("says nothing when the setup is fine", () => {
+    const { manager } = session(1);
+    const { handlers } = load();
+    const { ctx, notes } = context(manager, registry(() => ""));
+    handlers.session_start({}, ctx);
+    assert.equal(notes.length, 0);
+  });
+});
+
+describe("fork", () => {
+  // A persisted session whose file has an abandoned branch before the messages the compaction cites.
+  function branchedSession(dir) {
+    const manager = SessionManager.create(dir, dir);
+    const root = manager.appendMessage(user("start the zebracorn work"));
+    manager.appendMessage(assistant("first attempt"));
+    manager.appendMessage(user("abandoned question"));
+    manager.appendMessage(assistant("abandoned answer"));
+    manager.branch(root);
+    appendTurns(manager, 1, 4, "kept");
+    return { manager };
+  }
+
+  async function compactWithState(handlers, manager) {
+    const { ctx } = context(manager, registry(() => "- kept 1 — decided (#5)"));
+    const { compaction } = await handlers.session_before_compact(compactEvent(manager, { customInstructions: "keep:1" }), ctx);
+    manager.appendCompaction(compaction.summary, compaction.firstKeptEntryId, compaction.tokensBefore, compaction.details, true);
+    return compaction;
+  }
+
+  async function fork(loaded, manager) {
+    const previousSessionFile = manager.getSessionFile();
+    manager.createBranchedSession(manager.getLeafId());
+    const { ctx } = context(manager, registry(() => "- x"));
+    loaded.appended.length = 0;
+    loaded.handlers.session_start({ type: "session_start", reason: "fork", previousSessionFile }, ctx);
+    for (const { type, data } of loaded.appended) manager.appendCustomEntry(type, data);
+    return ctx;
+  }
+
+  it("keeps message numbers across a fork, so copied #N refs still point at the same messages", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "vcc-hybrid-test-"));
+    try {
+      const { manager } = branchedSession(dir);
+      const loaded = load();
+      const compaction = await compactWithState(loaded.handlers, manager);
+      const cited = "kept 1 answer about subject1";
+      assert.match(compaction.summary, new RegExp(`${cited} \\(#5\\)`));
+
+      const ctx = await fork(loaded, manager);
+      const result = await loaded.tools.vcc_hybrid_recall.execute("call", { expand: [5] }, undefined, undefined, ctx);
+      assert.match(result.content[0].text, new RegExp(cited));
+
+      manager.appendMessage(user("after the fork"));
+      manager.appendMessage(assistant("noted"));
+      manager.appendMessage(user("next"));
+      const after = await loaded.tools.vcc_hybrid_recall.execute("call", { query: "after the fork" }, undefined, undefined, ctx);
+      assert.match(after.content[0].text, /#1[2-9]\b/, after.content[0].text);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("records nothing when the fork keeps the numbering", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "vcc-hybrid-test-"));
+    try {
+      const manager = SessionManager.create(dir, dir);
+      appendTurns(manager, 0, 4);
+      const loaded = load();
+      await compactWithState(loaded.handlers, manager);
+      await fork(loaded, manager);
+      assert.equal(manager.getEntries().filter((e) => e.type === "custom").length, 0);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("commands and tool", () => {
+  it("registers the recall tool and the /vcc-hybrid command", () => {
+    const { tools, commands } = load();
+    assert.deepEqual(Object.keys(tools), ["vcc_hybrid_recall"]);
+    assert.deepEqual(Object.keys(commands), ["vcc-hybrid"]);
+    assert.deepEqual(commands["vcc-hybrid"].getArgumentCompletions("st").map((i) => i.value), ["state"]);
+  });
+
+  it("shows the current state index", async () => {
+    const { manager } = session(4);
+    const loaded = load();
+    const { ctx } = context(manager, registry(() => "- latest"));
+    const { compaction } = await loaded.handlers.session_before_compact(compactEvent(manager), ctx);
+    manager.appendCompaction(compaction.summary, compaction.firstKeptEntryId, compaction.tokensBefore, compaction.details, true);
+    await loaded.commands["vcc-hybrid"].handler("state", ctx);
+    assert.deepEqual(loaded.appended, [{ type: "vcc-hybrid-state-view", data: compaction.details.hybridMemory }]);
+  });
+
+  it("leaves its own earlier calls out of search, including pi-vcc's vcc_recall", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "vcc-hybrid-test-"));
+    try {
+      const manager = SessionManager.create(dir, dir);
+      manager.appendMessage(user("we chose the zebracorn cache"));
+      manager.appendMessage(assistant("noted"));
+      for (const name of ["vcc_recall", "vcc_hybrid_recall"]) {
+        manager.appendMessage({ ...assistant(""), content: [{ type: "toolCall", id: name, name, arguments: { query: "zebracorn" } }], stopReason: "toolUse" });
+        manager.appendMessage({ role: "toolResult", toolCallId: name, toolName: name, content: [{ type: "text", text: '1 matches for "zebracorn"' }], isError: false, timestamp: 1 });
+      }
+      manager.appendMessage(user("what cache did we choose?"));
+      manager.appendMessage(assistant("checking"));
+      const { tools } = load();
+      const result = await tools.vcc_hybrid_recall.execute("call", { query: "zebracorn" }, undefined, undefined, { sessionManager: manager });
+      const hits = [...result.content[0].text.matchAll(/^\[?#(\d+)/gm)].map((m) => Number(m[1]));
+      assert.deepEqual(hits, [0], result.content[0].text);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("explains usage for an unknown subcommand", async () => {
+    const { manager } = session(1);
+    const loaded = load();
+    const { ctx, notes } = context(manager, registry(() => ""));
+    await loaded.commands["vcc-hybrid"].handler("nope", ctx);
+    assert.match(notes[0].message, /Usage: \/vcc-hybrid state \| recall <query>/);
+  });
+});

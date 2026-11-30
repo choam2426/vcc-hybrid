@@ -1,0 +1,49 @@
+{
+  "iid": "psf__requests-6028",
+  "arm": "hybrid",
+  "repeat": 1,
+  "checkpointPass": false,
+  "historyTokens": 8770,
+  "compaction": {
+    "contextTokens": 462,
+    "summaryChars": 1847,
+    "indexStatus": "ready",
+    "indexChars": 1059
+  },
+  "toolCalls": {
+    "vcc_recall": 1,
+    "bash": 11,
+    "read": 9
+  },
+  "recallCalls": 1,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 20,
+    "recallOnly": 1,
+    "total": 22
+  },
+  "atCheckpoint": {
+    "reached": true,
+    "responses": {
+      "work": 8,
+      "recallOnly": 1,
+      "total": 9
+    },
+    "recallCalls": 1,
+    "cost": 0.027862800000000004,
+    "tokens": 59262,
+    "pass": false,
+    "testError": ".om/path?query'\nE         - http://user:pass@example.com/path?query\nE         ?        ----------\nE         + http://example.com/path?query\n\ntests/test_utils.py:615: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_utils.py::test_prepend_scheme_if_needed[http://user:pass@example.com/path?query-http://user:pass@example.com/path?query]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.08s\n"
+  },
+  "cost": {
+    "compact": 0.012132,
+    "resume": 0.059356
+  },
+  "tokens": {
+    "compact": 10380,
+    "resume": 248000
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 167738.84661100002
+}

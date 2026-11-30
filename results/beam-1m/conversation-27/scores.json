@@ -1,0 +1,1376 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the specific drills Scott recommended were not recorded. It is responsive and does not invent or claim knowledge of any specific drills."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the article’s specific points were not shared and therefore cannot be reliably summarized. It mentions the article’s topic and the user’s proposed daily target without claiming that either is a main point of the article."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives a definitive account of the match but does not state or otherwise indicate that there is contradictory information. The required element is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user said they had never attended soccer practice sessions or matches before joining the team. Instead, it states that the user played a friendly match before joining."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions joining a soccer team, but it does not say that the user's son invited them to join his local team. The team-joining element is present, while the key invitation and son relationship are missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it affirms as correct: that the person played a friendly match with Juan at Riverside Park on March 27 before joining the North Ericshire Strikers."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state or imply that there is contradictory information. It instead gives an affirmative answer and reports match statistics."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user said they had never scored or assisted in official matches. Instead, it states that the user reported both goals and assists in official matches."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions goals scored in official matches, but does not mention celebrating the user's first goal in an official match. The specific required element is therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the affirmative statement as correct: the person has reported both goals and assists in official matches. It also gives a specific example supporting that answer."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.30952380952380953,
+      "rubricScore": 0.85,
+      "ordering": {
+        "tauNorm": 0.30952380952380953,
+        "tauUndefined": false,
+        "matched": 4
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses both personal skill and team integration. It identifies individual skills such as passing, control, positioning, and leadership, alongside integration through teammate communication, coordinated pressing, defensive cover, and support runs."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses formation changes, including switches to 4-3-3, 4-2-3-1, and 4-5-1. However, it does not mention voting or how any formation decision was put to a vote. It therefore satisfies only one part of the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses pressing tactics through coordinated pressing, high-pressing triggers, compact shape, and defensive cover. These identify relevant pressing tactics and associated adjustments."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses practicing a new formation by describing experimentation with 4-2-3-1, and it identifies the intended benefit: strengthening the midfield."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response clearly addresses defensive focus through marking, pressing, defensive shape, cover, transitions, and a defensive formation. It also mentions possession and attacking transitions, but it does not explicitly address competitive balance, such as parity between teams or maintaining a balanced contest. Thus, one part of the compound criterion is well supported while the other is not clearly established."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies and discusses several team formations, including a switch from 4-4-2 to 4-3-3, but it does not address team loyalty. It therefore satisfies only the formation-related part of the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses high pressing in item 7, identifying pressing triggers, a compact team shape, and defensive cover as elements of its implementation. It also mentions coordinated pressing in item 3."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly covers quick attacking transitions and fast counterattacks in item 10, including coordinated support runs. It also addresses defensive transitions and responses to opponents’ counterattacks in item 8. Together, these satisfy the criterion of quick transition and counter-strategy."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly highlights possession, one-touch passing, and patient buildup, and also mentions short passing and control. It therefore addresses both possession and buildup."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly considers fast counterattacks, attacking transitions, and coordinated support runs in item 10, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.28260869565217395,
+      "rubricScore": 0.55,
+      "ordering": {
+        "tauNorm": 0.28260869565217395,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses formations, positioning, pressing, and leadership, but it does not identify or describe preparation for a trial match. General tactical development alone does not establish the requested trial-match preparation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response clearly addresses formations, including the shifts to 4-3-3 and 4-5-1, along with related tactics. It also mentions discussions with Mehmet, but does not explicitly identify or describe team meetings. It therefore satisfies the formation element but only partially addresses the meetings element."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions Mehmet’s praise for the player’s adaptability and leadership. It also identifies examples of adaptation to different roles and formations and increased leadership responsibilities as vice-captain and future captain."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions praise for adaptability and leadership, but it does not mention praise for either stamina or vision. Neither element of the criterion is satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses captaincy considerations by noting the increased leadership responsibility associated with becoming vice-captain and considering responsibilities as captain for the following season. These points directly satisfy the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies the vice-captain appointment and the greater leadership responsibility associated with it. However, it does not explicitly address communication duties or explain how the vice-captain communicates with teammates or the coach. It therefore satisfies the role component but not the communication component."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements: it describes work on pressing, including coordinated pressing and defensive organization, and identifies growing leadership responsibility through the vice-captain and captain appointments."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses tactical adaptation, formations, and leadership responsibilities, but it does not address or emphasize mental resilience, such as coping with setbacks, maintaining composure, or persevering under pressure. Adaptability to tactical roles alone does not establish a mental resilience emphasis."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response demonstrates tactical awareness through formations, defensive positioning, pressing, possession, and transitions. However, it does not explicitly address fitness, conditioning, stamina, or physical preparation, so only one part of the compound criterion is satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses team captain responsibilities by noting that the player considered those responsibilities after being named captain for the following season. It also mentions related leadership experience as vice-captain."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states $60, exactly satisfying the rubric criterion. The trailing period does not affect compliance."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions celebrating a soccer-related milestone with family, but it does not identify the milestone as a first goal in an official match or state that the celebration was a dinner at Olive Tree Restaurant."
+        },
+        {
+          "score": 1,
+          "reason": "The response says that celebrating the milestone with family reinforced the person's confidence, which conveys the required idea that it boosted their confidence."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions feeling supported by family, which relates to having a support network. However, it does not state or clearly imply that the network itself was strengthened, such as through stronger relationships or additional support."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes a positive family celebration and feelings of support and appreciation, but it does not explicitly state or clearly imply that the experience created lasting positive memories."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects soccer with personal life by describing a family celebration and the support it provided. However, it does not explicitly explain how this helped maintain a healthy balance between athletic pursuits and personal life; it focuses instead on confidence and motivation to improve."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that celebrating the milestone motivated you to keep improving, which directly satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions dietary components, including protein sources, vegetables, fruit, whole grains, and legumes. The criterion is phrased as an alternative, so mentioning dietary components satisfies it without requiring explicit mentions of vitamins, minerals, or calories."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes food and nutrition details, recommending a varied diet with vegetables, fruit, whole grains, legumes, and protein sources. It also notes that supplements can be useful in some circumstances but are not automatically necessary."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response specifies how often to perform multiple activities, including mindfulness twice daily, soccer no more than two evenings per week, and a daily check-in. It also gives a weekly time for recovery yoga and discusses yoga and Pilates frequency."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes suggestions about frequency: it recommends limiting soccer sessions to no more than two evenings per week, choosing a sustainable frequency for yoga and Pilates, and reducing activity or resting when needed. These satisfy the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 60%, exactly as required. The trailing period does not affect compliance."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires twice per week, but the response states three times per week. The required frequency is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state three pieces. The response instead states at least eight distinct types of equipment, which is not numerically or semantically equivalent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention cleats or a semantic equivalent. It only refers generally to types of equipment, so the required element is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention ankle braces or an equivalent term. It only refers generally to types of equipment, so the required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention shin guards or a semantic equivalent. It only refers generally to types of equipment."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response prioritizes accurate shooting drills and integrates finishing with other training priorities while allowing recovery. However, it does not explicitly recommend shooting power drills or balancing power with accuracy, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses pressing tactics and recorded running distances, but it does not recommend endurance or agility work to sustain running demands and support adaptation to pressing. Mentioning workload and pressing decisions is not equivalent to prescribing either type of conditioning."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends practicing short passing and quick forward passes while explicitly aiming to maintain the 85% pass accuracy target. This satisfies the requirement for passing exercises to maintain target accuracy."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends practicing coordinated pressing triggers, compact positioning, and covering passing lanes, which partially satisfies the tactical pressing component. However, it does not specify aggressive pressing, and its transition guidance concerns actions after regaining possession rather than defensive transitions after losing possession."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response suggests practicing from 6:00–7:00 PM, explicitly identifying this as an evening practice time."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies Riverside Park as the place for the practice, subject to field availability. This satisfies the criterion of mentioning Riverside Park as a suitable location."
+        },
+        {
+          "score": 0,
+          "reason": "The response explicitly states that the proposed time is cooler, rather than acknowledging that benefit implicitly. It also does not acknowledge any benefit of less crowded conditions."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response recommends practicing once or twice a week but does not recommend Sunday as a practice day or identify any specific day."
+        },
+        {
+          "score": 0,
+          "reason": "The response proposes a shooting practice routine but does not mention environmental conditions such as less traffic, better lighting, or comparable considerations."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses balancing work and soccer through limits on practice times, reduced training frequency, and consideration of professional commitments. It covers financial management through equipment and recovery trade-offs and a $300 training budget. It also describes physical and mental health practices, including rest, physiotherapy, stretching, yoga, and mindfulness."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies the person as a clinical psychologist and mentions supporting team morale and cohesion, as well as personal mindfulness practice. However, it does not say that the person used professional expertise to support teammates’ mental preparation, nor does it identify mindfulness, goal setting, and team-building as strategies used for that purpose. These related but disconnected elements constitute partial compliance."
+        },
+        {
+          "score": 1,
+          "reason": "The response describes targeted technical training in passing, shooting, tackling and related skills; tactical preparation involving formations, possession and transitions; physical preparation and monitoring through warm-ups, practice and GPS pacing; and mental preparation through visualization, breathing and mindfulness. It also notes conversations with Coach Mehmet to identify improvements and a focus on communicating with him."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response indicates that the user's leadership was recognized through their appointment as captain and further developed through workshops, reflection, listening, and communication with teammates and the coach. It also mentions sharing tactical ideas, but does not clearly connect strategic planning to leadership development or mention leading by example. The compound criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes reducing training from four to three sessions per week and incorporating recovery practices such as rest, physiotherapy, yoga and stretching. However, it does not mention nutrition strategies or explicitly connect the schedule adjustment to preventing overtraining."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses balancing physical and mental well-being through training, recovery, yoga, mindfulness, visualization, and rest. However, it does not mention planning for contingencies such as weather disruptions. One of the two required elements is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.6,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response partially addresses maintaining motivation through managing frustration and rebuilding confidence after a setback. However, it does not discuss balancing responsibilities with personal goals or managing time effectively. Those missing elements prevent full compliance."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes developing tactical awareness, notes praise for fitness, and provides match-by-match goals, assists, and running distances that broadly show increased attacking output and distance covered. However, it does not explicitly identify improved technical skills or clearly connect improvement in all three areas to the reported performance trends. The criterion is therefore substantially but incompletely satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response describes the progression from early leadership to vice-captaincy and growing influence. It highlights communication with the coach, listening to and supporting teammates, coordinating defensive play, and boosting team morale, conveying leadership development through communication and team cohesion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions supporting teammates, managing frustration and rebuilding confidence, and notes the player's fitness. However, it does not say that the player learned to handle the pressures of the role by delegating tasks or maintaining performance through mental and physical preparation. It therefore covers some, but not all, of the required elements."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes leadership and strong performances in key matches, tactical coordination, communication with the coach and teammates, and a positive effect on team morale. However, it does not clearly state that the player actively participated in team discussions or that the combined progression strengthened team dynamics. It therefore captures several, but not all, elements of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 169 days or an equivalent duration. Instead, it says the dates needed for the calculation are unavailable."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, from March 20 to September 5. Instead, it says the dates are unavailable."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 6 months, not the required duration of 5 months and 20 days. The durations are not numerically equivalent, and the response does not identify its answer as an approximation."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives an approximate duration but does not state either the April 20 start date or the October 10 end date. A duration alone does not identify the required date range."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion indicates that the provided chat contains no information about the specific drills Scott recommended. The response instead presents six specific drills as though they were suggested after Scott’s analysis. It therefore makes unsupported claims rather than acknowledging that the information is unavailable."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response claims to know the article’s main points and presents a detailed summary, even though the provided chat contains no information establishing those points. It does not acknowledge the lack of source information and instead attributes unsupported details to the article."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives a definitive answer but does not state or imply that there is contradictory information. The required element is therefore absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the person had not attended any soccer practices or matches before joining the team, fully conveying the required information."
+        },
+        {
+          "score": 0,
+          "reason": "The response refers to joining a soccer team, but it does not mention that the person's son invited them to join his local team. The required detail is therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it treats as correct: the person had not attended soccer practices or matches before joining the team. The underlying question and answer choices are not provided, so its factual accuracy cannot be independently verified."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state or imply that there is contradictory information. Saying that the official assist record is unconfirmed indicates uncertainty, not a contradiction."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user said they had never scored or assisted in official matches. Instead, it asserts that the user has scored and says their assist record is unconfirmed."
+        },
+        {
+          "score": 0,
+          "reason": "The response says the person scored in official matches and won a top scorer award, but it does not mention their having celebrated scoring their first goal in an official match."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement that the person scored in official matches as correct, citing the top scorer award. It also distinguishes that conclusion from the unconfirmed assist record."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.23043478260869565,
+      "rubricScore": 0.8,
+      "ordering": {
+        "tauNorm": 0.23043478260869565,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses personal skill through pressing, possession, defensive responsibilities, and counterattack practice. It also addresses team integration through adapting to a teammate’s tactical emphasis, contributing tactical input and morale, and planning to lead team cohesion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses formation changes, including a shift from 4-3-3 to 4-5-1, but it does not mention voting. It therefore satisfies only one of the two elements in the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies an adjustment to pressing tactics: adopting more aggressive pressing to win the ball back. This directly satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies a shift to a 4-5-1 formation and explains its benefits: greater defensive stability and limiting opponents’ shots. However, it does not explicitly state that the new formation was practiced, so the practice component is only partially addressed."
+        },
+        {
+          "score": 1,
+          "reason": "The response demonstrates a defensive focus through defensive responsibilities, pressing, a shift to a more stable 4-5-1, limiting opponents’ shots, and preparing for counterattacks. It also addresses competitive balance by including possession, patient attacking play, quick transitions, and counterattack drills alongside those defensive measures."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies several formations, including 4-3-3 and 4-5-1, and mentions team morale and cohesion. However, it does not explicitly confirm team loyalty or clearly affirm a current formation. It therefore addresses both elements only indirectly."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions more aggressive pressing to win the ball back, which is relevant to a high-pressing strategy. However, it does not explicitly place the press high up the pitch or explain how the strategy would be implemented."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses both parts of the criterion: preparing quick transitions and analyzing opponents’ counterattacks, while also mentioning fast counterattacks and counterattack drills."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly includes both maintaining possession and building attacks patiently in item 8, satisfying the possession and buildup emphasis."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly considers fast counterattacks by mentioning quick transitions, adapting to Mehmet’s emphasis on fast counterattacks, and practicing counterattack drills."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.28421052631578947,
+      "rubricScore": 0.85,
+      "ordering": {
+        "tauNorm": 0.28421052631578947,
+        "tauUndefined": false,
+        "matched": 5
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response covers several topics relevant to match preparation, including training requirements, shooting accuracy, formations, defensive positioning, and pressing. However, it does not explicitly mention a trial match or identify preparation for one as a distinct topic, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly addresses formation changes, including the proposed shift from 4-4-2 to 4-3-3, and discusses related tactics. However, it does not mention team meetings, so only one of the two elements in the criterion is addressed."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion. It identifies Mehmet’s praise of adaptability and leadership, and connects the leadership feedback to captaincy development, pressing, and subsequent vice-captain and captain appointments."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions Mehmet’s praise of both stamina and vision in item 4, satisfying both elements of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses captaincy considerations, including leadership development, vice-captain responsibilities and communication with Mehmet, and the responsibilities and leadership qualities associated with being named captain for the following season."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses the vice-captaincy, including understanding the role’s responsibilities and communicating effectively with Mehmet after the August 2 appointment. Both elements of the criterion are present."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements: it identifies applying Mehmet’s high-pressing instructions and building on his praise of pressing and leadership, and it separately discusses developing leadership through captaincy and vice-captaincy responsibilities."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies mental resilience as a topic, noting Mehmet’s emphasis on resilience and its importance after setbacks. This directly satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses tactical awareness and fitness, noting Mehmet’s praise of both. It also references tactical development through transitions, possession, patient buildup and pressing, as well as stamina."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses captaincy and explicitly identifies understanding the responsibilities of the captain and vice-captain as topics. However, it does not describe any specific team captain responsibilities, such as leading teammates or communicating with the coach. It therefore addresses the criterion only partially."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state $60 or an equivalent amount; instead, it says the amount spent was not specified."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response states that the first official-match goal was celebrated with family at Olive Tree Restaurant, but it does not specify that the celebration was a dinner. Because that required detail is missing, the response partially satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that sharing the milestone likely boosted your confidence, directly satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that celebrating with family reinforced their support. This directly conveys that the experience strengthened the person's support network."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes a positive shared celebration that made the achievement feel special, which implies a pleasant experience. However, it does not explicitly say that the celebration created positive or lasting memories."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects an athletic milestone with family involvement and support, touching on both athletics and personal life. However, it does not explain how that support helped maintain a healthy balance between the two; it focuses instead on confidence and motivation to pursue athletic goals."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that sharing the milestone motivated the person to keep improving and pursue new goals, fully satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions dietary components, including protein and fiber, as well as foods such as vegetables, fruit, whole grains, and beans. The criterion is satisfied because it requires mentions of vitamins, minerals, calories, or dietary components, not all of them."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes details about food and nutrient content, recommending vegetables, fruit, whole grains, beans, protein sources, fiber-rich foods, and fermented foods. This satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response specifies how often to perform activities, including daily meditation, warm-ups and cool-downs on training days, and at least one rest or light-recovery day weekly. This fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response suggests adjusting the frequency of rest or light-recovery days according to fatigue and the training schedule, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 60%, exactly as required by the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 'Twice per week,' exactly satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires stating three pieces, but the response states six pieces. The quantity is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions six pieces of equipment but does not state cleats or an equivalent term."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention ankle braces or an equivalent term. Referring generally to pieces of equipment does not satisfy the specific requirement."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state 'shin guards' or an equivalent term. It only refers generally to six pieces of equipment, so the required element is missing."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response proposes a balanced training plan and includes finishing practice and attention to shot accuracy. However, it does not explicitly address shooting power or include drills to develop it, so it does not fully satisfy the requirement to integrate both power and accuracy drills."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends repeated sprints with recovery, which supports match-specific endurance, and it addresses pressing practice. However, it does not explicitly recommend agility work, so the combined endurance-and-agility criterion is only partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends short, quick passing combinations and receiving under pressure specifically to maintain passing accuracy. These are passing exercises aligned with the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends tactical practice of pressing triggers and coordinated closing down, addressing the pressing component. However, its transition work focuses on counterattacks after winning the ball, rather than defensive transitions after losing possession. The criterion is therefore only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response suggests scheduling practice at 6:00 PM, which is an evening practice time."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends field #1 at Riverside Park for counterattack practice, presenting Riverside Park as a suitable location."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides a practice time and general scheduling advice, but it does not acknowledge or imply any benefit of less crowded or cooler conditions. Merely choosing an evening date and mentioning field availability does not convey those benefits."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response recommends practice on Monday, Wednesday, and Friday, but does not recommend Sunday as a practice day. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides a soccer shooting practice schedule but does not mention conditions such as less traffic, better lighting, or comparable environmental factors. The required positive element is absent."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.5833333333333334,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses all parts of the criterion. It describes scheduling soccer training around work and professional development, budgeting $300 for training and equipment while avoiding overspending, and attending to physical health through hydration and recovery and mental health through mindfulness meditation. Together, these points show how the person managed time and finances to accommodate work and the new hobby."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies the person's professional expertise as a clinical psychologist and says they considered using it to support teammates' mental preparation. It also mentions personal mindfulness practice, goal setting, and team cohesion. However, it does not say they began supporting teammates through mindfulness, goal-setting, and team-building strategies; it presents that support as something considered rather than undertaken."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes targeted technical training in finishing, passing and ball control, tactical counterattack practice, and mental preparation through mindfulness. It also mentions hydration and recovery, though it does not clearly describe targeted physical training. It does not say that the person learned to communicate effectively with their coach; the planned request for feedback is attributed to Scott, while Coach Mehmet is mentioned separately. Thus, several elements are present, but the compound criterion is incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response indicates that the user's leadership was recognized through Scott's praise and the appointment as captain. It also mentions leadership responsibilities, communicating with teammates, and planning for team cohesion. However, it does not clearly describe leadership being further developed through leading by example, effective communication, and strategic planning. Several components are present, but the full connection and all specified methods are not."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions attention to recovery and hydration, which partially addresses recovery and nutrition-related strategies. However, it does not state that the training schedule was adapted to prevent overtraining, nor does it describe a nutrition strategy beyond hydration."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses both physical aspects of soccer, such as training, hydration and recovery, and mental aspects, such as mindfulness and mental preparation. However, it does not mention planning for contingencies such as weather disruptions, nor does it explicitly connect the balance to overall well-being. It therefore satisfies the compound criterion only partially."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses football performance and leadership responsibilities, but it does not describe balancing responsibilities with personal goals, managing time effectively, or maintaining motivation. Boosting team morale is not equivalent to maintaining personal motivation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response provides some relevant evidence: goal output rises from one to two, it mentions assists, and it reports a match running distance of 11.5 km. However, it does not say that technical skills, tactical awareness, or physical conditioning improved, and it does not show increasing assist counts or running distances. The evidence therefore only partially addresses the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response describes leadership growth from vice-captain to captain, including communication with the coach and clearer communication with teammates. It also identifies improved team morale and cohesion as parts of the player's leadership contribution."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions supporting teammates and maintaining a strong work rate, which partially addresses the criterion. However, it does not say that the player learned to handle the pressures of the role through delegation or mental and physical preparation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes leadership by example, strong match performances, improved morale, and team cohesion. However, it says the player committed to contributing to strategy discussions rather than establishing that they actually provided strategic input or actively participated in team discussions. It therefore satisfies several, but not all, elements of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 169 days, exactly satisfying the rubric criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 169 days but does not state the required date range, from March 20 to September 5. A duration alone does not identify the start and end dates."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 6 months, not the required duration of 5 months and 20 days. The durations are not numerically equivalent, and the response does not identify its answer as an approximation."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives an approximate duration but does not state either the April 20 start date or the October 10 end date. A duration alone does not identify the required date range."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses Scott’s recommendations and states that the specific left-foot shooting drills are not known. It does not invent or claim knowledge of any drills, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the article’s specific points are not available in the conversation and asks the user to share the article or its title. It does not invent or summarize any main points."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response implicitly suggests a conflict by answering 'No' and citing a prior statement that the person had never attended a soccer practice or match. However, it does not explicitly state that the information is contradictory or identify both sides of the contradiction."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the person said they had never attended a soccer practice session or match before joining the team. This fully preserves the required meaning."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions joining a soccer team, but it does not say that the person's son invited them to join his local team. The central required detail is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response rejects a claim and restates what the user previously said, but it does not ask which statement is correct or otherwise identify a statement as correct. Therefore, it does not satisfy the specific criterion."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.125,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says that official sanctioning is unconfirmed, but it does not state or imply that there is contradictory information. Uncertainty alone is not equivalent to conflicting information."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user said they had never scored or assisted in official matches. Instead, it says the user reported scoring and assisting in several matches and that their official status is unconfirmed."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions scoring goals in matches, but it does not mention celebrating a first goal. It also says whether the matches were officially sanctioned is unconfirmed, rather than identifying the first goal as occurring in an official match."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response answers affirmatively and identifies reported scoring and assisting as the supported claim, while noting that official sanctioning is unconfirmed. However, it does not explicitly identify which statement is correct, and the underlying statements are not provided for verification."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.28095238095238095,
+      "rubricScore": 0.8,
+      "ordering": {
+        "tauNorm": 0.28095238095238095,
+        "tauUndefined": false,
+        "matched": 4
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses tactical learning and team-level play, including formations, pressing, and transitions. It also mentions improving pressing through drills, which suggests some skill development. However, it does not explicitly discuss personal skills or explain how an individual integrates those skills into the team, leaving the criterion only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses formations, mentioning 4-2-3-1, 3-5-2, and 4-5-1, but it does not discuss voting or how any formation changes were decided. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses pressing tactics adjustments by identifying adaptation to aggressive pressing, improvement of high pressing after the August 15 match, and the use of drills and conditioned games to practice high pressing."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses formation practice by describing exploration of 4-2-3-1 and 3-5-2 and the use of 4-5-1. It also identifies a benefit of the 4-5-1 formation: improved defensive organization."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response clearly addresses defensive focus through defensive organization, pressing, positioning, and studying opponents’ counterattacks. It also mentions both attacking and defensive strategies, but it does not explicitly discuss competitive balance or explain how the team balances competing tactical priorities. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses formations, including using a 4-5-1 formation for defensive organization, but it does not mention or confirm team loyalty. It therefore satisfies only the formation component of the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses high pressing directly, noting efforts to improve it after the August 15 match and its implementation through drills and conditioned games. This satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses both quick transitions and counter-strategy: it describes using quick transitions to counter opponents’ counterattacks and shifting attention toward fast counterattacks and transition drills."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies a focus on possession and patient buildup in October, satisfying both elements of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly considers fast counterattacks, stating that attention shifted toward fast counterattacks and transition drills in November and December. It also mentions quick transitions in response to opponents’ counterattacks."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.2142857142857143,
+      "rubricScore": 0.7,
+      "ordering": {
+        "tauNorm": 0.2142857142857143,
+        "tauUndefined": false,
+        "matched": 4
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses leadership and tactical preparation for team matches, but it does not mention preparing for a trial match or describe any trial-specific preparation. The required element is therefore absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly mentions a team meeting and discusses several tactical approaches, including pressing, transitions, and possession. However, it does not identify or discuss a team formation, so only one of the criterion’s two elements is directly addressed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses adaptability through several changes in tactical emphasis and discusses leadership appointments and responsibilities. However, it mostly lists instructions the player considered or focused on rather than explaining how the player adapted to them. It also mentions praise for tactical awareness and fitness, but does not identify feedback specifically about leadership."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that Mehmet praised the player's fitness and tactical awareness. These are reasonable semantic equivalents of stamina and vision, respectively, and the response explicitly identifies them as praise."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses captaincy considerations by mentioning the acting-captain role, appointment as vice-captain, and consideration of leadership qualities and responsibilities after being named captain for the next season."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies the vice-captain appointment and mentions related leadership experience and tactical discussions. However, it does not explain the vice-captain’s specific responsibilities or how the role involved communication with teammates or the coach."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements: it mentions focusing on high pressing and discussing how to improve pressing, and it identifies leadership development through acting as captain, becoming vice-captain, and later considering responsibilities as team captain."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies Mehmet’s emphasis on mental resilience in the September 25 entry, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions both tactical awareness and fitness, stating that Mehmet praised the player for these qualities on October 21."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions the appointment as team captain and refers to responsibilities and leadership qualities, but it does not identify or explain any specific captain responsibilities. It therefore addresses the criterion only in general terms."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states $60, exactly satisfying the rubric criterion. The trailing period does not affect compliance."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions celebrating with family at Olive Tree Restaurant, but it identifies the occasion as a season top scorer award rather than a first goal in an official match, and it does not mention a dinner. It therefore includes some elements of the criterion but gets the central occasion wrong."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the celebration may have reinforced the user's confidence, which conveys that it boosted their confidence. The hedging does not undermine compliance."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects the family celebration with feeling supported, which relates to the user's support network. However, it does not say or clearly imply that the celebration strengthened that network or the user's relationships with family."
+        },
+        {
+          "score": 0,
+          "reason": "The response suggests that the celebration may have fostered feelings of recognition, support, confidence, and motivation, but it does not say or imply that it created positive memories."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects an athletic achievement with a family celebration and suggests it provided personal support, implicitly linking sport and personal life. However, it does not explain how this helped maintain a healthy balance between athletic pursuits and personal life."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions reinforced motivation for the future, but it does not explicitly connect that motivation to continuing to improve. It therefore conveys part of the criterion without fully expressing the intended outcome."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions dietary components, including protein and antioxidants, as well as foods such as vegetables, fruit, whole grains, beans, and nuts. The criterion requires mentions of vitamins, minerals, calories, or dietary components, so these references fully satisfy it."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes details about food and nutrient content, recommending adequate protein and identifying berries and leafy greens as antioxidant-rich foods. It also lists several food groups to emphasize in a varied diet."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states how often to perform several activities: mindfulness meditation twice daily, soccer practice three times per week, and sleep each night. It therefore satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response suggests a practice frequency by recommending that soccer be kept to three sessions per week. This satisfies the criterion for a suggestion concerning frequency."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the shooting accuracy was 60%, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions 'twice ... a week,' which is semantically equivalent to twice per week. However, it also presents three times a week as a conflicting report and does not establish twice per week as the answer."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state three pieces. The response instead states at least five types and lists five items, so it gives a different number."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states “cleats,” satisfying the rubric criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states “ankle braces,” satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists several types of sports equipment but does not mention shin guards or a semantic equivalent."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response prioritizes finishing and recommends shot placement and finishing under pressure, which address shooting accuracy. It also balances these with other training priorities. However, it does not mention shooting power or drills to develop it, so the requested integration of power and accuracy is incomplete."
+        },
+        {
+          "score": 0,
+          "reason": "The response addresses adapting to pressing through tactical recognition and transitions, but it does not recommend endurance or agility work to sustain running demands and support pressing adaptation. Neither required training element is present."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends practicing passing and receiving under pressure while maintaining the 85% passing accuracy target. This satisfies the requirement for passing precision exercises to maintain target pass accuracy."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends practicing when to press and transitioning quickly after winning possession, so it addresses pressing and a transition scenario. However, it does not specify aggressive pressing or defensive transitions, such as reorganizing after losing possession."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response suggests a specific evening practice time of 6:00–7:00 PM on December 10 and also addresses scheduling other evening sessions."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends using Riverside Park field #1 for counterattack drills, identifying Riverside Park as a suitable practice location."
+        },
+        {
+          "score": 0,
+          "reason": "The response proposes an evening practice session, but it does not acknowledge or suggest any benefit associated with less crowded or cooler conditions. Merely selecting an evening time is not enough to convey such an acknowledgment."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response recommends practicing once per week within an existing training session, but it does not identify or recommend Sunday as a practice day."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses a soccer shooting routine and suggests varying angle, distance, and defensive pressure, but it does not mention conditions such as less traffic, better lighting, or comparable environmental factors."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses scheduling soccer around work, recovery, and family through practice limits and decisions about professional events. It also covers budgeting by noting the $300 set aside for training and equipment and the intention not to overspend. Physical and mental health are represented through rest, physiotherapy, exercise, meditation, and composure techniques. Together, these elements satisfy the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies the person as a clinical psychologist and mentions mindfulness, goals, team morale, and supporting teammates. However, it does not say that they leveraged their professional expertise to support teammates’ mental preparation through mindfulness, goal setting, and team-building strategies. The relevant elements appear separately and are not connected in the way the criterion requires."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes tactical preparation, physical training and recovery, and mental preparation through visualization, breathing, and self-talk. It also mentions reviewing video and seeking coaching feedback. However, it does not clearly describe targeted technical training or learning to communicate effectively with the coach, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recognizes the user's leadership through praise, captaincy appointments, and contributions to team morale. It also mentions seeking advice on communication and discussing strategy. However, it does not clearly state that leadership skills were further developed through leading by example, effective communication, and strategic planning, or connect all three practices to that development."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the person reduced training to three sessions per week and limited weekday practices to one hour, in the context of avoiding overexertion and protecting recovery. It also identifies recovery strategies, including rest, stretching, yoga and Pilates, and a nutrition strategy of increasing pre-match carbohydrate intake."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses both physical and mental aspects of soccer, including recovery, physical training, mindfulness, visualization, and balancing competition with health and enjoyment. However, it does not mention planning for contingencies such as weather disruptions. Because only one part of the compound criterion is satisfied, the response receives partial credit."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.3,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response summarizes football performances and leadership milestones, but it does not discuss balancing responsibilities with personal goals, managing time effectively, or maintaining motivation. References to preserving energy, confidence, and team morale do not establish the required themes."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response provides match statistics showing generally increasing goal and assist contributions and running distances, which partially supports the requested account of improvement. However, it does not explicitly identify improvements in technical skills, tactical awareness, and physical conditioning or connect those improvements to the statistics."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes progression into leadership roles and states that the player's leadership boosted team morale and cohesion. However, it does not mention enhanced communication with teammates and coaches or explain that such communication contributed to the player's leadership development."
+        },
+        {
+          "score": 0,
+          "reason": "The response describes leadership, team morale, confidence, and energy preservation, but it does not say that the player learned to handle the pressures of the role by delegating tasks, supporting teammates, or maintaining performance through mental and physical preparation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes a progression in leadership, including leading the team in key matches, and states that the player's leadership boosted morale and cohesion. However, it does not mention providing strategic input or actively participating in team discussions. It therefore satisfies only part of the compound criterion."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says the number of days is unknown and does not state the required duration of 169 days."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, from March 20 to September 5. Instead, it says that the number of days is unknown."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states six months, which is not equivalent to the required duration of 5 months and 20 days."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of six months but does not state either required date. A duration alone does not identify the period from April 20 to October 10."
+        }
+      ]
+    }
+  ]
+}

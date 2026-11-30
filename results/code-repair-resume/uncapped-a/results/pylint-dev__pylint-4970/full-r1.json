@@ -1,0 +1,46 @@
+{
+  "iid": "pylint-dev__pylint-4970",
+  "arm": "full",
+  "repeat": 1,
+  "checkpointPass": false,
+  "historyTokens": 5561,
+  "compaction": {
+    "contextTokens": 5561,
+    "summaryChars": 0
+  },
+  "toolCalls": {
+    "read": 6,
+    "bash": 8
+  },
+  "recallCalls": 0,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 14,
+    "recallOnly": 0,
+    "total": 15
+  },
+  "atCheckpoint": {
+    "reached": true,
+    "responses": {
+      "work": 8,
+      "recallOnly": 0,
+      "total": 8
+    },
+    "recallCalls": 0,
+    "cost": 0.017942200000000002,
+    "tokens": 76063,
+    "pass": false,
+    "testError": "value.code == 0\n>       assert output.getvalue() == \"\"\nE       AssertionError: assert 'TOTAL lines=...cent=0.00\\n\\n' == ''\nE         + TOTAL lines=62 duplicates=0 percent=0.00\nE         +\n\ntests/checkers/unittest_similar.py:512: AssertionError\n=========================== short test summary info ============================\nFAILED tests/checkers/unittest_similar.py::test_set_duplicate_lines_to_zero\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.06s\n"
+  },
+  "cost": {
+    "compact": 0,
+    "resume": 0.03891540000000001
+  },
+  "tokens": {
+    "compact": 0,
+    "resume": 196213
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 86117.92655000021
+}

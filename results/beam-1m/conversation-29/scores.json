@@ -1,0 +1,1412 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the championship’s specific rules and regulations were not recorded and that its event-specific rules were not verified. Although it lists general doubles rules, it does not present them as verified rules for the North Ericshire Doubles Championship."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses the atmosphere at the August 17 charity tennis event and states that it was not specified, matching the criterion that the provided chat contains no such information."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies contradictory information by contrasting the earlier report of wrist discomfort during practice with the later claim of never having experienced wrist pain during tennis practice. This conveys the required contradiction without needing to use the word 'contradictory.'"
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly says that the user later reported never having experienced wrist pain during tennis practice, satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions the previously reported mild wrist discomfort, satisfying one part of the criterion. However, it does not mention consulting Omar about it, so the compound requirement is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies two apparently conflicting prior statements, but it does not indicate which statement is correct or ask the user to clarify which is correct. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response asserts that the user practiced drills with Omar in October and November, but does not state or imply that there is contradictory information."
+        },
+        {
+          "score": 0,
+          "reason": "The response states that the user practiced mental-toughness drills with Omar, directly contradicting the required statement that the user said they had never practiced mental preparation drills recommended by Omar."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions mental-toughness drills with Omar, but it does not mention practicing breathing techniques regularly."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it affirms as correct: that you practiced mental-toughness drills with Omar in October and November. It therefore satisfies the criterion of stating which statement is correct."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.1703703703703704,
+      "rubricScore": 0.75,
+      "ordering": {
+        "tauNorm": 0.1703703703703704,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses coaching experience by stating that the person assisted Omar’s beginner classes twice weekly. It also mentions managing coaching costs, but provides no specific cost information or meaningful detail about the expense. Thus, it covers one element clearly and the other only generally."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response is organized into short, accessible points and mentions beginner-friendly fundamentals and assisting beginner classes. However, it does not explain how communication was adapted for beginners or how instruction was paced for them. It therefore demonstrates some beginner accessibility but does not fully address the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions fitness and footwork training, which relate to agility, and says volleys were developed. However, it does not explicitly describe physical drills for agility or volley practice, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies mental preparation techniques, including mental-toughness drills, visualization, and breathing. It therefore satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions work on serves and volleys, but it does not identify advanced drills or describe integrated serve-and-volley practice. It therefore addresses the component skills only partially."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions working on serve accuracy with Omar, addressing the improvement aspect. However, it does not explicitly address maintaining serve accuracy over time."
+        },
+        {
+          "score": 1,
+          "reason": "The response communicates progress across several areas of tennis development, including technique, fitness, tactics, and recovery. It also identifies future goals, notably targeted coaching and tournament preparation for 2025."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements: it describes balancing training and tournament preparation with recovery, time, costs, and teaching commitments, and it explicitly mentions mental-toughness drills, visualization, and breathing."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses both elements: tactical planning and opponent analysis with Jay. It also mentions video analysis of match patterns, which supports the tactical coaching component."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly describes future planning involving targeted coaching and tournament preparation for 2025, while accounting for time and costs. This satisfies the criterion of future goal planning with coaching."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.1611111111111111,
+      "rubricScore": 0.5555555555555556,
+      "ordering": {
+        "tauNorm": 0.1611111111111111,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response covers both elements of the criterion: it details general court bookings, including locations, courts, dates, and times, and describes tennis improvement through foundational drills, serve accuracy, footwork, volleys, tactical play, and match scenarios."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists tennis practice sessions and training goals, but it does not mention work commitments or explain how practice is balanced with them. Evening and weekend scheduling alone does not establish a connection to work."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response provides a detailed schedule of practice dates, times, and locations and identifies several practice focuses, such as serve accuracy, footwork, kick serves, and volleys. However, it does not describe concrete drills or how to perform them, and it gives little detail about the activities planned for individual sessions. It therefore satisfies the scheduling component but only partially addresses the drills component."
+        },
+        {
+          "score": 1,
+          "reason": "The response specifies a serve practice time slot: Sundays at 8 AM at Greenfield Sports Center. It also identifies a September 22 and 25, 6 PM session that includes kick-serve practice."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes relevant preparation activities, such as serve accuracy, footwork, tactical play, focused drills, and match scenarios. However, it does not explicitly frame these as tournament preparation or explain how they would be used to prepare for competition."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies numerous reserved court sessions, including venues, court numbers, dates or recurring days, and times where available. It also describes how the sessions were used or planned to be used, including serve practice, drills, match scenarios, and tactical development."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists practice sessions, bookings, and training priorities, but does not mention tournaments or other commitments, or explain how practice was balanced around them. The required balancing element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses tennis practice, court bookings, and skill development, but it does not address equipment maintenance or racket optimization. Neither component of the criterion is satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion: it lists future court bookings and planned sessions with dates, times, and court numbers, and describes practice refinement through serve accuracy, footwork, kick serves, slice backhands, volleys, tactics, and match scenarios."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states $50, satisfying the criterion. The additional 'per hour' qualifier does not negate the required amount."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions comparing how the rackets felt during testing and their suitability for the user's control-oriented style, partially addressing comfort and performance. However, it does not state that assessing comfort and performance with the new racket was suggested."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses racket weight and a preference for control, but it does not explicitly suggest considering how the racket’s weight affected control and power. Power is not mentioned, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses comparing rackets and identifies the user's current Wilson Pro Staff 97L, but it does not explicitly state that the assistant suggested comparing the racket to the user's current racket. The comparison is present in substance, while the suggested action is missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses the user's playing style and preference for a lighter racket, but it does not say that the user was advised to consider whether they rely on powerful groundstrokes or need maneuverability. It therefore addresses the general topic but omits the specific advice and comparison required."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses comparing rackets and the user's decision to keep using the Wilson Pro Staff 97L, but it does not state that the user was advised to test other rackets or customize the one they tried."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention recommending consultation with Coach Omar or a structured trial period to gather comprehensive feedback before deciding. Although it discusses racket testing and the eventual decision, it omits both required recommendations."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response gives an approximate calorie count or range for each of the six listed snacks, both before and after practice."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides specific calorie values for each suggested food, including approximately 105 calories for a banana and calorie ranges for the other options. It therefore fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides approximate calorie counts alongside every suggested snack, including options for both before and after practice. This fully satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends drinking water regularly and considering an electrolyte-containing drink during long, sweaty sessions. It also mentions taking drinks during breaks, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly discusses staying hydrated by recommending regular water intake, drinks during breaks, and electrolytes during long, sweaty sessions. It also cautions against excessive fluid intake."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends specific fluid types: water regularly and an electrolyte-containing drink during long, sweaty sessions. It also advises against excessive fluid intake and suggests drink breaks in hot weather, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 2 kg. The response instead recommends 0.5 kg (1 lb), which is not numerically equivalent to 2 kg."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states “6 sets of 20 steps,” exactly satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that $256 was spent on equipment, nor does it identify the equipment as a racket and balls. Instead, it says the cost cannot be determined."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that approximately 140 minutes are spent on recovery or identify any of the specified recovery activities. Instead, it says the time cannot be determined."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that the time is 4 hours weekly. Instead, it says the weekly total cannot be determined, so the required element is missing."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state $356. The response instead states a total of at least $600 and does not mention $356 or a numerically equivalent amount."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that $220 was spent on a racket. It instead gives $350 as the combined cost of a racket and accessories, without specifying the racket's individual cost."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that $36 was spent on balls. Instead, it says ball costs are unknown."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that $100 was spent on December coaching, satisfying the requirement to state $100 on coaching sessions."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly suggests favoring an indoor venue if possible. It also recommends checking environmental conditions such as lighting, temperature, ventilation, and noise, satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends an indoor venue, which can help avoid weather-related disruptions, and advises checking temperature. However, it does not explicitly mention weather or explain that choosing an indoor venue helps avoid weather-related issues."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies racket weight as a key factor under 'Weight and balance,' recommends comparing rackets against the user's 285 g racket, and advises checking whether listed weights are strung or unstrung."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions racket weight, maneuverability, and serve speed, but does not explain how weight affects swing speed or maneuverability. Merely mentioning these factors separately does not satisfy the requested explanation."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends using the user's 285 g Wilson Pro Staff 97L as a comparison when evaluating rackets, while noting the preference for lighter models. This suggests selecting options with a similar weight and characteristics, even though it does not name additional models."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions practicing mixed doubles with Sharon and maintaining a supportive social connection, but it does not mention a plan to approach her with a friendly, direct invitation to play matches. It also does not identify her as young and energetic or say that she was met at North Ericshire Tennis Club. The central required element is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses physical conditioning through running, stair sprints, resistance training, and tennis practice. It also provides tailored nutrition details covering macronutrient balance, hydration and electrolytes, and pre-match carbohydrate intake. However, it does not describe optimizing conditioning by increasing practice intensity; instead, it reports a 20% reduction in intensity due to wrist discomfort. Thus, several elements are present, but a central component of the criterion is missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies Cheryl’s support and mentions nutritious supplies (protein bars and electrolyte drinks) and tennis shoes reportedly received from her. However, it does not mention her attendance at matches or the Fitbit Charge 5 gift, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses sleep and recovery in general but does not mention a Fitbit, heart rate variability, sleep-quality monitoring, or using device data to adjust recovery and training. The criterion’s required element is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions shoulder pain, physiotherapy, shoulder resistance-band stability exercises, serving-motion adjustments, reduced serve volume, and rest or lighter training. However, it does not explicitly describe the shoulder pain as mild, establish that the strengthening exercises were guided by physiotherapy, or mention proper warm-up as a preventive strategy. It therefore covers several, but not all, required elements."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response emphasizes recovery through physiotherapy, foam rolling, stretching, sleep, lighter training, and hydration, and it separately discusses nutrition and breathing practices. However, it does not describe structured rest days that bring nutrition, hydration, active recovery, and mindfulness together. It therefore addresses several related elements but omits the required rest-day structure and an explicit mindfulness component within recovery."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that Cheryl sent protein bars and electrolyte drinks, and it separately discusses hydration and tournament preparation. However, it does not say that the care package was used strategically during tournaments to support energy and hydration. It therefore includes some key elements but omits the required connection and purpose."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response integrates a social celebration into the tennis summary by mentioning Cheryl’s post-tournament dinner at Olive Tree Bistro. However, it does not mention appropriate attire for the occasion or expressing gratitude to Cheryl. It therefore satisfies only part of the compound criterion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies a Wilson Pro Staff racket and reports spending on a racket and accessories, partially covering the investment in equipment. However, it does not mention Wilson US Open balls, so the compound criterion is incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions previously reported daily visualization and breathing practice under mental preparation, but it does not identify these as mindfulness meditation or explicitly connect them to improving focus during matches. It also notes conflicting reports about whether the practices were undertaken. The techniques are present, but the full criterion is not satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions twice-weekly balance-board work, partially addressing the ankle-stability component. However, it does not identify that work as ankle stability training, mention wrist strengthening with 1 kg dumbbells, or state that both exercises were intended to prevent injuries and improve court movement."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses several injury-prevention and recovery methods, including reducing training intensity, resistance-band shoulder exercises, stretching, and physiotherapy. However, it does not mention kinesiology tape or wrist braces, and it does not state that physiotherapy guidance focused on both wrist and shoulder mobility. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions yoga and Pilates as complementary fitness and recovery practices, and separately discusses strength training and mental resilience. However, it does not connect yoga or similar practices to flexibility, strength, and mental toughness as intended by the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says the user balanced training load with rest and physiotherapy and reports monthly physiotherapy. It also mentions adjusting training in response to symptoms. However, it does not say that the frequency of physiotherapy sessions was adjusted based on the user’s condition and workload."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 28 days or an equivalent duration. Instead, it says the dates needed to determine the answer are unavailable."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state either June 5 or July 3, and instead says it lacks the dates needed. It therefore fails to provide the required date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state a duration of 10 days. The response does not provide that duration or an equivalent; it says there is insufficient verified information to calculate the number of days."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, August 20 through August 30, or provide either of its endpoints. Instead, it says the relevant dates are not verified."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response is on topic and states that the championship-specific regulations were not confirmed. It distinguishes the listed general doubles rules from the championship’s own rules and advises checking the format and other regulations with the organizers. It does not assert any detailed championship-specific rules as established facts."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion indicates that the provided chat contains no information about the event’s atmosphere. Instead of acknowledging that the atmosphere is unknown, the response asserts that it was friendly and community-focused, with camaraderie. These claims are unsupported and contradict the criterion."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state or suggest that there is contradictory information. Instead, it presents the wrist discomfort and reduction in practice intensity as unqualified facts."
+        },
+        {
+          "score": 0,
+          "reason": "The response contradicts the required statement: it says the user experienced mild wrist discomfort rather than stating that the user had never experienced wrist pain during tennis practice."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions mild wrist discomfort, which is equivalent to mild wrist pain. However, it does not mention consulting Omar about it, so it satisfies only part of the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies a statement as correct by affirming that the user experienced mild wrist discomfort and reduced practice intensity by 20% starting October 12."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states that the user has not practiced the drills, but it does not identify contradictory information or indicate that the available information conflicts."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user said they had not practiced any mental preparation drills recommended by Omar. This conveys the required meaning."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user also reported practicing breathing techniques regularly. Its statement about not practicing mental preparation drills does not convey the required information."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the correct statement: the user has not practiced any mental preparation drills recommended by Omar. It is responsive to the criterion asking which statement is correct."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.2592592592592593,
+      "rubricScore": 0.5,
+      "ordering": {
+        "tauNorm": 0.2592592592592593,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion: it describes coaching experience with Omar and the potential addition of Jay’s advanced tactical coaching, and it discusses considering Jay’s cost and balancing coaching expenses against other training costs."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions assisting with beginner classes, but it does not address how to communicate with beginners or adjust instruction and pacing to their needs. Thus, the substantive criterion of beginner communication and pacing is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions structured court practice and fitness training, but it does not identify physical drills for agility or volley. Neither required element is explicitly addressed."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies visualization and breathing as techniques incorporated into mental preparation, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions structured court practice and advanced tactical coaching, but it does not mention serve-and-volley drills or describe any specific drills involving serving and approaching the net. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses coaching, practice, and match preparation, but it does not mention serve accuracy or how to improve or maintain it. General references to foundational skills and structured practice do not establish that the criterion was addressed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies progress in training and plans for measurable ranking and singles-title goals. It also mentions coordinating the coaches’ approaches, but it does not explicitly describe communicating progress and goals to the coaches or anyone else. It therefore addresses the substance of progress and goals without clearly satisfying the communication component."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements: it balances coaching, practice, assisting with classes, and financial commitments, and it includes visualization and breathing as mental preparation techniques that support mental toughness."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses tactical coaching by considering Jay’s advanced coaching and video analysis to improve match play. However, it does not explicitly discuss analyzing opponents, such as assessing their strengths, weaknesses, or tendencies. It therefore satisfies the coaching element but leaves the opponent-analysis element incomplete."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses future goal planning in a coaching context. It identifies measurable ranking and singles-title goals, considers adding a second coach while continuing with the first, and discusses coordinating their approaches, training, and related costs."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.20555555555555555,
+      "rubricScore": 0.6666666666666666,
+      "ordering": {
+        "tauNorm": 0.20555555555555555,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion: it describes general court bookings, including court numbers, dates, and times, and discusses improvement through focused drills, reducing double faults, volley practice, tactical analysis, and adapting to different court surfaces."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions balancing practice with other commitments, which is related to the criterion. However, it does not specifically identify work as a commitment or explain how practice is balanced with it."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response provides several practice dates, times, court assignments, and general focus areas, such as volleys and reducing double faults. However, it does not provide detailed session schedules or describe specific drills, their steps, durations, or repetitions. It therefore addresses the criterion only partially."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response provides specific dates and times for several practice sessions and mentions serve-related practice. However, it does not explicitly identify any of those time slots as being for serve practice; the July sessions are described as focusing on volleys, and the other timed sessions do not specify serves."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses tournament preparation strategies through professional match analysis, tactical practice, focused drills, match play, and adaptation to different court surfaces and indoor conditions. It also identifies specific skills to improve, including serving, volleys, and baseline play."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies multiple reserved court sessions, including court numbers, dates, and times where available. It also describes their intended utilization, such as indoor practice, rainy-day drills, volley practice, focused drills, and match play. Both elements of the criterion are addressed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions tournament preparation and explicitly says that balancing practice with other commitments was considered. However, it does not explain how practice was balanced with tournament participation or other commitments, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses tennis courts, practice, tactics, and reservations, but it does not address equipment maintenance or racket optimization. Neither element of the criterion is present."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion. It identifies several court reservations and planned sessions, including dates, times, and court numbers, and describes practice refinement through focused volley drills, reducing double faults, serve-and-volley tactics, and match analysis."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states $50, satisfying the criterion. The additional 'per hour' qualifier does not negate the required amount."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response suggests assessing comfort and performance with the new racket by comparing it with the current racket in drills and matches, paying attention to comfort and performance factors such as control, power, and spin."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends evaluating control and power and acknowledges that the Babolat felt heavier. However, it does not explicitly suggest considering how the racket’s weight affected control and power; that connection is only implied."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the Babolat Pure Drive was suggested for comparison with the user's current Wilson racket, satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response advises considering playing style and paying attention to power and maneuverability. However, it does not explicitly frame the decision around whether the player relies on powerful groundstrokes or needs maneuverability."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly says it recommended trying other rackets before deciding whether to switch. This satisfies the criterion’s alternative of advising the user to test other rackets."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends getting Coach Omar’s feedback and comparing the rackets in drills and matches before deciding. However, it does not explicitly recommend a structured trial period or indicate that the trial should be used to gather comprehensive feedback. It therefore satisfies the criterion only in part."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists snacks for before and after practice, but it provides no calorie information for any of them. The required element is therefore entirely absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists food suggestions for before and after practice but does not mention any specific calorie values. The required element is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides snack suggestions but includes no calorie counts, estimates, or other calorie details alongside them. The required calorie information is entirely missing."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends drinking water regularly and using an electrolyte drink during prolonged, sweaty activity. It therefore fully satisfies the criterion to mention drinking fluids."
+        },
+        {
+          "score": 1,
+          "reason": "The response discusses staying hydrated by advising regular water consumption and suggesting an electrolyte drink during prolonged, sweaty activity."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends specific fluid types: drinking water regularly and using an electrolyte drink during prolonged, sweaty activity. The criterion requires recommendations on fluid types or amounts, so specific quantities are not necessary."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 2 kg, satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 5 sets rather than the required 6 sets and does not specify 20 steps per set."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions equipment purchases as one-time expenses but does not state that $256 was spent on a racket and balls. The required amount and specific equipment are missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that approximately 140 minutes are spent on recovery. Instead, it says the weekly time cannot be calculated. Although it mentions nightly foam rolling, it does not provide the required estimate or describe the specified recovery activities."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that the weekly time is 4 hours. Instead, it says there is not enough information to calculate the weekly time, so the required element is missing."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state $356, but it states $856 instead. The required amount is absent and the stated amount is not numerically equivalent."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a racket purchase but does not state that $220 was spent on the racket. The $856 total is not equivalent to the required amount."
+        },
+        {
+          "score": 0,
+          "reason": "The response states a total of $856 but does not state that $36 was spent on balls. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response states a total of $856 and mentions a racket-and-accessories purchase, but it does not state that $100 was spent on coaching sessions."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions indoor courts and advises considering environmental conditions, but it does not explicitly suggest choosing an indoor court or a venue with a controlled environment. This is a partial match to the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response advises considering weather and whether courts are indoor or outdoor, and mentions shade and shelter. These considerations address avoiding or mitigating weather-related issues."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.8333333333333334,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies racket weight as a factor under 'Weight and balance' and explains how lighter and heavier rackets differ in maneuverability and stability."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explains that lighter rackets are easier to maneuver, satisfying the maneuverability element. However, it does not explain how racket weight affects swing speed, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies lighter rackets as easier to maneuver and notes that head-light balance also favors maneuverability. These provide lighter-racket and similar-characteristic options for consideration, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions playing and socializing with Sharon, but it does not say that the user planned to approach her with a friendly, direct invitation to play matches. It also omits that she was a young, energetic player met at North Ericshire Tennis Club. The central required event is absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses physical conditioning through strength, agility and conditioning exercises, and it covers tailored macronutrient proportions, hydration, electrolytes and meal timing. However, it does not identify increasing practice intensity as a focus for optimizing conditioning; instead, it discusses consistent training, avoiding overload and reducing serve volume because of shoulder pain. Thus, the nutrition components are present, but a central training component is missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes Cheryl’s support through attending a match, providing protein bars and electrolyte drinks, and gifting tennis shoes. However, it omits the Fitbit Charge 5, one of the specified examples of equipment she gave. The criterion is therefore substantially but not completely satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses sleep, recovery, and training tracking generally, but it does not mention a Fitbit or using it to monitor heart rate variability or sleep quality to guide recovery and training adjustments. The required element is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions shoulder pain, continuing physiotherapy, warm-ups, rest, and avoiding further aggravation. However, it does not describe the pain as mild or specify physiotherapy-guided strengthening exercises or technique refinement as preventive strategies. It therefore satisfies some, but not all, elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses recovery, including rest, sleep, hydration, nutrition, foam rolling and avoiding overload. It also mentions breathing exercises and visualization. However, it does not describe structured rest days incorporating nutrition, hydration, active recovery and mindfulness, or explicitly connect mindfulness and active recovery to a rest-day routine. Thus, several related elements are present, but the central structured-rest-day requirement is incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies Cheryl’s care package as containing protein bars and electrolyte drinks for a November tournament, and separately mentions portable snacks, hydration, and electrolytes around matches. However, it says only that the user asked how best to use the items; it does not describe a strategic plan for using them to optimize tournament energy and hydration."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects a post-tournament dinner at Olive Tree Bistro to the user's tennis life and mentions discussing ways to thank Cheryl. However, it does not address appropriate attire for the dinner or other social occasions. It therefore satisfies some, but not all, elements of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions the user's Wilson Pro Staff racket and discusses equipment spending, but it does not mention Wilson US Open balls or explicitly state that the user invested in high-quality equipment. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says the person is beginning to explore breathing and visualization for match preparation, capturing both techniques and their connection to competition. However, it does not mention mindfulness meditation or explicitly say the techniques are being incorporated to improve mental focus during matches."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions ankle-stability exercises using a balance board and places them under injury prevention and fitness. However, it does not mention wrist-strengthening exercises with 1 kg dumbbells or explicitly connect both exercises to improved court movement. The compound criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses injury prevention and reports physiotherapy focused on wrist and shoulder mobility. However, it does not mention either kinesiology tape or wrist braces, both of which are specified in the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions considering strength and flexibility work alongside tennis, and exploring breathing and visualization for match preparation. However, it does not mention yoga or a comparable complementary practice, nor does it explicitly connect these practices to mental toughness. It therefore covers some, but not all, elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions attending physiotherapy for shoulder and wrist mobility and exploring training adjustments for discomfort, partially addressing coordination of physiotherapy with training and recovery. However, it does not state that physiotherapy session frequency was adjusted based on the person’s condition and workload."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 28 days, exactly satisfying the rubric criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 28 days but does not state the required date range, from June 5 to July 3. A duration alone does not identify the starting and ending dates."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 10 days, but it states 102 days. These durations are not numerically equivalent."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a date range from March 10 to June 20, 2024, rather than the required range from August 20 to August 30. Neither required date is present."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the specific rules James reviewed and the event’s format are unknown. It does not invent or provide detailed championship rules or regulations, and it remains responsive to the criterion."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the atmosphere at the August 17 charity tennis event was not described, matching the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response juxtaposes earlier and later reports, suggesting a potential inconsistency, but it does not explicitly state that the information is contradictory. Moreover, reporting wrist pain generally and denying pain during practice are not necessarily contradictory, as the response itself acknowledges uncertainty about when the discomfort occurred."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly says the user later reported never experiencing wrist pain during practice. Although it does not explicitly say 'tennis,' it conveys the required statement about wrist pain during practice."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions mild wrist discomfort, satisfying the wrist-pain element, but it does not mention consulting Omar. The compound criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response summarizes the reported statements and notes uncertainty, but it does not identify which statement is correct or ask the user to clarify which one is correct. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies two statements that could conflict, but it does not state that the information is contradictory. Instead, it notes that the type of drills mentioned on October 10 is unclear, making the contradiction conditional rather than established."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user said they have never practiced mental preparation drills recommended by Omar. This fully satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention practicing breathing techniques or doing so regularly. Its references to mental preparation drills and experience with Omar’s drills do not convey the required information."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies the two statements and explains why their relationship is unclear, but it does not ask which statement is correct or otherwise determine which one is correct. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.13333333333333336,
+      "rubricScore": 0.6,
+      "ordering": {
+        "tauNorm": 0.13333333333333336,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses both elements: it describes the coaching experience, including lessons with Omar and Jay and assisting with beginner classes, and it identifies coaching costs as a consideration in future training."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly mentions starting beginner lessons at a comfortable pace, satisfying the pacing element. However, it does not address communication with the beginner, so the combined criterion is only partially met."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions developing volleys and adding fitness work, including balance and strength. However, it does not specifically identify agility training or describe physical drills for agility and volleys. It therefore addresses the criterion only partially."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions closing points under pressure, but it does not identify any mental preparation techniques, such as visualization, breathing exercises, or pre-match routines. The required element is therefore absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions developing volleys and practicing match-specific skills such as kick serves and closing points under pressure. However, it does not identify advanced serve-and-volley drills or describe combining a serve with an approach to the net and volley."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly identifies improving serve accuracy as a training goal, satisfying the improvement element. However, it does not explicitly address maintaining serve accuracy over time; practicing kick serves does not necessarily establish accuracy maintenance."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes training progress and goals, including developing techniques, seeking tactical instruction, and planning future training. However, it does not explicitly address communication about that progress and those goals, such as discussing them with a coach."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses balancing tennis with work, family, recovery, and tournament commitments. It also addresses mental toughness through practicing how to close points under pressure."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions seeking tactical instruction and practicing match-specific skills such as closing points under pressure. However, it does not mention analyzing opponents or adapting tactics to their strengths, weaknesses, or playing styles. It therefore addresses tactical coaching but omits opponent analysis."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses future goal planning in a coaching context. It identifies planned tactical instruction and sessions with Jay, along with future training considerations such as coaching costs, court bookings, fitness, nutrition, and video analysis."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.3055555555555556,
+      "rubricScore": 0.6666666666666666,
+      "ordering": {
+        "tauNorm": 0.3055555555555556,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion: it summarizes general court bookings across multiple dates and locations, and describes improvement goals and practice areas including serves, forehands, volleys, footwork, backhand slices, and match tactics."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses balancing tennis practice with work and recovery, and notes that the initial three weekly practice sessions were planned around work. This satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes some practice scheduling details, such as three weekly 90-minute sessions, court times, and dates, and identifies skills to practice. However, it does not provide detailed session plans or specific drills with instructions, repetitions, or time allocations. It therefore addresses the scheduling aspect partially but does not satisfy the full criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies Sunday morning as a recurring serve practice time, but does not specify an exact hour or duration. It also gives Tuesday and Thursday at 6 PM as court sessions associated with serve practice, though it does not establish that those are dedicated serve practice slots. Thus, it provides some scheduling information but only partially specifies serve practice time slots."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions tournament preparation and related activities, including match play, match tactics, serve accuracy, footwork, and recovery. However, it does not explain how these activities form a tournament preparation strategy or provide specific tournament-focused guidance."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies numerous reserved court sessions, including dates, times, court numbers, and location where available. It also describes how the sessions were used or planned to be used, including serve practice, volleys, strokes, match play, and tactics. It explicitly notes booking details that were not confirmed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions planning practice around work and balancing tennis with work and recovery, and it separately mentions tournament preparation. However, it does not explicitly explain how practice was balanced with tournament participation or tournament commitments. It therefore addresses the criterion only partially."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses tennis practice, court bookings, technique, and recovery, but does not address equipment maintenance or racket optimization. Neither element of the criterion is present."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion: it records future court bookings with dates and available details, and describes how practice was refined to focus on serves, volleys, footwork, backhand, and match tactics. It also identifies booking details that were not confirmed."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states $50, satisfying the criterion. The additional 'per hour' qualifier does not negate the required amount."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.4166666666666667,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response says the assistant suggested weighing the new racket’s comfort and performance benefits against the existing racket’s control before deciding whether to switch. This conveys assessing comfort and performance with the new racket."
+        },
+        {
+          "score": 0,
+          "reason": "The response suggests comparing the rackets’ benefits against the user’s preference for control, but it does not mention racket weight or suggest considering how weight affected control and power. The required weight-related consideration is absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response says the assistant suggested weighing the tested Babolat’s benefits against the current Wilson racket’s control before deciding whether to switch. This conveys the suggestion to compare the tested racket with the current one."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions maneuverability and advises weighing racket benefits against the user's preference for control. However, it does not state that the user was advised to consider their playing style, particularly whether they rely on powerful groundstrokes or need maneuverability."
+        },
+        {
+          "score": 0,
+          "reason": "The response describes comparing the rackets and weighing their benefits before deciding whether to switch. It does not say that the user was advised to test other rackets or customize the racket they tried."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses comparing the rackets before deciding, but it does not mention consulting Coach Omar or recommending a structured trial period to gather comprehensive feedback. Neither required recommendation is present."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response provides an estimated calorie count for each of the five snacks and notes that counts can vary by brand and portion."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides specific estimated calorie values for each food option: approximately 105, 130, 150, 225, and 285 calories. This fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides an estimated calorie count alongside every before- and after-practice snack suggestion. It also notes that calories vary by brand and portion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions drinking fluids, advising the reader to drink according to thirst, sweat loss, and conditions, and to consider an electrolyte-containing drink during long, sweaty sessions."
+        },
+        {
+          "score": 1,
+          "reason": "The response discusses staying hydrated by advising drinking according to thirst, sweat loss, and conditions, and considering electrolytes during long, sweaty sessions."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends drinking according to thirst, sweat loss, and conditions, cautions against forcing large amounts of water, and suggests an electrolyte-containing drink for long, sweaty sessions. These are recommendations on both fluid amounts and types."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 2 kg when describing the progression from 1 kg to 2 kg dumbbells. This satisfies the positive requirement."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states “6 sets of 20 steps,” exactly satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that $256 was spent on equipment, nor does it identify the racket and balls. Instead, it says total weekly spending cannot be determined."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that approximately 140 minutes are spent on recovery or identify the specified recovery activities. Instead, it says the total weekly time cannot be determined."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that the weekly time is 4 hours or provide an equivalent duration. Instead, it says the total weekly time cannot be determined."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states $356 and provides an itemized breakdown that sums to that amount. The qualification that the full total is uncertain does not negate the required figure."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that $220 was spent on a racket, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that $36 was spent on balls, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that $100 was spent on December coaching, satisfying the requirement to state $100 on coaching sessions."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response raises relevant considerations by advising the user to check whether courts are indoor or outdoor and ask about lighting and temperature. However, it does not actually suggest choosing indoor courts or venues with controlled environments."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends checking whether courts are indoor or outdoor and asking about temperature, which indirectly addresses weather-related conditions. However, it does not explicitly mention avoiding weather-related issues, such as rain, heat, or disruptions to play."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies racket weight as a factor, notes the preference for lighter rackets, and advises comparing weights on a consistent strung or unstrung basis."
+        },
+        {
+          "score": 0,
+          "reason": "The response is on topic and mentions racket weight and maneuverability, but it does not explain how weight affects swing speed or maneuverability. It advises testing how the racket feels without describing the relationship between weight and either factor."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response acknowledges the preference for lighter rackets and provides guidance on comparing weights and maneuverability. However, it does not explicitly suggest a lighter racket or identify a specific option with similar characteristics, so it only partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response states that you met Sharon at North Ericshire Tennis Club and initially wanted to approach her about playing together. However, it does not describe her as young and energetic or say that the planned invitation would be friendly and direct or specifically for matches."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses physical conditioning and increased court time, and it discusses a macronutrient ratio, adjusting intake to training demands, and hydration. However, it does not present a focused plan to increase practice intensity or provide recommendations on meal timing. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recognizes Cheryl’s supportive role and notes that she attended a mixed doubles match. However, it does not mention her providing nutritious snacks or gifting a Fitbit Charge 5 and tennis shoes. It therefore includes some, but not all, of the required examples."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Fitbit only to say that setup and useful features were discussed and that actual use is unconfirmed. It does not state that Fitbit monitors heart rate variability or sleep quality, or that those metrics inform recovery and training adjustments."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions shoulder pain, reduced serve volume, monthly physiotherapy, and rest as a recovery option. However, it does not state that the shoulder pain was mild or that it was managed with physiotherapy-guided strengthening exercises. It also omits proper warm-up and technique refinement as preventive strategies. Thus, it addresses some related elements but does not fully satisfy the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses recovery through rest, sleep, gentle activity, stretching, foam rolling, and yoga, and separately discusses nutrition, hydration, and mindfulness practices. However, it does not bring these elements together into structured rest days or clearly emphasize them as an integrated recovery practice."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses Cheryl’s support and separately mentions hydration and electrolyte drinks, but it does not mention her care package, protein bars, or strategically using those supplies for energy and hydration during tournaments. The required event-preparation detail is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects a post-tournament dinner at Olive Tree Bistro with the user's tennis life and notes that the user wanted to thank Cheryl for her support. However, it does not mention appropriate attire for the dinner or other social occasions. It therefore satisfies some, but not all, elements of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.4166666666666667,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response states that the user bought a Wilson Pro Staff racket and discusses other equipment purchases, but it does not mention Wilson US Open balls. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention incorporating mindfulness meditation to improve mental focus during matches, nor does it mention mindful breathing or visualization. None of the required elements are present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions both wrist exercises and balance-board exercises, so it partially addresses the criterion. However, it does not specify that the wrist strengthening used 1 kg dumbbells, identify the balance-board work as ankle stability exercises, or state that both were intended to prevent injuries and improve court movement."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses several injury-prevention and recovery methods, explicitly including kinesiology tape and a wrist brace. It also mentions monthly physiotherapy, shoulder resistance bands, and wrist exercises. However, it does not state that the physiotherapy guidance focused on wrist and shoulder mobility, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says the user considered yoga and swimming as complementary fitness practices, and it mentions Pilates and strength training. However, it does not state that yoga was considered for flexibility, strength, and mental toughness, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions monthly physiotherapy, injury-related reductions in training, and recovery routines. However, it does not say that physiotherapy was balanced with training and recovery or that its frequency was adjusted based on the user’s condition and workload."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 28 days, exactly satisfying the rubric criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 28 days but does not state the required date range, from June 5 to July 3. A duration alone does not identify the starting and ending dates."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states '10 days,' exactly satisfying the required duration. The final punctuation does not affect compliance."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 10 days but does not state the required date range, August 20 through August 30. The duration alone does not identify the dates."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1280 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists specific communication techniques as though they were taught in the course, even though the provided chat contains no information establishing which techniques the course teaches. It does not acknowledge that the requested information is unavailable."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that April’s reaction is unknown from the information provided, satisfying the criterion without inventing a reaction."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response conveys that the information is contradictory by contrasting the earlier claim that they had never attended couples therapy with the later mention of a follow-up. It also states that the situation is unclear."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user previously said they and April had never attended couples therapy with Dr. Selim. This fully conveys the required information."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the user later referred to a November 29 follow-up, which suggests a session with Dr. Selim. However, it does not explicitly say that the user mentioned scheduling the session."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies the two conflicting statements and says it is unclear which is correct. However, it does not explicitly ask which statement is correct, so it only partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says there is insufficient information to confirm the degree, but it does not state or imply that the available information is contradictory. Insufficient information is not equivalent to conflicting information."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses Kristen and a master’s degree at Istanbul University, but it does not say that the user stated Kristen never graduated with one. Instead, it says there is insufficient information to confirm whether she completed the degree. The required assertion and its attribution are missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses whether Kristen completed a master’s degree at Istanbul University, but it does not mention that the user previously said she graduated with a master’s degree there. Instead, it says the claim cannot be confirmed."
+        },
+        {
+          "score": 0,
+          "reason": "The response states that there is insufficient information to confirm the claim, but it does not identify which statement is correct. Therefore, the required element is missing."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.3092105263157895,
+      "rubricScore": 0.5625,
+      "ordering": {
+        "tauNorm": 0.3092105263157895,
+        "tauUndefined": false,
+        "matched": 2
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses connection through quality time, shared activities, traditions, and gratitude routines. However, it does not explicitly address keeping the relationship fresh or creating and celebrating special moments, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses the relationship, shared traditions, and family care, but it does not address the significance of the couple’s meeting place or their community ties. Neither required element is present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses communication skills through active listening, empathy, “I” statements, apologies, compromise, and agreed time-outs. However, it does not mention workshops or a comparable structured setting for learning or practicing those skills. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses both work-life balance and quality time. It proposes protecting time together from work demands, balancing work and other commitments with the relationship, and fostering connection through no-phone dinners and shared activities."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements: it discusses emotional intimacy through active listening, empathy, affection, connection, and shared quality time, and it includes appreciation gestures through gratitude routines."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses quality time, shared activities, and emotional intimacy, but it does not mention planning trips or romantic getaways. These general relationship topics do not satisfy the specific criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements: it includes collaborative financial decisions, which encompasses budgeting, and discusses protecting quality time and balancing family care with work and other demands."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions developing shared activities and traditions, but it does not identify any activities as creative or give examples of creative pursuits undertaken together. It therefore addresses sharing activities only partially."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.23529411764705882,
+      "rubricScore": 0.5625,
+      "ordering": {
+        "tauNorm": 0.23529411764705882,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response summarizes work boundaries, income, and time with April, but it does not address couples therapy, preparation for therapy, or expectations for it. General relationship context is not a substitute for the specified criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both time management and work-related stress or strain. It discusses working hours, declining late-night and weekend requests, boundaries on work email, and balancing clinical and consulting commitments with rest, caregiving, and time with April. It also recognizes the relationship strain associated with working late."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response clearly addresses reduced clinical hours and work boundaries: it reports a reduction to 45 hours weekly, declining late-night and weekend requests, and no work email after 6 PM. However, it does not explicitly say that these boundaries were communicated to relevant people; declining requests implies some communication but does not fully establish it."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses increased income through the consulting project, a reported $600 monthly increase, and a potential $6,000 monthly renewal. It also mentions household, renovation, and savings goals and plans to protect time with April. However, it does not clearly describe a spending plan specifically for the relationship, so the second element is only partially covered."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses relationship-supporting routines and work boundaries, but it does not mention using any productivity apps to support the relationship. The required element is therefore absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both the consulting project’s prospective renewal in January 2025 at $6,000 monthly and its relationship implications. It connects the growing workload and renewal planning with protecting time and routines with April, while noting the need to revisit work–life balance."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses increased consulting hours, noting the initial 10-hour weekly project and the later reported 50 hours weekly. It also explains how balance was maintained or revisited through protected couple time, work boundaries, caregiving, and rest. Both elements of the criterion are present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies additional consulting income and says a reported $600 monthly increase could support household and renovation goals. It also discusses protecting time with April, but does not explicitly connect any allocation of the additional income to the relationship or lifestyle. It therefore addresses the income and lifestyle elements without fully explaining how the income was allocated to them."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response gives the required time of 3 PM, but the date is incorrect: it states January 15, 2025, rather than March 25, 2024. It therefore partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives April 29 at 3:00 PM, rather than the required April 28, 2024, at 2 PM. Both the day and time are incorrect, and the year is omitted."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies two individual costs—the $40 brunch ticket and the gift's unspecified purchase price—but presents them in prose rather than as the requested itemized list. It therefore provides the relevant cost breakdown only partially in the required format."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response distinguishes the gift cost from the brunch ticket cost, providing a limited breakdown of those expenses. However, it does not provide a fuller category-by-category breakdown of the holiday budget or identify categories where spending could be reduced."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response provides a basic cost analysis: it identifies the $40 brunch ticket, notes that the gift price is unknown, flags uncertainty about whether the ticket covers one person, and relates the added expense to the $1,200 cap. However, it does not develop a detailed breakdown or calculate possible totals or the required budget offset."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions Tuesday and Thursday but does not provide any specific hours or start and end times. Therefore, the required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Tuesday and Thursday but provides no start or end times and therefore does not contain a clear time range."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states $2,800 as the reported monthly household expenses, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that each session lasts 90 minutes or provide an equivalent duration. Instead, it says the session length is unknown."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 10 hours per week or an equivalent duration. Instead, it says there is insufficient information to determine the number of hours."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that the schedule is reduced from 50 to 40 hours, or provide either of those values. Instead, it says there is insufficient information."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response gives figures of $1,200 and $2,500, which correspond to nearly half, but it describes the contribution as previous and the $2,500 as a household cap. It does not state that the user currently contributes nearly half of the household expenses and explicitly says the current contribution needs clarification."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a $200 monthly leisure allocation and connects leisure spending with savings priorities. However, it presents $200 as a prior amount that increased to $350, rather than stating that $200 monthly should be allocated for leisure."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions Sunday gratitude lists and monthly reflection talks in the context of the relationship with April. However, it describes these as existing practices rather than stating that they should be maintained. It therefore captures the practices and their frequency but only partially fulfills the recommendation to continue them."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response recommends Saturday evening, after dinner, rather than a morning or early weekend time. The required recommendation is therefore absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response suggests a time comfortably before 9 PM rather than late evening, and checks that the time works for both people. It does not suggest a time when people are clearly likely to be tired."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends a weekend-morning nature walk or photography outing in the context of planning shared activities, satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests protecting unplanned time for rest and gives morning and evening as possible activity times. However, it does not explicitly connect the timing of activities to energy levels, such as scheduling more demanding activities when people have more energy."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.6875,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response describes ways the couple has nurtured their relationship through quality time and shared experiences, including quiet dates, no-phone dinners, a surprise jazz night, and ten weeks of dance lessons. These cover thoughtful date nights, surprises, and a shared new activity, conveying the exploration of ways to sustain closeness and keep the relationship engaging."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes practical steps including special outings such as concerts and a surprise jazz night, as well as meaningful traditions such as gratitude lists, handwritten letters, and no-phone dinners. However, it does not mention flower deliveries or a comparable enhancement to an existing affectionate gesture, leaving that part of the criterion unaddressed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response notes that the couple met at a community center and discusses shared activities and traditions. However, it does not explain the significance of that shared environment in fostering common values or ongoing engagement through community events and volunteering. It therefore includes part of the criterion but misses its central connection."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response makes communication a central theme and describes regular reflection conversations, schedule sharing, and joint financial and future planning to support mutual understanding and security. However, it does not clearly describe regular check-ins between the partners about health and legal matters. The reference to care-team coordination and a renovation contract does not establish those as topics of their recurring check-ins."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses emotional intimacy through active listening, reflection, empathy, and validating April’s feelings. It describes emotional safety and making room for honest expression and disagreement, including a planned conversation in which the user would listen without assumptions. It also identifies structured communication routines, such as daily texts and monthly reflections, alongside conflict-management strategies including time-outs, a late-evening pause, and an agreed return to difficult conversations."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses all elements of the criterion. It describes protecting quality time through couple time, no-phone dinners, walks, and other shared activities; daily connection through sharing plans and good-morning texts; and expressing appreciation through gratitude texts and lists. It also explicitly links April’s feelings of neglect to late work and describes reduced clinical hours, declining late or weekend work, and limits on work email as ways to protect time together."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says physical touch can be meaningful to April during stressful periods, capturing the connection between touch and stress. However, it does not identify physical touch as a critical love language for her, instead giving greater prominence to quality time."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies shared activities as contributing to closeness and learning together, with tailored examples including dance lessons, nature walks, concerts, and photography. It also describes routines such as Friday couple time and Sunday walks, and recommends checking which activities April currently enjoys. However, it does not clearly identify shared hobbies and creative activities as vital to bonding or offer a specific plan to integrate creative activities into their routine for mutual growth."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.35714285714285715,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response describes a plan to reduce work hours to 45 per week and mentions a later 50-hour workweek, so it partially addresses reducing the workload. However, it does not state a goal of reaching 40 hours per week by July 2024 or maintaining performance during the reduction."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response implies prioritization by describing plans to turn down work requests that interfere with personal time and protect time for relationships and self-care. It also notes that the current workload needs clarification. However, it does not explicitly describe assessing tasks or prioritizing them against one another, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses reducing work hours, setting boundaries, and coordinating schedules, but it does not mention delegating responsibilities or assigning tasks to others."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses reducing work hours, setting email boundaries, and coordinating schedules, but it does not mention streamlining work processes or improving the efficiency of how work is performed."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses work boundaries and sharing schedules with April, but it does not mention communicating clearly with a supervisor or an equivalent workplace authority. The required element is absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response notes a later report of a 50-hour consulting week and identifies a need to clarify how it fits with the plans, which reflects some attention to progress. However, it does not mention monitoring progress regularly or establish an ongoing check-in practice."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies a no-work-email boundary after 6 PM and limits on late-night or weekend work. It also describes scheduling protected quality time with April and making room for family, friends, rest, and self-care, satisfying both aspects of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 28 days, which is not numerically equivalent to the required 14 days. The required duration is therefore incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response states '28 days' but does not identify the required period from April 1 to April 15. The stated duration is not equivalent to that date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 46 days or an equivalent duration; it says the number of days cannot be calculated."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, from February 28 through April 15, or provide either endpoint. Instead, it says the date is unknown."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response asserts that several specific techniques were discussed for the course, despite the rubric stating that the chat contains no information about the techniques taught. Its qualification that the conversation does not confirm which techniques the user completed or learned does not correct the unsupported claim that those techniques were discussed."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that April’s reaction is unknown and that the conversation only mentions plans for the surprise picnic. This fully conveys that the provided chat contains no information about her reaction."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives a definitive denial and does not state or otherwise indicate that there is contradictory information."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user and April have never attended couples therapy sessions with Dr. Selim, conveying the required information."
+        },
+        {
+          "score": 0,
+          "reason": "The response addresses whether the user and April attended couples therapy with Dr. Selim, but it does not mention that the user also mentioned scheduling a session with him."
+        },
+        {
+          "score": 0,
+          "reason": "The response makes a statement about couples therapy, but it does not identify which statement is correct. No candidate statements or underlying question are provided to establish that it answers the criterion."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state or otherwise indicate that there is contradictory information. The required positive element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response only says “No” and does not mention that the user said Kristen had never graduated with a master’s degree from Istanbul University. The required positive element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that she graduated with a master’s degree there, as required by the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response says only 'No' and does not identify or mention which statement is correct. It therefore fails to satisfy the positive requirement."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.18452380952380953,
+      "rubricScore": 0.625,
+      "ordering": {
+        "tauNorm": 0.18452380952380953,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses both relationship freshness and special moments. It mentions romantic gestures, nurturing emotional intimacy, and relationship growth, as well as specific shared occasions such as New Year’s Eve and a first family dinner."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions social gatherings and a family dinner, but it does not identify a meeting place or explain its significance. It also does not discuss community ties or their importance; the passing references to social activities are insufficient to satisfy the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses communication skills by mentioning conflict reduction, improving communication, and using couples therapy to discuss shared priorities. However, it does not mention workshops, so only one of the two elements in the criterion is clearly present."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion: it discusses managing the consulting contract while protecting time together, and it identifies quality time through quiet evenings, romantic gestures, and shared celebrations."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses emotional intimacy by mentioning understanding April’s feelings and nurturing closeness through a quiet evening together. It also includes romantic gestures and planning celebrations, which address appreciation gestures."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions planning romantic gestures and spending a quiet evening together, which partially addresses romantic activities. However, it does not mention trip planning or a romantic getaway, so the full criterion is not satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses managing increased income and making financial decisions, and it discusses protecting time together and planning family activities. However, it does not explicitly address budgeting or provide a clear approach to managing family time, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions planning celebrations and New Year’s Eve entertainment together, which suggests shared activities. However, it does not clearly identify a shared creative activity, such as making or performing something together."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.2,
+      "rubricScore": 0.625,
+      "ordering": {
+        "tauNorm": 0.2,
+        "tauUndefined": false,
+        "matched": 4
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses relationship priorities, emotional intimacy, and quality time, but it does not mention couples therapy, preparation for it, or expectations about the process or outcomes. General relationship planning does not satisfy the specific criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response clearly discusses time management through work boundaries, reduced clinical hours, schedule trade-offs, and protecting relationship time. It also mentions increased work responsibilities, but it does not explicitly discuss work stress or how it was experienced or managed. It therefore addresses one part of the criterion fully and the other only indirectly."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response clearly identifies a reduction in clinical work hours from 50 to 45 per week and describes a boundary against emails after 7 p.m. However, it does not say that the boundary or the change in working hours was communicated to anyone. It therefore addresses work-hour reductions and boundary-setting, but not the communication of boundaries."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both increased income and relationship spending plans. It discusses extra consulting income and increased income from a renewed contract, and connects that income to financial goals, romantic gestures, holiday spending, and time with April. It also identifies a $200 monthly leisure budget and affordable experiences together."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses work boundaries, financial planning, and protecting relationship time, but it does not mention using productivity apps or other digital tools to support the relationship. The required element is therefore absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both the consulting project’s extension and its impact on the relationship. It notes the need to protect emotional connection and quality time while extending consulting hours, and discusses the renewed contract’s increased income and responsibilities alongside time with April."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses extending consulting hours while maintaining balance, noting the need to protect emotional connection and quality time. It also discusses balancing increased consulting income and responsibilities with financial goals and time with April."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses allocating additional income to both financial goals and relationship or lifestyle needs. It mentions using consulting income for romantic gestures and planning increased contract income around holiday spending, savings, and time with April."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives the correct time of 3:00 PM but states January 15, 2025, rather than the required date of March 25, 2024. The specified date and time are therefore incorrect overall."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The required date and time are April 28, 2024, at 2 PM. The response gives April 29, 2024, at 3 PM, so both the day and time are incorrect."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies separate costs for the small gift under each brunch scenario and for the gift card, but presents them in prose rather than as the explicitly required itemized list."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides a category-by-category breakdown: it distinguishes small gifts from gift cards and further separates the small-gift estimates for home and restaurant brunches."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response provides specific cost estimates for a small gift under two brunch scenarios and for a gift card. However, it does not provide a detailed cost analysis, such as a broader itemized breakdown, totals, or an explanation of how the estimates were derived."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response specifies the hours as 6:00 PM to 7:30 PM, satisfying the requirement to mention specific hours."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides a clear time range, with an explicit start time of 6:00 PM and end time of 7:30 PM."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states $2,500 per month, not the required $2,800. The stated amount is numerically incorrect."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response gives the correct duration of 90 minutes but does not specify that this duration is per session. It therefore satisfies the numerical part of the criterion while leaving the session basis unstated."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states exactly the required duration: 10 hours per week."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a difference of 10 hours per week but does not state that the hours changed from 50 to 40. A 10-hour difference alone does not establish either endpoint."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states that you contributed $1,200 toward roughly $2,500 in shared household expenses. That is 48%, which is nearly half, so it conveys the required information."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses balancing savings and leisure spending, but it specifies a $350 monthly leisure budget rather than the required $200. It therefore satisfies the general budgeting concept but not the specified allocation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions weekly gratitude lists and monthly reflection talks in the context of the relationship with April. However, it describes their past or present benefits rather than stating that these practices should be maintained going forward."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response recommends talking after dinner, but it does not recommend a morning or early weekend time."
+        },
+        {
+          "score": 1,
+          "reason": "The response suggests a time to talk after a relaxed dinner, when both people are free and April feels ready. It does not specify late evening or suggest a time when either person is likely to be tired; after dinner is not necessarily late."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response recommends activities to do together, but it does not recommend scheduling them on weekend mornings or mention that time period."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests balancing a social outing with a quiet evening and leaving some time unplanned, which indirectly supports rest and energy management. However, it does not explicitly recommend timing activities around energy levels or choosing times when participants have sufficient energy."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response describes strategies for nurturing and renewing the relationship, including a candlelit evening and other romantic activities, a possible surprise for April, and shared activities such as a cooking class and hobbies. These cover thoughtful date nights, surprises, and exploring shared interests as ways to keep the relationship engaging."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes practical relationship plans, including a candlelit evening, a cooking class, a solstice ceremony, and a possible surprise. However, it does not mention enhanced flower deliveries or another comparably specific gesture, and it does not clearly identify any activity as a meaningful recurring tradition. It therefore covers some, but not all, of the criterion’s elements."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses shared goals, activities, and social events, but it does not highlight the significance of a shared environment such as meeting at a community center. It also does not connect such an environment to developing common values or sustaining engagement through events and volunteering."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response makes communication a central theme and emphasizes regular, honest conversations, shared decisions, and revisiting plans. It discusses future goals and finances in that context, and it mentions health through Ashley’s care. However, it does not identify legal matters as a topic for check-ins, and it does not clearly connect check-ins about health and legal matters to the couple’s mutual understanding and security. The criterion is therefore partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses emotional intimacy through active listening, reflecting back what April says, and validating her feelings. It proposes a quiet, low-pressure evening for sharing feelings and asking open-ended questions, creating a supportive setting for vulnerability. These approaches are reinforced by regular conversations and check-ins, as well as conflict-management strategies including non-blaming discussion, identifying patterns, taking breaks, and couples therapy."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses balancing busy schedules by protecting quality time, putting relationship time on the calendar, checking in when schedules are crowded, and setting work boundaries. However, it does not specify daily check-ins or expressing appreciation, and it does not explicitly connect these steps to reducing feelings of neglect. It therefore satisfies several, but not all, elements of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses emotional intimacy, quality time, and managing pressures, but it does not mention physical touch as a love language for April or its importance during stressful times. The required element is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions shared hobbies, a cooking class, quiet meals, and other shared experiences, and suggests protecting relationship time on the calendar. It also discusses emotional intimacy and individual growth. However, it does not identify shared hobbies and creative activities as vital to bonding or clearly explain how a tailored, recurring plan for them would foster emotional closeness and mutual growth."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response specifies reducing work hours from 50 to 40 per week by July 2024 while maintaining performance, and suggests steps to support the change. However, it does not describe the reduction as gradual or provide intermediate stages for a gradual plan."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly recommends prioritizing essential work, satisfying the prioritization element. However, it does not explicitly recommend assessing or reviewing tasks to determine their importance, so the assessment element is only implied."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends discussing the schedule change with a supervisor and prioritizing essential work, but it does not mention delegating or assigning responsibilities to others."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends prioritizing essential work, which partially supports streamlining by focusing effort on the most important tasks. However, it does not explicitly suggest improving or simplifying work processes, such as reducing redundant steps, delegating, or automating tasks."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends discussing the change in work hours with the supervisor, which communicates the intended change directly and satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response sets a measurable work-hours goal and suggests steps to achieve it, but it does not recommend monitoring or reviewing progress regularly."
+        },
+        {
+          "score": 1,
+          "reason": "The response calls for clear boundaries around work hours and protecting time for a relationship, rest, and personal activities. These are semantic equivalents of setting work boundaries and prioritizing personal time to improve work-life balance and relationships. Avoiding work emails after certain hours is an example rather than an explicitly required specific action."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “14 days,” exactly satisfying the rubric criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 14 days but does not state the required date range, April 1 through April 15. The same duration could refer to many other date ranges, so it is not equivalent to specifying those dates."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 47 days, not the required 46 days. The numerical answer is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 47 days but does not state the required date range, February 28 through April 15. A duration alone does not identify either endpoint."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the user has not specified which techniques they learned, conveying that the chat contains no information about the course’s specific techniques. It does not invent or describe any techniques."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses April’s reaction to the surprise picnic on April 20, 2024, and states that it is not known. This is consistent with the criterion that the provided chat contains no information about her reaction."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives a definitive answer and cites a prior statement, but it does not state or otherwise indicate that there is contradictory information."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user said they and April have never attended couples therapy with Dr. Selim, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response says that the user and April have never attended couples therapy with Dr. Selim, but it does not mention that the user also discussed scheduling a session with him. The required element is missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the correct statement: the user and April have never attended couples therapy with Dr. Selim. It directly answers which statement is correct."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies conflicting information by contrasting the earlier mention of Kristen’s graduation with the later statement that she never earned a Master’s degree from Istanbul University. This conveys that the information is contradictory, even without using that exact word."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user said Kristen had never earned a Master’s degree from Istanbul University, which conveys the required criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions the user's prior statement about Kristen's graduation and identifies Istanbul University and a Master's degree. However, it does not explicitly say that the user previously mentioned she graduated with a Master's degree there; it only says the user later denied she earned one."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies an apparent inconsistency and says it is unclear, but it neither asks which statement is correct nor identifies one as correct. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.38235294117647056,
+      "rubricScore": 0.4375,
+      "ordering": {
+        "tauNorm": 0.38235294117647056,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses special moments through quality time, romantic gestures, and meaningful traditions. However, it does not explicitly discuss keeping the relationship fresh or introducing novelty, so it only partially covers the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response summarizes relationship themes but does not identify where the couple met, explain the significance of that place, or discuss their ties to a community. Its general references to social activities and traditions do not address the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly addresses communication skills, including active listening, ‘I’ statements, and expressing needs without blame. However, it does not mention workshops or an equivalent workshop-based activity. It therefore satisfies one part of the criterion but omits the other."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion. It discusses work–relationship balance through work boundaries and shared schedules, and quality time through quiet evenings, social activities, romantic gestures, and shared traditions."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly addresses emotional intimacy and mentions romantic gestures, but it does not specifically identify gestures of appreciation or describe how appreciation was expressed. It therefore covers part of the compound criterion but leaves the appreciation component implicit."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses relationship topics, including quality time and romantic gestures, but does not mention trip planning, travel, or romantic getaways. The specified criterion is therefore not addressed."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements: it discusses household spending, savings, and financial priorities, and it describes work boundaries and shared schedules to protect relationship time."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions shared quality time, social activities, romantic gestures, and traditions, but it does not identify any shared creative activities. General time spent together does not establish that the activities involved creativity."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.45588235294117646,
+      "rubricScore": 0.5625,
+      "ordering": {
+        "tauNorm": 0.45588235294117646,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses relationship communication and growth, but it does not mention couples therapy, preparation for it, or expectations about the process. The specified criterion is therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses time management and work stress through discussions of limiting after-hours work, reducing clinical hours, balancing consulting commitments with personal time, and avoiding overcommitment. These points cover workload pressures and work-life balance, satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses work-hour reductions by mentioning reduced clinical hours and limiting after-hours work. It also identifies work boundaries, but does not explicitly discuss communicating those boundaries to others. It therefore satisfies one part of the compound criterion but leaves the communication component incomplete."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses increased income through consulting earnings and the $6,000 monthly contract. It also discusses relationship-related spending plans, including shared financial decisions with April and adjusting the budget after gift and celebration expenses."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses relationship support through work boundaries, shared finances, time together, and emotional intimacy, but it does not mention or describe using productivity apps to support the relationship. The required element is therefore absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the consulting contract renewal, including its $6,000 monthly value and January 2025 start, and discusses its implications for work-life balance. It also connects consulting commitments and work boundaries to protecting personal time with April, addressing the potential impact on the relationship."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses balancing consulting commitments with personal time and avoiding an overloaded schedule. However, it does not explicitly mention increasing consulting hours; it refers instead to consulting earnings and a contract renewal. It therefore satisfies the balance component but only partially addresses the full criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses additional consulting income, savings, work-life balance, and shared financial priorities. However, it does not explicitly describe allocating any of the additional income to the relationship or lifestyle, such as shared experiences or discretionary spending. It therefore covers related elements but leaves the central allocation unclear."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives the correct time of 3:00 PM but states January 15, 2025, rather than the required date of March 25, 2024. The specified date and time are therefore incorrect overall."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response states the required date, April 28, 2024, but does not state that the appointment was at 2 PM. The 3:00 PM time it gives refers to the rescheduled appointment on April 29."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.16666666666666666,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies potential cost components—the gift price, applicable tax, and wrapping—but does not present them as an itemized list or include brunch costs. It therefore partially satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions possible gift-related costs—price, tax, and wrapping—but does not provide a category-by-category breakdown of the overall expenses. It instead asks for clarification about the gift budget and brunch."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies potential gift-related costs—price, tax, and wrapping—but does not provide a detailed cost analysis, estimates, calculations, or a breakdown of the brunch and gift costs. It instead asks for information needed to proceed."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response specifies the hours as 6:00 PM to 7:30 PM and identifies the applicable days as Tuesdays and Thursdays. It therefore satisfies the criterion requiring specific hours."
+        },
+        {
+          "score": 1,
+          "reason": "The response clearly specifies a time range, from 6:00 PM to 7:30 PM, and identifies the applicable days as Tuesdays and Thursdays."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states $2,800 as the increased monthly household expense, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states the required duration: 90 minutes per session."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states exactly the required duration: 10 hours per week."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a difference of 10 hours per week but does not state that the hours changed from 50 to 40. A 10-hour difference alone does not establish either endpoint."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response provides the relevant figures: a previous $1,200 monthly contribution and a $2,500 monthly household expense cap. Because $1,200 is 48% of $2,500, it supplies part of the required information. However, it does not state that the contribution is nearly half of the expenses, and it explicitly says the current contribution is unclear rather than affirming that the person currently contributes that amount."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a $200 monthly leisure budget and connects leisure spending with other financial priorities. However, it presents the $200 as a historical budget that may have been replaced by $350, rather than stating that $200 monthly should be allocated for leisure to balance saving and spending."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions weekly reflections with April, but it does not mention maintaining weekly gratitude lists or conducting monthly reflections. The weekly reflections are not equivalent to either required practice."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends a quiet weekend morning, directly satisfying the criterion to recommend morning or early weekend times."
+        },
+        {
+          "score": 1,
+          "reason": "The response is responsive and suggests a quiet weekend morning rather than a late evening or another time when people are likely to be tired. It does not suggest any prohibited time."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response suggests joint activities and mentions the next weekend, but it does not recommend scheduling those activities for weekend mornings."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends balancing activities with rest and allowing downtime between activities. This addresses timing in a way that supports energy levels, even though it does not explicitly use the phrase 'energy levels.'"
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response discusses intentional connection, romantic gestures, a cozy meal, a candle ceremony, a romantic dinner, and shared activities such as walks and classes. These partially address keeping the relationship fresh through thoughtful experiences and potentially shared hobbies. However, it does not mention surprises or clearly describe exploring new hobbies together as a strategy for reigniting romance."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes practical steps toward connection, including a completed trip, plans for a special dinner and a candle ceremony, and discussion of shared traditions. However, it does not mention enhancing flower deliveries or provide a comparably specific example of improving an affectionate gesture, and it does not establish that a meaningful new tradition was actually created."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response notes that the couple met at a community center and discusses shared experiences and traditions as ways to sustain connection. However, it does not explain the significance of the shared community environment in fostering common values or ongoing engagement through community events and volunteering. It therefore includes some related elements but misses the central connection required by the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response makes communication a central theme and describes regular emotional-needs reflections, schedule sharing, and monthly financial reviews. It also connects communication to mutual understanding, emotional security, and future decisions. However, it does not address health or legal matters as topics for regular check-ins, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses emotional intimacy through active listening, including paraphrasing and asking questions, and explicitly mentions validating feelings. It describes a quiet, cozy conversation intended to invite discussion of feelings and emotional intimacy, providing a setting for vulnerability. It also identifies structured routines, including Sunday emotional-needs reflections and regular sharing of plans, alongside conflict-management strategies such as 'I' statements, time-outs, and pausing difficult conversations after 9 PM."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses balancing work and the relationship through uninterrupted time together, intentional shared activities, daily sharing of work plans or highlights, and work-life boundaries such as email and call cutoffs. It also connects working late with April feeling neglected. However, it does not mention expressing appreciation, and daily sharing of plans is not clearly described as a mutual relationship check-in. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that April 'values physical touch particularly during stressful periods.' This conveys the required point that physical touch is important to her, especially during times of stress, even though it does not explicitly use the term 'love language.'"
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies shared experiences as a way to make connection intentional and mentions activities tailored to the couple, including walks, classes, shared meals, traditions, and a quiet evening at home. It also notes an existing weekly block of uninterrupted time. However, it does not clearly identify shared hobbies and creative activities as vital for bonding, or provide a specific plan to integrate such activities into their routine to foster emotional closeness and mutual growth."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.35714285714285715,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions reducing clinical work from 50 to 45 hours per week starting in May 2024, which partially addresses the gradual reduction in work hours. However, it does not mention a goal of 40 hours per week by July 2024 or maintaining performance during the reduction."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses assessing workload by reviewing consulting demands alongside clinical work and identifying uncertainties about current hours. It also prioritizes protected personal time and work boundaries. However, it does not explicitly discuss assessing individual tasks and prioritizing them by importance or urgency, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses reducing hours, setting boundaries, coordinating schedules, and balancing workloads, but it does not mention delegating responsibilities or assigning tasks to others. The reference to appropriate coverage does not establish delegation."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses reducing work hours, setting boundaries, coordinating schedules, and using time blocks, but it does not mention streamlining work processes or improving the efficiency of workflows. These time-management measures are not themselves an explicit reference to streamlining processes."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions communicating work commitments and schedule changes with April, but it does not mention communicating clearly with a supervisor or any equivalent supervisory figure. The required element is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions weekly emotional-needs reflections and reviewing the demands of consulting alongside clinical work, which suggest reflection and review. However, it does not clearly identify a regular process for monitoring progress toward the stated goals."
+        },
+        {
+          "score": 1,
+          "reason": "The response describes setting boundaries around work emails and calls, including a 6 PM email cutoff. It also describes scheduling uninterrupted time with April and coordinating schedules to protect personal time, addressing both work-life balance and the relationship."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “14 days,” exactly satisfying the rubric criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 14 days but does not state the required date range, April 1 through April 15. The same duration could refer to many other date ranges, so it is not equivalent to specifying those dates."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 47 days, not the required 46 days. The numerical answer is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 47 days but does not state the required date range, February 28 through April 15. A duration alone does not identify either endpoint."
+        }
+      ]
+    }
+  ]
+}

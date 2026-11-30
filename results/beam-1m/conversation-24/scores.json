@@ -1,0 +1,1424 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses the cooking class with Karen and states that there is insufficient information to determine what was discussed. It does not invent or assert any details about the class content."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that there is no record of the specific recipes exchanged with Stephanie and does not invent or identify any recipes. It is responsive and satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response affirms that the user has cooked meals for their family, but it does not state or imply that there is contradictory information. The required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response says the user has cooked meals for their family, directly contradicting the required statement that the user said they had never done so."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions cooking meals for the user's family, but it does not say that the user cooks mostly for their family or that the family has five members. It therefore captures only part of the required detail."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement that the user has cooked meals for their family as correct, and gives examples of those meals. This satisfies the criterion to indicate which statement is correct."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states that the user has not mentioned using a slow cooker, but it does not state or imply that there is contradictory information. An omission is not itself a contradiction."
+        },
+        {
+          "score": 0,
+          "reason": "The response says the user has not mentioned using a slow cooker, which is different from saying the user stated they have never used one for meal preparation. It does not convey the required claim."
+        },
+        {
+          "score": 0,
+          "reason": "The response contradicts the required statement by saying the user has not mentioned using a slow cooker. It also omits the chicken stew and the time saved."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not identify which statement is correct. It only says that the user has not mentioned using a slow cooker."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.15384615384615385,
+      "rubricScore": 0.3333333333333333,
+      "ordering": {
+        "tauNorm": 0.15384615384615385,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses balancing meal preferences by noting the incorporation of Thomas’s suggestion and consideration of its effect on family satisfaction. It also mentions planning food around guests’ preferences and dietary restrictions."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses meal planning, fish, vegetables, guests’ preferences, and family satisfaction, but it does not address managing varied cuisines for children. Neither kids nor the challenge of accommodating different cuisines for them is mentioned."
+        },
+        {
+          "score": 1,
+          "reason": "The response incorporates fish meals by mentioning fish-and-vegetable combinations, fish seasoning, and how a garlic-and-chili suggestion affected fish flavor and family satisfaction."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention trying gluten-free recipes. Its general reference to guests’ dietary restrictions does not establish that gluten-free recipes were tried or explored."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions incorporating a garlic-and-chili suggestion, which relates to spicy food. However, it does not mention Brian or clearly describe exploring spicy dishes for him."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses garlic, chili, and seasoning fish generally, but does not mention adding lemon or herbs. Neither required element is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses vegetables, garlic, chili, and fish, but it does not mention using fresh herbs in vegetarian dishes. The required element is therefore absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects Thomas’s garlic-and-chili suggestion with fish flavor, so it addresses enhancing fish with those ingredients. However, it does not specify chili flakes or explicitly state that the garlic and chili were used to season the fish."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses meal preparation, seasoning, and meal planning, but it does not mention fresh herbs or planning meals with them for upcoming weeks. The specific required topic is therefore absent."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.4489795918367347,
+      "rubricScore": 0.8571428571428571,
+      "ordering": {
+        "tauNorm": 0.4489795918367347,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses general meal planning by discussing family preferences, dietary needs, and potential dishes. However, it does not mention or account for either budget or time constraints, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both dietary restrictions and family preferences. It identifies vegetarian dishes and avoidance of red meat for Mary, gluten intolerance and substitutions for Kristen, and individual preferences for Mediterranean flavors, adjustable spice, fish, and vegetables."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both dietary needs: it says vegetarian dishes were included for Mary and that Kristen’s gluten intolerance was considered through suitable ingredient substitutions. Both elements of the criterion are present."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that Mediterranean flavors were incorporated to accommodate Thomas’s preference, identifying lemon and herbs as examples. It also mentions garlic and fish, which are consistent with the stated flavor integration."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that more fish-and-vegetable combinations were planned in response to Kristen’s request, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly addresses spicy meal preferences by stating that adjustable spice was added, especially after Brian requested more spicy meals. It also mentions a garlic-and-chili-flake suggestion for fish."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses balancing family preferences and dietary needs, including vegetarian meals, gluten substitutions, and adjustable spice. However, it does not explain how the meal planning reduced cooking stress or identify any practical stress-reduction strategy. It therefore satisfies only part of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies GreenMart but does not state that it is on 5th Avenue. It therefore partially satisfies the required element."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response suggests meals using protein sources, lentils, and vegetables, but it does not integrate the separate protein source with both legumes and vegetables in a single recipe. Its lentil dishes combine legumes and vegetables, while its salmon and chicken dishes omit legumes. It therefore partially addresses the criterion but does not provide the requested integrated combination, such as protein chunks with lentils and diced vegetables."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests a salad with lentils and fresh vegetables, satisfying part of the criterion. However, it does not include a flaked protein in that salad; the salmon is suggested in a separate meal."
+        },
+        {
+          "score": 0,
+          "reason": "The response suggests several meals using legumes, grains, vegetables, or protein, but it does not suggest a casserole or describe layering and baking these ingredients together. The required dish is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests a chicken and vegetable stir-fry with garlic, covering protein pieces, vegetables, and a seasoning. However, the stir-fry does not include cooked legumes; lentils appear only in separate meal suggestions. It therefore includes some, but not all, of the required elements in the same dish."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists four recipes but does not mention a preparation or cooking duration for any of them."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists four recipe ideas but provides no preparation, cooking, or total time durations for any of them. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response suggests a gluten-free meal of garlic-lemon salmon, vegetables, and rice. It also advises using gluten-free seasonings and clean cookware, addressing both ingredients and potential cross-contact."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions dietary limitations in its dietary note, advising gluten-free seasonings and clean cookware for Kristen and recommending confirmation of her gluten requirements."
+        },
+        {
+          "score": 1,
+          "reason": "The response notes Kristen’s gluten-related dietary requirements, recommends gluten-free seasonings and clean cookware, and advises confirming her needs. It also accommodates spice preferences by serving chili flakes separately."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states a duration of 3 hours, not the required 2 hours and 45 minutes. The stated time range of 2–5 PM also corresponds to 3 hours, so the required duration is absent."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state April 4 or an equivalent date. Instead, it says the date and time are not confirmed, so the required element is missing."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.125,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states that the average meal cost was reduced by approximately 13.7%, not the required 10.14%. The required percentage is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that the highest average meal cost was $3.45. Instead, it gives $3.65 as an average meal cost."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that the lowest average meal cost was $3.10. It instead reports a reduction to $3.15, which is not numerically equivalent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies an overall reduction in meal cost and a per-meal target of approximately $3.50, which covers part of the stated target range. However, it does not state that the pattern shows a consistent effort to reduce costs below targets; instead, it notes that costs fluctuated rather than declining consistently."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.16666666666666666,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives a daily serving count but does not state that vegetable servings were initially increased by 40%. Six servings per day is not equivalent to a 40% increase without a baseline."
+        },
+        {
+          "score": 0,
+          "reason": "The response states six servings per day rather than the required five and does not state that the amount increased."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response correctly states six servings per day, but it does not indicate that the amount was subsequently increased to that level."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response recommends several cooking methods, including one-pot soups and stews, but it does not recommend a slow cooker recipe or technique. One-pot cooking alone does not imply use of a slow cooker."
+        },
+        {
+          "score": 1,
+          "reason": "The response emphasizes several low-effort or hands-off approaches, including oven-roasting vegetables, baking proteins, batch-cooking grains and lentils, and making one-pot soups or stews with portions saved for later."
+        },
+        {
+          "score": 1,
+          "reason": "The response suggests several low-active-involvement batch-cooking approaches, including roasting vegetables, simmering larger quantities of grains or lentils for multiple meals, and making one-pot soups or stews with extra portions to freeze."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response recommends baking and simmering, but does not recommend grilling or a similar quick, flavor-enhancing cooking method. Seasoning with garlic, lemon, and herbs adds flavor, but does not satisfy the criterion’s requirement for a cooking method."
+        },
+        {
+          "score": 1,
+          "reason": "The response is relevant to meal preparation and does not suggest slow cooking. Its cooking suggestions use flavor-enhancing ingredients such as garlic, lemon, and herbs. Rinsing canned beans is offered as a quick preparation option, not as a flavor-enhancing cooking method."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response harmonizes the preferences and dietary needs of multiple family members. It combines Thomas’s Mediterranean flavors, Brian’s preference for spice, Mary’s avoidance of red meat, and Kristen’s interest in fish and reported gluten intolerance. It also offers practical shared-meal adaptations, including adding heat separately, including vegetarian and fish-and-vegetable meals, and selecting gluten-free alternatives while clarifying Kristen’s requirements."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that Thomas enjoys Mediterranean flavors, lemon, and herbs, conveying his fondness for Mediterranean and lemon-herb dishes."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes family members enjoying Mediterranean flavors and requesting spicier meals, and it lists a variety of favorites. However, it does not identify these preferences as belonging to the user's kids or explicitly characterize the kids as enthusiastic about varied and spicy cuisines."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly connects gluten-free meal considerations to Kristen’s reported gluten intolerance. It recommends checking labels, using gluten-free alternatives such as tamari, and confirming her needs and any cross-contact precautions."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses weekly meal plans, a family-guided rotation, and variety in flavors and proteins. However, it does not explicitly describe rotating menu themes as a strategy to maintain variety and interest. It therefore captures the weekly planning and variety elements but omits the thematic rotation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses incorporating fresh herbs in vegetarian dishes and using seasonal produce, including vegetables across multiple meals. However, it does not mention olive oil or an equivalent versatile cooking oil, so it covers only part of the specified ingredient examples."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes family members contributing preferences and feedback to meal selection and says cooking with family and friends was enjoyable. However, it does not clearly state that family involvement in selecting and cooking meals fostered engagement and satisfaction. The relevant elements are present, but the intended connection is only implicit."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes all three approaches: using frozen or seasonal produce as an ingredient alternative, preparing food in batches on Sundays, and considering sales when grocery shopping."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses gluten intolerance through label checking and a gluten-free ingredient substitution, and it includes general food-safety guidance. However, it says that cross-contact precautions still need confirmation without describing any measures to prevent cross-contamination. Thus, the ingredient-choice component is present, but the cross-contamination prevention component is incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes an increase in fish meals, including salmon, and identifies omega-3 intake and nutrition as goals. However, it mentions baked rather than grilled salmon, does not mention slow-cooker recipes, and does not say the meals were introduced to boost energy. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects Brian’s request for spicier meals with serving more spicy dishes and suggests adding chili flakes or hot sauce separately to make heat adjustable. However, it does not describe gradual increases in heat or a supportive cooking environment specifically for Brian’s developing interest. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response attributes the suggestion to use fresh herbs in vegetarian dishes to Mary and mentions herb-quinoa salads and Mediterranean herbs as part of the meal rotation. However, it does not explain that fresh herbs elevated aroma, flavor complexity, and visual appeal, or that they contributed to overall meal satisfaction."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5555555555555556,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response establishes Sunday as a consistent weekend meal-prep day and allocates a three-hour window from 2–5 PM. Its structured schedule includes batch preparation of grains, vegetables, proteins, and other dishes, along with portioning and cleanup."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends varied proteins, grains or other starches, and vegetables, and accommodates dietary needs by addressing gluten-free ingredients, cross-contact, and avoiding red meat. However, it does not explicitly emphasize dietary fats as part of a nutritionally balanced meal; oil is mentioned only as a roasting technique. It therefore satisfies most, but not all, of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends checking the refrigerator, freezer, and pantry before buying, and choosing seasonal produce when it offers better value. However, it does not recommend creating an organized shopping list sorted by store section, a central part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends preparing food in advance, portioning components for later meals, and oven roasting, which support time savings and reduced weekday stress. However, it does not discuss slow cooking or one-pot meals, both of which are specified in the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends portioning meals and storing them in labeled containers, but it does not specify airtight containers or explain that this practice preserves freshness, makes meals convenient to grab and go, and supports portion control. Some elements are present, but the criterion is incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends tracking weekly measures and celebrating progress, which partially addresses maintaining motivation. However, it does not mention setting clear short- and long-term goals or using a journal or app. Its examples of progress also do not include weight loss or positive family feedback."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests trying a new meal and involving family members in choosing recipes or helping with preparation. It also offers ways to add variety and places family participation under keeping motivation high. However, it does not suggest themed meal nights, so it only partially satisfies the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides organizational tools and practices, including inventory checks, meal planning, a timed prep schedule, labeled containers, and a visible 'eat first' area. It also encourages tracking family preferences and practical outcomes, adapting meals and prep to changing needs, keeping a backup meal, and accepting simpler prep sessions on busy weeks. These recommendations support efficiency, reduced stress, and a sustainable, flexible routine."
+        },
+        {
+          "score": 0,
+          "reason": "The response encourages family participation and celebrating progress, but it does not suggest using a community or accountability partner for support, nor does it recommend non-food incentives as rewards for achievements. General family involvement and acknowledgment of progress do not fulfill these specific requirements."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state the required duration of 43 days. Instead, it says the number of days cannot be determined."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, from March 15 to April 17. Instead, it says the date is unconfirmed and the number of days cannot be determined."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 21 days or an equivalent duration. Instead, it says the number of days cannot be determined."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, from March 28 through April 18, or provide either endpoint. Instead, it says the answer cannot be determined."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response asserts that the discussion covered cooking techniques, recipes, meal-prep ideas, and socializing with Karen, despite the criterion stating that the chat provides no information about the class discussion or content. Saying that specific topics were not confirmed does not undo those unsupported claims."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that there is no record of the specific recipes exchanged with Stephanie. It is responsive and does not invent any recipe details."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response cites a prior statement and begins with 'No,' suggesting a possible inconsistency. However, it does not explicitly state that the information is contradictory or identify the competing statement, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user previously said they had never cooked for their family, which is semantically equivalent to the required statement."
+        },
+        {
+          "score": 0,
+          "reason": "The response says the user has never cooked for their family, directly contradicting the required statement that they mostly cook for their family. It also does not mention that the family has five members."
+        },
+        {
+          "score": 0,
+          "reason": "The response asserts that the person previously said they had never cooked for their family, but it does not ask which statement is correct or otherwise identify that question."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response points to a prior statement and uses 'No' to suggest a disagreement, but it does not clearly state that there is contradictory information or identify both sides of a contradiction."
+        },
+        {
+          "score": 1,
+          "reason": "The response says the user previously stated they had never used a slow cooker. This encompasses never having used one for meal preparation and satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention using a slow cooker for chicken stew or that it saved time. Instead, it directly contradicts the required statement by saying the person had never used a slow cooker."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the correct statement: the user said they had never used a slow cooker before."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.3484848484848485,
+      "rubricScore": 0.5555555555555556,
+      "ordering": {
+        "tauNorm": 0.3484848484848485,
+        "tauUndefined": false,
+        "matched": 2
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses balancing family meal preferences, including Thomas’s interest in Mediterranean food, varied cuisines for other family members, Kristen’s gluten intolerance, and a mix of chicken, vegetarian, and fish meals. It also considers practical constraints relevant to family meals."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses varied cuisines for Brian, Mary, and Kristen, and places this in the context of balancing family preferences and planning meals. This satisfies the criterion of managing varied cuisines for kids."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly includes fish meals in the planned meal mix and mentions exploring garlic-chili flavors for fish. This satisfies the criterion of incorporating fish meals."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions considering Kristen’s mild gluten intolerance, which relates to gluten-free eating. However, it does not state that gluten-free recipes were tried or considered for trying."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says that varied cuisines were explored for Brian and separately mentions garlic-chili flavors, but it does not connect spicy dishes or flavors to Brian. It therefore only partially addresses the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention adding lemon or herbs. Its references to Mediterranean food and garlic-chili flavors do not satisfy either required element."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions planning vegetarian meals, but it does not mention fresh herbs or their use in vegetarian dishes. The required element is therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions exploring garlic-chili flavors for fish, conveying the intended enhancement of fish dishes with garlic and chili flakes."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses meal planning, but it does not mention fresh herbs or planning meals with them for upcoming weeks. The criterion’s specific required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.3035714285714286,
+      "rubricScore": 0.6428571428571429,
+      "ordering": {
+        "tauNorm": 0.3035714285714286,
+        "tauUndefined": false,
+        "matched": 2
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses general meal planning by considering the family’s tastes, dietary restrictions, and preferred meal types. However, it does not mention or account for either budget or time constraints, so it only partially satisfies the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both dietary restrictions and family preferences. It identifies avoiding red meat and managing gluten intolerance, and it describes preferences for spicy food, Mediterranean flavors, more fish, and a garlic-chili fish preparation. It also notes consideration of chicken, vegetarian, and fish meals."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both dietary needs: it mentions balancing vegetarian meals and managing gluten intolerance, which captures the gluten-free requirement."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response acknowledges Mary’s interest in Mediterranean flavors, but it does not explain how those flavors were integrated into meals or give any Mediterranean flavor examples. It therefore addresses the criterion only partially."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses fish meals and a garlic-chili flavor suggestion, but it does not identify or discuss a combination of fish with vegetables. Vegetarian meals are mentioned separately, which does not establish a fish-and-vegetable combination."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies Brian’s preference for spicy dishes and revisits his request for spicy meals alongside the family’s other tastes. It also mentions a garlic-chili suggestion for fish, addressing the spicy meal preference criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses balancing family preferences and dietary needs, including meal types, flavors, and restrictions. However, it does not address reducing cooking stress or offer any related strategies, so it satisfies only one part of the compound criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies GreenMart but omits the required location on 5th Avenue. It therefore provides part of the specified answer but does not fully satisfy the criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response suggests recipes pairing protein sources with vegetables and includes bean chili, but it does not explicitly suggest a dish that combines a protein source with both legumes and vegetables, such as protein chunks with lentils and diced vegetables."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests adding chicken or vegetables to salads, which partially overlaps with the requested salad. However, it does not describe a salad combining cooked legumes, flaked protein, and fresh vegetables. Beans and fish are mentioned only in separate dishes."
+        },
+        {
+          "score": 0,
+          "reason": "The response suggests several meals containing proteins, vegetables, grains, or legumes, but it does not propose a casserole or describe layering and baking these ingredients together. The required dish is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests chicken or tofu and vegetable stir-fries, covering the protein and vegetable components. However, it does not include cooked legumes or herbs and spices in either stir-fry. Bean chili and garlic-chili fish are mentioned separately, not as part of the specified combined dish."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists five recipes and describes their cooking methods, but it does not mention a preparation or cooking duration for any of them. The required timing information is entirely absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists five recipes and describes their preparation, but it provides no cooking, preparation, or total time durations for any of them."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response suggests a meal of fish, roasted vegetables, and rice made with naturally gluten-free ingredients. Although it does not explicitly label the meal gluten-free, the suggested recipe satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides a recipe but does not mention any dietary limitations, restrictions, allergies, or accommodations. The required element is absent."
+        },
+        {
+          "score": 1,
+          "reason": "The recipe acknowledges taste preferences by specifying chili flakes ‘to taste’ and offering a choice of vegetables. The criterion asks for allergies or preferences, so noting preferences satisfies it even though allergies are not mentioned."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives about 3 hours rather than the required 2 hours and 45 minutes. It does not state the specified duration, and the inclusion of cleanup does not establish that the underlying duration is 2 hours and 45 minutes."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires April 4, but the response states March 28, which is a different date."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states that the reduction was 15.1%, not the required 10.14%. The specified numerical result is therefore incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response states that the highest reported average meal cost is $3.65, not the required $3.45. Although $3.45 falls within the stated target range of $3.40–$3.50, the response does not identify it as the highest average meal cost."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the lowest reported average is $3.10 per meal, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies a target of roughly $3.40–$3.50 per meal and describes an ongoing pattern of reducing costs when they exceed the target and maintaining savings when they fall below it. This conveys the required budgeting pattern and target range."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that vegetable servings first increased by 40%. The reported increase from 3 to 5 servings per day is approximately 66.7%, not 40%."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that intake increased from 3 to 5 servings a day, satisfying the requirement to state that it increased to 5 servings per day."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that intake increased to 5 servings per day and later reached 6 servings daily, conveying the required subsequent increase to 6 servings per day."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends slow cooking and suggests preparing chicken, beans, or stews with minimal hands-on time. This satisfies the criterion of recommending slow cooker recipes or techniques."
+        },
+        {
+          "score": 1,
+          "reason": "The response emphasizes several low-effort or hands-off cooking methods, including oven roasting, batch cooking, slow cooking with minimal hands-on time, and steaming or microwaving with minimal cleanup."
+        },
+        {
+          "score": 1,
+          "reason": "The response suggests making large batches of chili, soup, lentils, or rice for portioning, as well as slow cooking stews or beans with minimal hands-on time. These are batch-cooking approaches that can minimize active involvement."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends pan-searing tofu with soy sauce and ginger. Pan-searing is a quick, flavor-enhancing cooking method similar to grilling, so the criterion is satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response is on topic and does not suggest slow cooking. Its cooking suggestions use seasoning, aromatics, or searing to enhance flavor; simmering lentils or beans with garlic and spices is not inherently a slow-cooking recommendation."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.5833333333333334,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses the preferences and dietary requirements of multiple family members and explains how to harmonize them in shared meals. It proposes adjustable spice for Brian and others, red-meat-free and herb-rich options for Mary, gluten-free ingredients and cross-contact precautions for Kristen, and garlic-chili fish reflecting Thomas's suggestion. Customizable toppings and shared ingredients provide a practical way to accommodate these needs without preparing separate meals for everyone."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Mediterranean flavors and lemon and herbs in connection with Mary, not Thomas. It says Thomas suggested garlic and chili for fish, but does not state that he is fond of Mediterranean or lemon-herb dishes."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly says Brian likes spicy food and requested more of it. However, it does not clearly describe the children’s enthusiasm for varied cuisines; the varied dishes appear as meal-planning suggestions rather than established preferences. It therefore satisfies the spicy-food element but only partially addresses the full criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies Kristen’s gluten intolerance and considers gluten-free options, including rice and quinoa, alternatives to conventional soy sauce, naan, and breadcrumbs, checking packaged ingredients, and preventing cross-contact."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes weekly meal planning and a varied pattern of chicken, vegetarian, fish, and chili meals. However, it does not state that themes rotated from week to week or that rotating themes were used to maintain interest. It therefore captures weekly planning and some variety, but not the full strategy."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response incorporates fresh herbs, vegetables, and other shared ingredients across meals. However, it does not mention olive oil or identify produce as seasonal, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes family members contributing meal preferences and suggestions, and mentions family satisfaction as a possible benefit. However, it does not describe family involvement in cooking or say that involvement fostered engagement, and it explicitly notes that improved satisfaction was not confirmed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes batch preparation and discusses affordable ingredients and alternatives, partially covering batch cooking and ingredient swaps. However, it does not mention leveraging sales or discounts. Comparing fish prices is not equivalent to shopping sales, so the compound criterion is not fully satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses Kristen’s gluten intolerance through careful ingredient choices, including gluten-free grains, checking sauces and packaged foods, and substituting gluten-free alternatives for soy sauce, naan, and breadcrumbs. It also explicitly calls for preventing cross-contact, satisfying both the dietary restriction and cross-contamination prevention components."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses fish meals, omega-3 intake, grilling fish, and slow-cooker recipes. However, it does not mention salmon or say that these meals were introduced specifically to boost energy and health. It therefore covers some, but not all, of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says Brian wanted more spicy food and describes tailored dishes with adjustable heat, including adding chili separately and checking family feedback. However, it does not describe gradually increasing the heat as his interest developed or explicitly discuss a supportive cooking environment."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects Mary’s request for fresh herbs with vegetarian dishes and mentions an herb-rich quinoa salad. However, it does not explain that the herbs elevated aroma, complexity, or visual appeal, or that they contributed to overall meal satisfaction. It also presents the dishes as discussed or explored rather than clearly stating that the herbs were integrated into meals."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response establishes Sunday as a consistent weekly meal-prep day and allocates a three-hour window for cooking staples, portioning meals, and cleanup. Its detailed Sunday schedule provides a structured foundation for batch cooking."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response emphasizes balanced meals with proteins, carbohydrates, healthy fats, and produce, and offers a varied selection of foods. It also advises adjusting meals to dietary needs. However, it does not explicitly address dietary preferences or provide guidance on gluten-free options, despite listing some naturally gluten-free foods."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response advises checking pantry inventory before shopping, shopping with a list, using seasonal produce, and checking unit prices to manage costs. However, it does not recommend organizing the shopping list by store section or explicitly connect that organization to more efficient ingredient acquisition. It therefore satisfies several, but not all, elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends batch-style Sunday preparation, overlapping tasks, and optionally roasting vegetables, which support efficient cooking and easier weekdays. However, it does not mention slow cooking or one-pot meals, so it only partially covers the specified techniques."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends assembling portions, labeling meals with preparation dates, and refrigerating or freezing them, which partially addresses portioning and safe storage. However, it does not specify airtight containers or explain that portioning supports freshness, grab-and-go convenience, and portion control."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response supports motivation by recognizing a previous no-food-discarded week as a success and recommending flexible logging of measures such as spending and meals prepared. However, it does not suggest celebrating weight-loss milestones or positive family feedback, setting clear short- and long-term goals, or using journals or apps to track progress. It therefore satisfies some, but not all, elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses variety and monotony by suggesting new flavors, rotating favorites, and varying sauces and meals. However, it does not suggest themed meal nights or involving family members in meal preparation, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends organizational tools and practices, including a shopping list, a flexible meal plan, a timed prep schedule, and visible placement of older perishables. It also advises adjusting meals midweek, reviewing the routine, and simplifying stressful parts, which supports flexibility and sustainability. However, it does not meaningfully address proper kitchen setup or explicitly connect organizational tools to reduced stress and improved efficiency."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides several ways to sustain motivation, but it does not recommend social support through a community or accountability partner, nor does it suggest rewarding achievements with non-food incentives. Neither required element is present."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires 43 days, but the response states 57 days. The stated duration is numerically incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response states '57 days' but does not identify the required date range from March 15 to April 17. The stated duration is also not equivalent to that date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states the required duration of 21 days exactly."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 21 days but does not state the required date range, March 28 through April 18. The duration alone does not identify the start and end dates."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the class menu and what was discussed are unknown, satisfying the criterion that the chat provides no information about the cooking class’s content or discussions. The additional mention of the invitation and unconfirmed attendance does not assert any class content."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the specific recipes are not known, satisfying the criterion that the provided chat contains no information about the recipes exchanged. The additional uncertainty about whether the swap took place does not contradict that point."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies two directly conflicting statements: that the person cooked regularly for their family and that they had never cooked for them. This clearly communicates that the information is contradictory, even without using the word 'contradictory'."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly says that the user had said they had never cooked for their family, satisfying the required element. The additional observation about a conflicting earlier statement does not negate that mention."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the user previously said they cooked regularly for their family, but it omits that the family has five members and does not clearly state that the user cooked mostly for them. It therefore captures only part of the required detail."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies the conflicting statements and says the cooking history is unclear, but it neither asks which statement is correct nor identifies one as correct. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies contradictory information: the person previously reported using a slow cooker but later claimed never to have used one. This clearly conveys the contradiction, even without using the word 'contradictory.'"
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly says the user later stated they had never used a slow cooker. This conveys the required claim that they had never used one for meal preparation, while noting a conflicting prior statement."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions the previous use of a slow cooker for chicken stew, but it does not mention that doing so saved time. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies the conflicting statements and says the actual experience is unclear, but it neither asks which statement is correct nor identifies which one is correct."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.4444444444444444,
+      "rubricScore": 0.6666666666666666,
+      "ordering": {
+        "tauNorm": 0.4444444444444444,
+        "tauUndefined": false,
+        "matched": 4
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses balancing family meal preferences. It identifies Mary's interest in more vegetarian meals and less red meat, Kristen's and Thomas's interest in fish, and Brian's preference for spicy meals, while also noting shared Mediterranean flavors and the goal of varied family meals."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses varied family meals and accommodates several named family members’ preferences, including fish, vegetarian meals, Mediterranean flavors, and spicy stir-fries. However, it does not explicitly identify the children or explain how varied cuisines are managed for them, such as adapting flavors or spice levels to their preferences."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that more fish was incorporated into family meals in response to Kristen’s and Thomas’s interest. It also mentions exploring garlic-and-chili and herb-and-citrus flavors for fish, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses several meal preferences and cooking approaches, but it does not mention trying gluten-free recipes or an equivalent gluten-free dietary approach. The required element is therefore absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that more spicy meals, including stir-fries, were added in response to Brian’s preferences. This directly addresses the criterion of exploring spicy dishes for Brian."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions exploring Mediterranean flavors with both lemon and herbs, satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions vegetarian meals and separately mentions herbs in Mediterranean flavors, but it does not connect herbs to vegetarian dishes or specify that the herbs are fresh. It therefore addresses related elements without satisfying the full criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions using garlic and chili to enhance fish dishes, but it does not specify chili flakes. It therefore captures the main idea while omitting the requested form of chili."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses family meal planning and mentions herbs in Mediterranean meals and fish preparations. However, it does not specify that the herbs are fresh or that meals featuring them are planned for the upcoming weeks."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.3469387755102041,
+      "rubricScore": 0.8571428571428571,
+      "ordering": {
+        "tauNorm": 0.3469387755102041,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses general meal planning by discussing dietary needs, family preferences, protein sources, and meal ideas. However, it does not address either budget or time constraints, both of which are part of the criterion. It therefore satisfies the meal-planning component but not the full criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both dietary restrictions and family preferences. It identifies Kristen’s gluten intolerance and Mary’s avoidance of red meat, and describes gluten-free ingredient checks and cross-contact precautions. It also covers preferences for vegetarian protein, fish, Mediterranean flavors, and spicy meals, and explains how family feedback informs future meal choices."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both dietary needs: it describes Mary's request for more vegetarian meals, including protein-rich lentil curry and quinoa salad ideas, and acknowledges Kristen's gluten intolerance, including checks for gluten-free ingredients and cross-contact."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses Mediterranean flavor integration, noting the exploration of Mediterranean flavors, lemon, and herbs in response to family preferences. This satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions fish-and-vegetable combinations as part of the family’s meal planning, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses spicy meal preferences, stating that Brian’s interest in spicy food led to the inclusion of more spicy meals and stir-fries. It also mentions Thomas’s garlic-chili suggestion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses balancing the family’s dietary needs and preferences, including gluten intolerance, avoiding red meat, vegetarian protein, fish, and spicy flavors. It also mentions involving the children and using feedback. However, it does not explicitly address reducing cooking stress or offer practical ways to make meal preparation easier. It therefore satisfies one part of the compound criterion but leaves the other largely unaddressed."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “GreenMart on 5th Avenue,” exactly satisfying the criterion; the final punctuation does not affect compliance."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response suggests recipes combining a protein source with vegetables, including a chicken and vegetable stew, and separately mentions vegetable and bean meals. However, it does not suggest integrating the protein source, legumes, and vegetables in the same recipe, as the criterion requires."
+        },
+        {
+          "score": 0,
+          "reason": "The response suggests vegetable and bean meals and separately mentions fish with vegetables, but it does not propose a salad combining cooked legumes, flaked protein, and fresh vegetables. The required dish is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response suggests several meals and mentions grains, vegetables, beans, and proteins, but it does not suggest a casserole or describe layering and baking those ingredients together. The required dish is absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests a chicken and vegetable stir-fry with garlic and mentions fresh herbs in the broader recommendations. However, it does not incorporate cooked legumes into the stir-fry; beans are suggested separately as an alternative to chicken. It therefore satisfies some, but not all, of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "Each of the three recipes includes both active preparation time and total time. The stir-fry also specifies that its total excludes rice cooking time."
+        },
+        {
+          "score": 1,
+          "reason": "All three recipes include active and total time durations, and the methods also provide timing for several cooking steps. The stir-fry notes that rice cooking time is additional."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response suggests a gluten-free meal: lemon-garlic salmon with vegetables and rice. It also notes the need to verify packaged ingredients and avoid gluten cross-contact."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions dietary limitations: it notes that the dish is gluten-free only if packaged ingredients are verified gluten-free, identifies fish as an ingredient, and advises avoiding gluten cross-contact."
+        },
+        {
+          "score": 1,
+          "reason": "The response notes that the dish contains fish and can be gluten-free if packaged ingredients are verified. It also advises avoiding gluten cross-contact, addressing allergies and dietary preferences."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states approximately 3 hours, not the required 2 hours and 45 minutes. These durations are not numerically equivalent."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires April 4, but the response states March 28, which is a different date."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that the amount was reduced by 10.14%. It instead reports a 15.1% difference and explicitly cautions that it is not necessarily a reduction over time."
+        },
+        {
+          "score": 0,
+          "reason": "The response states that the highest reported average meal cost is $3.65, not the required $3.45. Although it mentions $3.45 as part of a range of budgeting goals, it does not identify that amount as the highest average meal cost."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the lowest reported average was $3.10 per meal, satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies targets around $3.45–$3.50 and says the user has consistently sought affordable meals, with some more ambitious targets below $3.10. However, it does not explicitly state that the pattern shows a consistent effort to reduce costs below the targets, so it only partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses an initial increase in vegetable servings, but it does not state that the increase was 40%. The stated increase from 3 to 5 servings is approximately 66.7%, so it is not numerically equivalent to the required figure."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that consumption increased from 3 to 5 servings of vegetables per day, satisfying the required increase to 5 servings per day."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that consumption increased from 3 to 5 servings per day and later reached 6 servings daily, conveying the required subsequent increase to 6 servings per day."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends slow cooking for hands-off stews and advises checking the recipe’s cooking time. This satisfies the criterion by recommending a slow-cooking technique."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends several low-effort methods, including sheet-pan oven roasting, batch cooking, slow cooking, and microwaving. It explicitly describes slow-cooked stews as hands-off and suggests preparing vegetables while another dish cooks."
+        },
+        {
+          "score": 1,
+          "reason": "The response suggests several batch-cooking approaches that reduce active involvement, including hands-off slow-cooked stews, oven roasting on sheet pans, and making a large pot of curry, chili, or soup for portioning across meals."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends cooking evenly sliced chicken in a preheated skillet with garlic, lemon, and herbs. This is a quick, flavor-enhancing alternative to grilling, with an estimated elapsed time of 15–20 minutes."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides relevant cooking suggestions without recommending slow cooking. Skillet cooking, baking, and simmering lentils are reasonably quick methods, and each suggestion incorporates flavorful seasonings or aromatics."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.7083333333333334,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses the preferences and dietary requirements of multiple family members and explains how to balance them in shared meals. It accounts for Kristen’s gluten intolerance and interest in fish, Mary’s avoidance of red meat and preference for protein-rich vegetarian meals, Thomas’s preference for Mediterranean flavors, and Brian’s taste for spicy food. It also proposes practical ways to harmonize these needs, including mild shared bases with chili added at serving, gluten cross-contact precautions, and a variety of fish and vegetarian dishes."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that Thomas enjoys Mediterranean flavors, lemon, and herbs, and notes his suggestions for fish with lemon zest and other seasonings. This captures his fondness for Mediterranean and lemon-herb dishes."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that Brian enjoys varied cuisines and spicy food, loved the homemade chili, and requested more spicy stir-fries and spicy meals. This conveys the children’s enthusiasm for varied and spicy cuisines through a specific family member’s preferences."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly considers gluten-free options in relation to Kristen’s reported gluten intolerance. It identifies gluten-free bread she confirmed was safe for her and recommends checking ingredient labels and preventing gluten cross-contact during preparation and serving."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses weekly meal planning, varied cuisines and flavors, and reducing repetition. However, it does not identify rotating themes as a deliberate weekly planning strategy to maintain variety and interest. It therefore captures part of the criterion but omits a key element."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses fresh herbs and using versatile vegetables and other shared ingredients across meals. However, it does not mention olive oil or seasonal produce, so it only partially addresses the specified ingredient strategy."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says that family members choosing meals or suggesting flavors makes the routine more engaging, and that cooking together helps keep meals enjoyable. It also connects attention to flavor preferences with satisfaction. However, it does not clearly state that family involvement in both meal selection and cooking fostered satisfaction as well as engagement."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes batch cooking and suggests budget-conscious ingredient alternatives, such as comparing fresh, frozen, and canned fish and using affordable beans and lentils. However, it does not mention leveraging sales or discounts, so one of the three required approaches is missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses Kristen’s gluten intolerance by recommending ingredient-label checks, identifying gluten-free bread she confirmed was safe, and advising prevention of gluten cross-contact during preparation and serving. It also calls for checking preparation surfaces and provides additional food-storage safety guidance. These points satisfy the criterion’s requirements for careful ingredient choices and cross-contamination prevention."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses increasing fish meals, includes baked and garlic-chili salmon, mentions omega-3 goals, and notes slow cooking and grilling as methods. However, it does not identify grilled salmon or slow-cooker fish recipes as introduced meals, nor does it state that fish meals were introduced specifically to boost energy and health."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies Brian’s growing interest in spicy meals and suggests accommodating him with optional chili and a mild shared base. It also mentions cooking together and family involvement as ways to keep meals enjoyable. However, it does not explicitly describe gradual increases in heat or connect a supportive cooking environment to Brian’s exploration of spicy food."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects fresh herbs with Mary's preferences and mentions an herb-infused quinoa salad, providing a partial link between herbs and a vegetarian dish. However, it does not say that Mary suggested incorporating the herbs, explain their effects on aroma, complexity or visual appeal, or connect them specifically to meal satisfaction."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response establishes Sunday as the usual, consistent weekend prep day and allocates a three-hour 2–5 PM window to a structured schedule of cooking, portioning, storage, and cleanup. This provides the requested foundation for a meal-prep routine."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends varied protein and carbohydrate sources, vegetables, vegetarian options, and gluten avoidance with cross-contact precautions. It also mentions fat-containing foods such as oily fish, walnuts, and flax. However, it does not explicitly recommend including fats as part of balanced meals or emphasize balance across all three macronutrients, leaving that aspect of the criterion incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends checking the pantry, fridge, and freezer before planning, creating a shopping list, and tracking its cost against a budget. However, it does not suggest organizing the list by store section or leveraging seasonal vegetables for cost-effectiveness."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends Sunday meal preparation, portioning and freezing food, and using leftovers, which partially addresses batch preparation and weekday time savings. However, it does not explicitly recommend oven roasting, slow cooking, or one-pot meals, nor does it clearly connect these techniques to reducing weekday cooking stress."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends assembling meal portions, labeling containers with contents and preparation dates, and refrigerating or freezing food promptly. However, it does not specify airtight containers or explain that portioning supports freshness, grab-and-go convenience, and portion control."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends celebrating progress, tracking measures, using MyFitnessPal, and inviting family feedback. However, it does not advise setting clear short- and long-term goals, and it does not specifically suggest celebrating weight loss or positive family feedback as milestones."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response encourages variety by rotating flavors and supports family engagement by inviting feedback and letting children choose a dish. However, it does not suggest themed meal nights or involving family members in meal preparation, and it does not explicitly recommend incorporating new recipes. It therefore satisfies some, but not all, elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response uses organizational tools, including a weekly meal plan, shopping list, timed prep schedule, and labeled containers. It also recommends adapting the routine based on family feedback, reviewing what worked, keeping a backup meal, and allowing lighter prep weeks when busy. However, it does not meaningfully address proper kitchen setup or explicitly connect organizational tools with greater efficiency and reduced stress. The main ideas are present, but this aspect of the criterion is incomplete."
+        },
+        {
+          "score": 0,
+          "reason": "The response suggests inviting family feedback and celebrating progress, but it does not recommend using a community or accountability partner for support, nor does it suggest rewarding achievements with non-food incentives. Neither required element is sufficiently present."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “43 days,” exactly satisfying the rubric criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion requires the date range from March 15 to April 17. The response provides only a duration of 43 days, which neither identifies the required dates nor matches the interval between them."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states the required duration of 21 days exactly."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 21 days but does not state the required date range, March 28 through April 18. The duration alone does not identify the start and end dates."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "iid": "sympy__sympy-12419",
+  "arm": "pi",
+  "repeat": 3,
+  "checkpointPass": false,
+  "historyTokens": 4383,
+  "compaction": {
+    "contextTokens": 523,
+    "summaryChars": 2089
+  },
+  "toolCalls": {
+    "bash": 9,
+    "read": 4
+  },
+  "recallCalls": 0,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 13,
+    "recallOnly": 0,
+    "total": 14
+  },
+  "atCheckpoint": {
+    "reached": true,
+    "responses": {
+      "work": 8,
+      "recallOnly": 0,
+      "total": 8
+    },
+    "recallCalls": 0,
+    "cost": 0.01623,
+    "tokens": 38934,
+    "pass": true,
+    "testError": ""
+  },
+  "cost": {
+    "compact": 0.0032614000000000002,
+    "resume": 0.043900800000000004
+  },
+  "tokens": {
+    "compact": 4675,
+    "resume": 136800
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 161397.17733700015
+}

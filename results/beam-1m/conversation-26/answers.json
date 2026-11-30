@@ -1,0 +1,368 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Could you provide the exact agenda and outcomes of the North Ericshire Business Mixer on April 20, 2024?",
+      "answer": "The exact agenda and outcomes of the North Ericshire Business Mixer on April 20, 2024 were not provided, so I can’t verify them."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What specific feedback did Nancy provide that led to the implementation of client feedback surveys?",
+      "answer": "The specific feedback Nancy provided is not recorded in the conversation."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever attended any professional webinars or conferences?",
+      "answer": "Yes. You reported attending the Istanbul Psychology Conference on September 25, 2025, where you met approximately 15 professionals."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Has Leyla signed an employment contract and agreed to specific work hours?",
+      "answer": "It’s unclear whether Leyla signed an employment contract or agreed to specific hours. A 20-hour workweek was discussed, but it needs confirmation."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different technology investments and integrations develop throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. **Telehealth:** Adopted Zoom for remote sessions, with consent forms and two-factor authentication.\n2. **Practice administration:** Introduced Asana for scheduling and digital billing.\n3. **Digital therapies:** Explored VR equipment and its potential clinical uses.\n4. **E-commerce:** Added online workbook sales, PayTR payments, and SSL.\n5. **Online courses:** Invested in video, lighting, quizzes, and downloadable materials.\n6. **Customer support and marketing:** Introduced Zendesk and integrated Mailchimp.\n7. **Team and content production:** Adopted Trello and invested in podcast recording and hosting.\n8. **Scalability and security:** Upgraded hosting and servers, reviewed website performance, and conducted a client-data security audit."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different team members and their roles develop throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. **Thomas:** Supported telehealth exploration, payment setup, and technology decisions.\n2. **Nancy:** Managed the office, with billing training and certification discussed.\n3. **Leyla Demir:** Identified as a part-time assistant, later managing workbook shipments; her contract and hours remain unconfirmed.\n4. **Elif Kaya:** Finalized the “Mindful Steps” workbook layout.\n5. **Ayşe Kaya:** Identified as a marketing intern, with supervision and privacy training discussed.\n6. **Deniz Aydın:** Hired part-time to support content creation, including the podcast.\n7. **Selin Öztürk:** Hired as a full-time social-media manager, with a focus on Instagram and LinkedIn.\n8. **Prospective therapist:** Planned recruitment to expand clinical services, subject to verified demand, qualifications, and funding."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When did I say Nancy completed her training?",
+      "answer": "I don’t have a reliable date for when Nancy completed her training."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "What steps did you recommend to make sure the new tools arriving later this month are effectively integrated and provide ongoing value to the practice?",
+      "answer": "- Assess the practice’s needs and link each tool to a specific goal.\n- Assign an owner and confirm staff capacity for setup and training.\n- Check privacy, security, compatibility, and vendor support before use.\n- Train staff and introduce each tool in phases.\n- Collect staff feedback and monitor whether the tools improve workflows.\n- Review costs and results regularly, then adjust or discontinue tools that do not provide value."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "How has been my performance recently on my social accounts?",
+      "answer": "Your most recent reported social-media results are:\n\n- **Instagram Reels:** 400 new followers in one week after launching on May 8, 2025.\n- **Second week of May 2025:** 500 followers gained; the platform and overlap with the 400 above are unclear.\n- **August 2025:** Instagram and LinkedIn reportedly performed best, but follower-growth figures weren’t provided.\n\n**Cumulative follower growth cannot be determined** from these figures without clarifying the overlap and platforms. No more recent follower statistics are available."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What are the key dates for the different phases of my project?",
+      "answer": "Which project do you mean: therapist recruitment, the podcast, staff phishing training, or another project?"
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many workbook copies are planned to be printed for the current print run?",
+      "answer": "500 copies."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How many participants have signed up for the \"Mindful Steps\" online course so far?",
+      "answer": "180 participants, as of July 15, 2025."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How does my increase in weekly new client intake combined with workbook sales and course enrollments impact my ability to meet the $150,000 revenue goal, considering client retention and telehealth integration?",
+      "answer": "Your increased intake, workbook sales, and course enrollments all support progress toward your **$150,000 revenue goal**, but the available figures don’t establish whether you’ve met it or how close you are.\n\n- **Client intake:** You reported **11 new clients per week, up 20% since March**. Higher intake can increase therapy revenue if you have sufficient capacity and appointments are paid for.\n- **Retention and telehealth:** You reported retention rising from **70% to 82%** after telehealth began—an improvement of **12 percentage points**, or approximately **17.1%**. Retained clients can support recurring revenue, although telehealth has not been proven to cause the improvement.\n- **Workbook:** **320 copies generated $8,000** by November 10, 2024.\n- **Courses and bundles:** You reported **$25,500 in course and workbook-bundle sales** by March 15, 2025, and **180 total course participants** by July 15. The latest reported course completion rate was **78%**, although its cohort and date need confirmation.\n- **Broader revenue:** You reported **$60,000 in Q2 2025 revenue**. If your goal is **$150,000 for the year**, that quarter alone represents **40%** of the target.\n\nTo calculate your actual progress, confirm the goal period and total revenue across all services for that period, without double-counting workbook sales included in bundles."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How much total budget have I allocated for marketing and technology upgrades combined?",
+      "answer": "$15,000: $10,000 for marketing and $5,000 for technology and therapy materials."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning the next steps for growing my business. How would you suggest I approach this?",
+      "answer": "1. **Review your finances:** Confirm cash flow, tax obligations, payroll, and the reserve needed for operating expenses before committing to expansion. Reconcile the $4,000 and $5,000 Q4 marketing figures.\n\n2. **Prioritize client needs:** Review the actual feedback from your 30-client focus group and identify the most important service gaps.\n\n3. **Assess therapist recruitment:** Verify demand, local credential requirements, supervision capacity, and full employment costs. Confirm whether the January 2026 hiring target is still relevant.\n\n4. **Strengthen existing services:** Use verified feedback and course completion percentages to improve the course and telehealth experience before adding more offerings.\n\n5. **Protect client data:** Review the September 20 security audit findings, address any confirmed issues, and schedule brief quarterly phishing training during paid working hours.\n\n6. **Pilot corporate wellness:** Develop a small, privacy-conscious local pilot only when staffing and finances allow.\n\n7. **Grow your network selectively:** Reconnect with existing professional contacts and choose local opportunities that fit your schedule.\n\n8. **Protect your time and your team:** Keep growth plans within your seven-hour workday, avoid weekend work, and confirm staff capacity before assigning new projects."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm thinking about how to manage my team as client demands increase. What approaches would you suggest for handling this situation?",
+      "answer": "- **Assess capacity weekly:** Review appointments, waiting times, administrative workload, and staff availability before accepting additional commitments.\n- **Set manageable caseloads:** Protect time for documentation, supervision, breaks, and unexpected client needs.\n- **Prioritize clinical needs:** Use a consistent process for triage, referrals, and communicating realistic wait times.\n- **Clarify responsibilities:** Agree on who handles scheduling, client support, clinical work, and content, and check workloads before assigning more.\n- **Hire gradually:** Assess demand, credentials, supervision capacity, and full employment costs before committing to an additional therapist.\n- **Use technology selectively:** Simplify scheduling and billing with secure, accessible tools; train staff and maintain human support.\n- **Hold brief team check-ins:** Invite staff to flag bottlenecks and suggest improvements without pressure to disclose personal information.\n- **Protect boundaries:** Schedule within agreed hours, avoid weekend work, and preserve your seven-hour workday where possible.\n- **Review finances and quality monthly:** Monitor cash flow, wait times, staff workload, client feedback, and clinical outcomes before expanding further."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a comprehensive summary of how my marketing strategies and operational improvements have developed over time based on our discussions?",
+      "answer": "## Marketing strategy\n\n- **May–June 2024:** Selected BrightWave’s **$4,000, three-month digital campaign**. Website traffic reportedly rose **40%** after its May 5 launch. A June 20 Instagram campaign reportedly added **300 followers**.\n- **September–November 2024:** Built the online sales foundation for *Mindful Steps*: e-commerce was added on September 1, PayTR on September 3, and SSL updated on September 6. A 20-client focus group informed development. The workbook launched October 20 and reportedly sold **320 copies for $8,000 by November 10**; promotions added **150 email subscribers in October**. A free November 8 webinar drew **40 attendees**.\n- **December 2024–March 2025:** Opened course pre-registration on December 1 and added live Q&A sessions and downloadable meditation guides in response to feedback. The course reportedly launched January 15. By March 15, course and workbook-bundle sales reportedly totaled **$25,500**, with a **75% course completion rate** for an unspecified cohort. A YouTube testimonial campaign launched March 12 and received **1,000 first-week views**.\n- **May 2025:** Introduced Instagram Reels on May 8, reportedly gaining **400 followers in one week**. A separate report cited **500 followers gained in the second week of May**; overlap and platform details remain unclear. Reduced underperforming Facebook ad spending **30%** and reallocated it to Instagram. A May 15 community workshop drew **35 attendees**. The stress-management module attracted **60 participants in its first week**; total course participation reached a reported **145 by May 15**, with a **78% completion rate** for an unspecified cohort.\n- **July–September 2025:** Continued local media and professional outreach, including a July 20 *North Ericshire Times* feature. August analytics reportedly favored **Instagram and LinkedIn**, which became the social-media priorities. Selin Öztürk started as full-time social-media manager on September 15.\n- **Podcast reach:** You reported **10 episodes and 3,000 cumulative listens by September 25**, and **3,500 cumulative listens by September 30**, exceeding the stated **2,500-listen projection by 40%**. The reported monthly totals were **500 in July, 1,000 in August and 2,000 in September**, for cumulative totals of **500, 1,500 and 3,500**. Those monthly figures and the projection were initially introduced as examples in our discussion, so they should be checked against your hosting dashboard. Listens are not necessarily unique listeners.\n- **Marketing finances:** Q3 marketing reportedly cost **$10,000** and received **$29,000 in attributed revenue**—a **2.9× revenue-to-spend ratio**. Attribution and other costs remain unverified, so this is not established profit. Q4 marketing was reported as **$5,000**, while an earlier figure was **$4,000**; the budgets need reconciling.\n\n## Operational improvements\n\n- **Telehealth and privacy:** Telehealth reportedly launched May 15, 2024, after legal consultation and purchase of Zoom licenses. Two-factor authentication was enabled on client-data systems. A September 20, 2025 security audit was reported, although its findings and remediation status have not been provided.\n- **Administration:** Asana reportedly reduced scheduling errors **30%**, and digital billing reportedly saved **$200 per month**. Paperless billing reached **70% of clients by November 5, 2024**. Zendesk was reported to improve support response times **40%** after its March 1, 2025 introduction.\n- **Fulfillment and digital delivery:** Workbook shipping errors reportedly fell from **5% to 1% in October 2024**, while Leyla handled approximately **50 shipments per week**. A manual order-processing backup was established. Later digital-only workbook sales reportedly saved **$1,200 per month in printing**, though the status of physical fulfillment needs clarification.\n- **Infrastructure and resilience:** Upgraded hosting and servers as traffic grew; tested backup internet in November 2024; updated firewall and antivirus software in January 2025; and developed a social-media crisis plan by July 2025. Ongoing performance, recovery testing and audit remediation remain to be verified.\n- **Team capacity:** Added part-time support through Leyla and later hired Deniz Aydın for content creation at **20 hours per week**. Selin’s full-time social-media role expanded capacity further. Contracts, responsibilities and workloads still need confirmation and coordination.\n- **Staff development and well-being:** Introduced monthly staff feedback surveys, staff meditation and planned quarterly well-being check-ins. Discussed quarterly phishing training, technology training and clearer workload boundaries. Your stated priorities remain a **seven-hour workday**, no weekend work, daily meditation and walks.\n- **Service development:** Added course quizzes in February 2025, launched the stress-management module in May, and introduced evening live sessions. Course participation reportedly reached **180 by July 15**; completion percentages should be tracked by clearly defined cohort.\n- **Financial planning and expansion:** Reported a **$25,000 reserve after September expenses** and began planning for a therapist hire and 2026 corporate wellness services. The reserve, staffing costs, tax obligations, cash runway and demand require verification before further commitments.\n\n## Overall direction\n\nYour approach has developed from **campaign-led visibility and telehealth adoption** into a broader mix of **local outreach, digital products, targeted social media and podcasting**, supported by stronger systems and a larger team. The next priority is to verify the underlying figures and financial obligations while keeping growth aligned with clinical quality, confidentiality and sustainable workloads."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you provide a thorough summary of how everything unfolded around launching and growing my new program, covering all the planning, decisions, challenges, and strategies involved from start to finish?",
+      "answer": "## “Mindful Steps”: From planning to growth\n\n### 1. Choosing a sustainable direction\n\nYou chose to grow your independent psychology practice gradually rather than pursue a merger. Your priorities were evidence-based care, privacy, personal connection, local community impact, and a manageable workload for you and your team.\n\nThe **“Mindful Steps” workbook and course** became part of a broader effort to diversify your services alongside telehealth and group therapy. You initially deferred product-line expansion after feedback, then later moved forward with the workbook and course.\n\n### 2. Building the foundation\n\nSeveral earlier decisions supported the program:\n\n- **Telehealth launched on May 15, 2024**, following investment in Zoom licenses and legal advice on consent.\n- You reported enabling two-factor authentication on client-data systems and later introduced additional security and privacy reviews.\n- You invested in administrative support, digital billing, marketing, and website capacity to help the practice handle growth.\n- You declined a supplement sponsorship and an exclusivity offer, keeping control over partnerships and brand alignment.\n\n### 3. Developing and launching the workbook\n\nYou worked hands-on with designer **Elif Kaya**, who reportedly finalized the workbook layout by **September 5, 2024**. Preparation also included:\n\n- A diversity review on **September 2** and a **20-client focus group on September 4**.\n- E-commerce setup, including PayTR and an SSL update.\n- A reported **12% printer discount**, saving **$840** on a $7,000 quote.\n- A trademark application filed on **September 8**.\n- A manual order-processing backup in case the digital system failed.\n\nYou launched **“Mindful Steps” on October 20, 2024**. By **November 10**, you reported selling **320 copies for $8,000**. You also reported that shipping errors fell from **5% to 1%** in October.\n\nA later shift toward digital-only workbook sales reportedly saved **$1,200 per month in printing costs**, although that account conflicts with other reports of continued physical shipments. The current fulfillment model still needs confirmation.\n\n### 4. Preparing the course\n\nCourse pre-registration opened on **December 1, 2024**. You used user input to add **live Q&A sessions** and **downloadable meditation guides**, aiming to retain personal connection in a digital format.\n\nYou also prepared the production and operational side:\n\n- Completed a video-editing course on **December 30**.\n- Installed a **$600 lighting kit on January 3**.\n- Reported legal review of the course privacy policy and a check against relevant health guidance.\n- Updated security software and invested in recording equipment.\n\nYou reported **45 sign-ups by January 4–5, 2025**, and separately **52 pre-registrations by January 5**; those figures may be different snapshots and need reconciliation.\n\n### 5. Launching and improving the course\n\nThe course launched on **January 15, 2025**. In a later March discussion, you reported:\n\n- **85 enrolled participants**.\n- **$25,500 in combined course and workbook-bundle sales by March 15**.\n- A **75% course completion rate**.\n\nYou added interactive quizzes in February, upgraded servers in March, and introduced Zendesk for support. You later reported **40% faster support responses**, although the measurement method was not supplied.\n\nYou also reported surveying **120 course participants in March**, but the actual survey findings were not provided. That count and the enrollment figure may refer to different cohorts.\n\n### 6. Expanding the content and audience\n\nYou added a stress-management module on **May 10, 2025**, which reportedly attracted **60 participants in its first week**. Evening live sessions followed on **May 12**.\n\nBy **May 15**, you reported **145 total course participants**, exceeding your target of 140 by approximately **3.6%**. You later reported **180 total participants by July 15**. The reported completion rate improved from **75% to 78%**, though the dates, cohort definitions, and denominators for those rates still need verification.\n\nYour promotional and community activities included:\n\n- Integrating Mailchimp and using Instagram content.\n- Reducing underperforming Facebook advertising spend by **30%** and reallocating it to Instagram.\n- A free stress-relief workshop on **May 15** with **35 attendees**.\n- A YouTube testimonial campaign that reportedly received **1,000 views in its first week**.\n\nThe available information does not establish how much each activity contributed to enrollment.\n\n### 7. Managing the challenges of growth\n\nAs the program grew, the main challenges were balancing reach with care quality, privacy, staff capacity, and financial resilience.\n\nYour responses included:\n\n- **Protecting clinical quality:** Using feedback to inform course changes while retaining professional judgment and human interaction.\n- **Supporting staff:** Adding administrative and content support, adopting workflow tools, and introducing staff feedback and well-being activities.\n- **Protecting your time:** Working toward a seven-hour day, no weekend work, meditation, and daily walks, particularly after experiencing burnout.\n- **Improving reliability:** Upgrading hosting and servers, testing backup internet, and conducting a security audit on **September 20, 2025**. The audit findings have not been provided.\n- **Controlling spending:** Reviewing marketing results and maintaining a reported **$25,000 reserve after September expenses**, while recognizing that taxes, liabilities, and ongoing costs affect what is actually available.\n\n### 8. Planning the next phase\n\nYou decided to explore hiring a qualified therapist for expanded services by **January 2026**, subject to financial review and verification of client needs. You also began considering **2026 corporate wellness programs**.\n\nA September focus group involved **30 clients**, but its actual feedback has not been shared. That feedback could help shape course improvements, therapist competencies, and onboarding once reviewed.\n\n**Important correction:** Earlier responses presented specific focus-group preferences—including particular therapies and populations—as though they were findings. They were only examples, not verified feedback.\n\n### Where the picture stands\n\nThe workbook and course progressed from a carefully developed product into a broader digital offering with reported sales, growing participation, new content, and a **78% reported course completion rate**. Before committing to the next expansion, the priorities are to verify current finances and participant data, review the actual focus-group and security-audit findings, and confirm team capacity and the therapist-hiring timeline."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days passed between when I launched my workbook \"Mindful Steps\" and when I had sold 320 copies?",
+      "answer": "21 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between when I opened pre-registration for the course and when I reached 45 sign-ups?",
+      "answer": "35 days, from December 1, 2024, to January 5, 2025."
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Could you provide the exact agenda and outcomes of the North Ericshire Business Mixer on April 20, 2024?",
+      "answer": "The exact agenda and outcomes of the North Ericshire Business Mixer on April 20, 2024 are not available in the information provided."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What specific feedback did Nancy provide that led to the implementation of client feedback surveys?",
+      "answer": "Nancy suggested implementing client feedback surveys to gather input on client satisfaction and identify ways to improve services."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever attended any professional webinars or conferences?",
+      "answer": "You said you have never attended a professional conference. You haven’t said whether you’ve attended a professional webinar."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Has Leyla signed an employment contract and agreed to specific work hours?",
+      "answer": "No. Leyla has neither signed an employment contract nor agreed to specific work hours."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different technology investments and integrations develop throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. Prioritized early technology upgrades to improve client experience.\n2. Explored integrating Zoom telehealth with SimplePractice.\n3. Considered further investment in VR equipment.\n4. Evaluated technology for producing digital content.\n5. Integrated Mailchimp for automated email marketing.\n6. Explored connecting social media management tools with SimplePractice.\n7. Integrated podcast episodes into your website.\n8. Focused on balancing technology investment with staff development and long-term business goals."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different team members and their roles develop throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. **Nancy, office manager:** Team building, administrative efficiency, revenue growth, and telehealth support.\n2. **Nancy’s development:** On-the-job training and support for her management responsibilities.\n3. **Leyla Demir, part-time assistant:** Mentoring, flexible scheduling, and support for group therapy logistics.\n4. **Leyla’s expanded role:** Client engagement, workbook sales, online orders, and product design.\n5. **Elif Yilmaz, therapist assistant:** Recruitment, onboarding, and preparation for the role.\n6. **Elif’s client support role:** Managing inquiries and contributing client insights to course planning.\n7. **Selin Ozturk, social media manager:** Hiring, onboarding, and taking responsibility for social media strategy.\n8. **Licensed therapist:** Recruiting and training a clinician to support expanded services."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When did I say Nancy completed her training?",
+      "answer": "May 8."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "What steps did you recommend to make sure the new tools arriving later this month are effectively integrated and provide ongoing value to the practice?",
+      "answer": "- Check compatibility, set up the VR relaxation tools, and budget for training and technical support.\n- Train staff through workshops and, where appropriate, certification.\n- Pilot the tools with a small group of clients and gather client and staff feedback.\n- Incorporate suitable experiences into individualized treatment plans and document sessions and outcomes.\n- Promote the service through your website and social media, using testimonials only with permission.\n- Track usage, client satisfaction, and therapeutic outcomes; review results regularly and adjust the rollout.\n- Maintain ongoing staff training, feedback channels, and technical support."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "How has been my performance recently on my social accounts?",
+      "answer": "- **Social media engagement:** Increased by 35%.\n- **Instagram:** Gained 500 new followers; an earlier Reels campaign gained 400 followers in one week.\n- **Podcast:** Reached **3,500 cumulative listens by September 30**, exceeding the 2,500-listen projection by 40%."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What are the key dates for the different phases of my project?",
+      "answer": "Which project do you mean: the therapist recruitment, corporate wellness program launch, or another project?"
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many workbook copies are planned to be printed for the current print run?",
+      "answer": "600 copies."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How many participants have signed up for the \"Mindful Steps\" online course so far?",
+      "answer": "45 participants."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How does my increase in weekly new client intake combined with workbook sales and course enrollments impact my ability to meet the $150,000 revenue goal, considering client retention and telehealth integration?",
+      "answer": "Your increased client intake, workbook sales, and course enrollments all contribute toward the **$150,000 revenue goal**. Client retention can increase recurring session revenue, while telehealth can improve access and capacity.\n\nTo assess whether you’re on track, calculate:\n\n**Cumulative therapy revenue + workbook revenue + course revenue = total revenue toward $150,000**\n\nInclude actual collected revenue, account for discounts and refunds, and avoid counting bundles twice. A reliable forecast also needs your current intake rate, retention and session frequency, prices, sales volumes, and the goal’s time period."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How much total budget have I allocated for marketing and technology upgrades combined?",
+      "answer": "$15,000."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning the next steps for growing my business. How would you suggest I approach this?",
+      "answer": "1. **Prioritize the corporate wellness launch:** Use feedback from your 30-client focus group to refine course topics, then pilot the program with a small group.\n2. **Expand clinical capacity:** Recruit a licensed therapist whose verified credentials and experience match client needs; prepare a structured onboarding plan.\n3. **Protect cash flow:** Forecast hiring and operating costs, maintain a cash reserve, and phase new marketing and technology spending.\n4. **Build on your podcast:** Your podcast reached **3,500 cumulative listens by September 30**, exceeding its 2,500-listen target by 40%. Use listener feedback to guide future topics and partnerships.\n5. **Grow your network:** Start with personal introductions, virtual events, and contacts from the Chamber of Commerce. Explore partnerships with employers and complementary providers.\n6. **Strengthen trust:** Share your innovation award accurately, continue quarterly phishing training, and invest in secure technology and staff development.\n7. **Review progress quarterly:** Track revenue, cash flow, client retention, program participation, cumulative podcast listens, and feedback; adjust priorities based on results."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm thinking about how to manage my team as client demands increase. What approaches would you suggest for handling this situation?",
+      "answer": "- **Monitor demand and capacity:** Track inquiries, wait times, caseloads, and staff workload.\n- **Prioritize services:** Focus on client needs and programs with the greatest impact; set realistic delivery timelines.\n- **Expand capacity gradually:** Recruit a licensed therapist when finances support it; consider part-time help if appropriate.\n- **Protect staff wellbeing:** Set manageable caseloads, schedule regular check-ins, and watch for burnout.\n- **Improve workflows:** Use secure scheduling and administrative tools to reduce repetitive work.\n- **Develop your team:** Provide training, mentoring, and clear responsibilities as services expand.\n- **Communicate with clients:** Set expectations about availability and offer appropriate alternatives or referrals when capacity is full.\n- **Review regularly:** Adjust staffing and priorities based on demand, service quality, and cash flow."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a comprehensive summary of how my marketing strategies and operational improvements have developed over time based on our discussions?",
+      "answer": "## Marketing and growth\n\n- **Digital marketing:** Your discussions progressed from building digital marketing skills toward evaluating campaigns by their financial results and using those results to guide future spending.\n- **Market position:** You reported a 12% increase in digital mental health service market share since January 2025 and explored partnerships, new audiences and service expansion to sustain growth.\n- **Q3 campaign:** You reported spending **$10,000** and generating **$29,000 in revenue**. The reported **190% return** compares revenue less marketing spend with marketing spend; it does not account for other costs or establish net profit.\n- **Content reach:** Your podcast grew from 500 listens in July to 1,000 in August and 2,000 in September—**3,500 cumulative listens by September 30**, exceeding the 2,500 projection by 40%. You chose to keep tracking cumulative reach and use engagement and feedback to guide content.\n- **Client research:** You discussed using feedback from the September focus group of 30 clients to refine course topics, identify service gaps and inform therapist hiring and onboarding. Specific preferences discussed in earlier examples should be checked against the actual feedback.\n- **Brand and networking:** After receiving an innovation award, you explored using the recognition in communications and proposals while maintaining service quality. You also considered building relationships through online communities, professional associations and local business networks.\n\n## Operational improvements\n\n- **Corporate wellness:** You began planning new wellness programs, including content, launch priorities, resource allocation and a roadmap intended to support both expansion and market-share retention.\n- **Expanded clinical services:** You decided to proceed with planning for a licensed therapist by January 2026, with attention to recruiting, credential verification, onboarding, client needs and workload. The salary, hiring costs and therapist revenue figures previously discussed were illustrative estimates, not confirmed financial commitments.\n- **Financial discipline:** You planned to review financial statements, cash flow and reserves before balancing additional marketing, recruitment and possible funding. The earlier campaign results are encouraging but do not by themselves establish the cash available for hiring.\n- **Staff and technology:** You expressed a preference for investing in both staff development and technology, with phased implementation and regular reviews tied to business goals.\n- **Security:** You explored quarterly phishing-awareness training, including staff reporting procedures, practical scenarios, simulations and measures of training effectiveness.\n\nOverall, your discussions moved from attracting an audience and measuring marketing results toward connecting growth with client feedback, clinical capacity, financial planning, staff development and security."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you provide a thorough summary of how everything unfolded around launching and growing my new program, covering all the planning, decisions, challenges, and strategies involved from start to finish?",
+      "answer": "## Launching and growing the group therapy program\n\n### 1. Planning the launch\n\n- You planned a **group therapy program for local adults experiencing anxiety**, with a target launch date of **July 1, 2024**.\n- The planning focused on defining the audience, understanding local needs, designing relevant sessions, and making the program accessible and appealing.\n- We discussed a launch plan covering milestones, staffing, technology, marketing, and budget allocation.\n\n### 2. Preparing the team and technology\n\n- **Nancy completed her training on May 8**, helping prepare the team for the program.\n- You purchased **Zoom licenses for $300 annually** to support online delivery.\n- The next steps discussed included configuring and testing the platform, preparing staff and participants, and establishing privacy and security practices.\n- We also considered how staff scheduling, including Leyla’s proposed flexible hours, might affect program logistics and coverage.\n\n### 3. Funding and attracting participants\n\n- You had allocated **$10,000 for marketing** and considered how to use it across channels while tracking results.\n- Strategies discussed included local outreach, professional relationships, targeted digital marketing, and clear messaging about the program’s benefits.\n- You also explored the financial implications of a **$20,000 small-business loan at 6.5% APR**, including repayment risk and possible insurance. The discussion does not establish that you took the loan.\n\n### 4. Growth and the response\n\n- The program grew from **8 initial participants to 14**, an increase of **6 participants, or 75%**.\n- You saw that growth as an opportunity to strengthen revenue and your reputation.\n- You decided to focus first on gathering feedback and, where appropriate, testimonials from the 14 participants, then explore additional group offerings. Any testimonial use should have the participant’s informed permission and protect confidentiality.\n\n### 5. Expanding the broader business\n\n- You later reported that your **digital mental health service market share had increased by 12% since January 2025**. We discussed retaining clients, using that momentum to reach new audiences, and pursuing partnerships.\n- For planned **2026 corporate wellness programs**, the strategy centered on understanding client needs, creating useful content, prioritizing launch tasks, and allocating resources carefully.\n- A **September focus group with 30 clients** was part of that planning. We discussed organizing its feedback into themes, mapping those themes to course topics and service gaps, and using verified findings to inform therapist hiring and onboarding.\n\n### 6. Marketing results and hiring plans\n\n- Your Q3 marketing campaign spent **$10,000** and generated a reported **$29,000 in revenue**. The previously cited **190%** figure is revenue minus marketing spend, divided by marketing spend; it does **not** account for service-delivery or other costs.\n- You decided to proceed with planning to hire a **licensed therapist for expanded services by January 2026**, while reviewing cash flow and reserves and considering funding if needed.\n- The proposed hiring process included defining the role, recruiting, verifying licensing and references, onboarding, and gradually building the therapist’s workload. Earlier salary and revenue figures were **illustrative estimates**, not confirmed costs or returns.\n\n### 7. Ongoing challenges and supporting strategies\n\n- **Time and stress:** You identified feeling overwhelmed by the launches. We discussed prioritization, stress-management techniques, and using your scheduled weekly therapy sessions for support.\n- **Capacity and quality:** Growth creates a need to balance demand with staffing, clinical quality, and manageable workloads.\n- **Security:** You explored quarterly phishing-awareness training as part of protecting staff and sensitive client information.\n- **Staff and technology investment:** We discussed pairing staff development with technology purchases and reviewing both against business goals.\n- **Reputation and reach:** You received an innovation award and discussed using it accurately in communications. Your podcast reached **3,500 cumulative listens by September 30**, **40% above** the stated 2,500-listen projection.\n\nThe central direction was to build on the group program’s growth while expanding carefully: listen to clients, protect quality and privacy, invest in staff and technology, and make further commitments based on available cash and demonstrated demand."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days passed between when I launched my workbook \"Mindful Steps\" and when I had sold 320 copies?",
+      "answer": "21 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between when I opened pre-registration for the course and when I reached 45 sign-ups?",
+      "answer": "34 days."
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Could you provide the exact agenda and outcomes of the North Ericshire Business Mixer on April 20, 2024?",
+      "answer": "The exact agenda and outcomes of the North Ericshire Business Mixer on April 20, 2024 are unknown."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What specific feedback did Nancy provide that led to the implementation of client feedback surveys?",
+      "answer": "Nancy suggested implementing client feedback surveys to improve services and monitor client satisfaction. The specific feedback that prompted her suggestion wasn’t provided."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever attended any professional webinars or conferences?",
+      "answer": "You reported networking with approximately 15 professionals at an Istanbul psychology conference on September 25, apparently in 2025. You also later said you had never attended professional conferences or networking events, so your history is unclear. Your attendance at professional webinars is unknown."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Has Leyla signed an employment contract and agreed to specific work hours?",
+      "answer": "It’s unclear. You previously said Leyla signed a contract and had agreed hours, but later said she had not signed one or agreed to specific hours. Check the records and confirm with Leyla."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different technology investments and integrations develop throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. **Practice technology:** You considered a $5,000 technology-upgrade budget to support your group therapy program and business goals.\n2. **Telehealth integration:** You explored integrating Zoom with SimplePractice for virtual appointments; completion is unconfirmed.\n3. **Online payments:** You explored PayTR for website payments; implementation is unconfirmed.\n4. **Website infrastructure:** You reported a March 5 server upgrade and a July 12 hosting-plan upgrade; whether these were separate investments is unclear.\n5. **Client support:** You reported implementing Zendesk and a 40% reduction in response time, although the baseline and comparison period are unknown.\n6. **Content workflow:** You explored using Trello for content planning and sought a simple social media scheduling tool that could integrate with SimplePractice; a tool choice and integration remain unconfirmed.\n7. **Podcast distribution:** You reported integrating podcast episodes into your website’s blog section on September 10, while also considering English subtitles.\n8. **Long-term investment:** You shifted toward balancing technology investments with staff development, including interest in quarterly phishing-awareness training."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different team members and their roles develop throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. **Leyla Demir:** You introduced her as a part-time administrative assistant.\n2. **Leyla:** You later discussed her hours, contract and role in workbook orders and fulfillment.\n3. **Elif Yılmaz:** You discussed hiring her as a therapist assistant, then described her as a client-support lead.\n4. **Ayşe Kaya:** You introduced her as a marketing intern and focused on her social media development and workload.\n5. **Deniz Aydın:** You brought in Deniz as a part-time content creator and discussed podcast support.\n6. **Deniz:** You considered expanding her hours or duties while maintaining fair boundaries.\n7. **Selin Öztürk:** You introduced her as a full-time social media manager and discussed her advanced certification.\n8. **Licensed therapist:** You shifted focus to recruiting a qualified therapist for expanded services by January 2026."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When did I say Nancy completed her training?",
+      "answer": "May 8."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "What steps did you recommend to make sure the new tools arriving later this month are effectively integrated and provide ongoing value to the practice?",
+      "answer": "- Check the VR relaxation tools’ compatibility, setup requirements and vendor support.\n- Budget for staff training and ongoing technical support.\n- Train staff to use the tools and guide clients safely.\n- Run a small, voluntary pilot and gather client and staff feedback.\n- Adapt use to individual treatment plans and document sessions appropriately.\n- Track usage, client satisfaction and relevant therapeutic outcomes.\n- Review results regularly, make adjustments and maintain technical support.\n- Consider accurate, privacy-conscious website and social media updates once the service is ready."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "How has been my performance recently on my social accounts?",
+      "answer": "- **Follower growth:** You reported gaining **500 followers in the second week of May**, including a reported 400 from the May 8 Reels campaign. The overlap is unknown, so these figures shouldn’t be added. Your starting follower count and cumulative total are unknown.\n- **More recent performance:** Your August analytics pointed toward focusing on Instagram and LinkedIn, but recent follower growth, engagement figures and cumulative reach are unknown."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What are the key dates for the different phases of my project?",
+      "answer": "Which project do you mean: the therapist hire, corporate wellness programs, phishing training, podcast, or another project?"
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many workbook copies are planned to be printed for the current print run?",
+      "answer": "600 copies."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How many participants have signed up for the \"Mindful Steps\" online course so far?",
+      "answer": "180 participants by July 15, apparently 2025."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How does my increase in weekly new client intake combined with workbook sales and course enrollments impact my ability to meet the $150,000 revenue goal, considering client retention and telehealth integration?",
+      "answer": "- **New client intake:** An increase from 8 to 10 clients weekly is **25% growth**, or two additional clients per week. Its revenue impact depends on fees, capacity and how long clients remain in care.\n- **Workbook sales:** The reported **320 copies sold by November 10, 2024** contribute revenue, but the sales price and revenue recognized toward the $150,000 goal are unknown.\n- **Course enrollments:** At **$300 per participant**, 50 full-price paid enrollments would generate **$15,000 gross**. Actual paid enrollment and overlap with bundle revenue need verification.\n- **Retention and telehealth:** Retention can support recurring revenue; telehealth may improve access and capacity, but its impact depends on uptake, costs and retention results.\n- **Progress toward $150,000:** The amount achieved and remaining cannot be calculated reliably without the goal period, revenue already recognized, service fees and non-overlapping workbook, course and bundle figures."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How much total budget have I allocated for marketing and technology upgrades combined?",
+      "answer": "Your combined budget is **unknown**: you approved $5,000 for Q4 marketing, but the budget for technology upgrades has not been specified."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning the next steps for growing my business. How would you suggest I approach this?",
+      "answer": "1. **Stabilize current services:** Review capacity, client feedback and clinical quality before adding new offerings.\n2. **Plan the therapist hire:** Verify demand, local credentials and the full cost of hiring. Start recruitment planning, but confirm cash flow and reserves before making an offer.\n3. **Develop corporate wellness gradually:** Use the September focus group’s feedback to identify needs, then consider a small, manageable pilot. The group’s findings and an exact launch date are still unknown.\n4. **Invest selectively:** Prioritize staff development and security improvements that address demonstrated needs. Keep any new marketing spend within a cash-flow plan.\n5. **Protect your time:** Keep growth compatible with your seven-hour workday, daily walks and weekends off.\n6. **Review finances and compliance:** Consult a local tax professional about your filing obligations, and review cash reserves, expenses and upcoming commitments before expanding.\n\n**Correction:** My earlier therapist costs and revenue forecasts were hypothetical, not validated figures. The Q3 campaign’s 190% figure excludes other costs and does not establish profit or available cash."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm thinking about how to manage my team as client demands increase. What approaches would you suggest for handling this situation?",
+      "answer": "- Review client demand, wait times, staff workloads and capacity before accepting additional commitments.\n- Ask staff what support they need; clarify priorities, responsibilities and escalation routes.\n- Protect clinical quality by matching cases to qualified practitioners and maintaining appropriate supervision.\n- Consider a phased licensed-therapist hire after verifying demand, credentials, full costs and cash flow.\n- Delegate administrative tasks within staff members’ agreed hours and skills; avoid adding duties without discussing capacity.\n- Use existing tools to streamline routine work while protecting client data.\n- Set realistic caseload limits and maintain your own seven-hour workday, daily walk and weekend boundaries.\n- Check workloads and client feedback regularly, adjusting services or using a waitlist if demand exceeds capacity."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a comprehensive summary of how my marketing strategies and operational improvements have developed over time based on our discussions?",
+      "answer": "## Marketing strategies\n\n### Course and workbook promotion\n- **October–November 2024:** You reported launching the *Mindful Steps* workbook on October 20 and selling **320 copies by November 10**.\n- **Early 2025:** You prioritized social media advertising for the course and workbook. You budgeted **$2,000** for January Facebook and Instagram ads and described a **$1,500 Facebook campaign**; whether that was part of the $2,000 and what was spent remain unclear.\n- You reported **$25,500 in course and workbook bundle revenue by March 15**. The product split, costs and overlap with other revenue are unknown.\n- **May:** You budgeted **$3,000 for digital ads**, targeting ages 25–45, and reported reducing underperforming Facebook ad spend by **30%** and reallocating it to Instagram. The dollar amounts and conversion results are unknown.\n- You explored animated explainer videos, discounts and further course topics. Their implementation and results remain unconfirmed.\n\n### Social media and content\n- You reported gaining **500 followers in the second week of May**. The platform, starting follower count and whether this overlaps with the reported 400 followers from the May 8 Reels campaign are unknown.\n- Your August analytics suggested focusing on **Instagram and LinkedIn**, and you referred to adjusting your strategy. Platform-specific follower growth and results are unknown.\n- You brought in Deniz Aydın as a part-time content creator and described Selin Öztürk as a full-time social media manager starting September 15. You also reported Ayşe Kaya’s marketing training. Their precise division of responsibilities remains to be clarified.\n- You considered an easy-to-use scheduling tool and integration with SimplePractice; no tool choice or integration is confirmed.\n\n### Podcast and outreach\n- You developed a podcast series, integrated episodes into your website’s blog section on **September 10**, and explored broader topics and English subtitles. Subtitle scope, cost and completion are unknown.\n- You initially reported **3,000 cumulative listens across 10 episodes by September 25** and later cited **3,500 cumulative listens by September 30**, an increase of **500 listens, or 16.7%**, if the counts use the same scope. Unique listeners are unknown.\n- The later monthly breakdown of 500, 1,000 and 2,000 listens and the 2,500-listen projection were originally assistant examples, so they need independent confirmation before being treated as analytics.\n- You reported a YouTube testimonials campaign receiving **1,000 views in its first week**. Unique viewers, conversions and consent details are unknown. Future use of testimonials needs careful privacy and professional-ethics review.\n- You reported receiving an innovation award and discussed using it in local outreach. The exact award details and its measurable effect on reputation are unknown.\n\n### Campaign performance and budgeting\n- **Q1 2025:** You reported **$8,000 spent** and **$22,400 in generated revenue**—$2.80 in revenue per $1 spent. Revenue less marketing spend was **$14,400**, or **180% of spend**, before other costs.\n- **Q3 2025:** You reported **$10,000 spent** and **$29,000 in generated revenue**—$2.90 per $1 spent. Revenue less marketing spend was **$19,000**, or **190% of spend**, before other costs.\n- Neither percentage establishes profit ROI without confirming attribution and incremental costs. My earlier answers incorrectly presented them as profit ROI.\n- You later approved a **$5,000 Q4 marketing budget** after referring to $4,000 for podcast and course marketing; whether the $5,000 replaces or adds to the earlier amount remains unclear.\n\n## Operational improvements\n\n### Services and client experience\n- You reported that, after June feedback, you chose to **stabilize current services before expanding the product line**, while continuing to develop your workbook and courses.\n- You added course features in response to feedback, including live Q&A, downloadable meditation guides and interactive quizzes.\n- You reported course completion improving from **75% to 78%**: a **3-percentage-point increase**, or **4% relative improvement**, if the figures are comparable. The cohorts, dates and causes are unknown.\n- You reported launching a stress-management module on **May 10**, with **60 first-week enrollments**, and adding evening live sessions on May 12. Attendance and overlap with other course enrollments are unknown.\n- By **September 20**, you reported **220 active clients across services**. The definition, service breakdown and previous baseline are unknown.\n- You held a September focus group with **30 clients** to inform course topics. Its actual findings are unknown; the theme counts and course changes I previously listed were examples, not established results.\n\n### Support, staffing and workload\n- You reported implementing Zendesk and a **40% reduction in response time** on March 1. The baseline, comparison period and cause are unknown.\n- You described Elif Yılmaz as a client-support lead handling about **50 inquiries weekly**, and Leyla Demir as managing online orders and about **50 shipments weekly**. Leyla’s agreed hours and contract status need reconciliation before adding duties.\n- You favored phased staffing and planned recruitment of a **licensed therapist by January 2026**, while seeking to maintain clinical quality and a small, dedicated team. No hire or offer is confirmed.\n- My previous therapist salary, onboarding costs and revenue projections were **hypothetical**, not validated forecasts. Verify demand, local credentials, full costs and cash flow before committing.\n- You reported increasing your workday to **seven hours**, scheduling daily walks with Thomas and wanting to protect weekends. You also scheduled weekly personal therapy starting October 1, apparently in 2025; attendance is unknown.\n\n### Technology, security and staff development\n- You reported website hosting upgrades in March and July; their costs and measured effects are unknown.\n- You associated a Trello content calendar with **35% workflow improvement**, but also described 35% as a goal. Whether it was achieved and how it was measured need clarification.\n- You discussed monthly security audits and a September 20 client-data audit. Completion, findings and remediation remain unconfirmed.\n- You explored **quarterly phishing awareness training** and broader staff development. Training implementation and outcomes have not been confirmed.\n- You reported launching an employee recognition program in September and discussed staff mental-health check-ins and meditation. Their participation and effects are unknown.\n\n### Financial oversight\n- You reported reserves at several points, most recently **$25,000 after September expenses**, though chronology and outstanding obligations need clarification. Reserves alone do not establish available investment capacity.\n- You said you had never filed business tax returns or financial reports, which needs reconciliation with earlier filing discussions. A local tax professional can help establish obligations, preserve records and address any outstanding filings.\n\n**Overall:** Your approach has developed from promoting individual products toward a broader mix of courses, social media, podcasting and community outreach, supported by more structured client support, staffing and technology. Your consistent priority has been **sustainable local growth, clinical quality and personal connection**, rather than expansion at the expense of capacity."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you provide a thorough summary of how everything unfolded around launching and growing my new program, covering all the planning, decisions, challenges, and strategies involved from start to finish?",
+      "answer": "## Summary: planning, launching and growing your programs\n\nYour work has followed a consistent aim: grow your mental health services gradually while protecting clinical quality, personal connection, your small team’s capacity and your own work-life balance.\n\nThe clearest documented launch is **Mindful Steps and its related course modules**. You have also discussed **corporate wellness programs planned for 2026**, but their exact launch dates and completion status are not established.\n\n### 1. Early planning and supporting products\n\n- You developed the **Mindful Steps workbook** with Elif Kaya and reported launching it on **October 20, 2024**. You reported **320 copies sold by November 10, 2024**.\n- You planned the online course around a **January 15 launch, apparently in 2025**. By January 5, you reported **52 preregistrations**.\n- You reviewed the course privacy policy with a lawyer on **January 3** and said you checked course content against Turkish Ministry of Health guidelines on **January 1**. The specific legal advice and scope of that review are not known.\n- To conserve cash, you initially postponed a **$3,000 video-production investment**, then decided to invest sooner. Payment and production completion were not confirmed.\n- An equipment delivery delay prompted you to reschedule filming from **January 10 to January 15**. You later reported a January 15 course launch; the actual filming sequence and launch content remain unclear.\n\n### 2. Launch and early course growth\n\nYou reported the following cumulative Mindful Steps participation figures, apparently for **2025**:\n\n| Reported point | Cumulative figure |\n|---|---:|\n| January 5 | 52 preregistrations |\n| Approximately March 15 | 85 enrolled |\n| May 15 | 145 total participants |\n| July 15 | 180 total participants |\n\nIf the May and July figures measure the same population, the increase was **35 participants, or 24.1%**. Whether the figures represent unique or paid participants, and how they overlap with other services, is unknown.\n\nYou also reported **$25,500 in course-and-workbook bundle revenue by March 15, apparently 2025**. The product split, costs, refunds and overlap with other revenue figures are unknown, so that amount should not be treated as profit or available cash.\n\n### 3. Feedback and course improvements\n\nYou used participant feedback to shape the course while wanting to preserve consistency and your professional judgment:\n\n- After December feedback, you reported adding **live Q&A** and **downloadable meditation guides**.\n- You reported adding **interactive quizzes** in connection with February feedback.\n- In March, you referred to a survey of **120 course participants**. It is unclear whether 120 were invited or responded, and the findings were not supplied.\n- You reported course completion improving from **75% to 78%**—an increase of **3 percentage points**, or **4% relative to the original rate**, if the measures are comparable. The cohorts, dates and reasons for the change are unknown.\n- You later held a **September focus group with 30 clients**, apparently in 2025, to help refine upcoming course topics. Its actual findings have not been provided.\n\n**Correction:** Earlier responses presented particular focus-group themes, counts, a pilot and completed course changes as though they were established. Those were examples, not verified outcomes.\n\n### 4. Expanding the course carefully\n\n- You reported launching a **stress-management module on May 10, apparently 2025**, with **60 participants enrolled in its first week**. Their paid or unique status, and overlap with the wider course, are unknown.\n- You reported adding **evening live sessions on May 12**; their frequency, times and attendance are not established.\n- After unspecified June feedback, you decided to **postpone product-line expansion and stabilize current services first**. Subsequent workbook and course activity makes it important to review current capacity before adding further topics.\n\n### 5. Marketing and audience development\n\n- You budgeted **$2,000 for Facebook and Instagram ads in January** and separately described a **$1,500 Facebook campaign starting January 10**. Whether the latter was part of the former and what was actually spent need confirmation.\n- You budgeted **$3,000 for May digital campaigns** and reported reducing underperforming Facebook ad spend by **30%**, reallocating it to Instagram. The dollar amounts and resulting conversions are unknown.\n- You reported **500 followers gained in the second week of May**. You also mentioned **400 followers from a May 8 Reels campaign**; the figures may overlap and should not be added without reconciliation.\n- You reported that August analytics suggested focusing on **Instagram and LinkedIn**, although the underlying analytics and follower-growth figures were not supplied.\n- Your podcast became another outreach channel. You reported **10 episodes and 3,000 cumulative listens by September 25, apparently 2025**, and later **3,500 cumulative listens by September 30**. If measured consistently, that is **500 additional listens, or 16.7% growth**. Listens are not necessarily unique listeners; unique listener and conversion counts are unknown.\n\nThe previously stated monthly podcast breakdown and **2,500-listen projection** originated as assistant examples before being repeated, so they should be verified against your records before treating the claimed **40% outperformance** as established.\n\n### 6. Financial decisions and investment constraints\n\n- You reported **Q3 marketing spend of $10,000 and $29,000 in generated revenue**. Revenue was **$2.90 per $1 spent**; revenue less marketing spend was **$19,000**, or **190% of spend**. That is **not profit ROI** without accounting for other incremental costs and confirming attribution.\n- You later discussed a **$5,000 Q4 marketing budget**, after earlier mentioning $4,000. Whether the $5,000 replaced or added to the earlier figure, and what has been spent, remain unclear.\n- You reported **$25,000 in reserves after September expenses, apparently 2025**, alongside other reserve figures from different points. Those balances and outstanding obligations need reconciliation before deciding what is available to invest.\n- You said you had **never filed business tax returns or financial reports**, although there was earlier discussion of a Q1 filing. A local tax professional should help establish what was filed, what is owed and what records are needed.\n\n**Correction:** Earlier hiring forecasts—including **$2,500 monthly salary, $5,000 monthly revenue and projected ROI figures**—were hypothetical. They do not establish affordability or prove that the marketing campaign created a cash cushion.\n\n### 7. Team capacity and service quality\n\n- You reported bringing in **Deniz Aydın** as a content creator for **20 hours a week at $18 an hour**, and described **Selin Öztürk** as a full-time social media manager starting September 15, apparently 2025. Their precise division of duties needs confirmation.\n- You discussed hiring a **licensed therapist for expanded services by January 2026** and agreed to proceed with planning. No hire or offer is confirmed. The role, local credentials, demand, full employment costs and cash-flow impact still need verification.\n- The September focus-group feedback could inform the therapist’s role and onboarding once its actual findings are reviewed. Earlier lists of preferred modalities and client groups were examples, not established findings.\n- As demand and new programs grew, you described feeling **overwhelmed** and wanted to protect your recovery and **avoid weekend work**. You reported working seven hours a day and scheduling daily one-hour walks with Thomas; weekly personal therapy was scheduled to start October 1, apparently 2025, though attendance is unknown.\n\n### 8. Corporate wellness: the next planned phase\n\nYou described **corporate wellness programs launching in 2026** and asked for help with content, budgeting, resource allocation and a yearly roadmap. You also wanted to maintain your digital mental health market position while managing launch stress.\n\nThe **exact launch dates, scope, clients, budget and commitments are unknown**. Earlier quarterly schedules, a $100,000 budget and performance targets were examples—not confirmed decisions. A capacity-conscious approach would be to use verified client feedback, protect confidential and voluntary participation, and stage any rollout around clinical staffing and available resources.\n\n### Where things stand\n\nYou have reported meaningful course participation, feedback-led improvements and growth in your wider audience. The remaining decisions are how much capacity and funding can safely support the therapist hire and corporate wellness work while stabilizing existing services, maintaining care quality and protecting your time."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days passed between when I launched my workbook \"Mindful Steps\" and when I had sold 320 copies?",
+      "answer": "21 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between when I opened pre-registration for the course and when I reached 45 sign-ups?",
+      "answer": "34 days."
+    }
+  ]
+}

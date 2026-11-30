@@ -1,0 +1,46 @@
+{
+  "iid": "pytest-dev__pytest-6197",
+  "arm": "pi",
+  "repeat": 2,
+  "checkpointPass": false,
+  "historyTokens": 5967,
+  "compaction": {
+    "contextTokens": 434,
+    "summaryChars": 1736
+  },
+  "toolCalls": {
+    "bash": 13,
+    "read": 4
+  },
+  "recallCalls": 0,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 17,
+    "recallOnly": 0,
+    "total": 18
+  },
+  "atCheckpoint": {
+    "reached": true,
+    "responses": {
+      "work": 8,
+      "recallOnly": 0,
+      "total": 8
+    },
+    "recallCalls": 0,
+    "cost": 0.010834799999999999,
+    "tokens": 31662,
+    "pass": false,
+    "testError": "======\n_____________________ ERROR collecting foopkg/__init__.py ______________________\nfoopkg/__init__.py:1: in <module>\n    assert False\nE   AssertionError\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 errors during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.05s ===============================\n=========================== short test summary info ============================\nFAILED testing/test_collection.py::test_does_not_eagerly_collect_packages - a...\n1 failed in 0.24s\n"
+  },
+  "cost": {
+    "compact": 0.004345,
+    "resume": 0.0340628
+  },
+  "tokens": {
+    "compact": 6729,
+    "resume": 139262
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 146243.70749299997
+}

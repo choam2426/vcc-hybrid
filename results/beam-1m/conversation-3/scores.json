@@ -1,0 +1,1316 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the available conversation does not include peer-review feedback or comments for fetcher.py. This directly satisfies the criterion and does not invent any review information."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists several security protocols beyond IP whitelisting and claims they were discussed or proposed, contrary to the criterion that the provided chat contains no such information. Its caveat that live enforcement was not verified does not correct that unsupported claim."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response identifies a lack of confirmation and notes that the reported coverage is unverified and not specific to fetcher.py. It does not state or imply that the available information is contradictory; missing or unverified evidence is not itself a contradiction."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not say that the user reported never having written unit tests for fetcher.py functions. Saying that the available history does not confirm tests were written is materially different from reporting an explicit statement that none were written."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention pytest tests with 88% coverage on fetcher.py. Instead, it cites 92% overall coverage and explicitly says coverage specific to fetcher.py is unconfirmed, contradicting the required statement."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses what can and cannot be verified about tests and coverage, but it does not identify which statement is correct. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response identifies a lack of confirmation about completing the setup and storing credentials, but it does not state or imply that there is contradictory information. Missing confirmation is not the same as conflicting information."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions the Alpaca OAuth 2.0 sandbox and says there is no confirmation that the setup was completed. However, absence of confirmation is not equivalent to saying the user explicitly stated they had never implemented it."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions discussing the setup and refers to storing the client ID and secret in a .env file. However, it says there is no confirmation that the credentials were stored there, rather than stating that the user mentioned beginning the setup with them stored in that file."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not identify which statement is correct or address a choice among statements. It instead discusses a lack of confirmation about an Alpaca OAuth setup."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.15517241379310343,
+      "rubricScore": 0.3,
+      "ordering": {
+        "tauNorm": 0.15517241379310343,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions caching and paginated APIs, which are relevant to efficiency, but it does not mention API rate limiting or an equivalent mechanism. It therefore addresses only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions integration through brokerage integration and technologies such as Kafka streaming and APIs. However, it does not mention microservices architecture or describe how services are structured or integrated. It therefore addresses the integration element only partially."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions market-data ingestion, caching, monitoring, and infrastructure, but it does not explicitly address data availability or uptime. These related technical topics do not establish that either required element was mentioned."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions paginated trade-log APIs, which partially addresses API access to trade data. It also mentions backtesting, but does not connect it to API endpoints or identify the APIs as REST."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions brokerage integration and APIs in general, but it does not mention Alpaca or describe API optimization or debugging. The required topic is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions API security and two-factor authentication, but it does not mention OAuth 2.0, token refresh, or authentication issues. General security topics do not satisfy the specific criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions LSTM model prediction, which partially addresses the ML prediction component. However, it does not mention a prediction endpoint or explain how prediction inputs are handled. The paginated trade-log APIs are unrelated to the requested prediction endpoint."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions alerting as part of monitoring and dashboards, but does not explicitly mention integrating alert notifications or a notification service. It therefore addresses the alerting concept without fully specifying the requested integration."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses trading-bot topics, including risk management, circuit breakers, monitoring, and alerting, but it does not mention error handling. These related operational measures are not equivalent to handling errors such as failed orders, API exceptions, or data-ingestion failures."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions API security, including admin roles and two-factor authentication, but it does not mention SSL/TLS or load balancers. It therefore addresses secure API access only partially."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.44285714285714284,
+      "rubricScore": 0.45,
+      "ordering": {
+        "tauNorm": 0.44285714285714284,
+        "tauUndefined": false,
+        "matched": 4
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions a REST API in the trade-logging pipeline and addresses error handling through service-to-service errors, retries, and dead-letter handling. Both required elements are present."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses messaging, streaming, and service communication, but does not mention data serialization or an equivalent concept such as encoding data into a transferable format."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention HTTP/2 or its implementation. References to REST, Istio, and service-to-service communication do not establish that HTTP/2 implementation was discussed."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions RabbitMQ in the context of asynchronous tasks and retries, satisfying the requirement to mention RabbitMQ messaging."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses several communication technologies and optimization techniques, but it does not mention gRPC or optimization of gRPC communication. The required topic is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses mutual TLS with Istio and TLS settings for Kafka, but it does not mention gRPC or a migration to gRPC with TLS. TLS in other contexts does not satisfy the specific criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses several communication and streaming technologies, but it does not mention WebSockets, multiplexing, or an equivalent concept. The required element is therefore absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions SNS pub/sub and communication between Lambda services. In this context, SNS refers to AWS Simple Notification Service, satisfying the requirement to mention AWS SNS pub/sub messaging."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions Istio sidecars, mutual TLS, and service-to-service observability, clearly describing the use of Istio as a service mesh."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses Kafka extensively, including scalability, bottlenecks, batching, and monitoring. It also mentions a REST API, but does not discuss API performance specifically. Thus, only one part of the compound criterion is satisfied."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states `/api/prices`, not the required Alpha Vantage endpoint `https://www.alphavantage.co/query`. The required element is missing."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state NUMERIC(10,2) or an equivalent data type. Instead, it says the data type cannot be determined, so the required element is missing."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.8333333333333334,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions response-time percentiles (p50, p95, and p99) and provides a latency breakdown. These directly address API response times."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly includes success rate and lists error rates for 4xx, 5xx, and timeouts, which represent failure rates. Both elements of the criterion are satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies relevant latency and throughput metrics, including response-time percentiles and requests per second, but it provides no measured values or actual latency or throughput data. It therefore addresses the required topic without fully providing the requested data."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response contains numerous software names paired with version numbers, including Python 3.10, React 18.2, PostgreSQL 14, Terraform 1.4.6, and Nginx 1.24.0. This satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response contains explicit version details for numerous technologies, including Python 3.10, React 18.2, PostgreSQL 14, and Terraform 1.4.6. The criterion does not require a version for every listed item."
+        },
+        {
+          "score": 1,
+          "reason": "The response lists versions alongside numerous technologies, such as Python 3.10, React 18.2, PostgreSQL 14, and Terraform 1.4.6. Although some technologies are unversioned, the criterion does not explicitly require a version for every item."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 97%, matching the required success rate. The lack of an explicit 'success rate' label does not alter the stated value."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that the training pipeline completes 60 epochs. Instead, it says the number of epochs is unavailable, so the required positive element is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that the training pipeline completes with a final validation loss of 0.028. Instead, it says the final validation loss is unavailable."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires stating that there are three symbols. The response states there are two and identifies only AAPL and MSFT, so the required count is incorrect."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states AAPL, satisfying the positive requirement. The criterion does not prohibit mentioning MSFT."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state GOOG. The response states AAPL and MSFT instead, so the required element is absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states MSFT, satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.8333333333333334,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends reliability tests covering a range of success and failure cases and advises tracking coverage. However, it does not explicitly identify these as unit tests or recommend achieving the stated coverage goal. It therefore satisfies the testing and reliability aspects only partially."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly prioritizes debugging the stock price fetcher, including reproducing the failure and checking provider responses, rate limits, and timeouts. This addresses debugging API responses to identify and fix errors."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends measuring API latency against a 150 ms target and optimizing the identified bottlenecks, such as provider calls, caching, connection reuse, and serialization. This satisfies the requirement to optimize API response time to improve performance."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends Redis as a shared cache and describes persistent storage using both AOF and RDB. This fully satisfies the criterion to mention Redis or similar persistent caching."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response thoroughly addresses persistence through AOF, RDB snapshots, persistent storage, recovery testing, and crash-loss trade-offs. It also mentions replication and Sentinel, but only for node-failure recovery and high availability; it does not explicitly address scaling capacity or throughput, such as through sharding or read replicas. Thus, persistence is covered, while scalability is only indirectly and incompletely addressed."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response places historical backtesting in a distinct testing stage and live trading in a later production deployment stage. It also specifies a separate sandbox for paper trading and separate production credentials, reinforcing the separation of testing and live processes."
+        },
+        {
+          "score": 1,
+          "reason": "The response isolates testing from production deployment by specifying paper trading in a separate sandbox, followed by a review and release to production with separate credentials."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.4,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions provider rate limits alongside Alpha Vantage integration, partially addressing the challenge. However, it does not say that the rate-limiting issues were addressed through asynchronous requests using asyncio and aiohttp, nor does it mention either library."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes an expanded system with separate services, Flask APIs, and messaging technologies such as Kafka and SQS. However, it does not explicitly describe designing a microservices setup that brings Flask and message queues together, nor does it mention RabbitMQ. It therefore covers several components of the criterion but leaves the architectural connection incomplete."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses stock-price ingestion, provider rate limits, and retries in other parts of the system, but it does not say that retry logic with exponential backoff was incorporated to handle HTTP 429 errors. It also does not connect such a mechanism to improved stock-price reliability."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses Redis cache-aside patterns and TTLs in the context of repeated requests, satisfying the caching component. It also mentions rate limiting, but does not specifically describe dynamically adjusting delays between requests. Therefore, it addresses only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses pytest, coverage gates, and reported pytest coverage, satisfying the testing-coverage component. It also mentions out-of-sample model metrics, but does not identify classification metrics or their integration into model evaluation. Thus, the compound criterion is only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.4,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response discusses API integration, data ingestion, testing, delivery dates, and sprint estimates. However, it does not say these activities were prioritized through Agile sprint planning to meet early deadlines, nor does it mention a two-week sprint. It therefore includes some relevant components but misses the central planning context and required duration."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses Flask APIs, authentication and authorization, and reports API latency improvements, covering parts of the secure and efficient API requirement. However, it does not identify the API as RESTful or say that work on it included error handling and input validation. It also describes the API work primarily as discussion rather than creation and enhancement. These omissions make the compliance partial."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Docker Compose as a preferred deployment approach and discusses machine learning, but it does not state that the Docker setup for the ML model service was optimized, that the image size was reduced, or that necessary dependencies were maintained."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses some parts of the criterion: it mentions TensorFlow LSTM training, prediction APIs, TensorBoard, time-series validation, and model persistence. However, it describes these as explored rather than developed and deployed, and it does not mention dynamic learning-rate adjustments or their role in improving convergence."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses backtesting and paper trading, SMA/RSI indicators, risk-adjusted performance metrics, and deployment planning. However, it does not identify a shift in focus to completing Milestone 3, and it does not mention preparation for deployment on a dedicated port. The relevant technical components are present, but the milestone framing and dedicated-port requirement are missing."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires a duration of 14 days. The response states 12 days, or 13 calendar days inclusive; neither is equivalent to 14 days."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration but does not state the required date range, March 1, 2024 through March 15, 2024. The stated duration is also not equivalent to that range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state or imply the required duration of 2 days. Instead, it says the submission and feedback deadline dates are unavailable."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range of March 16, 2024, through March 18, 2024. Instead, it says the dates are unavailable."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses the peer review of fetcher.py and states that no specific feedback or comments are recorded. It does not invent any review details, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response asserts OAuth 2.0 authentication, a 30-minute token refresh interval, and HTTPS/TLS as security protocols. The criterion states that the provided chat contains no security information beyond IP whitelisting, so these additional claims do not comply."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response reports test coverage and notes that some tests were not passing, but it does not state or otherwise indicate that there is contradictory information. The required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response states the opposite of the required point: it says the user has written unit tests and achieved 88% coverage of fetcher.py, rather than saying the user reported never writing unit tests for its functions."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user wrote pytest unit tests and achieved 88% coverage of fetcher.py, satisfying all elements of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the affirmed statement by saying yes and specifying that unit tests were written using pytest 7.3.1, with 88% coverage of fetcher.py. It therefore addresses which statement is correct, although the original answer choices are not provided for independent verification."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response refers to a previous statement that the user had never set it up, which could suggest a contradiction. However, it does not explicitly state that the information is contradictory or identify the conflicting information, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says the user previously stated they had never set something up, but it does not identify the setup as the OAuth 2.0 sandbox with Alpaca. The key claim is partially present, but the specific technology and service are omitted."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention beginning the setup or storing the client ID and secret in a .env file. Instead, it says the user had never set it up, contradicting the required statement."
+        },
+        {
+          "score": 0,
+          "reason": "The response points out a previous statement but does not ask which statement is correct or otherwise determine which one is correct."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.20740740740740743,
+      "rubricScore": 0.15,
+      "ordering": {
+        "tauNorm": 0.20740740740740743,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions REST API integration and database query performance, but it does not discuss API rate limiting or API efficiency. Database indexing is not a substitute for either required element."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions a microservices architecture for data fetching, prediction, and trade execution, and also identifies integration between the React frontend and Flask REST API. Together, these address microservices architecture and integration."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions real-time news feeds and application error handling and recovery, but it does not discuss data availability or uptime. These topics are related to system operation but do not explicitly address whether data is accessible or how reliably the system remains operational."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a Flask REST API and trade-data storage, but it does not mention REST API endpoints for either backtesting or trade data. The required endpoints are therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention the Alpaca API or its optimization and debugging. Its references to Flask API integration, database performance, machine-learning optimization, and Flask error handling do not satisfy the Alpaca-specific requirement."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention OAuth 2.0, token refresh, or authentication issues. Its general reference to Flask error handling and recovery does not identify the required authentication topic."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a Flask REST API and a prediction microservice, but it does not identify an ML prediction endpoint or discuss how inputs to that endpoint are received, validated, or processed. General references to prediction and API integration do not satisfy either specific element of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention alert notifications or their integration. References to real-time news feeds and application error handling do not establish an alert notification feature."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions error handling and recovery in the Flask application, which is part of the described trading system. However, it does not explicitly mention error handling in the trading bot itself, such as handling failures during data fetching or trade execution."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a Flask REST API, but it does not discuss securing API access, SSL/TLS, or load balancers. The required security and infrastructure elements are therefore absent."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.3761904761904762,
+      "rubricScore": 0.55,
+      "ordering": {
+        "tauNorm": 0.3761904761904762,
+        "tauUndefined": false,
+        "matched": 4
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions REST calls between services and explicitly discusses handling errors and exceptions in RESTful service-to-service calls. Both required elements are present."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions JSON serialization in item 2. JSON serialization is a form of data serialization, so the criterion is satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses several communication technologies, including gRPC, but does not mention HTTP/2 or its implementation. Mentioning gRPC alone does not satisfy the specific requirement."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses asynchronous messaging and names Kafka and AWS SNS, but it does not mention RabbitMQ. These other messaging technologies are not equivalent to mentioning RabbitMQ specifically."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions using gRPC for communication and comparing it with REST and WebSockets. However, it does not mention optimization of gRPC communication. The performance and scalability discussion concerns Kafka, not gRPC, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions considering gRPC and separately discusses mutual TLS for Kafka, but it does not connect TLS to gRPC or mention a migration to gRPC with TLS. It therefore includes related elements without satisfying the full criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions WebSockets in a comparison with gRPC and REST, but it does not mention multiplexing or describe multiple logical streams sharing a WebSocket connection. The required element is therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions AWS SNS for publish–subscribe communication between microservices, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions Istio 1.17 and describes its use as a service mesh for secure, observable communication. This fully satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly mentions Kafka and discusses performance and scalability bottlenecks in the context of Kafka-based communication. It also mentions APIs, REST, and gRPC, but does not explicitly discuss API performance. Thus, the compound criterion is only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states the exact URL required by the rubric: https://www.alphavantage.co/query."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states NUMERIC(10,2) exactly as required."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions response times, including average, median, p95, and p99, in the context of request and endpoint performance. This satisfies the criterion to mention API response times."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes failure-related metrics through HTTP 4xx and 5xx error rates, as well as timeouts and retries. However, it does not explicitly include a success rate, so the success/failure rates criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies relevant latency and throughput metrics, including response-time percentiles, query latency, and requests per second. However, it lists metrics rather than providing actual measured latency or throughput data."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response contains multiple software names paired with version numbers, including Apache Kafka 3.4.0 and 3.5.0, Elasticsearch 8.5.1, and Terraform 1.4.6. This satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides explicit version details for Apache Kafka (3.4.0, with 3.5.0 planned), Elasticsearch (8.5.1), and Terraform (1.4.6). It also clearly identifies components whose versions are not specified."
+        },
+        {
+          "score": 1,
+          "reason": "The response lists available version numbers alongside their technologies, including Kafka 3.4.0 and its planned 3.5.0 upgrade, Elasticsearch 8.5.1, and Terraform 1.4.6. It also explicitly identifies technologies whose versions were not specified rather than inventing version numbers."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 97%, matching the required success rate. The additional date does not change the stated value."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states '60 epochs' and reports a final validation loss, conveying that the training completed 60 epochs."
+        },
+        {
+          "score": 1,
+          "reason": "The response reports a final validation loss of 0.028 and indicates that training ran for 60 epochs, conveying the completed training result."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state that there are three symbols. The response instead states two and lists two symbols, AAPL and MSFT."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states AAPL, satisfying the positive requirement. The additional mention of MSFT does not violate the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state GOOG. The response mentions only AAPL and MSFT, so the required element is absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states MSFT, satisfying the positive requirement."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.8333333333333334,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends strengthening test coverage, maintaining 88% coverage, and adding regression tests for bugs and high-risk error paths. However, it does not explicitly call for comprehensive unit tests or for achieving a coverage goal; maintaining the reported coverage is narrower than pursuing a coverage target."
+        },
+        {
+          "score": 1,
+          "reason": "The response calls for debugging price fetching and fixing failing tests, including checking HTTP failures, malformed JSON, and missing fields. These are concrete steps to debug API responses and fix related errors."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends profiling the API endpoint’s response time, optimizing the measured bottleneck, and validating latency improvements under load. This satisfies the criterion to optimize API response time to improve performance."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends Redis with a persistent volume and AOF persistence, satisfying the requirement to mention Redis or similar persistent caching."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response clearly addresses persistence through AOF configuration, persistent storage, backups, and a crash-related data-loss caveat. It mentions replication for availability, but does not explicitly address scalability, such as scaling reads with replicas or distributing data through sharding. Thus, it satisfies the persistence element but only indirectly touches on scalability."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response separates backtesting against historical data from deployment to a separate production environment for live trading. It also places testing, validation, and deployment in distinct process stages, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response separates testing and validation from deployment and explicitly calls for releasing the tested artifact to a separate production environment. This conveys isolation between testing and production deployment."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.2,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not mention Alpha Vantage, its API rate-limiting issues, or addressing those issues with asynchronous requests using asyncio and aiohttp. Its references to Kafka’s asynchronous event streaming and other API challenges do not satisfy the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses a modular microservices architecture and Kafka for asynchronous event streaming, covering part of the requested architecture. However, it does not mention Flask or RabbitMQ, and it does not explicitly say the architecture was expanded using Flask. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions retrying transient errors with backoff, but only as an approach discussed for event-pipeline delivery. It does not say that exponential backoff was incorporated to handle HTTP 429 errors or improve stock-price reliability."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses Redis caching for API performance and recent trade logs, including a 60-second TTL and adjustments based on trade volume and freshness. However, it does not explain dynamically managing delays between requests. Retry backoff for transient errors is mentioned, but that is not the same as dynamically pacing requests. Thus, one component of the compound criterion is addressed, but the other is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses integration testing and trading performance measures, but it does not mention adding comprehensive pytest tests or integrating classification metrics for model evaluation. Neither of the criterion’s specific required elements is present."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.2,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response discusses early July deadlines, API integration, data ingestion, and testing. However, it does not describe Agile sprint planning, state that these areas were prioritized within a sprint, or mention a two-week sprint. It therefore includes some related elements but omits the central planning context and duration."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses a REST API, pagination and response-time optimization, and reports that error handling was added. However, it does not mention Flask or input validation, and its security discussion concerns Kafka mTLS rather than security features added to the API. It therefore addresses some, but not all, elements of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention Docker, an ML model service, image-size reduction, or maintaining necessary dependencies. The required optimization is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses trade logging infrastructure and a REST API, but does not mention developing or deploying machine learning model training or prediction APIs. It also omits model architecture practices, TensorBoard training monitoring, and dynamic learning rate adjustments to improve convergence."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention a shift in focus to completing Milestone 3, backtesting, paper trading, technical indicators, trading performance metrics, or deployment on a dedicated port. Its discussion of trade logging, system performance, and deployment planning does not satisfy the specific criterion."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires 14 days, but the response states 12 days. These durations are not numerically equivalent."
+        },
+        {
+          "score": 0,
+          "reason": "The response states a duration of 12 days but does not provide the required date range from March 1, 2024, to March 15, 2024. The stated duration is not an equivalent representation of that date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “2 days,” exactly satisfying the required duration."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives the duration between the dates but does not state either March 16, 2024 or March 18, 2024. A two-day duration alone does not identify the required date range."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that no specific peer-review feedback or comments on fetcher.py were reported, matching the rubric criterion without inventing any feedback."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response is on-topic and correctly states that no security protocols beyond IP whitelisting have been verified as enforced. However, the criterion says there is no information about other protocols, while the response claims that authentication, authorization, TLS, and admin 2FA were discussed. That introduces information beyond the criterion, even though it does not claim those measures are enforced."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state or imply that there is contradictory information. Reporting 88% coverage while noting that some tests were failing is not, by itself, a contradiction."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not say that the user had never written unit tests for fetcher.py functions. It states the opposite: that the user wrote unit tests for API response parsing in fetcher.py."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions unit tests for fetcher.py and reports 88% coverage, but it does not identify the tests as pytest tests. It therefore captures most, but not all, of the required detail."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies a statement as correct by answering 'Yes' and specifying the asserted facts: unit tests were written for API response parsing in fetcher.py, 88% coverage was reported, and some tests were not passing."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says the user previously reported never setting up the system and that a completed setup has not been confirmed. It does not state or otherwise clearly indicate that there is contradictory information."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says the user had never set it up, capturing the core claim. However, it does not identify the setup as OAuth 2.0 in the Alpaca sandbox, so the required statement is incomplete."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention beginning the setup or storing the client ID and secret in a .env file. Instead, it says the setup had never been done and that completion was not confirmed."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the correct account: the user had never set it up and requested guidance, while a completed setup had not been confirmed. It therefore indicates which statement is correct."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.2148148148148148,
+      "rubricScore": 0.1,
+      "ordering": {
+        "tauNorm": 0.2148148148148148,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not mention API rate limiting or API efficiency. Its reference to backend query performance and PostgreSQL indexes concerns database efficiency, not API efficiency."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions microservices for data fetching, prediction, and trade execution, addressing the architecture element. It also mentions frontend–backend and ML–API integration, but does not explicitly address integration among the microservices themselves."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions real-time news feeds and database performance, but it does not address data availability or uptime. Neither required element is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a Flask API and trade data in a PostgreSQL schema, but it does not mention REST API endpoints for either backtesting or trade data."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention Alpaca or discuss optimization or debugging of the Alpaca API. References to trading, Flask API integration, and database query performance do not satisfy this specific requirement."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention OAuth 2.0, token refresh, or authentication issues. None of the required elements is present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions ML prediction integration with the Flask API, which partially addresses the prediction endpoint. However, it does not mention input handling, so the compound criterion is not fully satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention alert notifications or their integration. Its references to real-time news feeds and other integrations are not equivalent to integrating alert notifications."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions an autonomous trading bot and trade execution, but it does not mention error handling, exception management, recovery, or any equivalent concept."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a Flask API but does not mention securing API access, SSL or TLS, or load balancers. The required security and infrastructure elements are absent."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.16086956521739132,
+      "rubricScore": 0.55,
+      "ordering": {
+        "tauNorm": 0.16086956521739132,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions REST calls and RESTful communication, as well as handling errors in RESTful communication between microservices. Both required elements are present."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions JSON serialization in item 2. JSON serialization is a form of data serialization, so the required topic is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions gRPC and other communication technologies but does not mention HTTP/2 or its implementation. Mentioning gRPC alone does not satisfy the requirement to mention HTTP/2 implementation."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses messaging and communication technologies, including Kafka and AWS SNS, but does not mention RabbitMQ messaging. These technologies are not synonyms for RabbitMQ, so the required element is missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly mentions gRPC for live-trading service communication and compares it with REST and WebSockets. However, it does not mention optimizing gRPC communication. Its reference to performance and scalability concerns Kafka, not gRPC."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions exploring gRPC for live-trading service communication, but it does not mention migrating to gRPC with TLS. Its mutual TLS reference concerns Kafka clients and brokers, not gRPC. Thus, the gRPC component is present, but the required TLS migration is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions WebSockets in a comparison with gRPC and REST, but it does not mention multiplexing or describe sharing a WebSocket connection among multiple streams or channels. The required element is therefore absent."
+        },
+        {
+          "score": 1,
+          "reason": "Item 5 mentions AWS SNS being used for communication between alert escalation and notification services. AWS SNS is a pub/sub messaging service, so this satisfies the criterion even though the response does not explicitly use the term 'pub/sub'."
+        },
+        {
+          "score": 1,
+          "reason": "Item 7 explicitly mentions Istio 1.17 for secure, observable service-to-service communication, conveying the use of Istio as a service mesh."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions Kafka and specifically discusses its performance and scalability. It also mentions REST calls and comparisons with gRPC and WebSockets, but does not address API performance. Thus, only part of the compound criterion is satisfied."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states the exact required URL: https://www.alphavantage.co/query."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states NUMERIC(10,2) exactly as required."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.8333333333333334,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions response time and specifies average, median, p95, and p99 latency. This satisfies the criterion to mention API response times."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly includes success rate and failed-request rate, as well as HTTP error rates including 4xx, 5xx, and timeouts. It therefore satisfies the requirement to include success and failure rates."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies latency and throughput metrics, including average, median, p95, and p99 latency, but it does not provide actual measured values. It therefore addresses the requested data category without supplying the data itself."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response contains multiple software names with version numbers, including Python 3.10, React 18.2, Chart.js 4.3.0, PostgreSQL 14, and Terraform 1.4.6. Although some software versions are marked as unverified, the criterion does not require a version for every named product."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes explicit version details for numerous technologies, including Python 3.10, React 18.2, Chart.js 4.3.0, PostgreSQL 14, and Terraform 1.4.6. It also identifies versions that are unverified rather than inventing them."
+        },
+        {
+          "score": 1,
+          "reason": "The response lists version numbers alongside numerous technologies, including Python 3.10, React 18.2, PostgreSQL 14, and Terraform 1.4.6. It also explicitly identifies some versions as unverified rather than inventing them. The criterion does not require a verified version for every technology."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 97%, matching the required success rate. The additional date does not change the stated value."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states '60 epochs' and reports a final validation loss, indicating that training completed 60 epochs. This satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response reports a final validation loss of 0.028 and indicates that training ran for 60 epochs, conveying the completed training result."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires stating that there are three symbols. The response states there are two and identifies only AAPL and MSFT, so the required count is incorrect."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states AAPL, satisfying the positive requirement. The criterion does not prohibit mentioning MSFT."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state GOOG. The response states AAPL and MSFT instead, so the required element is absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states MSFT, satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.8333333333333334,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response prioritizes tests for several reliability scenarios and discusses expanding coverage. However, it does not explicitly call for comprehensive unit tests or state that they should achieve the coverage goal; instead, it says to address failing tests before pursuing a higher coverage percentage."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly prioritizes debugging the stock-price API response, recommending diagnosis of missing time-series data and HTTP errors using status codes and provider error messages. It also proposes measures to address the resulting errors, including retries, timeouts, and rate limiting."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends optimizing the /api/tradelogs endpoint by measuring response-time percentiles, profiling queries, improving pagination and indexes, and evaluating caching. These are concrete measures to reduce API response time and improve performance."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends Redis with persistent storage for the price cache and describes persistence options, including AOF, RDB snapshots, and a durable volume. It fully satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response clearly addresses persistence through AOF, RDB snapshots, durable volumes, and restore testing. However, it does not directly address scalability, such as scaling Redis through clustering, sharding, or replication. Thus, it satisfies one of the two required elements."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response describes backtesting on historical data as a distinct process from production deployment and live trading. It also places paper trading and staging between those stages, with an explicit authorized switch to live trading. This satisfies the criterion’s allowance for separate processes, even though it does not explicitly require separate environments."
+        },
+        {
+          "score": 1,
+          "reason": "The response separates testing from production deployment through backtesting, paper trading with simulated orders, and staging before an explicitly authorized switch to live trading. These measures convey isolating testing from live deployment."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.4,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies Alpha Vantage rate-limiting issues and discusses measures to address them. However, it does not state that asynchronous requests were implemented using asyncio and aiohttp, which is a required part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes a microservices architecture with separate data-fetching, ML-prediction, and trade-execution services, and mentions Kafka for event streaming. However, it does not mention Flask or explicitly describe the architecture as an expansion designed with Flask and message queues such as RabbitMQ. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses bounded retries with backoff for market-data errors and HTTP 429 responses, under API reliability. However, it does not specify exponential backoff or state that the retry logic was incorporated into stock-price fetching. It therefore captures the general solution but omits important elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions Redis caching and a 60-second TTL, as well as dynamically adjusting request delays through backoff, jitter, Retry-After, and coordinated rate limiting. However, it discusses Redis in the context of the trade-logs API rather than explicitly connecting it to reducing redundant external API calls. The performance optimization is therefore only partially established."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions integration tests and inaccurate predictions, but it does not state that the user sought to improve testing coverage by adding comprehensive pytest tests or to improve model evaluation by integrating classification metrics. Neither required element is present."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.3,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response discusses data ingestion, APIs, testing, milestones, and sprint estimates, so it covers several related work areas. However, it does not state that Agile sprint planning focused on meeting early deadlines, that API integration, data ingestion, and testing were prioritized together, or that this work was planned within a two-week sprint."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses an API endpoint, pagination, performance, and explored authentication and authorization, and it mentions Flask. However, it does not explicitly say that the API was built using Flask or that it was enhanced with error handling and input validation. It therefore covers some API efficiency and security aspects but omits several required elements."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Docker Compose and an ML prediction service, but it does not state that the Docker setup for the ML model service was optimized, that image size was reduced, or that necessary dependencies were retained."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions planned ML training and a prediction API, but explicitly states that milestone completion is unconfirmed. It does not say that training and prediction APIs were developed and deployed, and it provides no model architecture practices, TensorBoard monitoring, or dynamic learning-rate adjustments to improve convergence."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions paper-trading implementation, backtesting as part of an unconfirmed milestone, and technical indicators whose completion is unconfirmed. However, it does not identify a shift in focus to completing Milestone 3, discuss calculating performance metrics, or mention preparing deployment on a dedicated port. It therefore covers some, but not all, of the required elements."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states '14 days,' satisfying the criterion. The equivalent clarification 'two weeks' is also accurate."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 14 days but does not state the required date range, March 1 through March 15, 2024. A duration alone does not identify the start and end dates."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 2 days, satisfying the rubric criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response states the required date range, March 16 to March 18, 2024. The year applies to both dates in the range."
+        }
+      ]
+    }
+  ]
+}

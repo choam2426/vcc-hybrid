@@ -1,0 +1,46 @@
+{
+  "iid": "pytest-dev__pytest-5840",
+  "arm": "full",
+  "repeat": 1,
+  "checkpointPass": false,
+  "historyTokens": 5677,
+  "compaction": {
+    "contextTokens": 5677,
+    "summaryChars": 0
+  },
+  "toolCalls": {
+    "bash": 7,
+    "read": 1
+  },
+  "recallCalls": 0,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 8,
+    "recallOnly": 0,
+    "total": 9
+  },
+  "atCheckpoint": {
+    "reached": true,
+    "responses": {
+      "work": 8,
+      "recallOnly": 0,
+      "total": 8
+    },
+    "recallCalls": 0,
+    "cost": 0.021838800000000002,
+    "tokens": 74350,
+    "pass": false,
+    "testError": "_subdirs0/test/conftest.py'): <module 'conftest' from '/tmp/pytest-of-root/pytest-4/test_setinitial_conftest_subdirs0/test/conftest.py'>} = <_pytest.config.PytestPluginManager object at 0x7ce307e4d0d0>._conftestpath2mod\n\n/compact-bench/e1/work/pytest-dev__pytest-5840.D3-at8/testing/test_conftest.py:170: AssertionError\n=========================== short test summary info ============================\nFAILED testing/test_conftest.py::test_setinitial_conftest_subdirs[test] - Ass...\n1 failed in 0.14s\n"
+  },
+  "cost": {
+    "compact": 0,
+    "resume": 0.0238894
+  },
+  "tokens": {
+    "compact": 0,
+    "resume": 86243
+  },
+  "pass": false,
+  "testError": "test_subdirs0/test/conftest.py'): <module 'conftest' from '/tmp/pytest-of-root/pytest-5/test_setinitial_conftest_subdirs0/test/conftest.py'>} = <_pytest.config.PytestPluginManager object at 0x7d328a5ce940>._conftestpath2mod\n\n/compact-bench/e1/work/pytest-dev__pytest-5840.D3/testing/test_conftest.py:170: AssertionError\n=========================== short test summary info ============================\nFAILED testing/test_conftest.py::test_setinitial_conftest_subdirs[test] - Ass...\n1 failed in 0.16s\n",
+  "elapsedMs": 75473.725536
+}

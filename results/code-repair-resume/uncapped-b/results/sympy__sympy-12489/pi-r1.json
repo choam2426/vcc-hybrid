@@ -1,0 +1,46 @@
+{
+  "iid": "sympy__sympy-12489",
+  "arm": "pi",
+  "repeat": 1,
+  "checkpointPass": false,
+  "historyTokens": 6097,
+  "compaction": {
+    "contextTokens": 528,
+    "summaryChars": 2111
+  },
+  "toolCalls": {
+    "read": 5,
+    "bash": 8
+  },
+  "recallCalls": 0,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 13,
+    "recallOnly": 0,
+    "total": 14
+  },
+  "atCheckpoint": {
+    "reached": true,
+    "responses": {
+      "work": 8,
+      "recallOnly": 0,
+      "total": 8
+    },
+    "recallCalls": 0,
+    "cost": 0.026645,
+    "tokens": 74029,
+    "pass": false,
+    "testError": "and in 3.10 it will stop working\n    from collections import Callable\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/combinatorics/tests/test_permutations.py::test_Permutation_subclassing\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 3 warnings in 0.23s\n"
+  },
+  "cost": {
+    "compact": 0.007991999999999999,
+    "resume": 0.0414422
+  },
+  "tokens": {
+    "compact": 5872,
+    "resume": 193499
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 176178.695219
+}

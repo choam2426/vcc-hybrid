@@ -1,0 +1,47 @@
+{
+  "iid": "pytest-dev__pytest-7571",
+  "arm": "vcc",
+  "repeat": 3,
+  "checkpointPass": false,
+  "historyTokens": 7865,
+  "compaction": {
+    "contextTokens": 497,
+    "summaryChars": 1986
+  },
+  "toolCalls": {
+    "vcc_recall": 1,
+    "bash": 6,
+    "read": 2
+  },
+  "recallCalls": 1,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 8,
+    "recallOnly": 1,
+    "total": 10
+  },
+  "atCheckpoint": {
+    "reached": true,
+    "responses": {
+      "work": 8,
+      "recallOnly": 1,
+      "total": 9
+    },
+    "recallCalls": 1,
+    "cost": 0.0158506,
+    "tokens": 45041,
+    "pass": false,
+    "testError": "================\nFAILED test_change_level_undos_handler_level.py::test2 - assert 41 == 0\nFAILED test_change_level_undos_handler_level.py::test3 - assert 41 == 0\n========================= 2 failed, 1 passed in 0.02s ==========================\n=========================== short test summary info ============================\nFAILED testing/logging/test_fixture.py::test_change_level_undos_handler_level\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.08s\n"
+  },
+  "cost": {
+    "compact": 0,
+    "resume": 0.0167988
+  },
+  "tokens": {
+    "compact": 0,
+    "resume": 52666
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 55310.13427199994
+}

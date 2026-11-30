@@ -1,0 +1,47 @@
+{
+  "iid": "pydata__xarray-3677",
+  "arm": "vcc",
+  "repeat": 1,
+  "checkpointPass": false,
+  "historyTokens": 5497,
+  "compaction": {
+    "contextTokens": 652,
+    "summaryChars": 2608
+  },
+  "toolCalls": {
+    "bash": 6,
+    "read": 4,
+    "vcc_recall": 1
+  },
+  "recallCalls": 1,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 10,
+    "recallOnly": 1,
+    "total": 12
+  },
+  "atCheckpoint": {
+    "reached": true,
+    "responses": {
+      "work": 8,
+      "recallOnly": 1,
+      "total": 9
+    },
+    "recallCalls": 1,
+    "cost": 0.0167552,
+    "tokens": 46488,
+    "pass": false,
+    "testError": "es/_pytest/config/__init__.py:1373: PytestConfigWarning: Unknown config option: env\n  \n    self._warn_or_fail_if_strict(f\"Unknown config option: {key}\\n\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray - At...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 warning in 0.95s\n"
+  },
+  "cost": {
+    "compact": 0,
+    "resume": 0.0268358
+  },
+  "tokens": {
+    "compact": 0,
+    "resume": 78163
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 62996.395159000065
+}

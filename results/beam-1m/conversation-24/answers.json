@@ -1,0 +1,368 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What was discussed during the cooking class at the Culinary Arts Center with Karen?",
+      "answer": "I don’t have enough information to determine what was discussed at the cooking class with Karen."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What specific recipes did Stephanie and I exchange during my recipe swap on April 10?",
+      "answer": "I don’t have a record of the specific recipes you and Stephanie exchanged on April 10."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever cooked any meals for my family?",
+      "answer": "Yes. You’ve cooked meals for your family, including garlic-chili salmon and spicy chicken stir-fry."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever used a slow cooker for preparing meals?",
+      "answer": "You haven’t mentioned using a slow cooker."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different meal preferences and cooking approaches develop throughout our conversations in order? Mention ONLY and ONLY nine items.",
+      "answer": "1. You explored affordable garlic-based meals.\n2. You requested more fish-and-vegetable combinations.\n3. You focused on staying motivated to meal prep and reduce waste.\n4. You incorporated Thomas’s garlic-and-chili suggestion.\n5. You planned brunch food around guests’ preferences and dietary restrictions.\n6. You explored alternatives to oven roasting vegetables.\n7. You considered how Thomas’s suggestion affected fish flavor and family satisfaction.\n8. You sought more ways to season fish and revisited the benefits of roasting vegetables.\n9. You examined how your roasting experience fit with your meal-prep plans."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different family meal preferences and dietary considerations develop throughout our conversations in order? Mention ONLY and ONLY seven items.",
+      "answer": "1. You began considering each family member’s tastes and dietary needs when choosing meals.\n2. You incorporated Thomas’s preference for Mediterranean flavors, lemon, and herbs.\n3. You included vegetarian dishes and avoided red meat for Mary, using fresh herbs for flavor.\n4. You considered Kristen’s reported mild gluten intolerance and suitable ingredient substitutions.\n5. You added adjustable spice, especially after Brian requested more spicy meals.\n6. You incorporated Thomas’s garlic-and-chili-flake suggestion for fish.\n7. You planned more fish-and-vegetable combinations in response to Kristen’s request."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "Where did I say I usually do my weekly shopping?",
+      "answer": "GreenMart, Herb Market, and Fish Market."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you recommend I combine the ingredients I have to create meals that balance protein and vegetables throughout the week?",
+      "answer": "I recommended combining your ingredients in flexible meals throughout the week:\n\n- **Garlic-chili salmon with vegetables:** Pair salmon with asparagus or mixed vegetables and rice or quinoa. Serve chili flakes separately.\n- **Chicken and vegetable stir-fry:** Combine chicken, garlic and mixed vegetables over rice or quinoa.\n- **Lentil and vegetable bowls:** Pair lentils with tomatoes, vegetables, quinoa and fresh herbs.\n- **Herb-quinoa salad:** Combine quinoa, cucumbers, tomatoes and herbs; add lentils for protein.\n\nFor Kristen, use gluten-free ingredients and avoid cross-contact as needed. Keep Mary’s meals free of red meat."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What are some good recipes I could try for dinner tonight?",
+      "answer": "- **Garlic-chili salmon bowls:** Salmon, rice, and mixed vegetables with lemon and herbs; serve chili flakes separately.\n- **Lemon-herb chicken and quinoa:** Chicken with quinoa, cucumber, tomatoes, and a lemon-garlic dressing.\n- **Vegetarian lentil tomato stew:** Lentils simmered with tomatoes, onion, garlic, and herbs, served over rice.\n- **Chickpea and vegetable stir-fry:** Chickpeas and mixed vegetables with garlic and ginger, served with rice.\n\n**Dietary needs:** Use gluten-free tamari if adding soy sauce, check other packaged ingredients, and prevent cross-contact as needed for Kristen. The lentil and chickpea dishes contain no meat."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "Can you suggest a recipe for dinner tonight with Kristen?",
+      "answer": "### Garlic-Lemon Salmon and Vegetables\n\n**Dietary note:** Use gluten-free seasonings and clean cookware for Kristen; confirm her gluten requirements. Add chili flakes separately.\n\n**Ingredients**\n- 2 salmon fillets\n- 2 cups broccoli and sliced carrots\n- 2 garlic cloves, minced\n- 1 tablespoon olive oil\n- ½ lemon\n- Salt, pepper, and optional chili flakes\n- Cooked rice, to serve\n\n**Directions**\n1. Heat the oven to **400°F (200°C)**. Place a rack in the **middle**.\n2. Toss the vegetables with half the oil, salt, and pepper. Spread on a baking sheet and roast for 10 minutes.\n3. Rub the salmon with the remaining oil and garlic. Add it to the sheet and roast until the fish reaches **145°F (63°C)** and the vegetables are tender. Check after about 10 minutes; timing depends on fillet thickness.\n4. Squeeze lemon over everything. Serve with rice and chili flakes on the side."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How long does my total meal prep session, including cleanup, usually take?",
+      "answer": "Usually 3 hours, from 2–5 PM on Sunday, including cleanup."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "When is the cooking class with Karen scheduled to take place?",
+      "answer": "The date and time aren’t confirmed."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "Given my varying average meal costs and budget targets across sessions, how much have I reduced my average meal cost percentage-wise from my highest reported cost to my lowest, and what patterns in my budgeting goals can I identify?",
+      "answer": "- **Average meal cost reduction:** From $3.65 to $3.15, a reduction of **approximately 13.7%**.\n- **Budgeting pattern:** Your weekly grocery targets ranged from $120 to $130, with $120 the latest target. Your later per-meal target was approximately $3.50; at $3.65, you were about 4.3% above it. Costs and spending fluctuated rather than declining consistently."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How many servings of vegetables have I increased my daily intake to across my different updates?",
+      "answer": "Six servings per day."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning to prepare several meals ahead of time. What cooking methods would you suggest to make this easier for me?",
+      "answer": "- **Oven-roast vegetables:** Spread evenly on a sheet pan and roast on the **middle rack**; use them in bowls, salads, or as sides.\n- **Batch-cook grains and lentils:** Simmer rice, quinoa, or lentils in larger quantities for multiple meals.\n- **Stir-fry:** Cut vegetables ahead and cook in batches; add garlic near the end to prevent burning.\n- **Bake fish or chicken:** Cook fish to **145°F / 63°C** and chicken to **165°F / 74°C**. Add chili flakes separately for adjustable heat.\n- **Make one-pot soups or stews:** Combine beans or lentils with vegetables and freeze extra portions.\n\n**Dietary needs:** Keep Mary’s meals red-meat-free. For Kristen, check whether gluten-free ingredients and cross-contact precautions are needed; use gluten-free tamari instead of regular soy sauce if appropriate.\n\nRefrigerate or freeze cooked food promptly in shallow containers; reheat leftovers to **165°F / 74°C**."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm planning to prepare a batch of proteins for the week. How would you suggest I cook them to save time while keeping the flavor enjoyable?",
+      "answer": "- **Chicken:** Bake several pieces at once with garlic, lemon, and herbs. Cook to **165°F / 74°C**.\n- **Fish:** Bake portions with garlic and lemon; offer chili flakes separately. Cook to **145°F / 63°C**. Pair with vegetables and rice.\n- **Lentils or chickpeas:** Simmer a batch with garlic and herbs, or rinse canned beans for a faster option. Use in salads, bowls, or soup.\n- **Keep flavors flexible:** Cook with mild seasonings, then add herbs, lemon, or chili when serving.\n\n**Dietary needs:** Keep Mary’s meals red-meat-free. Check Kristen’s gluten requirements and use suitable ingredients and clean equipment to prevent cross-contact.\n\nRefrigerate or freeze portions promptly in shallow, labeled containers. Reheat leftovers to **165°F / 74°C**."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a detailed summary that captures all the important aspects and developments related to my family's meal planning preferences and strategies, including how different tastes, dietary needs, and cooking methods were balanced and integrated over time?",
+      "answer": "## Family preferences and dietary needs\n\n- **Thomas** enjoys Mediterranean flavors, lemon, and herbs. His suggestion of **garlic and chili flakes for fish** became a way to add savory flavor and adjustable heat. A previous response incorrectly attributed a lemon-zest suggestion to him.\n- **Brian** requested more spicy meals. You later reported serving approximately four spicy meals a week. Keeping chili flakes or hot sauce on the side lets everyone adjust the heat.\n- **Mary** avoids red meat and suggested using fresh herbs in vegetarian dishes. The particular herbs she recommended were not confirmed.\n- **Kristen** requested more fish-and-vegetable combinations and has a reported mild gluten intolerance. Her exact needs and any necessary cross-contact precautions still need confirmation. In the meantime, check labels and choose gluten-free alternatives where appropriate, such as gluten-free tamari instead of regular soy sauce.\n- **Family feedback** has helped guide the rotation. Reported favorites included Mediterranean chicken, vegetable stir-fry, garlic-chili salmon, and spicy chicken stir-fry.\n\n## How the meal mix developed\n\n- Plans evolved from a proposed week of **four chicken, two vegetarian, and one fish meal**, to a later goal of **three chicken, two fish, and two vegetarian meals without repeats**, and subsequently to **three fish meals weekly**.\n- Fish-and-vegetable combinations became more prominent in response to Kristen’s request, with garlic-chili salmon, lemon-herb fish, and fish with mixed vegetables among the ideas discussed.\n- Vegetarian meals included lentil soup, chickpea salads, herb-quinoa salads, and vegetable-based bowls. These also accommodated Mary’s avoidance of red meat.\n- Mediterranean herbs and lemon, garlic-chili seasonings, and separately added heat provided variety without requiring a different complete meal for each person.\n- The current meal mix—and whether those counts refer to dinners or all meals—still needs confirmation.\n\n## Cooking methods and batch preparation\n\n- **Sunday batch prep** became the main strategy for reducing weekday stress, generally within a **2–5 PM window including cleanup**, with breaks roughly every 45 minutes. One later session was reported as finishing at 5:30 PM.\n- **Roasting vegetables** was incorporated into proposed plans because a batch can be used in bowls, salads, or alongside fish and chicken. You also stated that you had never oven-roasted vegetables, while later reports described a 25-minute roast after adjusting the rack. Those accounts may refer to different points in time or need clarification; a proposed meal does not by itself establish that you cooked it.\n- For vegetable roasting, the **middle oven rack** is a useful starting point. Cut pieces to similar sizes, spread them in a single layer, and check for tenderness and browning; timing varies by vegetable and oven.\n- **Wok stir-frying** provided a quick alternative and a way to use mixed vegetables. You reported a 12-minute stir-fry after preheating and another taking 15 minutes. Cooking garlic briefly and adding heat separately can help avoid burning and accommodate different preferences.\n- **Baked salmon** supported the fish-and-vegetable goal. You reported a 22-minute bake after a temperature adjustment, though the temperature and fillet thickness were not confirmed. Fish should reach **145°F / 63°C**.\n- Steaming, microwaving, and other vegetable methods were also discussed as alternatives when speed, texture, or variety mattered.\n\n## Organization, budget, and waste reduction\n\n- Clear pantry bins, labeled binders, freezer bags, and different container sizes helped organize ingredients and portions. Container capacity was treated as flexible rather than as a prescribed serving size.\n- Plans emphasized checking existing ingredients first, making detailed grocery lists, using seasonal or frozen produce, considering sales, and involving the family in recipe selection.\n- The latest explicit weekly grocery budget was **$120**. You reported spending **$132 on May 4**, or **$12 over budget**, partly because of fresh fish prices.\n- For the earlier April 27 budget question, **$118 plus a separate $5 spice purchase equals $123**, or $3 over a $120 budget. You asked that additional ingredient purchases always be included when discussing grocery shopping.\n- Waste-reduction strategies included planning next-day uses for leftovers, labeling food, and freezing extras. You reported both a 40% reduction in waste and a later week with no discarded food, though the comparison baseline was unspecified.\n- Refrigerate or freeze perishables promptly in shallow containers, and reheat leftovers to **165°F / 74°C**.\n\n## Broader goals and what remains to clarify\n\n- Meal prep supported your goals for vegetables, fiber, protein variety, omega-3 intake, nutrition logging, and lower weekday stress. You reported weekday cooking stress **85% below your March 3 baseline**, along with nine consecutive weeks of complete meal logging.\n- Cooking with family and friends also remained a source of enjoyment and self-care, rather than making efficiency the only goal.\n- A more precise plan still needs the **current inventory, number of portions and diners, desired weekly meal mix, Kristen’s gluten requirements, and clarification of the proposed protein and grain weights**. Actual prices and yields are also needed to compare sauce costs and calculate net savings from avoided takeout."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a detailed overview of how I can effectively establish and maintain a meal prepping routine that balances efficiency, nutrition, cost, and motivation over time?",
+      "answer": "## A sustainable weekly routine\n\n### 1. Plan before shopping\n- Check your refrigerator, freezer, and pantry; list ingredients that need using first.\n- Plan meals around shared ingredients and include one flexible “use-it-up” meal.\n- Ask the family to choose a favorite and suggest one new meal. Keep chili flakes separate so everyone can adjust the heat.\n- Confirm your current meal mix. If three fish dinners still suit your family, balance them with chicken and vegetarian options.\n- **Highlight dietary needs:** keep Mary’s meals free of red meat. Confirm Kristen’s gluten requirements, use appropriate gluten-free ingredients, and prevent cross-contact.\n\n### 2. Shop with a running total\n- Work from your current weekly budget—most recently **$120**, unless it has changed.\n- Include **every additional ingredient purchase**, including spices and sauces, in the total. Check what you already have before buying.\n- Compare unit prices and choose seasonal produce, dried or canned legumes, and frozen vegetables or fish when they offer better value.\n- Compare homemade and premade sauces using their actual cost, yield, and how much you expect to use.\n\n### 3. Prep on Sunday\nUse your usual **2–5 PM window, including cleanup**, with a short break roughly every 45 minutes:\n\n| Time | Task |\n|---|---|\n| 2:00–2:45 | Wash and chop vegetables; start rice, quinoa, or lentils. |\n| 2:45–3:30 | Roast vegetables and prepare a protein or vegetarian main. |\n| 3:30–4:15 | Prepare a second dish or sauce; portion items for early-week meals. |\n| 4:15–5:00 | Label and refrigerate or freeze portions; clean up. |\n\nKeep the plan flexible: prep components rather than every complete meal if that leaves more room for variety.\n\n**Roasting tip:** Place the tray on the **middle oven rack**. Cut vegetables into similar-sized pieces, lightly coat with oil, and spread in a single layer. At 400°F / 200°C, start checking around 20 minutes; timing depends on the vegetables and their size.\n\n### 4. Make meals satisfying and varied\n- Build meals around vegetables, a protein, and a filling grain or other starch; adjust portions to each person’s appetite.\n- Use lentils, chickpeas, chicken, and fish for variety. Pair fish with vegetables, lemon, garlic, and herbs; offer Thomas’s chili flakes at the table.\n- Reuse components differently: serve roasted vegetables beside fish, add them to a lentil bowl, or fold them into an omelet.\n- Keep an easy backup meal available, such as canned chickpeas, frozen vegetables, and rice, to make takeout less tempting.\n\n### 5. Store safely and reduce waste\n- Refrigerate or freeze perishable food promptly in shallow, labeled containers; don’t leave it at room temperature for more than two hours.\n- Plan to use refrigerated leftovers within **3–4 days**, or freeze portions you won’t use in time. Reheat leftovers to **165°F / 74°C**.\n- Keep a visible “eat first” area and schedule a leftover meal. Your preference for using leftovers within 24 hours is a useful way to stay ahead of waste.\n\n### 6. Keep motivation high\n- Track a few measures once a week: **total grocery spending, actual prep time including cleanup, food discarded, and family favorites**.\n- For takeout, record **net savings**: avoided restaurant cost minus the cost of the replacement meal.\n- Celebrate the progress you’ve already reported, including lower weekday stress and a week with no discarded food.\n- Let family members choose recipes or help prep, and keep a few reliable favorites for busy weeks. A simpler prep session still counts."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days are there between the potluck at Carolyn's house and the weekend brunch at Café Aroma?",
+      "answer": "The date of the potluck at Carolyn’s house isn’t confirmed, so the number of days can’t be determined."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days are there between the cooking class Karen invited me to and the dinner party at Carolyn's home?",
+      "answer": "I can’t determine the number of days from the information available."
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What was discussed during the cooking class at the Culinary Arts Center with Karen?",
+      "answer": "The discussion covered learning new cooking techniques and recipes, sharing meal-prep ideas, and socializing with Karen. The specific class topics weren’t confirmed."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What specific recipes did Stephanie and I exchange during my recipe swap on April 10?",
+      "answer": "I don’t have a record of the specific recipes you and Stephanie exchanged."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever cooked any meals for my family?",
+      "answer": "No, you’ve said you’ve never cooked for your family before."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever used a slow cooker for preparing meals?",
+      "answer": "No—you said you’ve never used a slow cooker before."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different meal preferences and cooking approaches develop throughout our conversations in order? Mention ONLY and ONLY nine items.",
+      "answer": "1. Balanced family preferences, including Thomas’s interest in Mediterranean food.\n2. Explored varied cuisines for Brian, Mary, and Kristen.\n3. Considered Kristen’s mild gluten intolerance.\n4. Looked for quick, budget-conscious meals for a family of five.\n5. Compared slow cooking and oven roasting for batch proteins.\n6. Planned a mix of chicken, vegetarian, and fish meals.\n7. Explored garlic-chili flavors for fish based on Thomas’s suggestion.\n8. Considered brunch food and socializing around Stephanie’s invitation.\n9. Explored vegetable-roasting benefits and alternatives, then noted you had never oven-roasted vegetables."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different family meal preferences and dietary considerations develop throughout our conversations in order? Mention ONLY and ONLY seven items.",
+      "answer": "1. You began by considering the different tastes and dietary needs of your family of five.\n2. You explored balancing chicken, vegetarian, and fish meals.\n3. You considered Brian’s preference for spicy dishes and Mary’s interest in Mediterranean flavors.\n4. You looked at accommodating dietary restrictions, including avoiding red meat and managing gluten intolerance.\n5. You considered Kristen’s request for more fish meals.\n6. You revisited Brian’s request for spicy meals alongside the family’s other tastes.\n7. You explored Thomas’s garlic-chili suggestion for improving the flavor and enjoyment of fish dishes."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "Where did I say I usually do my weekly shopping?",
+      "answer": "GreenMart."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you recommend I combine the ingredients I have to create meals that balance protein and vegetables throughout the week?",
+      "answer": "I recommended rotating proteins and pairing each with vegetables and a grain:\n\n- **Fish:** Garlic-chili fish with mixed vegetables and rice.\n- **Chicken:** Chicken and vegetable stir-fry or sheet-pan chicken with broccoli and carrots.\n- **Vegetarian:** Tofu and vegetable stir-fry, or bean chili with rice.\n- **Leftovers:** Add cooked chicken or vegetables to salads, wraps, or grain bowls throughout the week."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What are some good recipes I could try for dinner tonight?",
+      "answer": "- **Garlic-chili fish bowls:** Bake fish with garlic and chili flakes; serve with rice and vegetables.\n- **Chicken and vegetable stir-fry:** Sauté chicken, frozen mixed vegetables, garlic, and soy sauce; serve over rice.\n- **Lentil and tomato stew:** Simmer lentils, canned tomatoes, onion, and garlic; serve with bread.\n- **Chickpea and spinach curry:** Simmer chickpeas, spinach, canned tomatoes, and curry spices; serve over rice.\n- **Bean and vegetable chili:** Simmer beans, canned tomatoes, onion, and chili spices; serve with rice or a baked potato."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "Can you suggest a recipe for dinner tonight with Kristen?",
+      "answer": "### Garlic-Chili Fish with Roasted Vegetables\n\n**Serves 2**\n\n**Ingredients**\n- 2 fish fillets\n- 2 cups broccoli, carrots, or other vegetables\n- 2 garlic cloves, minced\n- 1 tablespoon olive oil\n- A pinch of chili flakes, to taste\n- Lemon juice, salt, and pepper\n- Cooked rice, to serve\n\n**Directions**\n1. Heat the oven to 425°F (220°C). Toss the vegetables with half the oil, salt, and pepper. Roast for 15 minutes.\n2. Mix the remaining oil with the garlic and chili flakes; spread over the fish.\n3. Add the fish to the baking sheet and roast for 10–15 minutes, until it reaches 145°F (63°C) and the vegetables are tender.\n4. Finish with lemon juice and serve with rice."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How long does my total meal prep session, including cleanup, usually take?",
+      "answer": "About 3 hours, including cleanup."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "When is the cooking class with Karen scheduled to take place?",
+      "answer": "March 28."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "Given my varying average meal costs and budget targets across sessions, how much have I reduced my average meal cost percentage-wise from my highest reported cost to my lowest, and what patterns in my budgeting goals can I identify?",
+      "answer": "- **Highest reported average:** $3.65 per meal\n- **Lowest reported average:** $3.10 per meal\n- **Reduction:** **15.1%**\n\n**Budgeting patterns:** You generally aim for roughly $3.40–$3.50 per meal and a $120 weekly grocery budget. When costs exceed your target, you focus on reducing them; when they fall below it, you aim to maintain the savings while preserving nutrition and variety."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How many servings of vegetables have I increased my daily intake to across my different updates?",
+      "answer": "You increased your intake from 3 to 5 servings a day, and later reported 6 servings daily for your family."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning to prepare several meals ahead of time. What cooking methods would you suggest to make this easier for me?",
+      "answer": "- **Oven roasting:** Cook vegetables and proteins on sheet pans while preparing other ingredients.\n- **Batch cooking:** Make a large pot of chili, soup, lentils, or rice and portion it out.\n- **Slow cooking:** Prepare chicken, beans, or stews with minimal hands-on time.\n- **Stir-frying:** Quickly cook vegetables and protein in a skillet.\n- **Steaming or microwaving:** Prepare vegetables quickly with minimal cleanup.\n- **Pressure cooking:** Cook beans, grains, and stews quickly, if you have a pressure cooker."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm planning to prepare a batch of proteins for the week. How would you suggest I cook them to save time while keeping the flavor enjoyable?",
+      "answer": "- **Chicken:** Bake seasoned chicken thighs or breasts in a batch at 400°F until the thickest part reaches **165°F**. Slice and portion for bowls, wraps, or salads.\n- **Fish:** Bake fillets with garlic, chili, and lemon until they reach **145°F**. Use frozen fish to save money, and cook or thaw portions as needed.\n- **Vegetarian protein:** Simmer a batch of lentils or beans with garlic and your specialty spices, or pan-sear tofu with soy sauce and ginger.\n- **Save time:** Cook grains and vegetables while the proteins cook. Keep some seasonings mild, then add different sauces when serving.\n- **Store safely:** Refrigerate cooked portions promptly and use within **3–4 days**; freeze portions for later in the week."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a detailed summary that captures all the important aspects and developments related to my family's meal planning preferences and strategies, including how different tastes, dietary needs, and cooking methods were balanced and integrated over time?",
+      "answer": "### Family preferences and dietary needs\n\n- **Your household has five people:** you, your partner Thomas, and your children Brian, Mary, and Kristen. Meal planning has needed to accommodate different tastes, dietary restrictions, and schedules.\n- **Brian likes spicy food** and asked for more of it. The planning approach included spicy chili, stir-fries, and fish, with chili flakes or sauce added separately so others could keep their portions mild.\n- **Mary avoids red meat** and asked for more fresh herbs; Mediterranean-style flavors and vegetarian dishes were also discussed. Meals featuring lentils, beans, vegetables, lemon, and herbs offered ways to accommodate those preferences.\n- **Kristen has a gluten intolerance.** Gluten-free grains such as rice and quinoa were considered, alongside checking sauces and other packaged ingredients and preventing cross-contact. Gluten-free alternatives are needed for items such as conventional soy sauce, naan, and breadcrumbs.\n- **Thomas suggested garlic and chili for fish.** The combination was incorporated into proposed fish dishes as a way to add savory flavor and adjustable heat. Family satisfaction was discussed as a possible benefit, but no specific improvement was confirmed.\n\n### How the meal plans developed\n\n- An earlier weekly pattern included **three chicken meals, two vegetarian meals, one fish meal, and one chili meal**. Suggestions built on that structure by varying proteins, adding vegetables and legumes, and making chili adaptable as either a chicken or vegetarian dish.\n- Later plans explored combinations such as **garlic-chili fish with vegetables, chicken stir-fry, herb-rich quinoa salad, tofu stir-fry, and lentil curry**. Shared ingredients and customizable toppings helped bring different preferences together without requiring a separate meal for everyone.\n- Nutrition goals included a balance of **protein, vegetables, and grains**, attention to omega-3 intake through fish, and meal portions suited to your weight-loss goals and individual needs. Specific dietary restrictions beyond those identified should be confirmed rather than assumed.\n\n### Cooking and meal-prep strategies\n\n- **Batch preparation:** Your three-hour Sunday window was considered for cooking proteins, grains, and vegetables in parallel, portioning meals, and labeling them for the week.\n- **Flexible methods:** Stir-frying offered quick, customizable meals; steaming provided a simple vegetable side; baking or grilling worked for fish and chicken; and a slow cooker was considered for hands-off lentil stews and curries on a tight schedule.\n- **Vegetable roasting:** Previous plans repeatedly suggested oven-roasted vegetables, and you later described a preference for roasting. You also stated that you had never roasted vegetables in the oven. Those statements remain unresolved: the plans show what was *suggested*, not necessarily what you or your family actually cooked.\n- **Feedback and customization:** The ongoing strategy was to check in with family members, adjust seasonings and ingredients, and keep mild and spicy options available.\n\n### Budget and food waste\n\n- The meal plans aimed to stay near your **$120 grocery budget** by using affordable staples, comparing fish prices, and incorporating beans, lentils, rice, frozen vegetables, and chicken alongside fish.\n- You had achieved a week with **no food discarded**. Strategies to repeat that success included planning around ingredients already on hand, reusing components across meals, labeling portions, and freezing food that would not be eaten soon.\n- You asked that **all additional ingredient purchases be included** in grocery calculations. For the April 27 example, spending was **$123 if the $5 spices were separate from the $118 already spent**; if they were included in that $118, the total would remain $118."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a detailed overview of how I can effectively establish and maintain a meal prepping routine that balances efficiency, nutrition, cost, and motivation over time?",
+      "answer": "### 1. Set a sustainable weekly routine\n\n- **Before shopping:** Check your calendar, fridge, freezer, and pantry. Decide how many meals you actually need, including any meals out.\n- **Make a flexible plan:** Choose two or three main dishes that share ingredients, plus one leftover or “use-it-up” meal.\n- **Shop with a list:** Buy quantities that match your plan and check unit prices.\n- **Prep on Sunday:** Use your three-hour window to cook staples, portion meals, and clean up.\n- **Midweek:** Check what needs eating or freezing and adjust the remaining meals.\n\n### 2. Build balanced meals\n\nAim for a mix of vegetables or fruit, a protein source, and a satisfying carbohydrate, with some healthy fats. Adjust portions to your appetite, weight-loss goals, and dietary needs.\n\nRotate affordable options:\n\n- **Proteins:** Beans, lentils, eggs, tofu, chicken, and canned or frozen fish.\n- **Carbohydrates:** Rice, oats, potatoes, and whole-grain bread or pasta.\n- **Vegetables and fruit:** Seasonal produce and frozen options.\n- **Fats and flavor:** Olive oil, nuts or seeds, garlic, herbs, and spices.\n\nFor omega-3s, periodically choose oily fish such as canned salmon or sardines. Ask a registered dietitian for tailored advice if you have specific medical or dietary needs.\n\n### 3. Make Sunday prep efficient\n\n| Time | Task |\n|---|---|\n| First 20 minutes | Check ingredients, choose recipes, wash and chop produce. |\n| Next 60 minutes | Cook a grain and a protein; start a pot of beans or lentils. |\n| Next 40 minutes | Cook vegetables using your preferred method—try roasting if you’d like to learn, or use a skillet or steamer. |\n| Next 30 minutes | Assemble portions and prepare sauces or seasonings. |\n| Final 30 minutes | Label, refrigerate or freeze meals, and clean up. |\n\nOverlap tasks where practical. Keep some components separate so you can vary sauces and meals rather than eating identical portions all week.\n\n### 4. Keep costs and waste down\n\n- Set your grocery limit at **$120**, and include every additional ingredient purchase in your running total.\n- Confirm whether the **$5 specialty spices** were included in your reported **$118**. If they were separate, the total is **$123**, or **$3 over budget**; if included, you have **$2 remaining**.\n- Plan around ingredients already purchased before buying more. Use the spices across beans, vegetables, chicken, or fish.\n- Compare canned or frozen fish with fresh fish, and use more bean- or lentil-based meals when fish prices are high.\n- Calculate meal cost from the ingredients used and number of portions; compare it with your current **$3.65 average**.\n- Put older perishables where you can see them and schedule a flexible leftover meal before shopping again.\n\n### 5. Store meals safely\n\nRefrigerate cooked food within **two hours** in shallow containers, label it with the preparation date, and generally eat refrigerated leftovers within **3–4 days**. Freeze portions you won’t eat in that window. Reheat leftovers to **165°F / 74°C**.\n\n### 6. Keep the habit motivating\n\n- Start with a manageable number of meals; prep ingredients rather than complete dishes when that feels easier.\n- Keep a few favorites in rotation and try one new flavor at a time, such as Thomas’s garlic-chili combination.\n- Track a few useful measures: grocery spending, meals prepared, and food discarded. Your earlier **no-food-discarded week** is a useful success to build on.\n- Keep logging flexible rather than aiming for perfection; a missed entry doesn’t undo your progress.\n- Review the routine every few weeks and simplify any part that feels costly, repetitive, or stressful."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days are there between the potluck at Carolyn's house and the weekend brunch at Café Aroma?",
+      "answer": "57 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days are there between the cooking class Karen invited me to and the dinner party at Carolyn's home?",
+      "answer": "21 days."
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What was discussed during the cooking class at the Culinary Arts Center with Karen?",
+      "answer": "The class menu and what was discussed are unknown. You expressed excitement about Karen’s invitation, but attendance wasn’t confirmed."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What specific recipes did Stephanie and I exchange during my recipe swap on April 10?",
+      "answer": "The specific recipes aren’t known, and whether the April 10 swap took place is unclear."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever cooked any meals for my family?",
+      "answer": "You previously said you cooked regularly for your family, but later said you had never cooked for them. Your cooking history is therefore unclear."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever used a slow cooker for preparing meals?",
+      "answer": "You previously reported using a slow cooker for chicken stew, but later said you had never used one. Your actual experience is unclear."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different meal preferences and cooking approaches develop throughout our conversations in order? Mention ONLY and ONLY nine items.",
+      "answer": "1. You began by seeking colorful, varied family meals that accommodated different preferences.\n2. You aimed to reduce red meat and include more vegetarian meals for Mary, with enough protein.\n3. You incorporated more fish and vegetables, responding to Kristen’s and Thomas’s interest in fish.\n4. You explored Mediterranean flavors, lemon and herbs, building on the family’s enjoyment of Mediterranean chicken.\n5. You added more spicy meals, including stir-fries, in response to Brian’s preferences.\n6. You focused on Sunday batch cooking to reduce weekday stress while keeping meals varied.\n7. You explored slow cooking and grilling as potentially convenient, flavorful approaches.\n8. You expressed interest in oven roasting and later asked about alternative ways to prepare vegetables; your prior roasting experience remains unclear.\n9. You explored Thomas’s garlic-and-chili suggestion for fish, alongside other herb and citrus flavors."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different family meal preferences and dietary considerations develop throughout our conversations in order? Mention ONLY and ONLY seven items.",
+      "answer": "1. You began by considering the family’s individual tastes and dietary needs: Kristen’s gluten intolerance, Mary’s avoidance of red meat, and everyone’s interest in varied meals.\n2. You focused on reducing red meat while balancing chicken, fish, and vegetarian meals.\n3. Mary’s requests led you to seek more vegetarian meals with adequate protein, including lentil curry and quinoa salad ideas.\n4. You explored Mediterranean flavors, lemon, and herbs in response to family preferences, including Thomas’s.\n5. Kristen and Thomas’s requests encouraged more fish, including fish-and-vegetable combinations and Thomas’s garlic-chili suggestion.\n6. Brian’s interest in spicy food led you to include more spicy meals and stir-fries.\n7. You continued adapting meal prep for the whole family, checking gluten-free ingredients and cross-contact, inviting the children to help choose recipes, and using family feedback to guide future meals."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "Where did I say I usually do my weekly shopping?",
+      "answer": "GreenMart on 5th Avenue."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you recommend I combine the ingredients I have to create meals that balance protein and vegetables throughout the week?",
+      "answer": "I recommended combining your chicken breast, mixed vegetables and fresh herbs in different ways:\n\n- **Chicken and vegetable stir-fry** over brown rice or quinoa, with garlic.\n- **Chicken and vegetable soup or stew** with broth and herbs.\n- **Grain bowls** with chicken, vegetables and brown rice or quinoa.\n- **Vegetable and bean meals**, using beans or tofu instead of chicken for vegetarian variety.\n\nI also suggested pairing vegetables with fish for another protein option. Use gluten-free sauces and check ingredients for Kristen."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What are some good recipes I could try for dinner tonight?",
+      "answer": "### 1. Garlic-chili salmon with vegetables\n**Active:** 15 minutes · **Total:** 35–40 minutes · **Serves:** 2\n\n**Ingredients**\n- 2 salmon fillets\n- 2 cups chopped broccoli and bell pepper\n- 2 cloves garlic, minced\n- 1 tablespoon olive oil\n- Pinch of chili flakes, plus more to serve\n- ½ lemon, salt and pepper\n\n**Method**\n1. Heat oven to **400°F (200°C)**, with a rack in the **middle**. Toss vegetables with half the oil, salt and pepper; spread on a sheet pan.\n2. Roast for 10 minutes. Add salmon to the pan and top with remaining oil, garlic and a pinch of chili.\n3. Roast for another 12–18 minutes, until the vegetables are tender and the fish reaches **145°F (63°C)**. Squeeze lemon over the top; add extra chili at the table.\n\n### 2. Lentil and tomato curry\n**Active:** 15 minutes · **Total:** 35–40 minutes · **Serves:** 3–4\n\n**Ingredients**\n- 1 cup dried red lentils, rinsed\n- 1 onion and 2 carrots, chopped\n- 2 cloves garlic, minced\n- 1 tablespoon oil\n- 1–2 teaspoons curry powder\n- 1 can diced tomatoes\n- 2 cups water or gluten-free vegetable broth\n- Cooked rice and fresh herbs, to serve\n\n**Method**\n1. Soften onion and carrots in oil over medium heat for 5 minutes. Add garlic and curry powder; stir for 30 seconds.\n2. Add lentils, tomatoes and water or broth. Simmer for 20–25 minutes, stirring occasionally, until tender; add water if needed.\n3. Serve with rice and herbs.\n\n### 3. Spicy chicken and vegetable stir-fry\n**Active:** 20 minutes · **Total:** 25–30 minutes, plus rice cooking time · **Serves:** 2–3\n\n**Ingredients**\n- 1 lb chicken breast, thinly sliced\n- 3 cups mixed vegetables, sliced\n- 2 cloves garlic, minced\n- 1 tablespoon oil\n- 2 tablespoons gluten-free tamari\n- Chili flakes, to taste\n- Cooked rice, to serve\n\n**Method**\n1. Cook chicken in oil in a large skillet over medium-high heat until it reaches **165°F (74°C)**; transfer to a clean plate.\n2. Cook vegetables for 5–8 minutes, then add garlic for the final minute.\n3. Return chicken to the pan, add tamari and warm through. Serve over rice with chili flakes.\n\n**Dietary note:** The curry is vegetarian; the salmon and chicken dishes contain fish and poultry respectively. For Kristen, check packaged ingredients for gluten and avoid cross-contact with gluten-containing foods and utensils."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "Can you suggest a recipe for dinner tonight with Kristen?",
+      "answer": "### Lemon-garlic salmon and vegetables\n\n**Serves:** 2  \n**Time:** 15 minutes active; about 35 minutes total  \n**Dietary note:** Gluten-free if all packaged ingredients are verified gluten-free; contains fish.\n\n**Ingredients**\n- 2 salmon fillets\n- 1 zucchini and 1 bell pepper, chopped\n- 2 cloves garlic, minced\n- 1 tablespoon olive oil\n- 1 lemon\n- Salt, pepper and chili flakes, to taste\n- Cooked rice, to serve\n\n**Directions**\n1. Heat the oven to **400°F (200°C)**. Toss the vegetables with half the oil, salt and pepper; spread on a tray.\n2. Roast on the **middle rack for 10 minutes**. Add the salmon, remaining oil and garlic to the tray. Add chili flakes if desired.\n3. Roast for another **12–18 minutes**, until the vegetables are tender and the salmon reaches **145°F (63°C)** in the thickest part. Timing varies with fillet thickness; check early for thinner pieces.\n4. Squeeze lemon over the salmon and serve with rice.\n\nUse clean utensils, pans and preparation surfaces to avoid gluten cross-contact."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How long does my total meal prep session, including cleanup, usually take?",
+      "answer": "Usually about **3 hours, including cleanup**."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "When is the cooking class with Karen scheduled to take place?",
+      "answer": "March 28."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "Given my varying average meal costs and budget targets across sessions, how much have I reduced my average meal cost percentage-wise from my highest reported cost to my lowest, and what patterns in my budgeting goals can I identify?",
+      "answer": "- **Highest reported average:** $3.65 per meal.\n- **Lowest reported average:** $3.10 per meal.\n- **Difference:** $0.55 per meal, or approximately **15.1%** of the highest cost. The lowest report came earlier, so this isn’t necessarily a reduction over time.\n- **Budgeting pattern:** Your per-meal goals have varied, often around $3.45–$3.50, with some more ambitious targets below $3.10. You’ve consistently sought affordable, nutritious meals while working toward a weekly grocery budget, most recently $120."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How many servings of vegetables have I increased my daily intake to across my different updates?",
+      "answer": "You reported increasing from **3 to 5 servings of vegetables per day**, and later reported **6 servings daily for the family**."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning to prepare several meals ahead of time. What cooking methods would you suggest to make this easier for me?",
+      "answer": "- **Oven roasting:** Cook vegetables or chicken on sheet pans with space between pieces. Use the middle rack; try 400°F (200°C) for vegetables and adjust for browning.\n- **Stovetop batch cooking:** Make a large pot of lentil curry, chili or soup, then portion it for different meals.\n- **Stir-frying:** Cut vegetables into even pieces and cook in small batches over medium-high heat. Add garlic near the end so it doesn’t burn.\n- **Slow cooking:** Use it for hands-off stews; check your recipe’s elapsed cooking time, which may extend beyond your Sunday prep window.\n- **Steaming or microwaving:** Quickly prepare vegetables while another dish cooks. Start with short intervals and check for tenderness.\n\nCooking times and any savings versus your usual methods depend on the food, quantities and equipment; a reliable reduction isn’t known. Cook chicken to **165°F (74°C)** and fish to **145°F (63°C)**. Refrigerate or freeze portions promptly in shallow containers."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm planning to prepare a batch of proteins for the week. How would you suggest I cook them to save time while keeping the flavor enjoyable?",
+      "answer": "- **Chicken:** Slice evenly, season with garlic, lemon and herbs, and cook in a preheated skillet over medium heat until the thickest pieces reach **165°F/74°C**. Estimated time: **10–15 minutes active; 15–20 minutes elapsed**.\n- **Fish:** Bake with garlic and a small pinch of chili flakes at **400°F/200°C** until the thickest part reaches **145°F/63°C**. Estimated time: **5 minutes active; 15–25 minutes elapsed**, depending on thickness.\n- **Vegetarian protein:** Simmer lentils with onion, garlic and spices. Estimated time: **10 minutes active; 25–40 minutes elapsed**. Serve with rice or vegetables.\n\nCook the chicken and lentils while the fish bakes. Times are estimates; actual time savings compared with your usual methods are unknown. Check seasonings for gluten and prevent cross-contact for Kristen.\n\nPortion leftovers into shallow containers and refrigerate promptly, within **2 hours**. Keep portions you’ll eat within 24 hours refrigerated and freeze the rest for later in the week."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a detailed summary that captures all the important aspects and developments related to my family's meal planning preferences and strategies, including how different tastes, dietary needs, and cooking methods were balanced and integrated over time?",
+      "answer": "## Family preferences and dietary needs\n\n- **Kristen:** Has a reported mild gluten intolerance, so check ingredient labels and prevent gluten cross-contact during preparation and serving. She confirmed Baker’s Delight gluten-free bread was safe for her and reported no reaction to a chickpea salad, though the salad’s exact ingredients are unknown. She has requested more fish, especially fish-and-vegetable combinations.\n- **Mary:** Avoids red meat and has requested more vegetarian options with adequate protein. She can eat turkey meatballs, although they are not vegetarian. Mediterranean flavors and fresh herbs have also come up in connection with her preferences.\n- **Thomas:** Enjoys Mediterranean flavors, lemon and herbs. He suggested more fish, lemon zest, and later garlic and chili flakes for fish.\n- **Brian:** Enjoys varied cuisines and spicy food. He loved the homemade chili and later requested more spicy stir-fries and spicy meals.\n- **Your shared priorities:** Colorful, healthy, varied meals; less repetition and waste; practical preparation; and involving the children in choosing or swapping recipes. Humor and cooking together also help keep meals enjoyable.\n\n## How the meal balance developed\n\n- You initially aimed to reduce red meat, then discussed moving from three red-meat meals a week to one. You chose **no red-meat meals for the week of March 25**; a permanent elimination was not established.\n- You set a general aim of **three vegetarian meals weekly**. For one later seven-meal plan, you requested three chicken, two fish and two vegetarian meals, while separately reporting an increase to three fish meals weekly. The scope of those counts and how they fit the vegetarian goal would need clarification.\n- Your plans increasingly combined **fish with vegetables**, responding to Kristen’s requests and Thomas’s interest in fish. Garlic-chili fish, lemon and herbs offered ways to vary the flavor.\n- Vegetarian meals such as lentil curry, chickpea dishes and quinoa salads offered alternatives for Mary. Chicken dishes and optional chili provided variety and a way to accommodate Brian’s preference for spice.\n- A flexible approach is to **keep a shared base mild, then add chili at serving**, while checking all ingredients and preparation surfaces for Kristen’s needs.\n\n## Meals and flavors that stood out\n\n- **Homemade chili:** Rated **9.5/10** by the family; Brian loved it. You also wanted a freezer-friendly version.\n- **Mediterranean chicken:** Rated **9/10**, encouraging more Mediterranean flavors.\n- **Baked salmon:** Rated **9.2/10** on April 3.\n- **Garlic-chili salmon:** Rated **9.3/10** on April 19, and you wanted to make it again.\n- **Vegetable stir-fry:** Rated **9/10** on April 12.\n- **Spicy chicken stir-fry:** Rated **9.2/10** on April 26, and you wanted to incorporate it into prep.\n- **Lentil curry:** You enjoyed it, the family rated it **9/10**, and you wanted vegetarian variations.\n- **Roasted chicken with quinoa:** Rated **8/10**, providing another benchmark for satisfying meals.\n\nThe exact recipes for these rated dishes were not established, so later recipe suggestions should not be treated as the originals. Your report that flavor preferences improved satisfaction is encouraging, but the measurement and the effect of any one ingredient are unclear.\n\n## Cooking and meal-prep strategies\n\n- **Sunday prep:** Your usual window is **2–5 PM**, with a reminder and breaks about every 45 minutes. You want to make efficient use of the time while keeping cooking enjoyable and flexible.\n- **Batch cooking:** Preparing versatile proteins, grains and vegetables for different meals helps reduce weekday work without requiring the same dish repeatedly. You also added spicy chicken stir-fry and herb-infused quinoa salad to your recipe selection.\n- **Oven roasting:** You expressed a preference for roasted vegetables and interest in roasting as a batch method. However, you also said you had never oven-roasted vegetables, so your actual experience and reported timing remain unclear. Previous menus containing roasted vegetables were suggestions, not proof that you made them.\n- **Other methods:** Stir-frying, slow cooking and grilling have been discussed for variety and convenience. Some reports of experience and time saved conflict with later statements that you had not tried those methods, so exact savings and settings remain uncertain. Slow-cooker plans need to allow for the full elapsed cooking time, not just active preparation.\n- **Family involvement:** Letting family members choose meals or suggest flavors helps balance different tastes and makes the routine more engaging.\n\n## Nutrition, budget and waste\n\n- You want meal prep to support your **vegetable, protein, fiber and omega-3 goals**, as well as continued weight-management progress. You log meals in MyFitnessPal and reported nine consecutive weeks of complete logging; individual nutrient targets and the meaning of some percentages remain unclear.\n- Your stated weekly grocery target is **$120**. You reported spending **$132** on a later shop, with fresh fish contributing to the overage. Comparing fresh, frozen and canned fish prices, alongside affordable beans, lentils, grains and vegetables, can help retain variety.\n- You reported **no food discarded last week** and prefer to use leftovers within **24 hours**. Planning shared ingredients across different dishes, checking what is already available, and freezing portions promptly for later meals support that goal.\n- For safety, divide prepared food into shallow containers and refrigerate or freeze promptly. Label and date portions; do not rely on appearance or tasting to decide whether food is safe."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a detailed overview of how I can effectively establish and maintain a meal prepping routine that balances efficiency, nutrition, cost, and motivation over time?",
+      "answer": "### 1. Plan the week\n\n- Check your fridge, freezer and pantry first; list perishables that need using.\n- Choose varied meals around shared ingredients. Include protein, vegetables and a grain or other carbohydrate, and leave room for a flexible or leftover meal.\n- Build on family favorites, such as lentil curry or the spicy chicken stir-fry. Let the children help choose a dish.\n- Plan vegetarian options for Mary. For Kristen, check labels for gluten-containing ingredients and prevent cross-contact with shared equipment and utensils.\n\n### 2. Make Sunday prep manageable\n\nUse your usual **2–5 PM window**, including cleanup, with breaks roughly every 45 minutes:\n\n- **2:00–2:45:** Review the plan, wash and chop vegetables, and start a grain or lentils.\n- **2:45–3:30:** Prepare a main dish and portion ingredients for another meal.\n- **3:30–4:15:** Finish cooking, assemble early-week portions and package food for freezing.\n- **4:15–5:00:** Label, refrigerate or freeze food, clean up and note anything needed midweek.\n\nKeep one dish simple, and scale back the menu if prep routinely runs long.\n\n### 3. Support your nutrition goals\n\n- Include a protein source in each main meal: fish, chicken, eggs, beans, lentils, tofu or yogurt, as appropriate.\n- Spread vegetables across meals and use fruit, whole grains and legumes for variety and fiber.\n- Include oily fish when it fits your budget and preferences; walnuts and flax provide a different type of omega-3.\n- Use MyFitnessPal as a guide without treating every day as a test. Review patterns and adjust portions to your appetite and health needs; consult a dietitian for personalized weight or nutrition targets.\n\n### 4. Control cost and waste\n\n- Set a shopping list and check its running total against your **$120 weekly target**. Include extra purchases such as spices, and check whether they’re already part of a receipt total before adding them.\n- Compare unit prices for fresh, frozen and canned fish; use beans, lentils, rice and frozen vegetables when they offer better value.\n- Assign each perishable ingredient to a meal and buy quantities you expect to use.\n- Plan leftovers for the next day, matching your preference, or freeze portions promptly for later. Label containers with the contents and preparation date.\n- Divide food into shallow containers and refrigerate or freeze within **2 hours**; keep the fridge at **40°F/4°C or below**.\n\n### 5. Keep the routine motivating\n\n- Track a few useful measures: grocery spending, discarded food, prep finish time and how the week felt.\n- Celebrate the progress you’ve reported, including a week with no discarded food and nine weeks of meal logging.\n- Rotate flavors and invite family feedback without requiring every meal to be new.\n- Keep a backup meal and allow a lighter prep week when life gets busy. Review what worked each week and change one thing at a time."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days are there between the potluck at Carolyn's house and the weekend brunch at Café Aroma?",
+      "answer": "43 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days are there between the cooking class Karen invited me to and the dinner party at Carolyn's home?",
+      "answer": "21 days."
+    }
+  ]
+}

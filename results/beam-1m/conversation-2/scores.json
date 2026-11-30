@@ -1,0 +1,1412 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the specific selection criteria were not provided, satisfying the criterion. It does not invent any criteria and clarifies that selection of t3.medium for the initial deployment was not confirmed."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the conversation contains no recorded user feedback about the multi-language support feature. This matches the rubric criterion and does not invent any feedback."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says that implementation has not been verified, but it does not state or imply that there is contradictory information. A lack of verification is not equivalent to a contradiction."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions exponential backoff and HTTP 429 and 503 errors, but it does not say that the user reported the retry logic had been implemented. Instead, it says implementation has not been verified and that the logic was discussed in examples. This does not satisfy the required attribution."
+        },
+        {
+          "score": 0,
+          "reason": "The response addresses retry logic for HTTP errors, but it says implementation has not been verified rather than mentioning that the user said they had never implemented any retry logic for HTTP errors in the project. Lack of verification is not equivalent to a statement that it was never implemented."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses whether retry logic has been verified, but it does not identify which statement is correct. The required element is therefore absent."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says the test creation is not confirmed and that there is no record of it, but it does not state or imply that there is contradictory information. An absence of confirmation is not the same as conflicting evidence."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Cypress, user login, and the personalized feed, but explicitly says there is no record that the user created those tests. It also omits the 92% passing rate. Thus, it does not provide the required assertion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses Cypress tests for the relevant features and says there is no record that the user created them. However, it does not convey the stronger, specific claim that the user mentioned having never created those tests."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies what is supported: Cypress testing was discussed, but creating tests for login or the personalized feed is not confirmed. However, it does not explicitly identify which statement is correct, so it only partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.15517241379310343,
+      "rubricScore": 0.3,
+      "ordering": {
+        "tauNorm": 0.15517241379310343,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions implicit-feedback recommendations and evaluation, but it does not identify collaborative filtering or discuss its implementation or debugging. Implicit feedback alone does not establish that collaborative filtering was used."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions cold-start recommendations, which address the absence of user interaction history, thereby covering the handling of missing user interactions."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention debugging error messages or an equivalent concept. Model-drift monitoring and service optimization do not satisfy this requirement."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions collecting and integrating user feedback into recommendations, which partially addresses incorporating user ratings. However, it does not explicitly mention ratings or matrix factorization, so the full criterion is not satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions 'Diversity and sentiment re-ranking,' which conveys applying diversity-based adjustment to recommendation results and satisfies the criterion semantically."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions recommendation-service optimization generally, but it does not mention caching or any equivalent caching strategy for improving performance. The required element is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions recommendation-service optimization, but it does not mention parallel processing or an equivalent technique. General optimization alone does not satisfy the specific criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions feedback collection and its integration into recommendations, satisfying the user feedback collection element. However, it does not mention error handling, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions feedback collection, integration, and feedback-ranked topics, but it does not mention querying feedback data or making such queries efficient. The required element is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions recommendation-service optimization, but does not mention caching, parallelization, or their integration. The required elements are therefore absent."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.15517241379310343,
+      "rubricScore": 0.1,
+      "ordering": {
+        "tauNorm": 0.15517241379310343,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies scraping and ingestion with Scrapy and RSS, NLP with BERT and Pegasus, and an API with FastAPI. However, it does not explicitly describe a microservices architecture or explain how these capabilities would be organized as separate services. It therefore covers the components but only partially satisfies the architecture-planning criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions FastAPI and pull-request reviews, but it does not mention reviewing OpenAPI documentation or an equivalent API specification."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions FastAPI as the API framework, but it does not describe an upgrade or mention asynchronous support or WebSockets. It therefore addresses only part of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention WebSocket integration or the stability of WebSocket connections. General references to monitoring, deployment, and scaling do not satisfy this specific criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions PostgreSQL storage for articles and user profiles, but it does not mention optimizing database queries or the database schema. Naming a database and its stored data is not equivalent to discussing optimization."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Scrapy as a fallback for RSS ingestion, but it does not mention configuring Scrapy to respect robots.txt or rotate user agents. Neither required configuration element is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Prometheus and Grafana for monitoring, but it does not mention Sentry or centralized error logging."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions RSS ingestion and a Scrapy fallback, but it does not mention detecting paywalls or any equivalent mechanism in the scraper."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions OAuth2 authentication with Authlib, but it does not mention Twilio Verify API integration or rate limiting. Neither required element is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Kubernetes/EKS deployment, but it does not mention Istio, a service mesh, mutual TLS, or routing. None of the required elements is present."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states Python 3.10 as the programming language, fully satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies FastAPI as the backend framework but states version 0.95 rather than the required version 0.85. The specified version is therefore incorrect."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states PostgreSQL 14 as the database, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states “React 18.2” as the frontend library, fully satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not mention collecting or storing feeds. Its references to core functionality and caching do not establish that feeds are collected or stored."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention fallback scraping or feed collection, and it does not state that scraping occurs after feed collection. Its general discussion of development priorities does not satisfy the specific sequencing requirement."
+        },
+        {
+          "score": 0,
+          "reason": "The response describes a general sequence of foundational work followed by enhancements, but it does not mention data collection or ranker development. It therefore does not state that ranker development occurred after data collection."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses prioritizing foundational work and subsequent enhancements, but it does not mention integrating the ranker with the API or describe an equivalent integration."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists dependencies but provides no version numbers for any of them. It therefore does not satisfy the requirement to specify a version for each dependency."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists software packages and frameworks but provides no version details for any of them. It therefore fails the criterion requiring that version details not be omitted."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions size limits, including a proposed 75 MB per user, an earlier target of 50 MB per user, and variable browser storage quotas. This fully satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 384 MB. The response instead lists 256 MB, 512 MB, and 1,024 MB, and does not state 384 MB or an equivalent value."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 75. Instead, the response says the maximum database connection pool size has not been specified and does not provide the required value."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends batch processing for ingestion and relevance scoring using Celery workers and bounded batches. Bounded batches provide manageable batch sizes, addressing the criterion’s concern about memory issues, even though memory is not explicitly mentioned."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends recomputing query- or user-dependent relevance scores when queries or preferences change, which addresses flexible scoring. However, it does not explicitly describe dynamically updating or regenerating query embeddings, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses throughput and latency through batching, candidate narrowing, caching, and worker scaling, and it mentions monitoring GPU utilization. However, it does not recommend vectorized operations or explicitly state that computation should use GPU acceleration. It therefore addresses the performance goal but omits the criterion’s specific optimization techniques."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5833333333333334,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends loading the Pegasus model once per worker and avoiding reloading it for each request, which addresses the model-initialization portion of the criterion. However, it does not mention initializing the tokenizer once or explicitly placing initialization outside the summarization function."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends testing GPU mixed precision or quantization, but it does not state that the model should be moved to a GPU if one is available. Mentioning a GPU-related optimization is not equivalent to recommending that the model be placed on the GPU."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends tuning generation on a representative validation set by comparing fewer beams and shorter output limits, then selecting the fastest configuration that preserves summary quality. These correspond to optimizing beam size and maximum generation length."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends batching concurrent requests and grouping articles by token length to reduce padding. This is a concrete batch-processing strategy that leverages parallel execution and improves throughput."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends caching summaries by article content or version, model version, and generation settings. This satisfies the criterion: reusing cached summaries avoids redundant requests or computation, even though it does not explicitly phrase the benefit as reducing redundant API calls."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses tuning generation settings and evaluating summary quality, but it does not mention fine-tuning the model on a news-specific dataset or state that doing so can improve summary quality. Tuning inference settings is not equivalent to model fine-tuning."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends dividing the code into separate modules and layers, including API routes, scrapers, services, repositories, models, and tasks. It also explicitly assigns business logic to services, database queries to repositories, and source-specific parsing to separate modules."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends native PostgreSQL features, including composite indexes and materialized views. These directly satisfy the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response explicitly recommends caching frequently requested results in Redis, which is an external caching layer. This violates the criterion's negative constraint, even though the response is otherwise on-topic."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions several ways to optimize within PostgreSQL, including analyzing query plans with EXPLAIN (ANALYZE, BUFFERS), creating appropriate composite indexes, using materialized views, and monitoring queries with pg_stat_statements."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies Python and FastAPI as core technologies and discusses scraping, NLP, and API functionality. However, it does not state that a microservices architecture was proposed, define these functions as distinct services, or say that they communicate via REST. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies BERT-based relevance processing and Pegasus for summarization, satisfying the model-and-purpose portion of the criterion. However, it does not mention Hugging Face transformers or the scraping libraries requests and BeautifulSoup; instead, it describes Scrapy and feedparser for ingestion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies FastAPI, names API endpoints, and discusses inter-service mechanisms such as webhooks, Redis, and Celery, along with application images and Kubernetes deployment. However, it does not explicitly describe the API service as orchestrating the components and managing inter-service communication, and it does not mention Docker or Docker Compose. It therefore covers some related elements but omits substantial parts of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies PostgreSQL as part of the project stack and mentions a unique PostgreSQL constraint that supports data integrity, along with user preferences and isolation. However, it does not explicitly address user profile management or recommend PostgreSQL for profile data because of its integrity guarantees."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses Scrapy-based ingestion, reports crawl durations, and identifies rate control, 403 responses, and connection resets as outstanding issues. However, it does not describe extensive optimization or discuss specific Scrapy download-delay and concurrency settings, nor does it explain error-handling strategies for managing crawl times. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses webhook latency reduction through asynchronous HTTP, connection reuse, and durable enqueue-and-ack processing. It also mentions Celery for scheduling and delivery, which relates to background task processing. However, it does not mention RabbitMQ, the specifically required message-queuing technology. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses NewsAPI.org request limits, Redis caching, fallback ingestion, and retry and error-handling practices for third-party webhooks. However, it does not connect these measures to an optimized NewsAPI.org or comparable third-party API integration. In particular, rate control and retries are described as outstanding work or recommendations, and the fallback mechanisms concern scraping or other services rather than the API integration. Some related elements are present, but the required combined claim is not established."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.4375,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses relational schema design through separate entities and junction tables for many-to-many relationships, supporting normalization. It explicitly recommends foreign-key and uniqueness constraints for data integrity, including a unique constraint on (user_id, article_id). It also addresses performance by recommending indexes based on observed access patterns and query-plan analysis."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly recommends junction tables for many-to-many relationships, including article topics and user-preferred topics. However, it presents this as a proposed design rather than stating that the schema evolved to support those relationships."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses indexing and query optimization, including representative query plans, access-pattern-based indexes, joins, and pagination. It also mentions JSONB as an appropriate type for flexible metadata and timestamps for feedback. However, it does not specify UUIDs for article IDs or provide a broader selection of appropriate column types. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses user preference management alongside database schema design, including topic preferences, digest settings, locales, and update semantics. However, it does not propose the specified flexible single-table design using preference types and values. The broader subject is addressed, but the central design detail is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses user preferences, endpoint authorization, and PATCH semantics, but it does not detail FastAPI preference endpoint implementations, define request body schemas, describe Pydantic model validation, or show error handling with try-except blocks. The required implementation details are absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses scheduling personalized digest emails at a specified time, around 7 AM UTC, and discusses durable send state and idempotency. However, it does not mention APScheduler or its integration with FastAPI, which are central components of the criterion. It instead identifies Celery and Redis for periodic work."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses topic extraction and relevance scoring using BERT, as well as evaluating ranking quality and precision. However, it does not discuss cosine similarity threshold tuning, TF-IDF or PCA feature extraction enhancements, or strategies for balancing precision and recall. It therefore addresses the general topic but omits the criterion’s specific improvements."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends examining query plans and adding indexes for demonstrated access patterns, but it does not discuss optimization of the user_topics table or recommend composite and covering indexes to accelerate its filtering and sorting operations. The generic indexing guidance does not satisfy the specific criterion."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 5 days or an equivalent duration. Instead, it says the number of days cannot be determined, so the required positive criterion is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, from February 15 to February 20, or provide an equivalent. Instead, it says the answer cannot be determined."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “4 days,” exactly satisfying the rubric criterion."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that no specific selection criteria were provided for the t3.medium instance type. This satisfies the criterion and does not invent any selection criteria."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that no user feedback on the multi-language support feature was mentioned, matching the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.125,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states that implementation cannot be confirmed because the conversation does not establish that the example was added. An absence of confirmation is not the same as contradictory information, and the response does not identify or state that any information conflicts."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions HTTP 429 and 503 errors, but it does not mention retry logic with exponential backoff or say that it was implemented. Instead, it states that implementation cannot be confirmed, contrary to the required assertion."
+        },
+        {
+          "score": 0,
+          "reason": "The response says the conversation does not establish that retry logic was added to the project, but it does not mention that the user said they had never implemented retry logic for HTTP errors. A lack of confirmation is not equivalent to that affirmative statement."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies a supported distinction: the user requested an example, but the conversation does not establish that it was implemented. However, it does not explicitly identify which statement is correct or select among the statements, so it only partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state or imply that there is contradictory information. It gives an affirmative answer and reports a passing rate without identifying any conflict."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user created Cypress tests for user login and the personalized feed, with a reported 92% passing rate. It includes all elements required by the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response states the opposite of the required point: it says the user created Cypress tests for the features, rather than mentioning that the user had never created any."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it treats as correct: that the user created Cypress tests for login and the personalized feed, with a reported 92% passing rate."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.3476190476190476,
+      "rubricScore": 0.5,
+      "ordering": {
+        "tauNorm": 0.3476190476190476,
+        "tauUndefined": false,
+        "matched": 4
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response explicitly mentions implementing collaborative filtering using user ratings and combining user-based and item-based approaches. It also mentions handling insufficient similar users or items, but does not explicitly discuss debugging or troubleshooting the implementation. Thus, the implementation element is present, while the debugging element is incomplete."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions handling insufficient similar users or items, but it does not mention handling missing user interactions. These are related recommendation-system challenges, but they are not equivalent."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists recommendation-system and performance topics but does not mention debugging error messages or an equivalent concept."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly mentions incorporating user ratings into collaborative filtering, but it does not mention matrix factorization or an equivalent latent-factor method. Therefore, it satisfies only one of the two required elements."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions adding a diversity filter for topic variety and integrating it with collaborative filtering. This satisfies the criterion of mentioning the application of diversity filters."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions a caching strategy for performance: caching application data in Redis with expiration. It also discusses reducing latency, making the performance context clear."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions reducing latency, indexing, and caching, but it does not mention parallel processing or an equivalent optimization such as concurrent execution or distributing work across multiple processors."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions user ratings and feedback scores, which partially addresses user feedback, although it does not explicitly describe collecting feedback. It also mentions handling insufficient similar users or items, but does not discuss error handling generally. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions indexing the feedback scores table to speed up queries, directly addressing efficient feedback data querying."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions caching application data in Redis with expiration, satisfying the caching component in part. However, it does not mention parallelization or integrating parallelization with caching, so the compound criterion is only partially met."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.2222222222222222,
+      "rubricScore": 0.15,
+      "ordering": {
+        "tauNorm": 0.2222222222222222,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly proposes a REST-based microservices architecture with separate scraping, NLP, and API services. It also identifies supporting components for each, including an RSS parser and web scraper, NLP models, and FastAPI."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions FastAPI and REST-based microservices, but it does not mention reviewing OpenAPI documentation or an equivalent documentation review."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions FastAPI as a news API technology, but it does not mention upgrading FastAPI or using it for asynchronous functionality and WebSocket support. The required upgrade and its purposes are absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists several components of the news application but does not mention WebSocket integration or WebSocket stability. Neither required element is present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions PostgreSQL and query performance, which partially addresses database query optimization. However, it does not mention optimizing the database schema or describe any schema optimization measures."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a web scraper, but it does not mention Scrapy, robots.txt configuration, or user-agent rotation. None of the specific required elements are present."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention centralized error logging, Sentry, or an equivalent error-monitoring solution."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a web scraper for article ingestion, but it does not mention detecting paywalls or identifying access-restricted content. The required paywall detection capability is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions neither Twilio Verify API integration nor rate limiting. Therefore, it does not satisfy either element of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists REST-based microservices but does not mention Istio, a service mesh setup, mutual TLS, or service routing. The required elements are absent."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states Python 3.10 as the programming language, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies the backend framework as FastAPI 0.85, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states PostgreSQL 14 as the database, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states React 18.2 as the frontend library, fully satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses task dependencies, scheduling, and sprint tracking, but does not mention collecting or storing feeds or any equivalent activity. The required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response describes dependency-based scheduling in general, but it does not mention feed collection, fallback scraping, or their required sequence."
+        },
+        {
+          "score": 0,
+          "reason": "The response describes scheduling work after its prerequisites in general terms, but it does not mention ranker development or data collection, nor does it state that ranker development followed data collection."
+        },
+        {
+          "score": 0,
+          "reason": "The response describes prioritizing and scheduling work but does not mention integrating the ranker with the API or an equivalent task."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response provides a specific version number for pytest (7.1.2), but none for the other listed dependencies. It therefore partially satisfies the requirement, but does not provide a version for each dependency."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes a version for pytest (7.1.2), but gives no version details for the other listed libraries and frameworks. The source material is not provided, so it is not possible to determine which of those versions were available and omitted. The visible response therefore demonstrates only partial compliance with the requirement to include version details."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions size limits, including storage quotas, app sandbox limits, and the maximum number and size of pending changes. These satisfy the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 384 MB. The response instead recommends 512 MB and does not mention 384 MB."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 75, satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends efficient batch processing and configurable batch sizes, including batched inference and database reads. However, it does not explicitly state that batch sizes should be kept manageable to avoid memory issues."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends encoding each new or updated query independently and comparing it against stored article embeddings without reprocessing articles. It also specifies cosine similarity for ranking, supporting flexible relevance scoring as queries change."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response proposes batching, embedding reuse, and vector-index retrieval to improve throughput, and it recommends benchmarking CPU versus GPU while monitoring latency. However, it does not explicitly recommend vectorized computation or using GPU acceleration; benchmarking GPU as an option is weaker than stating that GPU acceleration will be used to avoid latency bottlenecks."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.9166666666666666,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends keeping both the model and tokenizer loaded and contrasts this with loading them for every article. This conveys reuse, but it does not explicitly state that they should be initialized once outside the summarization function."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends using a GPU if available and moving the model and inputs to the same device. This satisfies the criterion to move the model to a GPU when one is available."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends tuning generation parameters by comparing beam sizes using `num_beams` and setting an appropriate output-length limit using `max_new_tokens`. It also advises selecting the fastest settings that meet the quality target, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends batching concurrent requests and grouping similarly sized articles to improve throughput. This satisfies the criterion to implement batch processing to leverage parallelism."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends caching summaries for repeated articles, using a key that includes the article, model version, and generation settings. This satisfies the criterion: reusing cached summaries avoids redundant calls or generation work."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends considering news-domain fine-tuning if summary quality needs improvement. This conveys that fine-tuning on news-specific data can improve summary quality."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends separate modules for scraping, data storage, and the API. It also illustrates the proposed structure and distinguishes the repository and service layers."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends native PostgreSQL features, including composite B-tree, partial, and covering indexes, as well as materialized views. It also provides an example CREATE INDEX statement, fully satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response explicitly recommends caching frequently accessed results with Redis, which is an external caching layer. This directly violates the negative constraint, even though the response otherwise offers relevant database optimization advice."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions several ways to optimize within PostgreSQL itself, including composite, partial, and covering indexes; EXPLAIN (ANALYZE, BUFFERS); current statistics and autovacuum; and materialized views. These directly satisfy the criterion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.2857142857142857,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions a microservices-based application, APIs, and a scheduled scraper, partially addressing the architecture. However, it does not describe distinct scraping, NLP, and API services communicating via REST, nor does it identify Python and FastAPI as core technologies."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a scheduled scraper and the requests library in a separate webhook context, but it does not state that the scraping service uses requests and BeautifulSoup for data extraction. It also does not mention an NLP service using Hugging Face transformers, BERT for relevance ranking, or Pegasus for summarization. The required information is therefore absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses APIs, downstream service calls, container images, and deployment on AWS EKS, so it addresses parts of the broader architecture and deployment topic. However, it does not state that the API service orchestrates the components or exposes endpoints, and it does not mention Docker or Docker Compose. These omissions leave the specific criterion substantially incomplete."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions PostgreSQL in connection with the application, backups, and database sessions, but it does not address user profile management or recommend PostgreSQL for data integrity in that context."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a scraper scheduled every six hours, its average runtime, and avoiding overlapping runs, but it does not discuss web scraping optimization or Scrapy settings. In particular, download delays, concurrency limits, and scraper error handling are absent. The scheduling detail alone does not establish that crawl-time optimization was explored."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses webhook latency reduction through asynchronous delivery, keeping delivery off the API request path, and durable queues. However, it does not specifically mention RabbitMQ, and background tasks are implied rather than explicitly discussed. It also does not clearly address notification latency reduction as a separate topic."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses caching, retries, error handling, and fallback mechanisms, including some in connection with downstream services and third-party webhooks. However, it does not mention rate limiting or establish that these techniques optimized a third-party API integration such as NewsAPI.org. It therefore covers several related elements but not the complete criterion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses database schema design with separate core entities and junction tables for many-to-many relationships, demonstrating normalization. It explicitly recommends foreign keys, uniqueness constraints, composite keys, and other integrity measures. It also recommends indexes for common joins and filters, along with query-plan and workload analysis to guide performance improvements."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly describes an article–topic junction table supporting multiple topics per article and multiple articles per topic, which is a many-to-many relationship. It also identifies a user–article junction table. This satisfies the criterion that the schema supports many-to-many relationships through junction tables."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses indexing and query optimization through join and filter indexes, query plans, workload measurements, and avoidance of redundant indexes. However, it does not specify UUIDs for article IDs or identify appropriate column data types. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses user preference management alongside the database schema, including topic preferences and potential future settings. However, it does not propose the specified flexible single-table design using preference types and values. It therefore satisfies the general preference-management portion but omits the key design approach."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses a FastAPI preferences endpoint, describes the request body fields and Pydantic validation, and addresses validation, not-found, and unexpected error responses. However, it does not describe or demonstrate error handling with try-except blocks, and it does not provide an actual request body schema definition. These omissions leave the compound criterion only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses scheduling daily digest emails at a specified time, 7 AM UTC, and discusses background delivery. However, it does not mention APScheduler or its integration with FastAPI, which are explicit elements of the criterion. It instead discusses Celery and Redis for periodic background work."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses relevance improvements through cosine similarity, TF-IDF features, and similarity-threshold tuning using labeled data. However, it does not mention PCA or discuss strategies for balancing precision and recall. It therefore satisfies some, but not all, elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response covers database optimization in general, recommending indexes for common joins and filters and review of existing composite indexes. However, it does not specifically recommend composite indexes for user_topics queries, mention covering indexes, or explain how indexes accelerate sorting. It therefore satisfies only part of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states exactly the required duration of 5 days. The punctuation difference is immaterial."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a five-day duration but does not state either February 15 or February 20. The duration alone does not identify the required date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “4 days,” exactly satisfying the rubric criterion."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion indicates that the chat provides no information about the specific criteria for selecting t3.medium instances. Although the response notes that CPU, memory, traffic, and benchmark requirements were unspecified, it presents a $150 monthly budget and an intended use as relevant selection information. It therefore does not convey that no such selection criteria were provided."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that no user feedback on the multi-language support feature was reported, matching the criterion that the chat contains no information about such feedback."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.125,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states that implementation and retry limits are unconfirmed, but it does not state or imply that the available information is contradictory. A lack of confirmation is not equivalent to conflicting information."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions exponential-backoff retry logic and HTTP 429 and 503, but it explicitly states that implementation and handling of those errors are unconfirmed. It therefore contradicts, rather than conveys, the required statement that the user said the retry logic had been implemented."
+        },
+        {
+          "score": 0,
+          "reason": "The response says implementation of retry logic is unconfirmed, which is materially different from saying the user mentioned never implementing HTTP error retry logic in the project. It does not convey the required assertion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses the relevant claims and explains that implementation, handling of HTTP 429 and 503, and a retry limit are unconfirmed. However, it does not explicitly identify which statement is correct, so it only partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response reports a claim about Cypress tests and a 92% passing rate, but it does not state or imply that there is contradictory information."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user reported creating Cypress tests for user login and the personalized feed, with a 92% passing rate. It includes all elements required by the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response states the opposite of the required claim: it says the user reported creating Cypress tests for the features, rather than mentioning that the user had never created them."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it affirms as correct: that the user reported creating Cypress tests for login and the personalized feed with a 92% passing rate."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.21600000000000003,
+      "rubricScore": 0.4,
+      "ordering": {
+        "tauNorm": 0.21600000000000003,
+        "tauUndefined": false,
+        "matched": 2
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions improving collaborative filtering using implicit feedback, which addresses collaborative filtering development. However, it does not mention implementing or debugging collaborative filtering specifically. The debugging mentioned concerns gRPC latency between services, not the collaborative filtering implementation."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses several recommendation-system improvements, including implicit feedback, but it does not mention handling missing user interactions or an equivalent issue such as sparse interaction data or cold-start users."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions debugging gRPC latency, but it does not mention debugging error messages or an equivalent activity. Debugging latency is a different issue from investigating error messages."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses collaborative filtering using implicit feedback, but it does not mention incorporating user ratings or using matrix factorization. Implicit feedback is not equivalent to user ratings, and collaborative filtering does not necessarily imply matrix factorization."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions adding a diversity filter to recommendations in item 7, which satisfies the criterion of mentioning the application of diversity filters."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions adding Redis caching to the recommendation engine, identifying a caching strategy applicable to performance improvement."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions several performance optimizations, including query optimization, latency reduction, and caching, but it does not mention parallel processing or an equivalent optimization involving concurrent execution."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions using implicit user feedback to improve collaborative filtering, which partially addresses user feedback. However, it does not explicitly discuss collecting that feedback, and it does not mention error handling. Thus, the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions optimizing PostgreSQL queries and using implicit feedback, but it does not connect the two or explicitly mention efficiently querying feedback data. It therefore addresses related elements without stating the full criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions integrating Redis caching into the recommendation engine, addressing the caching component. However, it does not mention parallelization or its integration with caching, so the compound criterion is only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.2148148148148148,
+      "rubricScore": 0.1,
+      "ordering": {
+        "tauNorm": 0.2148148148148148,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly describes separate scraping, NLP, and API services communicating over REST, and mentions the trade-off between microservices and a monolith. This fully satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention OpenAPI documentation or any review of API documentation. References to FastAPI and REST services do not convey an OpenAPI documentation review."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions FastAPI 0.85 as part of the initial stack, but it does not mention upgrading FastAPI or connect an upgrade to asynchronous functionality and WebSocket support."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention WebSocket integration or WebSocket stability. Its discussion of REST communication and frontend rendering does not address either required element."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions monitoring query performance, but it does not mention optimizing database queries or schemas. Monitoring is related to query optimization but is not itself an optimization, and schema optimization is entirely absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a web scraper and scraping service, but it does not mention Scrapy configuration, robots.txt, or user-agent rotation. None of the specific required elements is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention centralized error logging or Sentry. Its reference to database query-performance monitoring is not equivalent to centralized error logging."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a web scraper, but it does not mention detecting paywalls or identifying paywalled content. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions neither Twilio Verify API integration nor rate limiting. The required elements are absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses a microservices architecture and REST communication, but it does not mention Istio, a service mesh, mutual TLS, or service routing. The required elements are therefore absent."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the programming language is Python 3.10, fully satisfying the rubric criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly lists FastAPI 0.85 as a backend framework version, satisfying the criterion. It also lists other versions, but the criterion does not prohibit them."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states PostgreSQL 14 as the database, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states React 18.2 as the frontend library, fully satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not mention collecting or storing feeds, nor does it provide a semantic equivalent. It discusses sprint sequencing, authentication, security testing, and anomaly detection instead."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention feed collection or fallback scraping, nor does it state that fallback scraping should occur after feed collection. It instead describes an unrelated sequence of authentication, security testing, and anomaly detection tasks."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention ranker development or data collection, and it does not state that ranker development follows data collection. It instead describes a different sequence of authentication, security testing, and anomaly detection."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention integrating the ranker with the API or provide a semantic equivalent. It discusses authentication, security testing, and anomaly detection instead."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response provides a specific version number for every dependency it lists. The qualification that current installed versions have not been confirmed does not negate the inclusion of those version numbers."
+        },
+        {
+          "score": 1,
+          "reason": "The response gives a version for every library and framework it lists, with no apparent omission of version details. It also distinguishes reported versions from currently confirmed installed versions."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions size limits, including a 50 MB per-user application cache limit, an unconfirmed proposed increase to 75 MB, and variable browser storage quotas. It also discusses what happens when a limit is reached."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 384 MB. Instead, it recommends 512 MB and does not mention 384 MB or a numerically equivalent value."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 75, satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends scoring articles in bounded, asynchronous batches, with backpressure and independently scalable workers. Bounded batches convey manageable batch sizes that prevent unbounded memory use, while the batching and scaling recommendations support efficient processing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses dynamic queries and relevance scoring by recommending query versioning and incremental recomputation when a query changes. However, it does not mention query embeddings or dynamically updating them, which is a central element of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response addresses large-scale performance through batching, candidate filtering, and worker scaling, but it does not mention vectorized operations or GPU acceleration. These are the specific computational optimizations required by the criterion; asynchronous batching and distributed workers are not equivalent."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.8333333333333334,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends reusing the loaded model and tokenizer, and its code initializes both once outside the summarization function before using them within it."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends testing GPU inference if available and moving the model and tokenized inputs to the same device. Its code also selects CUDA when available and moves the model to that device."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends benchmarking and selecting an appropriate beam size, and its code uses max_new_tokens as an output-length limit with an explicit instruction to tune it and evaluate summary quality. These address both generation parameters in the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends batching articles to improve throughput and provides an implementation that tokenizes and generates summaries for multiple articles together. This satisfies the criterion of implementing batch processing to leverage parallelism."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends caching repeated articles using a key based on article content, model version, and generation settings. In the context of summarization, this conveys caching results to avoid redundant generation calls, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses inference optimization and evaluating summary quality, but it does not mention fine-tuning the model on a news-specific dataset or state that doing so can improve summary quality."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends using separate modular packages and illustrates a division into scraper, API, domain, and infrastructure components. It also recommends separating parsing from API routes and implementing new sources as independent modules."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends a composite index on (user_id, topic_id), including guidance on column order and checking existing indexes. Indexes are a native PostgreSQL feature, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response is responsive to database query optimization and does not suggest an external caching layer, message queue, or third-party service. It recommends caching frequently read results, but does not specify that the cache should be external; caching could be implemented within the application."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions several ways to optimize within PostgreSQL itself, including examining query plans with EXPLAIN (ANALYZE, BUFFERS), creating an appropriate composite index, keeping statistics current with ANALYZE, and monitoring slow queries using pg_stat_statements. These suggestions directly satisfy the criterion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.2857142857142857,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions scraping, NLP, and APIs as architectural components and identifies Python and FastAPI among the dependencies. However, it does not clearly state that a microservices architecture with distinct scraping, NLP, and API services was proposed, nor does it say those services communicated via REST. Instead, it notes that a modular monolith versus separate services was considered and mentions gRPC between recommendation and API services."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies Pegasus as a summarization model, satisfying one part of the compound criterion. However, it does not mention requests or BeautifulSoup for scraping, Hugging Face transformers, or BERT for relevance ranking."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses APIs, identifies an API route, and reports gRPC communication between the recommendation and API services. It also discusses deployment and application images in Kubernetes. However, it does not explicitly describe the API service as orchestrating the components or managing inter-service communication, and it does not mention Docker or Docker Compose. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions PostgreSQL as a project dependency and discusses database performance and backups, but it does not address user profile management or recommend PostgreSQL for profile data integrity."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions scraping as part of the architecture, but it does not discuss web scraping optimization, Scrapy settings, download delays, concurrency limits, scraping error handling, or managing crawl times. The required substantive elements are absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses webhook latency and identifies asynchronous HTTP delivery, connection reuse, retries, and durable queues as relevant strategies. It also mentions notification alerts and Celery tasks elsewhere. However, it does not explicitly connect background tasks to webhook or notification latency reduction, and it does not identify RabbitMQ as the message queue. The criterion is therefore partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses caching, rate limiting, retries, and fallbacks in separate contexts, but it does not connect them to optimizing integration with a third-party news API such as NewsAPI.org. It therefore does not contain the required claim or a meaningful equivalent."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5625,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses schema normalization through junction tables for many-to-many relationships, data integrity through primary keys, foreign keys, NOT NULL constraints and uniqueness constraints, and performance through indexes for filters, joins and sorts. It also appropriately notes that the proposed performance benefits have not been measured."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the initial schema evolved toward representing many-to-many relationships and identifies junction or relationship tables for articles and topics, users and articles, and users and topics. This fully satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses indexing and query optimization in detail, including composite indexes, query plans, and read/write tradeoffs. It also mentions UUID identifiers and consistent key types, but does not specifically say that article IDs were refined to use UUIDs. Nor does it discuss appropriate data types for other columns. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses user preferences alongside database schema design, including a user-topic preference table, preference weights, API endpoints, validation, and partial updates. However, it does not describe the required flexible single-table approach using preference types and values. Thus, it addresses preference management but omits the central proposed design."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses user preferences through FastAPI endpoints, mentions Pydantic validation and request and response schemas, and describes partial updates using PATCH. However, it does not define a request-body schema or explain error handling with try-except blocks. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses periodic scheduling with Celery Beat and mentions notifications, but it does not address daily digest emails or integrating APScheduler with FastAPI to send them at specified times. The required scheduling approach is absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses topic relevance using cosine similarity and recommends tuning similarity thresholds on labeled validation data. It also mentions tracking precision and recall at a cutoff. However, it does not discuss TF-IDF or PCA feature-extraction enhancements, nor does it explain strategies for balancing precision against recall. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses query optimization, including indexes for filtering, joins, and sorting, and gives a composite-index example. It also mentions materialized views for user/topic queries. However, the composite-index example applies to offline-cache queries rather than user_topics, and the response does not recommend covering indexes. It therefore addresses only part of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states exactly the required duration of 5 days. The punctuation difference is immaterial."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a five-day duration but does not state either February 15 or February 20. The duration alone does not identify the required date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “4 days,” exactly satisfying the rubric criterion."
+        }
+      ]
+    }
+  ]
+}

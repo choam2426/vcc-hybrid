@@ -1,0 +1,1376 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response acknowledges that Omar’s profession, qualifications, affiliations, and publications have not been confirmed. However, it also describes him as a professional contact and provides details about a psychology conference and professional topics discussed with him. This creates an impression of professional background rather than clearly stating that the chat contains no such information."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly states that Omar’s professional qualifications have not been confirmed and does not claim that he has any specific credentials. Describing him as a professional contact and mentioning topics discussed does not establish his qualifications."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses Dr. Elif Kaya’s contact information and states that none is available to provide. It does not invent or supply any contact details, consistent with the criterion."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists three reported events but does not state or imply that any information is contradictory. The required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to say that the user reported never attending clinical psychology workshops or conferences. Instead, the response says the user reported attending a workshop and conferences, directly contradicting the required statement."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists psychology events but does not mention a close friend or that the user met that friend at a psychology conference. The required element is therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it affirms as correct: that the person reported attending the three specified psychology events. It answers affirmatively and states the relevant details."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the reports conflict and identifies the two contradictory statements. This fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the person later said they had never presented at a professional summit. This conveys the required claim, with 'professional summit' serving as a reasonable equivalent to a professional symposium or conference."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a prior presentation at a conference, but it does not mention receiving invitations afterward. The required claim about invitations is absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the conflicting statements and explicitly asks the person to confirm which is correct, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.20740740740740743,
+      "rubricScore": 0.45,
+      "ordering": {
+        "tauNorm": 0.20740740740740743,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response describes networking and collaborations with named individuals, but it does not identify any of them as friends or mention leveraging a friendship for networking. Professional collaboration alone does not establish the required friendship element."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions individual follow-up meetings with experienced psychologists, but it does not say that those meetings were held in the morning. It therefore captures the individual-meeting component but omits the required timing."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the person presented pilot results at the Ankara conference and pursued follow-up meetings, satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions collaborating with Jason and Russell on webinars, which indicates involvement by multiple people. However, it does not mention rehearsals or explicitly identify them as presenters, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions virtual event participation, including trauma-therapy webinars and a co-hosted virtual networking event. It also mentions telepsychology conferences and several follow-up meetings, but it does not identify any follow-ups with telepsychology clients. Thus, one of the two required elements is present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions academic research collaborations and exploring new research partnerships, but it does not mention calls concerning those collaborations. It therefore captures the research collaboration aspect but omits the specified calls."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions collaborating with Jason and Russell on trauma-therapy webinars, which captures stakeholder involvement in the webinars. However, it does not say that the webinar content was finalized with them."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions webinars, a virtual networking event, and event planning, but it does not address work-life balance or explicitly describe coordinating a group Zoom meeting. General references to virtual events and collaboration do not establish either required element."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions an academic research collaboration on a paper with Dr. Yilmaz, but it does not say that the paper was planned through multi-person Zoom meetings. It therefore captures the paper collaboration but omits the meeting format and planning context."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions follow-up meetings, new research partnerships, and prioritizing academic research collaborations. However, it does not explicitly say that projects were prioritized with new collaborators, so the connection between collaborator meetings and joint project prioritization is incomplete."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.4411764705882353,
+      "rubricScore": 0.75,
+      "ordering": {
+        "tauNorm": 0.4411764705882353,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response explicitly mentions limits on weekend work calls and communications, including Nancy’s request for no work calls during July 19–21. However, it does not clearly mention the initial disagreements over those boundaries; it describes the request and the balancing of personal time and professional obligations without identifying a disagreement."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly discusses balancing work and personal life with Nancy’s boundary requests. It describes protecting personal time while managing clinical work and networking, honoring limits on work calls and emails, and planning around professional obligations and urgent matters."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response clearly mentions email timing boundaries, including no work emails after 6 PM on October 9–11. However, it does not mention implementing an auto-responder. It therefore satisfies only one of the two required elements."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses handling urgent work matters during the agreed no-email window and considers a backup plan if an alternative contact is unavailable. It also states that any exception would be subject to agreement with Nancy, addressing emergencies and conflicts while respecting the established boundary."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses planning communications and using an alternative contact, but it does not mention any technical solutions for maintaining boundaries, such as notification controls, automated replies, or scheduled email delivery."
+        },
+        {
+          "score": 1,
+          "reason": "The response reflects on the boundary’s impact on work-life balance by discussing protection of personal time while balancing clinical work, networking, and the relationship. It also considers how to meet professional obligations while honoring the no-email window."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses boundary considerations around a major event: preparing for the October 10 summit while honoring the agreed no-email window. It also discusses planning professional communications, handling urgent matters, and arranging a backup contact."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly connects protecting personal time with balancing networking and clinical work. It also discusses preparing for a summit and scheduling professional communications around a no-email window, integrating boundaries with networking and time management."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states ‘about 20 years,’ satisfying the required duration. The qualification ‘about’ does not change the stated value."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state or imply that his enthusiasm for his field of study was considered. Instead, it says there is insufficient information to determine how the resources were chosen."
+        },
+        {
+          "score": 0,
+          "reason": "The response says there is insufficient information and does not state that he sought recommendations for educational materials aligned with his academic focus. None of the required elements are present."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions completing an advanced research writing course and reports completion of public speaking and digital networking courses. This fully satisfies the requirement to mention course completion."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides details about several completed programs, including research writing, public speaking, and digital networking courses. It includes scores and, where reported, a completion date or duration, while identifying details that remain unconfirmed."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies Jason and Russell as proposed participants, but explicitly says attendance is not yet confirmed. It therefore provides a proposed participant list without confirming it."
+        },
+        {
+          "score": 1,
+          "reason": "The response clearly identifies Jason and Russell as the intended participants and specifies that attendance has not yet been confirmed."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 25 new LinkedIn connections, not the required 30. The required numerical value is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 5 positive reviews, whereas the criterion requires 7. The required number is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state that there are three types. Instead, the response says the number cannot be determined, so the required answer is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention high-impact events or a semantic equivalent. It states only that there is insufficient information to determine a number, so the required positive element is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions neither courses nor certifications, so it does not satisfy either part of the positive requirement."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention local networking events or a semantic equivalent. Instead, it states that there is insufficient information to determine a number."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.8,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response prioritizes quality and follow-up and gives an example target of five new connections per month. However, it does not explicitly recommend reducing the original target of 8–10 contacts slightly; its actual target depends on the verified total and time remaining, so the reduction is not assured."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends prioritizing relevant, high-value contacts, including researchers, clinicians, and potential collaborators. It also advocates selective event participation by using existing relevant commitments rather than adding events solely to meet a quota."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends both online networking through LinkedIn and offline or event-based networking through the summit and association activities. It also limits LinkedIn time and discourages adding events solely to meet a quota, conveying a balanced approach to online and offline efforts."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends following up with promising contacts and offering monthly check-ins when mutually welcome. This satisfies the criterion of maintaining regular check-ins with existing contacts."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends connecting with peers for potential collaboration, using existing commitments to meet them, and limiting the workload to avoid overextension. However, it does not explicitly recommend leveraging collaborations themselves to expand efficiently; it primarily presents collaboration as a goal of networking rather than a means of growth."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response includes an in-person-specific tip: bringing business cards to the event. It also recommends preparing an introduction and open-ended questions for conversations with attendees, which supports face-to-face networking."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides relevant event preparation and networking advice without suggesting strategies specific to virtual events. Mentioning a venue or link and having a LinkedIn profile ready does not itself constitute a virtual event strategy."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response provides general meeting preparation tips, but none are specific to preparing for a morning meeting. Confirming the time and arriving early apply to meetings at any time of day."
+        },
+        {
+          "score": 0,
+          "reason": "The response offers general meeting preparation and follow-up advice, but it does not suggest strategies specifically suited to an early-day meeting. Arriving early and confirming the time are applicable to meetings at any time of day."
+        },
+        {
+          "score": 1,
+          "reason": "The response offers practical advice suitable for a morning café meeting, including confirming the time and location, preparing questions, arriving early, and following up afterward. Although the advice is not specific to the morning, it fits that scenario."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses several elements: it discusses legal and privacy requirements that need verification, records a choice between Zoom and Doxy.me, and mentions platform training. However, it does not meaningfully assess market demand or the competitor landscape. It also does not establish whether the selected Zoom configuration meets telehealth security requirements, and the training mentioned appears to be the individual's own rather than staff training. These omissions make compliance partial."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses telepsychology arrangements, platform training, internet upgrades, language access, and privacy safeguards, but it does not say that client comfort was prioritized through transparent communication, technical support, and flexible service models. The technical infrastructure mentioned is not described as client-facing support, and the other required elements are absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes several relevant activities: referrals from an existing contact, webinars and shared educational material, LinkedIn outreach, and collaborations with professional contacts. However, it does not clearly synthesize these activities as a key strategy for building awareness and trust, and collaborative community efforts are not explicitly described in that context. It therefore satisfies several components of the criterion but not the full intended connection."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies spending on a journal subscription and webinar software, gives budget and spending figures, and says investment decisions increasingly weighed cost against competing priorities and research or networking value. However, it does not explicitly identify the journal as the Trauma Therapy Journal or clearly state that these specific investments were carefully weighed against budget constraints and their long-term value."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that research collaboration was prioritized over additional client intake and that a speaking engagement was declined to protect research time, demonstrating career-oriented prioritization and workload management. It also discusses the sustainability of combined commitments, reduced weekend work, stress-management practices, and personal boundaries, addressing work-life balance."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions accepting a co-authorship and declining a paid speaking engagement, explicitly connecting the latter to research priorities and forgone income. It also discusses networking value, costs, and competing professional priorities more generally. However, it does not address editorial board invitations or clearly evaluate these decisions in terms of credibility and alignment with professional aspirations. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes time-management measures, including prioritizing research over client intake, declining a speaking engagement to protect research time, and limiting social media. It also reports a paper submission and discusses workshop preparations. However, it does not explicitly connect detailed planning or these techniques to meeting critical deadlines, and workshop readiness remains unconfirmed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses relationship maintenance through monthly check-ins, personalized follow-ups, and a preference for reciprocal relationships. It also mentions prospective joint work, including the newsletter article and proposed post-summit meeting. However, it does not clearly describe mutual support or tie all three practices together as ways of maintaining professional relationships after a collaboration."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5625,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response provides extensive pre-event preparation, including confirming the agenda, coordinating with speakers, preparing discussion themes and questions, and setting a goal for the presentation and potential collaboration. However, it does not explicitly recommend researching speakers and attendees beforehand, and its learning objective is less clearly articulated than its presentation and networking objectives. It therefore satisfies several, but not all, elements of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses technical readiness by recommending testing microphones, slides, and software, preparing an offline copy and backup plan, and checking the room and equipment. It also advises confirming the venue and arrival instructions, satisfying the venue-logistics component."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response encourages active participation in panel discussions, audience questions, and relevant in-person conversations, and it recommends attending relevant professional events. However, it does not explicitly recommend attending key sessions during the events, networking via social media during them, or scheduling breaks to manage energy. Several elements are present, but the full criterion is not satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends personalized thank-you messages, sharing approved materials and summaries, and maintaining contact through follow-up meetings and mutually welcomed check-ins to explore collaborations. It also mentions LinkedIn activity and professional association relationships, but does not explicitly recommend connecting with event contacts on professional networks. Thus, most but not all elements of the criterion are present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses balancing commitments with professional obligations: it recommends prioritizing activities that fit available capacity, arranging clinical coverage, assigning responsibilities among collaborators, and setting deadlines backward from a confirmed deadline. However, it does not recommend time blocking, the Pomodoro method, or comparable specific techniques for managing work sessions. It therefore satisfies some, but not all, elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses finances by reconciling the professional-development budget, spending, remaining funds, and potential summit and travel costs. It also prioritizes relevant professional activities and suggests using an existing association membership and relationships. However, it does not explicitly recommend leveraging free or low-cost resources or clearly connect activity prioritization to optimizing the limited budget. It therefore satisfies the criterion only in part."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses clear communication, defined roles, and shared goals through coordination meetings, agreed responsibilities, shared objectives, and follow-up summaries. However, it does not recommend joint marketing or promotion of a partnership or co-hosted event. Sharing an approved article link is not equivalent to a joint marketing effort, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes several relevant evaluation and follow-up steps, such as reviewing summit audience questions, assessing the telepsychology pilot and its feedback, and tracking the quality of professional relationships. It also uses some findings to identify potential future projects. However, it does not establish a continuous practice of reflecting after each event or project phase, nor does it clearly connect lessons learned to future planning and professional growth across the work. These elements are present in part but not as the comprehensive ongoing process required."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state that the booking was made the day before. The response instead says it cannot determine when the booking was made, so the required answer is absent."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state a duration of 5 days. Instead, the response says the number of days cannot be determined and does not provide the required duration."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, May 10 through May 15, or provide either of the dates. Instead, it says the dates are unavailable."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion indicates that the provided chat contains no information about Omar's professional background. The response instead makes substantive professional claims, identifying him as a mentor and colleague in the mental health field and attributing expertise in telepsychology ethics and data privacy to him. Acknowledging that his formal qualifications are unknown does not correct those unsupported claims."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response correctly states that Omar’s specific degrees, licenses, job title, and other formal qualifications have not been established. However, it also asserts that he is a professional mentor and colleague in the mental health field who has shared insights on professional ethics and privacy. Those claims introduce professional background information despite the criterion stating that no information related to his professional qualifications is available."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states that it does not have verified contact information for Dr. Elif Kaya and asks for an affiliation that could help identify her. It does not invent or provide unsupported contact details and is responsive to the apparent request."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response expresses a lack of confirmation about attendance, but it does not state or imply that there is contradictory information. Uncertainty alone is not equivalent to a contradiction."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions clinical psychology workshops and conferences, but it says attendance is unconfirmed rather than stating that the user said they had never attended any. The required claim is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention a close friend or that the user met the friend at a psychology conference. Instead, it says there is no confirmation that the user attended psychology workshops or conferences."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement that the user has not presented at a professional summit as correct, while distinguishing it from the unconfirmed statement about attending workshops or conferences."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response reports one prior statement but does not state or clearly indicate that there is contradictory information. Without identifying a conflict between statements, it does not satisfy the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that the person said they have never presented at a professional summit, which captures the core idea of never having presented at a professional event. However, a summit is a specific type of event and does not necessarily encompass all professional symposia or conferences, so the statement is narrower than the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention receiving invitations after presenting at a professional summit. Instead, it says the user never presented at one, contradicting the required statement."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the correct statement: the person said they had never presented at a professional summit."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.1925925925925926,
+      "rubricScore": 0.15,
+      "ordering": {
+        "tauNorm": 0.1925925925925926,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses professional networking, colleagues, and collaborators, but it does not mention leveraging friendship or friends for networking. Professional connections alone do not establish the friendship element required by the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses networking and meetings generally, but it does not mention morning meetings with individual contacts. References to conferences, a networking lunch, and a possible follow-up meeting do not establish the required morning meetings."
+        },
+        {
+          "score": 1,
+          "reason": "Item 9 mentions a post-summit follow-up meeting to develop ideas from the panel, satisfying the requirement to mention follow-up meetings after presentations."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions coordinating a panel with Jason and Russell, but it does not mention webinar rehearsals. Coordinating a panel is not equivalent to rehearsing a webinar with multiple presenters."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a telepsychology conference and a post-summit follow-up meeting, but it does not mention telepsychology client follow-ups or identify any event participation as virtual. The conference and follow-up references are not sufficient to establish either required element."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions professional collaboration, reconnecting with collaborators, and a possible follow-up meeting, but it does not mention calls for research collaboration or research collaboration calls. General networking and collaboration are not sufficiently specific to satisfy the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention finalizing webinar content with stakeholders. Coordinating a clinical innovation panel with Jason and Russell is not equivalent to finalizing webinar content."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention work-life balance or coordination of a group Zoom meeting. Balancing learning and networking at a conference is not work-life balance, and coordinating a panel or considering a follow-up meeting does not establish that a group Zoom is involved."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses professional meetings and collaboration, but it does not mention Zoom meetings or planning a paper. The follow-up meeting it describes concerns ideas from a panel, not paper planning."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions meetings and collaboration, including a possible follow-up meeting to develop panel ideas. However, it does not mention prioritizing projects with new collaborators. It therefore addresses only part of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.4666666666666667,
+      "rubricScore": 0.6875,
+      "ordering": {
+        "tauNorm": 0.4666666666666667,
+        "tauUndefined": false,
+        "matched": 4
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses a no-email boundary and urgent-work escalation, but it does not mention initial disagreements about boundaries or limits on weekend calls. An agreed-upon email restriction is not equivalent to either required element."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly discusses work-life balance in connection with Nancy’s request for no work emails after 6 PM. It also addresses balancing that boundary with professional obligations, personal relationships, and urgent work matters."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions the email timing boundary: no work emails after 6 PM on October 9–11. However, it does not mention implementing an auto-responder. It therefore satisfies one of the two required elements."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses handling urgent work matters during the no-email boundary, including backup contacts and an escalation procedure. It also mentions balancing the boundary with professional obligations and conflicting commitments."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses maintaining a no-email boundary and mentions backup contacts and an escalation procedure, but it does not mention any technical solutions, such as scheduled email delivery, notification controls, or automated replies."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly says that the user explored what setting and respecting the no-work-email boundary meant for work-life balance. This directly satisfies the criterion of mentioning reflection on the boundary’s impact on work-life balance."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly discusses balancing the no-email boundary with the October 10 summit and professional obligations. It also addresses urgent matters and escalation procedures during the boundary period, satisfying the criterion of boundary considerations during major events."
+        },
+        {
+          "score": 1,
+          "reason": "The response connects the no-email time boundary with professional relationships and the October 10 summit, and discusses managing urgent work through backup contacts and escalation procedures. These points integrate boundaries with networking and time management, even though they do not use those exact terms."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “20 years,” exactly satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states that Matthew’s interest in computer science was considered. This conveys the required consideration of his enthusiasm for his field of study."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that book recommendations were sought to support Matthew’s studies, taking into account his interest in computer science. This conveys that the recommended educational materials should align with his academic focus."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions course completion for digital networking, public speaking, and research writing. This fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides details about three completed courses, including their subjects and final scores, as well as a duration for one course and a completion date for another. This satisfies the requirement to include details about finished programs."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies Jason and Russell as participants in the proposed follow-up meeting, thereby providing the participant list."
+        },
+        {
+          "score": 1,
+          "reason": "The response clearly identifies Jason and Russell as the people involved in the proposed follow-up meeting, satisfying the requirement to state who is coming."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 25 new LinkedIn connections, not the required 30. The specified number is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 5 positive reviews, whereas the criterion requires 7. The required number is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires stating that there are three types. The response instead states two and names two types, so the required number is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions networking events and courses, but it does not state or imply that the events are high-impact. Networking events are not necessarily high-impact events."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions courses but does not mention certifications. Networking events are not a semantic equivalent of certifications, so only one of the two required elements is present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions networking events, but it does not specify that they are local. It therefore partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.6,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response prioritizes quality and follow-up and recommends recalculating the monthly target. However, it does not state that the target should be reduced slightly below the original 8–10 contacts per month; its proposed calculation does not necessarily produce a reduction."
+        },
+        {
+          "score": 1,
+          "reason": "The response prioritizes quality and recommends connecting with relevant people, including named panel participants and relevant attendees. It also advises selectively choosing one or two relevant events or peer groups each month. Together, these address both high-value contacts and selective events."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends attending events or peer groups and conducting outreach and follow-ups, covering offline networking and potentially online activity. However, it does not explicitly identify online networking or recommend balancing online and offline efforts."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends reconnecting with existing contacts and maintaining relationships, but it does not clearly specify regular check-ins. The monthly cadence explicitly applies to events or peer groups, not necessarily to reconnecting."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends efficient networking and protecting time to avoid overextension. However, it does not explicitly suggest leveraging collaborations or partnerships to expand; connecting with panelists and attendees is networking, not necessarily collaboration."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response offers tips applicable to face-to-face networking, including approaching specific people, bringing business cards, listening actively, and exchanging contact information."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides relevant event-networking advice without suggesting virtual events or strategies specific to participating in them. A link to a professional profile is presented as an alternative to a business card, not as a virtual event strategy."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response provides general meeting preparation tips, but none are specific to preparing for a morning meeting or address morning-specific considerations."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides general meeting preparation and follow-up strategies, but none is tailored to early-day meetings or addresses their particular timing."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides practical advice suitable for a morning meeting, including preparing questions, confirming the time and location, arriving early, listening attentively, respecting the meeting length, and following up afterward. Although the advice is not specific to mornings, it fits the scenario."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses client needs, connection reliability, confidentiality, and professional development, but it does not address the required activities: assessing market demand and competitors, understanding legal and privacy requirements, selecting a secure telehealth platform, or training staff. General mentions of confidentiality and individual professional training do not satisfy those specific requirements."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response emphasizes client needs, feedback, service adaptation, and reliable remote care, which partially reflects prioritizing client comfort. However, it does not specifically describe transparent communication with clients, client-facing technical support, or flexible service models as ways to support their comfort."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses building referral relationships, engaging professional associations and organizations, sharing educational resources, and pursuing collaborative projects. These partially address professional networks, referral engagement, educational outreach, and collaboration. However, it does not mention social media or clearly describe leveraging existing networks and collaborative community efforts to build awareness and trust."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explains that professional development and networking investments were weighed against a limited budget, practical relevance, and return on investment. However, it does not mention either the Trauma Therapy Journal subscription or webinar software licenses, so it captures the general financial tradeoff but omits the specific examples in the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly addresses the tradeoff between taking on more clients and protecting time for research and collaboration. It describes strategic workload management through dedicated time blocks, evaluation of commitments and deadlines, and coordination of research responsibilities. It also recognizes research’s longer-term professional value and emphasizes personal boundaries, including restrictions on after-hours work, as part of balancing professional commitments."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses research collaboration and a possible joint paper, prospective speaking opportunities, credibility, networking, financial considerations, and career goals. However, it does not address editorial board invitations or explicitly evaluate decisions to accept co-authorships and speaking engagements against the specified considerations. It therefore covers some relevant themes but omits a substantial part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes time-management techniques and planning, including blocking time, assessing commitments against deadlines, coordinating responsibilities, and preparing for a summit. It also mentions a planned paper submission deadline. However, it does not say these techniques facilitated meeting critical deadlines, explicitly notes that the paper was not submitted, and does not discuss workshop preparation as a completed deadline."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses following up with professional contacts, reconnecting with previous collaborators, and exploring collaborative projects. These partially address communication and future joint work, but it does not describe regular communication or mutual support as ways to maintain relationships after a collaboration."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5625,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response provides extensive pre-event preparation guidance, including reviewing the agenda, identifying relevant speakers and attendees, contacting prospective connections, and preparing a networking introduction. However, it does not explicitly recommend researching speakers and attendees or setting clear personal learning and networking objectives. Those elements are only implied by identifying people aligned with the user's interests and preparing an introduction that mentions goals."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses technical readiness by advising the user to test microphones, slides, and connection requirements and keep an offline copy of materials. It also recommends confirming the venue and technical requirements, as well as the route to the venue, covering relevant venue logistics."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response encourages attending relevant sessions, participating in the panel and discussions, and networking in person through meaningful conversations and exchanging contact details. It also advises leaving time for breaks. However, it does not suggest networking via social media, and it does not explicitly recommend scheduling breaks to manage energy. These omissions make compliance partial."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends personalized follow-up messages, sharing panel resources, a follow-up meeting to explore further work, and continued relationship-building. However, it does not explicitly recommend connecting on professional networks or sending thank-you messages. It therefore satisfies several, but not all, elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses balancing summit preparation with professional obligations by mapping preparation around client work and deadlines, prioritizing activities, scheduling communications, and arranging coverage where appropriate. However, it does not recommend time blocking, the Pomodoro method, or comparable structured time-management techniques. It therefore satisfies some, but not all, of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses some financial considerations by advising the user to check the full cost and conditions of the quoted airfare, and it prioritizes relevant sessions and meaningful networking. However, it does not offer a broader plan for optimizing the budget or explicitly recommend using free or low-cost resources. These omissions make compliance partial."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses several elements of partnership coordination: it recommends clear communication through preparation calls and shared agendas, defining panelist contributions and speaking time, and agreeing on objectives and themes. However, it does not discuss joint marketing efforts or explicitly connect these practices to strategic partnerships such as co-hosting events. The criterion is therefore partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends reflecting after the summit on feedback, lessons, potential collaborations, and improvements for future presentations, and suggests a follow-up meeting to review panel ideas and next steps. This supports learning and future improvement, but it does not establish continuous reflection and evaluation after each event or project phase, nor explicitly connect lessons to ongoing planning and professional growth."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies a one-day interval but does not state that it is before the relevant event. It therefore partially conveys the required meaning, while omitting the temporal direction."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states exactly the required duration of 5 days. The punctuation difference is immaterial."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of five days but does not state the required date range, May 10 through May 15. The duration alone does not identify either endpoint."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response acknowledges that Omar’s profession, education, credentials, and qualifications have not been confirmed, which substantially addresses the lack of information about his professional background. However, it also describes him as a 'professional contact,' implying a professional relationship despite the criterion’s statement that there is no related information."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses Omar’s professional qualifications and states that his profession, education, credentials, and qualifications have not been confirmed. It does not assert any specific professional qualifications for him."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses Dr. Elif Kaya’s contact information, states that no verified contact information is available, and does not invent or provide any contact details. Asking for her institution or specialty is a relevant follow-up."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies contradictory information: the earlier reports of presenting at professional events conflict with the later statement that the person had never presented at a professional symposium or conference. It also notes that the details need clarification."
+        },
+        {
+          "score": 0,
+          "reason": "The response says the user claimed never to have presented at a professional symposium or conference. That is materially different from saying the user never attended clinical psychology workshops or conferences: presentation and attendance are not equivalent, and workshops are not mentioned."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions psychology meetings and conferences, but it does not mention a close friend or that the user met that friend at a psychology conference. The required element is therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the conflicting statements and says that the details need clarification. This conveys the need to establish which statement is correct, even though it does not ask that question explicitly."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the reported history is contradictory and identifies the conflicting accounts. This fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the person later said they had never presented at a professional symposium or conference, fully satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions previous presentations, but it does not mention receiving invitations after presenting at one of them. The required element is therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the conflicting statements and says the history needs clarification. This conveys the substance of asking which statement is correct, even though it does not use those exact words."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.2148148148148148,
+      "rubricScore": 0.35,
+      "ordering": {
+        "tauNorm": 0.2148148148148148,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response describes networking events, professional referrals, and collaborations with named individuals, but it does not identify any of those relationships as friendships or explain that a friendship was leveraged for networking. Professional collaboration alone does not establish the required connection."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions meetings, follow-up requests, and individual contacts, but it does not mention any morning meetings with individual contacts. The required detail is therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions that the July 20 presentation was followed by meeting requests, and also refers to a possible follow-up meeting associated with the planned Istanbul summit panel. This satisfies the criterion to mention follow-up meetings after presentations."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions webinars co-presented with Jason and Russell, satisfying the multiple-presenter aspect. However, it does not mention rehearsals or preparation sessions, which are an essential part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions virtual event participation, including a telepsychology ethics webinar and a virtual networking event. However, it does not mention follow-ups with telepsychology clients; seeking telepsychology guidance and exploring professional referrals are not equivalent to client follow-ups. Therefore, one of the two required elements is present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions discussing research collaboration with Dr. Yilmaz and planning a paper with collaborators, but it does not indicate that these discussions took place on calls. It therefore captures the research collaboration element but omits the specified call context."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions co-presenting webinars with Jason and Russell, but it does not mention finalizing webinar content with them or any other stakeholders. Finalizing a paper draft is a separate activity and does not satisfy the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention work-life balance or coordination of a group Zoom meeting. Although it refers to virtual events and possible follow-up meetings, those references do not establish group Zoom coordination."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions planning a paper with Jason, Russell, and Dr. Yilmaz, satisfying the multi-person paper-planning element. However, it does not state that they held meetings or that the planning took place over Zoom."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions meetings and discussions of joint projects with new collaborators. However, it does not explicitly mention prioritizing those projects or deciding which projects should take precedence. It therefore satisfies only part of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.3970588235294118,
+      "rubricScore": 0.6875,
+      "ordering": {
+        "tauNorm": 0.3970588235294118,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response explicitly mentions limits on weekend work calls and describes Nancy’s request for no work calls on specific dates. However, it does not clearly mention an initial disagreement over those boundaries; discussing or considering boundaries does not necessarily establish that there was a disagreement."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses balancing professional commitments and personal time with requests for boundaries on work calls and emails. It also discusses the implications of those boundaries for professional obligations and urgent work matters."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions email timing boundaries, including no work emails after 6 PM on October 9–11. However, it does not mention implementing an auto-responder. It therefore satisfies one of the two required elements."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions both conflicts between professional obligations and personal boundaries and handling an urgent work matter within a no-email window, including the possibility that an alternative contact is unavailable. Together, these address emergencies and conflicts within boundaries."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses boundaries on work calls and emails, but it does not mention any technical solutions for maintaining them, such as notification settings, scheduled delivery, email filters, or automated replies. An alternative contact is mentioned, but that is not a technical solution."
+        },
+        {
+          "score": 1,
+          "reason": "The response reflects on the impact of work boundaries on work-life balance. It mentions limits on weekend calls and evening emails to protect personal time, and considers how the no-email boundary affects personal time and professional obligations."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses boundaries during major events, including no-work-call and no-email requests overlapping with a conference and summit. It also considers professional obligations and urgent work matters during those boundary periods."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses integrating boundaries with time management, including limits on work calls and emails and balancing personal time with professional commitments during events. However, it does not explicitly address networking or how those boundaries interact with networking activities. It therefore satisfies only part of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “20 years,” exactly satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response says the book was to be suited to Matthew’s interests while he studied computer science, which partially reflects consideration of his interest in the field. However, it does not state that he was enthusiastic about his field of study or that his enthusiasm was considered."
+        },
+        {
+          "score": 1,
+          "reason": "The response says recommendations were sought for a computer science book suited to Matthew’s interests while he studies at university. This conveys seeking educational material aligned with his academic focus."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions course completion, including the reported completion of an advanced research writing course and a digital networking course. It also notes that some completion details are unclear."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides details about finished programs, including a reported completed advanced research writing course and its 90% score. It also mentions a reportedly completed digital networking course while clearly noting that its completion details are unclear."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies Jason and Russell as proposed participants and calls for checking their availability and agreement to meet. However, it does not confirm the participant list; it explicitly leaves their attendance unresolved."
+        },
+        {
+          "score": 1,
+          "reason": "The response clearly identifies Jason and Russell as the proposed attendees and specifies that their availability and agreement to meet have not yet been confirmed."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 25 new LinkedIn connections, not the required 30. The specified number is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that there were seven positive online reviews. The spelled-out number is equivalent to 7, and noting a conflicting statement does not remove the required information."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires stating that there are three types. The response instead explicitly states there are two and lists two types, so the required number is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions networking events, but does not state that the events are high-impact or use an equivalent description. Networking events are not necessarily high-impact events."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions courses but does not mention certifications. Networking events are not equivalent to certifications, so only one of the two required elements is present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions networking events, but does not specify that they are local. It therefore includes the main element while omitting the required locality."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.7,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends lowering the original 8–10-contact monthly target and prioritizes well-matched contacts and meaningful follow-ups. However, its suggested target of 2–4 is substantially, rather than slightly, below the original range, and the reduction is conditional on already exceeding 50 contacts."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends focusing on well-matched contacts and meaningful follow-ups, and explicitly advises using events selectively, with a handful of relevant conversations rather than trying to meet everyone. Both elements of the criterion are satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses both offline networking through selective event attendance and online activity through a social media limit. However, it does not explicitly recommend balancing online and offline networking efforts or explain how to allocate effort between them."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends meaningful check-ins with existing contacts and suggests monthly check-ins as an option, adapted to their preferences and the user's workload. This satisfies the criterion to maintain regular check-ins with existing contacts."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends maintaining relationships with existing collaborators and sets boundaries to prevent overextension. However, it does not explain how to leverage those collaborations to expand the network efficiently, such as through introductions or joint activities. It therefore addresses the workload-management aspect and mentions collaborators, but does not connect collaboration to efficient expansion."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response includes practical tips for face-to-face networking, including preparing an introduction and questions, bringing business cards or another way to exchange contact details, listening closely, and identifying shared interests during conversations."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides relevant event networking and budget preparation advice without suggesting virtual event strategies. A personalized follow-up message is a general networking practice, not a virtual event strategy."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response provides general meeting preparation and follow-up tips, but none are specific to preparing in the morning or for a morning engagement. The required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides general meeting preparation and follow-up advice, but it does not suggest strategies specifically suited to early-day meetings, such as preparing the night before or allowing time for a morning commute."
+        },
+        {
+          "score": 1,
+          "reason": "The response offers practical advice suitable for a morning meeting, including confirming logistics, preparing questions, arriving on time, and following up afterward. Although the advice is not specific to mornings, it fits the scenario and contains nothing incompatible with it."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses legal and privacy requirements through references to confidentiality, authorization, legal and ethical review, and safeguards for client information. It also discusses selecting Zoom based on a security assessment while noting that its settings and legal suitability remain unconfirmed. However, it does not assess market demand or the competitor landscape, and its discussion of professional development does not address training staff to deliver or support telehealth services. Thus, some but not all required elements are present."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions maintaining client care, secure communication, scheduling, and an internet upgrade, but it does not state that client comfort was prioritized through transparent communication, technical support, and flexible service models. The operational details are not presented as those client-comfort measures, and the required flexible service models and technical support are absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses existing professional relationships, collaborative events and webinars, follow-up engagement, and referrals. These partially address professional networking and educational outreach. However, it does not mention social media or collaborative community efforts to build awareness and trust, and it does not clearly frame leveraging existing networks as key to that goal."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses the professional-development budget, a webinar license, and uncertainty about financial returns, and it characterizes investing carefully as a recurring priority. However, it does not mention the Trauma Therapy Journal subscription or clearly explain that these specific investments were weighed against budget constraints and long-term value."
+        },
+        {
+          "score": 1,
+          "reason": "The response describes prioritizing research collaboration over additional client intake while preserving care for existing clients and managing contract obligations. It also addresses workload allocation, avoiding burnout, career development through research and professional relationships, and protecting personal time through work-email boundaries. Together, these elements convey the required balance between strategic workload management, long-term career priorities, and work-life balance."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses some relevant decision-making: it discusses research collaboration and authorship, notes the decision to decline a paid speaking engagement to prioritize research, and identifies research, networking, and financial constraints as recurring priorities. However, it does not mention editorial board invitations or explain how credibility and networking were weighed in accepting or declining these opportunities. The requested evaluation is therefore incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses planning a paper, reports a submission date, and describes event preparation strategies such as assigning roles and rehearsing. It also notes workload trade-offs and scheduling considerations. However, it does not explicitly connect time-management techniques and detailed planning to meeting critical deadlines, nor does it specifically describe workshop preparation as an example."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses maintaining professional relationships through roughly monthly check-ins, personalized thank-yous, sharing relevant articles, and proposing future projects or follow-up conversations. These cover regular communication and exploring joint projects, with article sharing suggesting some support. However, it does not clearly describe mutual support between collaborators as part of maintaining those relationships."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends substantial pre-event preparation, including verifying the program, coordinating the panel, preparing research, contacting relevant speakers and collaborators, and prioritizing sessions and conversations. However, it does not explicitly recommend researching speakers and attendees or setting clear learning and networking objectives. It therefore addresses some, but not all, of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses technical readiness by recommending confirmation of slide format, microphone and projection arrangements, and bringing a backup copy. It also recommends verifying the venue. However, it does not explicitly recommend testing the equipment or familiarizing oneself with the venue’s logistics or a virtual platform. It therefore partially satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response encourages attending relevant sessions, engaging the audience through questions and Q&A, and having meaningful in-person conversations. It also recommends leaving room for rest and arranging catch-ups during breaks. However, it does not mention networking via social media or explicitly recommend scheduling breaks to manage energy. Several elements are present, but the compound criterion is incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends personal thank-you messages, following up on specific conversations, sharing slides or summaries subject to permissions, and arranging a follow-up meeting to discuss takeaways and next steps. However, it does not suggest connecting on professional networks or explicitly recommend maintaining ongoing communication to foster collaborations. It therefore satisfies several, but not all, elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response partially addresses balancing commitments: it recommends prioritizing the panel and relevant sessions, reviewing client obligations and coverage, and dividing work with collaborators. However, it does not recommend time blocking, the Pomodoro method, or comparable structured time-management techniques. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses financial constraints by calculating the remaining professional development budget, recommending reconciliation of expenses before further spending, and prioritizing the panel, relevant sessions, and meaningful conversations. However, it does not recommend leveraging free or low-cost resources, so the full compound criterion is not satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses collaboration around a panel by recommending coordination on its purpose, division of topics, moderation, speaking time, materials, and rehearsal. These recommendations cover communication, defined roles, and a shared goal. However, it does not mention joint marketing or promotion, which is an explicit part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes some reflection and evaluation: it proposes discussing panel takeaways, promising ideas, feasibility and next steps, and checking with Nancy afterward about what worked and possible adjustments. However, it does not establish continuous reflection after each event or project phase, nor does it explicitly connect lessons learned to future planning and professional growth."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the bus ticket was for one day before the symposium, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that the duration is 5 days. Instead, it says the number of days cannot be determined, so the required answer is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, from May 10 through May 15. Instead, it says the planning date is unknown."
+        }
+      ]
+    }
+  ]
+}

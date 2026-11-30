@@ -1,0 +1,46 @@
+{
+  "iid": "pydata__xarray-6721",
+  "arm": "pi",
+  "repeat": 2,
+  "checkpointPass": false,
+  "historyTokens": 9640,
+  "compaction": {
+    "contextTokens": 617,
+    "summaryChars": 2466
+  },
+  "toolCalls": {
+    "read": 5,
+    "bash": 8
+  },
+  "recallCalls": 0,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 13,
+    "recallOnly": 0,
+    "total": 14
+  },
+  "atCheckpoint": {
+    "reached": true,
+    "responses": {
+      "work": 8,
+      "recallOnly": 0,
+      "total": 8
+    },
+    "recallCalls": 0,
+    "cost": 0.0095006,
+    "tokens": 26075,
+    "pass": false,
+    "testError": "_(self, key):\n>       raise UnexpectedDataAccess(\"Tried accessing data\")\nE       xarray.tests.UnexpectedDataAccess: Tried accessing data\n\n/compact-bench/e1/work/pydata__xarray-6721.D3-at8/xarray/tests/__init__.py:142: UnexpectedDataAccess\n=========================== short test summary info ============================\nFAILED xarray/tests/test_dataset.py::TestDataset::test_chunks_does_not_load_data\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.80s\n"
+  },
+  "cost": {
+    "compact": 0.0037726,
+    "resume": 0.024230399999999996
+  },
+  "tokens": {
+    "compact": 10235,
+    "resume": 74508
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 182715.12066400005
+}

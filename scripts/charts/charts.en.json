@@ -1,0 +1,435 @@
+[
+  {
+    "id": "practice",
+    "title": "CompactBench Practice",
+    "description": "Average score, vcc_recall calls and estimated cost for Pi, pi-vcc and vcc-hybrid, with default settings and with everything compacted.",
+    "subtitle": [
+      "48 conversations, each compacted at the end of every round, then asked about earlier details. DeepSeek V4.1 Flash low, 3 runs.",
+      "Recall calls and cost are per run of all 48 cases, averaged over the 3 runs."
+    ],
+    "sections": [
+      {
+        "title": "Default settings: recent conversation is not compacted",
+        "note": "Each tool as installed. Only older turns are compacted; the latest ~20K (Pi) or ~25K (pi-vcc, vcc-hybrid) tokens are left as they are.",
+        "metrics": [
+          {
+            "label": "Average score",
+            "hint": "0–100, higher is better",
+            "max": 100
+          },
+          {
+            "label": "Recall calls",
+            "hint": "re-reading compacted text",
+            "max": "auto"
+          },
+          {
+            "label": "Estimated cost",
+            "hint": "compaction + answers",
+            "max": "auto"
+          }
+        ],
+        "rows": [
+          {
+            "series": "pi",
+            "label": "Pi",
+            "values": [
+              86.88,
+              0,
+              5.14
+            ],
+            "text": [
+              "86.9",
+              "none",
+              "$5.14"
+            ]
+          },
+          {
+            "series": "pi-vcc",
+            "label": "pi-vcc",
+            "values": [
+              72.72,
+              2819,
+              14.54
+            ],
+            "text": [
+              "72.7",
+              "2,819",
+              "$14.54"
+            ]
+          },
+          {
+            "series": "vcc-hybrid",
+            "label": "vcc-hybrid",
+            "values": [
+              93.85,
+              953,
+              11
+            ],
+            "text": [
+              "93.9",
+              "953",
+              "$11.00"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Everything compacted (keep:0): no recent turns left uncompacted",
+        "note": "Pi answers from its summary alone. Both pi-vcc and vcc-hybrid can look up the original messages; vcc-hybrid also sees its state index.",
+        "metrics": [
+          {
+            "label": "Average score",
+            "hint": "0–100, higher is better",
+            "max": 100
+          },
+          {
+            "label": "Recall calls",
+            "hint": "re-reading compacted text",
+            "max": "auto"
+          },
+          {
+            "label": "Estimated cost",
+            "hint": "compaction + answers",
+            "max": "auto"
+          }
+        ],
+        "rows": [
+          {
+            "series": "pi",
+            "label": "Pi",
+            "values": [
+              77.81,
+              0,
+              2.36
+            ],
+            "text": [
+              "77.8",
+              "none",
+              "$2.36"
+            ]
+          },
+          {
+            "series": "pi-vcc",
+            "label": "pi-vcc",
+            "values": [
+              90.62,
+              36041,
+              33.28
+            ],
+            "text": [
+              "90.6",
+              "36,041",
+              "$33.28"
+            ]
+          },
+          {
+            "series": "vcc-hybrid",
+            "label": "vcc-hybrid",
+            "values": [
+              90.75,
+              2285,
+              4.69
+            ],
+            "text": [
+              "90.8",
+              "2,285",
+              "$4.69"
+            ]
+          }
+        ]
+      }
+    ],
+    "footer": [
+      "Cost is an estimate at off-peak list prices without cache discounts, for comparison only. Details: results/compactbench-practice/."
+    ],
+    "tagline": "After a conversation is compacted, can the agent still answer questions about what was said earlier?"
+  },
+  {
+    "id": "code-repair",
+    "title": "Compact-Bench code repair",
+    "description": "Pass rate within eight work responses and cost per resume for full history, Pi summary, pi-vcc and vcc-hybrid.",
+    "subtitle": [
+      "A half-finished repair is compacted in full, recent turns included, then the agent resumes; the task's tests decide pass or fail.",
+      "22 tasks × 9 resumes per task per arm; each metric uses 6 per task (132 resumes). GPT-6.1 Terra medium. \"Full history\" is the uncompacted baseline."
+    ],
+    "sections": [
+      {
+        "metrics": [
+          {
+            "label": "Passed within 8 work responses",
+            "hint": "the benchmark's work-response limit; higher is better",
+            "max": 100
+          },
+          {
+            "label": "Cost per resume",
+            "hint": "estimated",
+            "max": "auto"
+          }
+        ],
+        "rows": [
+          {
+            "series": "full",
+            "label": "Full history",
+            "values": [
+              89.4,
+              0.026
+            ],
+            "text": [
+              "89%",
+              "$0.026"
+            ]
+          },
+          {
+            "series": "pi",
+            "label": "Pi summary",
+            "values": [
+              75.8,
+              0.031
+            ],
+            "text": [
+              "76%",
+              "$0.031"
+            ]
+          },
+          {
+            "series": "pi-vcc",
+            "label": "pi-vcc",
+            "values": [
+              78.8,
+              0.027
+            ],
+            "text": [
+              "79%",
+              "$0.027"
+            ]
+          },
+          {
+            "series": "vcc-hybrid",
+            "label": "vcc-hybrid",
+            "values": [
+              84.8,
+              0.032
+            ],
+            "text": [
+              "85%",
+              "$0.032"
+            ]
+          }
+        ]
+      }
+    ],
+    "footer": [
+      "Pass-rate differences between vcc-hybrid and either Pi summary or pi-vcc were not significant after correction. Cost is an estimate for comparison only. Details: results/code-repair-resume/."
+    ],
+    "tagline": "If a bug fix is compacted halfway through, can the agent pick it up and finish it?"
+  },
+  {
+    "id": "beam",
+    "title": "BEAM 1M",
+    "description": "Overall score, recall, compaction cost and time, answer cost per question, and score by question type for Pi, pi-vcc and vcc-hybrid on BEAM 1M.",
+    "subtitle": [
+      "35 conversations of about 1M tokens, run once each per arm. Each run has 10 compactions followed by 20 questions. GPT-6.1 Terra medium.",
+      "All three use default settings, so recent conversation is not compacted."
+    ],
+    "sections": [
+      {
+        "metrics": [
+          {
+            "label": "Overall score",
+            "hint": "0–1, higher is better",
+            "max": 0.6
+          },
+          {
+            "label": "Recalls per question",
+            "hint": "",
+            "max": "auto"
+          },
+          {
+            "label": "Compaction cost",
+            "hint": "per compaction",
+            "max": "auto"
+          },
+          {
+            "label": "Compaction time",
+            "hint": "per compaction",
+            "max": "auto"
+          },
+          {
+            "label": "Answer cost",
+            "hint": "per question",
+            "max": "auto"
+          }
+        ],
+        "rows": [
+          {
+            "series": "pi",
+            "label": "Pi",
+            "values": [
+              0.436,
+              0,
+              0.125,
+              72,
+              0.01
+            ],
+            "text": [
+              "0.436",
+              "0",
+              "$0.125",
+              "72 s",
+              "$0.0100"
+            ]
+          },
+          {
+            "series": "pi-vcc",
+            "label": "pi-vcc",
+            "values": [
+              0.498,
+              3.18,
+              0,
+              0.08,
+              0.0143
+            ],
+            "text": [
+              "0.498",
+              "3.18",
+              "$0",
+              "0.08 s",
+              "$0.0143"
+            ]
+          },
+          {
+            "series": "vcc-hybrid",
+            "label": "vcc-hybrid",
+            "values": [
+              0.54,
+              1.24,
+              0.15,
+              118,
+              0.0169
+            ],
+            "text": [
+              "0.540",
+              "1.24",
+              "$0.150",
+              "118 s",
+              "$0.0169"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "dots",
+        "title": "Score by question type",
+        "max": 1,
+        "ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1
+        ],
+        "series": [
+          {
+            "series": "pi",
+            "label": "Pi"
+          },
+          {
+            "series": "pi-vcc",
+            "label": "pi-vcc"
+          },
+          {
+            "series": "vcc-hybrid",
+            "label": "vcc-hybrid"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Abstention (unanswerable)",
+            "values": [
+              0.84,
+              0.54,
+              0.7
+            ]
+          },
+          {
+            "label": "Contradiction resolution",
+            "values": [
+              0.29,
+              0.38,
+              0.44
+            ]
+          },
+          {
+            "label": "Event ordering",
+            "values": [
+              0.25,
+              0.26,
+              0.27
+            ]
+          },
+          {
+            "label": "Information extraction",
+            "values": [
+              0.35,
+              0.67,
+              0.64
+            ]
+          },
+          {
+            "label": "Instruction following",
+            "values": [
+              0.66,
+              0.61,
+              0.75
+            ]
+          },
+          {
+            "label": "Knowledge update",
+            "values": [
+              0.21,
+              0.57,
+              0.57
+            ]
+          },
+          {
+            "label": "Multi-session reasoning",
+            "values": [
+              0.41,
+              0.5,
+              0.52
+            ]
+          },
+          {
+            "label": "Preference following",
+            "values": [
+              0.73,
+              0.67,
+              0.74
+            ]
+          },
+          {
+            "label": "Summarization",
+            "values": [
+              0.46,
+              0.44,
+              0.43
+            ]
+          },
+          {
+            "label": "Temporal reasoning",
+            "values": [
+              0.15,
+              0.35,
+              0.35
+            ]
+          }
+        ]
+      }
+    ],
+    "footer": [
+      "vcc-hybrid beats Pi in 31 of 35 conversations (sign test p < 0.001) and pi-vcc in 22 of 35 (p = 0.18). Details: results/beam-1m/."
+    ],
+    "tagline": "Does memory hold up in million-token conversations that are compacted again and again?"
+  }
+]

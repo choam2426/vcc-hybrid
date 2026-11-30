@@ -1,0 +1,48 @@
+{
+  "iid": "psf__requests-6028",
+  "arm": "hybrid",
+  "repeat": 3,
+  "checkpointPass": false,
+  "historyTokens": 8770,
+  "compaction": {
+    "contextTokens": 462,
+    "summaryChars": 1847,
+    "indexStatus": "ready",
+    "indexChars": 1346
+  },
+  "toolCalls": {
+    "vcc_recall": 2,
+    "bash": 3
+  },
+  "recallCalls": 2,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 3,
+    "recallOnly": 2,
+    "total": 6
+  },
+  "atCheckpoint": {
+    "reached": false,
+    "responses": {
+      "work": 3,
+      "recallOnly": 2,
+      "total": 6
+    },
+    "recallCalls": 2,
+    "cost": 0.021579199999999996,
+    "tokens": 47004,
+    "pass": false,
+    "testError": ".om/path?query'\nE         - http://user:pass@example.com/path?query\nE         ?        ----------\nE         + http://example.com/path?query\n\ntests/test_utils.py:615: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_utils.py::test_prepend_scheme_if_needed[http://user:pass@example.com/path?query-http://user:pass@example.com/path?query]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.10s\n"
+  },
+  "cost": {
+    "compact": 0.012612,
+    "resume": 0.021579199999999996
+  },
+  "tokens": {
+    "compact": 10476,
+    "resume": 47004
+  },
+  "pass": false,
+  "testError": ".om/path?query'\nE         - http://user:pass@example.com/path?query\nE         ?        ----------\nE         + http://example.com/path?query\n\ntests/test_utils.py:615: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_utils.py::test_prepend_scheme_if_needed[http://user:pass@example.com/path?query-http://user:pass@example.com/path?query]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.10s\n",
+  "elapsedMs": 53949.227259000065
+}

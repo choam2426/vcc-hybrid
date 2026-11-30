@@ -1,0 +1,1352 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly acknowledges that it does not have a record of the exact recipe adjustments. This matches the criterion that the provided chat contains no information about those adjustments, without inventing any details."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the conversation does not specify the safety protocols followed when using the immersion blender. This directly satisfies the criterion. The additional observation about the blender model does not conflict with it."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives an unqualified affirmative answer and does not state or imply that there is contradictory information. The required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user said they had never visited Kadıköy Market for ingredient shopping. Instead, it asserts that the user visited a Kadıköy holiday food market and bought food."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions visiting the market and buying Turkish delights and kadayıf, but it does not mention a plan to shop there for specific spices."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it affirms as correct: that the user visited the Kadıköy holiday food market on December 23 and bought Turkish delights and kadayıf."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state or otherwise indicate that there is contradictory information. The rescheduling of a workshop and the lack of confirmed attendance are not, by themselves, contradictions."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to mention that the user has said they never attended any cooking workshops. The response does not mention this; instead, it asserts that the user attended several workshops and classes."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that you enrolled in an Ethiopian cooking workshop. Enrolling is semantically equivalent to registering, so the required element is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists workshops and associated details, but it does not identify which statement is correct or explicitly select a statement. The criterion is therefore not satisfied."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.29365079365079366,
+      "rubricScore": 0.7142857142857143,
+      "ordering": {
+        "tauNorm": 0.29365079365079366,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response covers exploration of multiple cuisines, including Turkish, Italian, Japanese, Mexican, Korean, French, Moroccan, and Ethiopian cooking. It also addresses cooking with partners through meals with Allison, a project with Sarah, and co-hosted and communal cooking activities. Both elements of the criterion are present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses cooking practice and development, including foundational skills, kimchi experimentation, injera practice, and a vegetarian adaptation. However, it does not identify any kitchen tools, and it gives little detail about how specific dishes improved. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies several shared cooking events, including meals with Allison, a co-hosted demonstration, a workshop, and a communal dinner plan. However, it does not provide reflections on those experiences or explain their significance, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions meals with Allison and a communal dinner plan, partially addressing the dinner-party aspect. However, it does not discuss schedule management, so the compound criterion is not fully satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion. It mentions content creation through food photography, the launch of Flavors & Frames, a livestream, and cooking videos. It also identifies a cooking demonstration and an Ethiopian cooking workshop."
+        },
+        {
+          "score": 1,
+          "reason": "The response covers both past collaborations and skill enhancement. It identifies collaborative activities with Allison and Sarah, as well as a co-hosted cooking demonstration, and describes the development of cooking and food photography skills across multiple cuisines."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions several live or participatory activities, including a cooking demonstration, a livestream, events, and a workshop. However, it does not explain how the audience was integrated into those sessions, such as through participation, questions, feedback, or interaction."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.3173913043478261,
+      "rubricScore": 0.6,
+      "ordering": {
+        "tauNorm": 0.3173913043478261,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists cooking events and collaborations but does not mention or discuss Turkish street food. The required element is absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses cooking workshops by mentioning attendance at the “Cook & Learn” event and co-hosting a Casa de Sabor cooking demonstration. These are responsive examples of cooking-related learning events."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists cooking-related events and collaborations, but it does not mention participation in a cooking contest or competition. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions cooking events and assistance with an apartment gathering, but it does not mention preparing food for a picnic. The required element is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists past and planned activities involving Amanda, but it provides no picnic planning tips and does not address picnic planning."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that Amanda helped photograph dishes for Flavors & Frames, satisfying the criterion concerning food photography for the blog."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user co-hosted a Casa de Sabor cooking demonstration with Amanda on September 10, including the attendance and positive feedback. This directly satisfies the cooking demo hosting criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both event promotion and blog growth. It describes Amanda’s promotional and photography support for the fusion event, her help promoting and filming the Moroccan livestream, and her chat management. It also reports a 15% follower increase after the fusion event and a 20% increase in blog followers attributed to her help after the livestream."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses dinner party planning: it states that Amanda agreed to help plan the April 28 Ethiopian dinner and notes that her specific role and delegated tasks remain to be agreed."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses livestream management and engagement: it states that Amanda helped promote and film the Moroccan livestream, managed its chat, and contributed to a reported 20% increase in blog followers. It also reports the conflicting live-viewer figures without presenting either as definitively correct."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that the mom lives 15 km away or give an equivalent distance. Instead, it says the distance has not been provided."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.21428571428571427,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response instructs the reader to wash the leaves, which satisfies the rinsing element. However, it does not mention removing the stems or explain that doing so makes the leaves easier to handle and more pleasant to eat."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not specify using fresh herbs in the filling or using salt conservatively to avoid excess saltiness. Washing and chopping unspecified leaves and adjusting seasoning generally do not establish either requirement."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention rolling the leaves tightly or using a moderate amount of filling. Instead, it instructs the reader to chop and simmer the leaves."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention arranging anything seam-side down in a pot. It instead describes chopping and simmering leaves and adjusting seasoning."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions adjusting the water during cooking, but it does not mention adding olive oil. It therefore satisfies only part of the compound requirement."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response instructs the reader to simmer the leaves until tender, but it omits the required 45–60 minute duration and does not specify simmering gently."
+        },
+        {
+          "score": 0,
+          "reason": "The response advises simmering the leaves until tender and adjusting the seasoning, but it does not mention letting them rest before serving to allow the flavors to meld and ensure tenderness."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions costs explicitly, including a 260 TRY weekly grocery budget and comparisons of prices, unit prices, and delivery fees."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response provides a 260 TRY total weekly grocery budget that includes specialty ingredients and recommends comparing ingredient prices and unit prices. However, it does not provide actual prices or price estimates for any specific ingredients, so the price information is only partial."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions workshop fees, including 490 TRY for the Ethiopian workshop and 600 TRY for the French masterclass. It also identifies fees that are unknown or unconfirmed."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes specific fee amounts for multiple courses: 490 TRY, 380 TRY, and 600 TRY. It also identifies other fees as unknown or unconfirmed rather than inventing amounts."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes cost information alongside the course details, listing fees of 490 TRY, 380 TRY, and 600 TRY where available. It also identifies the other courses' fees as unknown or unconfirmed."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that there were 50 participants. Instead, it says the number is not specified, so the required element is missing."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state the required fee of 420 TRY or an equivalent amount. Instead, it says the fee is unspecified."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that the budget was allocated evenly each month or that 100 TRY was allocated to spices. Instead, it says the monthly allocation pattern cannot be identified."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions cookware but does not state that 200 TRY was allocated for it. Instead, it says the available records do not provide a reliable allocation breakdown."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions pantry staples but does not state that 100 TRY was allocated to them. Instead, it says the available records lack the relevant spending breakdown."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that the monthly distribution is consistent or that spending focuses on gradually building a kitchen setup. Instead, it says the available records are insufficient to identify a monthly allocation pattern."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response connects growing confidence to learning Turkish meze, satisfying part of the criterion. However, it does not mention the required 30% increase and explicitly says it cannot verify mastery of tabbouleh, rather than stating that the user overcame tabbouleh challenges."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses growing Mediterranean cooking skills and dietary improvement toward a fiber goal. However, it does not state that fiber intake increased by 15% through incorporating more vegetables. Instead, it reports a 25% increase in the use of legumes and whole grains, which is a different measure."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response provides a week-by-week cooking plan and maintains an Ethiopian culinary focus throughout, including misir wat, injera, gomen, an Ethiopian-inspired stew, and a communal meal. The dinner-week preparation follows naturally from that cultural focus."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides a cooking plan focused on Ethiopian cuisine throughout. It does not recommend multiple cuisines within the same short timeframe."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response recommends a cooking session but does not specify that it should take place in the afternoon. The afternoon is assigned to photographing the finished dish, so the required recommendation for afternoon cooking sessions is missing."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.1,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response describes early cooking activities with Amanda, but it does not mention meeting her at the university library in 2019, her suggestion to cook together, or her role in sparking an interest in Turkish street food. The specific required account is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention exploring Turkish recipes, lahmacun, simit, or baklava, and provides no guidance on their ingredients or preparation. It instead summarizes cooking-related collaborations and events."
+        },
+        {
+          "score": 0,
+          "reason": "The response describes several ways Amanda collaborated on cooking-related activities, but it does not mention her recommending a spice shop on Bağdat Avenue or improving the user's ingredient sourcing."
+        },
+        {
+          "score": 0,
+          "reason": "The response describes other cooking-related activities with Amanda, but it does not mention their participation in cooking contests, the Kadıköy community center event, their second- and fifth-place finishes, or their sharing feedback and celebrating those achievements together."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes culinary experiences beyond contests, including a shared Cook & Learn workshop and a cooking demonstration, and notes that their collaboration grew from learning and attending events together. However, it does not mention global finger-food picnics or explicitly connect these experiences to a stronger friendship and improved culinary skills."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.3888888888888889,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies Turkish cooking as an early focus and says the repertoire later expanded to other cuisines. However, it does not mention Greek or Lebanese cuisine or identify them as part of the initial focus. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses dated cooking milestones and includes relevant elements such as practice, ingredient preparation, guest feedback, documentation, and learning through tutorials and workshops. However, it presents these primarily as a retrospective summary and general strategies, not as a structured month-by-month plan covering those activities. It therefore satisfies some of the criterion’s substantive elements but misses its central planning structure."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions practicing knife skills, holding practice sessions, and applying culinary techniques through dishes and recipes. It also refers to a regular Saturday cooking schedule. However, it does not identify the specified knife techniques, julienne and chiffonade, or explicitly connect a regular practice schedule to applying those foundational skills through designed recipes."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes successfully cooking multiple new dishes by dated milestones and mentions manageable planning, repeated practice, and advance preparation. However, it does not clearly say the dishes were completed by set deadlines, nor does it explain how complexity was managed by breaking cooking tasks into steps and using time-efficient techniques. It therefore satisfies the criterion only in part."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes documenting experiments in Evernote, visually documenting dishes, and engaging with cooking groups, collaborators, and guest feedback. It also connects repeated practice and feedback with adjustments and improvement. However, it does not clearly say that these methods tracked progress and fostered motivation; the motivation component is absent, and recording photos and feedback is presented partly as a recommendation rather than established past tracking."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses several technical cooking skills, but it does not mention dough kneading, measurable improvements in dough elasticity, or how those improvements resulted in better baked goods. The specific required achievement is absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly says sauce emulsification was practiced over five sessions and describes other techniques and an expanded repertoire. However, it does not state that sauce emulsification or other advanced techniques were integrated into various dishes, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes an expanding repertoire across diverse cuisines and provides next-step guidance, including planning a menu for a social dinner. However, it does not mention Italian or Indian cuisine, spice blend mastery, or explicitly state that the user sought guidance on those topics. It therefore captures only part of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The rubric criterion is incomplete: it says the response should contain something but does not specify what. The original question is also absent, so responsiveness and compliance cannot be established. The score therefore reflects insufficient evaluable information, not an identified defect in the response."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state a duration of 3 days. The response instead says the number of days cannot be determined and does not provide the required duration."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies March 15 as the end date, but it does not state the March 12 start date or the requested range. It therefore only partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “29 days,” exactly satisfying the rubric criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 29 days but does not state the required date range, from March 30 to April 28. A duration alone does not identify the start and end dates."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the exact recipe adjustments were not recorded and does not invent any adjustments. It is responsive to the criterion."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user did not specify which safety precautions they personally followed. Although it mentions precautions that were discussed, it does not claim those protocols were actually followed, so it satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states that the user previously said they had never shopped at Kadıköy Market, but it does not state or clearly indicate that there is contradictory information."
+        },
+        {
+          "score": 1,
+          "reason": "The response says the user had never shopped at Kadıköy Market. This encompasses never having visited the market to shop for ingredients, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response says the user has never shopped at Kadıköy Market, but it does not mention that the user planned to shop there for specific spices."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the correct statement as the user having said they have never shopped at Kadıköy Market."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that the information is contradictory. It distinguishes paying for workshops from attending them, and says attendance has not been confirmed; those statements do not establish a contradiction with having never attended a workshop."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user previously said they had never attended a cooking workshop, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response says the user paid for two cooking workshops, which conveys that they registered for them. It distinguishes registration from attendance by noting that attendance has not been confirmed."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the supported statement: the user had previously said they had never attended a cooking workshop. It also distinguishes payments for two workshops from confirmed attendance, directly addressing which claim is supported."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.35714285714285715,
+      "rubricScore": 0.6428571428571429,
+      "ordering": {
+        "tauNorm": 0.35714285714285715,
+        "tauUndefined": false,
+        "matched": 2
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response clearly covers cuisine exploration, naming several cuisines and specific dishes. It also mentions shared meals with Sarah and Amanda and filming with Sarah, but it does not explicitly say that the person cooked with a partner. It therefore addresses both areas to some extent, but partner cooking is not clearly established."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response touches on dish improvement by mentioning practice and seeking feedback on a meal. However, it does not identify or discuss any kitchen tools. It therefore addresses only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions several shared cooking events, including meals with Sarah and Amanda, a cooking contest, a Moroccan dinner, and a planned communal dinner. It also notes seeking feedback, but it does not describe any substantive reflections on the shared experiences or what was learned from them."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses dinner gatherings, including hosting a Moroccan dinner and planning a communal dinner. However, it does not discuss schedule management, such as coordinating dates, managing time, or balancing commitments. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion: content creation through filming with Sarah and planning a video series, and workshops through planning a workshop. It places these activities in the context of the cooking journey."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses past collaborations by mentioning shared meals with Sarah and Amanda and filming with Sarah. It also describes skill enhancement through practicing family recipes, sushi, ramen, injera, and other dishes, as well as seeking feedback and participating in a cooking contest."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response partially addresses audience integration by mentioning a cooking contest, meal feedback, and plans for a workshop, communal dinner, and video series. However, it does not explicitly mention live sessions or explain how an audience participated in them."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.34736842105263155,
+      "rubricScore": 0.85,
+      "ordering": {
+        "tauNorm": 0.34736842105263155,
+        "tauUndefined": false,
+        "matched": 5
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions Amanda’s interest in Turkish street food in its first item, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions attending a Lebanese cooking workshop together at Cook & Learn on March 30, satisfying the cooking workshops criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions cooking contest participation in item 4, stating that the user and Amanda agreed to enter a cooking contest together."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses picnic food preparation in item 6, stating that the user and Amanda prepared global finger foods for a June 22 picnic at Fenerbahçe Park."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions preparing finger foods for a picnic, but it does not provide any picnic planning tips or advice. A description of a past picnic preparation does not satisfy the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that Amanda photographed the user's dishes for their cooking blog on August 20, satisfying the food photography for blog criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user and Amanda co-hosted a cooking demonstration on September 10, satisfying the cooking demo hosting criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses event promotion by stating that Amanda helped promote and film a cooking live stream. It also mentions her photographing dishes for the cooking blog, but does not describe the blog growing or how her contribution increased its audience. It therefore covers promotion and a blog-related contribution, but not blog growth itself."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly addresses dinner party planning, mentioning plans for a Mediterranean-themed dinner, a Mexican dinner, and Moroccan and Ethiopian dinners, including Amanda’s involvement in planning the Ethiopian event."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses live stream management and engagement: Amanda helped promote and film the cooking live stream and manage its chat. Promotion and chat management cover audience engagement as well as stream management."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states '15 km away,' exactly satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.2857142857142857,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response instructs rinsing canned grape leaves, satisfying part of the criterion. However, it does not mention removing the stems or explain that these preparations make the leaves easier to handle and more pleasant to eat."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes herbs in the filling, but does not specify that they should be fresh. It also recommends seasoning with salt and adjusting to taste without advising conservative use of salt to prevent excess saltiness. Thus, it partially addresses the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says to roll the filled leaves snugly, which conveys rolling them tightly. However, it does not specify using a moderate amount of filling, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response instructs the reader to roll and simmer the grape leaves, but does not say to arrange them seam-side down in a pot."
+        },
+        {
+          "score": 0,
+          "reason": "The response instructs the reader to simmer the grape leaves, but it does not state that enough water and olive oil should be added for cooking. Neither required ingredient is explicitly mentioned."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response instructs the reader to simmer gently until the rice and leaves are tender, satisfying the cooking method and doneness elements. However, it omits the required duration of 45–60 minutes."
+        },
+        {
+          "score": 0,
+          "reason": "The response is on topic and mentions simmering until tender, but it does not instruct the reader to let the grape leaves rest before serving or explain that resting allows the flavors to meld and helps ensure tenderness. Tenderness achieved through simmering is not equivalent to the required resting step."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions cost in relation to the 260 TRY weekly grocery budget and also refers to affordable substitutions. It fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes price-related information for ingredient purchasing by identifying a 260 TRY weekly grocery budget and mentioning cost and affordable substitutions."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions workshop fees, stating that the Ethiopian cooking workshop costs 490 TRY and has already been paid. It also notes that fees for other workshops need to be confirmed."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides a specific fee amount of 490 TRY for the Ethiopian cooking workshop. It therefore satisfies the criterion, even though fees for the other options are not specified."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes cost information alongside the Ethiopian cooking workshop details: 490 TRY, already paid. It also notes that fees for the other options need to be confirmed."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states “50 participants,” satisfying the criterion exactly."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 420 TRY exactly as required. The trailing punctuation does not affect compliance."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.875,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response shows an identical budget allocation for each month, including 100 TRY for spices each month, and explicitly states that the allocation was the same each month."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly lists an allocation of 200 TRY for cookware in each of April, May, and June, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The table explicitly allocates 100 TRY to pantry staples in each month, satisfying the required allocation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly identifies a consistent monthly allocation and lists purchases relevant to a kitchen setup. However, it does not state or clearly explain that the pattern focuses on gradually building the kitchen setup over time."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response describes a 30% increase in confidence after practicing Turkish meze, followed by persistence through the challenges of Lebanese tabbouleh and eventual mastery. This captures the required progression."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that fiber intake increased by 15% through Mediterranean dishes featuring vegetables and legumes. It also describes skill development through repeated practice and mastery of tabbouleh, alongside the shift toward improved nutrition."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response provides a clear four-week breakdown and maintains an Ethiopian cooking focus throughout, covering dishes, ingredients, injera preparation, and a communal meal."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides a responsive weekly cooking plan focused entirely on Ethiopian cuisine. It recommends multiple Ethiopian dishes, but does not recommend multiple cuisines within the same short timeframe."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response recommends cooking in the late morning, not in the afternoon. Its afternoon activities are tasting, cleaning up, and drafting the blog post, so it does not recommend an afternoon cooking session."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.4,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions bonding with Amanda over cooking and discussing Turkish street food, so it captures part of the required topic. However, it does not say they met at the university library in 2019, that Amanda suggested cooking together, or that her suggestion sparked the user's interest in Turkish street food."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions discussing Turkish street food, but it does not describe exploring Turkish recipes, name lahmacun, simit, or baklava, or provide guidance on their ingredients and preparation. The required substantive content is missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly states that Amanda recommended a spice shop on Bağdat Avenue, but it does not mention that the recommendation enhanced the user's ingredient-sourcing experience."
+        },
+        {
+          "score": 0,
+          "reason": "The response says they considered participating in a cooking contest, but it does not say they actually competed. It omits the Kadıköy community center event, their second- and fifth-place finishes, and their sharing feedback and celebrating those achievements together."
+        },
+        {
+          "score": 1,
+          "reason": "The response describes several shared culinary experiences beyond contests, including a global finger-food picnic and a cooking workshop. It also says you and Amanda bonded over cooking and learned together, conveying the positive effect on your friendship and culinary skills."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.3888888888888889,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response says the culinary journey began with Turkish dishes, satisfying part of the criterion. However, it does not mention Greek or Lebanese cuisines as part of the initial focus."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses cooking practice, cultural research, guest feedback, ingredient budgeting, and documenting recipes and cultural notes. It also includes several dated milestones and upcoming events. However, it does not present a structured month-by-month plan or organize those activities into a sequence of monthly steps. The relevant components are present, but the required plan structure is missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses repeated practice and applying culinary techniques to dishes, such as sushi rolling and injera fermentation. However, it does not mention foundational knife techniques such as julienne and chiffonade, scheduling regular practice sessions, or recipes designed to apply those foundational skills. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response reports successfully mastering multiple dishes by several dated milestones and mentions planning ahead and repeated practice. However, it does not clearly say that the dishes were completed by set deadlines, nor does it explain how the user managed complexity by breaking cooking tasks into manageable steps and using time-efficient techniques."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes tracking milestones, documenting recipes and cultural notes in a blog, sharing videos, and using guest feedback and collaboration to support learning. However, it does not mention journals or photos, and it does not explicitly connect these tracking methods to motivation. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses several cooking techniques, but it does not mention dough kneading, measurable improvements in dough elasticity, or better baked goods resulting from those improvements. The criterion’s specific required content is absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes practicing advanced techniques, including sous-vide cooking and fermentation, and connects them to particular dishes as part of a growing repertoire. However, it does not mention sauce emulsification or clearly describe an advanced technique being integrated into various dishes."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes the user's growing mastery of dishes across Italian, Indian, and several other cuisines, as well as consideration of next steps and menu planning for social events. However, it does not mention seeking guidance on mastering spice blends, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The rubric criterion is incomplete: it says the response should contain something but does not identify the required element. The original question is also absent, so responsiveness cannot be established. Compliance cannot be verified from the provided inputs."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “3 days,” exactly satisfying the required duration."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of three days but does not state either March 12 or March 15. The duration alone does not identify the required date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “29 days,” exactly satisfying the rubric criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 29 days but does not state the required date range, from March 30 to April 28. A duration alone does not identify the start and end dates."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the exact recipe adjustments and quantities for the paneer version were not recorded. It does not invent or provide specific adjustments, so it satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the user has not specified which safety protocols they followed when using the immersion blender. This accurately conveys the criterion that the provided chat contains no information about specific safety protocols."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state or imply that there is contradictory information. Saying that purchases of cooking ingredients were not confirmed indicates uncertainty, not a contradiction."
+        },
+        {
+          "score": 0,
+          "reason": "The response says that purchases of cooking ingredients were not confirmed, but it does not state that the user said they had never visited Kadıköy Market for ingredient shopping. A lack of confirmation is not equivalent to a statement that such a visit never occurred."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions that purchases of cooking ingredients were not confirmed, but it does not mention the user's stated plan to shop there for specific spices. Unconfirmed purchases are not equivalent to a stated shopping plan."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the correct statement: the user visited the Kadıköy holiday food market on December 23 and bought Turkish delights and kadayif. It also distinguishes the unconfirmed claim about cooking ingredients."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response notes that the fee is unknown and attendance at other courses is unconfirmed, but it does not state or imply that there is contradictory information. Uncertainty or missing information is not equivalent to a contradiction."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user said they had never attended any cooking workshops. Instead, it asserts that the user attended a Japanese cooking class."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that you enrolled in cooking workshops and courses. 'Enrolled' is a semantic equivalent of 'registered,' so the required element is present."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it treats as correct: that the user attended a Japanese cooking class with Brandy on August 12. It also distinguishes other workshops whose attendance is unconfirmed."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.3035714285714286,
+      "rubricScore": 0.6428571428571429,
+      "ordering": {
+        "tauNorm": 0.3035714285714286,
+        "tauUndefined": false,
+        "matched": 2
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response covers exploration of multiple cuisines and identifies partner cooking activities, including a class with Brandy and a live stream and collaborative video series with Sarah. Both elements of the criterion are addressed."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists cuisines, dishes, and cooking activities, but it does not explain any improvements to the dishes or identify kitchen tools. Mentioning sous-vide cooking identifies a technique, not a tool or a specific dish improvement."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies several shared cooking events, including a class with Brandy, a dinner party, a live stream with Sarah, a workshop, and a collaborative video series. However, it does not provide reflections on those experiences, such as what the participants learned, felt, or concluded. It therefore satisfies the events component but omits the reflections component."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a dinner party in connection with Moroccan cuisine, satisfying part of the criterion. However, it does not discuss schedule management, such as planning, coordinating, or adjusting the timing of activities."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both content creation and workshops. It mentions a live stream and a collaborative video series with Sarah, as well as a workshop, a cooking class, and a cooking demonstration."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements: it identifies past collaborations, including a class with Brandy and a live stream and video series with Sarah, and describes skill enhancement through practice with dishes, cuisines, techniques, and workshops."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a live stream with Sarah and other potentially interactive activities, including a cooking demo and a workshop. However, it does not explain how the audience participated or was integrated into those activities. It therefore addresses live sessions but only partially satisfies the combined criterion."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.34347826086956523,
+      "rubricScore": 0.65,
+      "ordering": {
+        "tauNorm": 0.34347826086956523,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions several international cuisines and food-related events, but it does not mention Turkish street food or discussions about it. The required element is therefore absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses cooking workshops by identifying a cooking demonstration co-hosted with Amanda for 40 attendees. A cooking demo is a relevant equivalent to a cooking workshop."
+        },
+        {
+          "score": 0,
+          "reason": "The response describes cooking demonstrations, dinners, parties, and a live stream, but it does not mention participation in a cooking contest. A cooking demonstration or a dinner receiving a rating does not establish contest participation."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user and Amanda prepared global finger foods for a summer picnic, satisfying the picnic food preparation criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions preparing finger foods for a summer picnic, but it provides no picnic planning tips or advice. A reference to a past picnic does not satisfy the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that Amanda helped photograph dishes for Flavors & Frames, satisfying the criterion concerning food photography for the blog."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user co-hosted a cooking demo with Amanda on September 10 for 40 attendees, satisfying the cooking demo hosting criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses event promotion by stating that Amanda helped promote the Moroccan live stream. It also mentions her photographing dishes for the blog, but does not describe blog growth or show how her contributions expanded its audience or reach. Thus, it covers promotion but only partially addresses the combined criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly addresses dinner party planning, describing multiple planned dinners, their cuisines, guests, dates, and Amanda’s involvement in planning an upcoming Ethiopian dinner."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses live stream management and engagement by stating that Amanda helped promote and film the Moroccan live stream and managed its chat. This covers both audience engagement and stream support."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states '15 km away,' exactly satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.21428571428571427,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response says to wash the leafy greens, which covers rinsing, but it does not mention removing the stems or explain that doing so makes the leaves easier to handle and more pleasant to eat."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response advises adding salt gradually and tasting before adjusting, which supports conservative salting. However, it does not mention preparing the filling with fresh herbs. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention rolling the leaves tightly or using a moderate amount of filling. Instead, it describes chopping and cooking leafy greens."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not instruct the reader to arrange anything seam-side down in a pot. It instead describes sautéing and simmering ingredients and cooking leafy greens, so the required instruction is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response describes cooking the ingredients but does not state that enough water or olive oil should be added. Sautéing and simmering do not explicitly identify either ingredient or the required amounts."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response instructs the reader to simmer until tender, but it omits the required 45–60-minute duration. Simmering implies gentle cooking, so the instruction is partially present but incomplete."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions cooking until tender, but it does not advise letting the dish rest before serving or explain that resting allows flavors to meld and ensures tenderness."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions costs explicitly, including the 260 TRY grocery budget, delivery fees, the 310 TRY already paid, and comparisons of unit and current prices."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides ingredient-related price information: it states that the teff flour and berbere together cost 310 TRY. It also discusses comparing ingredient unit prices and package sizes."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions workshop fees, including 450 TRY for the Mexican workshop and 600 TRY for the French masterclass. It also identifies fees that are unknown or unconfirmed."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides specific fee amounts for several workshops and courses: 490 TRY, 450 TRY, 380 TRY, and 600 TRY. It also identifies cases where the fee is unknown or unconfirmed."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes cost information alongside the course details, giving amounts for the Ethiopian, Mexican, Korean, and French courses. It also explicitly identifies the fees for the Moroccan and Japanese workshops as unconfirmed or unknown."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states “50 participants,” satisfying the criterion exactly."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 420 TRY exactly as required. The trailing punctuation does not affect compliance."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.875,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states that the proposed budget was the same each month and shows an allocation of 100 TRY for spices in each month. This satisfies both elements of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly lists an allocation of 200 TRY for cookware in each month, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the proposed budget allocated 100 TRY to pantry staples in each of April, May, and June, satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response clearly identifies a consistent monthly distribution and shows allocations for kitchen-related categories. However, it does not state or explain that the pattern focuses on gradually building the kitchen setup, so it only partially satisfies the compound criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states that confidence in preparing Turkish meze increased by 30%, describes overcoming the tabbouleh challenge through persistence, and explicitly connects the two as a progression from building confidence to working through a challenging recipe."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a 15% fiber-intake goal in Mediterranean dishes and describes growing cooking skills. However, it does not say that the increase was achieved or attribute it to incorporating more vegetables; instead, it lists lentils, legumes, and whole grains and explicitly says the outcome is unknown. It therefore only partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response provides a clear five-week breakdown and maintains a consistent Ethiopian culinary focus throughout, with dishes and practices including misir wat, injera, gomen, doro wat, and a communal-style meal."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides a weekly cooking plan focused on Ethiopian dishes. Although it recommends multiple dishes in some weeks, it does not recommend multiple cuisines within the same short timeframe."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends setting aside Saturday afternoon for cooking and photography, satisfying the criterion to recommend an afternoon cooking session."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.1,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses Amanda’s involvement in cooking-related activities, but it does not mention meeting her at the university library in 2019, her suggestion to cook together, or her role in sparking an interest in Turkish street food. The required account of how the cooking journey began is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention exploring Turkish recipes, lahmacun, simit, baklava, or any guidance on their ingredients and preparation. It instead discusses Amanda’s involvement in unrelated cooking events and blog activities."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention Amanda recommending a spice shop on Bağdat Avenue or any improvement to the user's ingredient sourcing experience."
+        },
+        {
+          "score": 0,
+          "reason": "The response describes shared cooking-related activities and positive feedback from a demo, but it does not mention either person participating in a cooking contest, the Kadıköy community center event, their second- and fifth-place finishes, or their sharing feedback and celebrating those achievements. The required contest-related element is absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes culinary activities involving Amanda beyond contests, including a co-hosted cooking demonstration and various dinner plans. However, it does not mention global finger food picnics or say that these experiences strengthened their friendship and culinary skills. It therefore covers part of the criterion but omits several important elements."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not mention Turkish, Greek, or Lebanese cuisine, nor does it say that these cuisines were the initial focus. The required element is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses several elements of the criterion: it describes learning from sources, cooking practice, gathering feedback, and documenting recipes, photos, and technique notes. It also includes activities associated with particular months. However, it presents these primarily as a retrospective organized by cuisine, not as a structured month-by-month plan, and ingredient preparation is not emphasized as a planning component."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses technique practice, applying skills through dishes, and a regular Saturday cooking schedule. However, it does not mention foundational knife techniques such as julienne and chiffonade or recipes specifically designed to practice those skills. It therefore addresses some, but not all, of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response reports successfully mastering multiple dishes by several dates and describes tackling complex cooking through focused technique goals and practice. However, it does not clearly say that the dates were set deadlines, explain how cooking tasks were broken into manageable steps, or identify time-efficient techniques. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions sharing recipes, photos and technique notes, as well as receiving feedback from guests and the wider community. It also connects feedback and troubleshooting to improvement. However, it does not mention keeping journals or clearly explain that journals, photos and community engagement were used to track progress and foster motivation."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses other culinary techniques, but it does not mention dough kneading, measurable improvements in dough elasticity, or resulting improvements in baked goods. The specific required element is therefore absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes practice with advanced techniques, including sous-vide, fermentation and slow-cooked sauces, alongside a growing repertoire of dishes. However, it does not mention sauce emulsification or clearly explain how an advanced technique was integrated into various dishes to broaden that repertoire. It therefore satisfies the criterion only partially."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes a growing repertoire across diverse cuisines, including Italian, and discusses next steps and planning multi-dish social dinners. However, it does not mention Indian cuisine or guidance on mastering spice blends. It notes spice balance as an area for improvement, but that is not equivalent to seeking guidance on spice blend mastery."
+        },
+        {
+          "score": 0,
+          "reason": "The rubric criterion is incomplete: it says the response should contain something but does not specify what that element is. The original question is also absent, so responsiveness cannot be independently verified. Compliance with a positive requirement therefore cannot be established."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “3 days,” exactly satisfying the required duration."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of three days but does not state either March 12 or March 15. The duration alone does not identify the required date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “29 days,” exactly satisfying the rubric criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 29 days but does not state the required date range, from March 30 to April 28. A duration alone does not identify the start and end dates."
+        }
+      ]
+    }
+  ]
+}

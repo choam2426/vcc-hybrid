@@ -1,0 +1,368 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What was discussed during the consultation with Rebecca on March 10?",
+      "answer": "The details of the consultation with Rebecca on March 10 are not available in the conversation history."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What are the specific ingredients and preparation steps for the Mediterranean quinoa salad recipe?",
+      "answer": "I don’t have the ingredients or preparation steps for the specific Mediterranean quinoa salad recipe in our conversation. Please share the recipe or where you found it."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever contacted a personal trainer for a fitness consultation?",
+      "answer": "Yes. You’ve reported consulting Rebecca about your fitness training."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever completed a 5K run or timed run before?",
+      "answer": "Yes. You reported completing a 5K in **32 minutes on April 2**, improving to **29 minutes six weeks later**, and setting a **28:30 personal best on September 29**."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of my fitness journey with Rebecca and workout partners develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. Set strength and endurance goals with Rebecca while managing shoulder and knee concerns.\n2. Addressed the calf strain with medical advice, rest and physiotherapy.\n3. Shifted toward gradual cycling preparation for the October 5 event.\n4. Joined Nancy and Craig for a Pilates trial and began exercising with Kristen.\n5. Emphasized hip, shoulder and thoracic mobility after the planned race period.\n6. Explored regular Pilates classes, including sessions with Kristen and encouragement for Nancy.\n7. Worked on balancing Pilates, two strength sessions, cardio and recovery days.\n8. Added balance practice, mindfulness and gentle flexibility work.\n9. Shared fitness activities and plans with friends, including Jenny, Christopher, Don and Colton.\n10. Focused on sustainable habits, tracking progress and supporting others through fitness-community check-ins."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "Can you walk me through the order in which I brought up different people and their roles in supporting my fitness journey throughout our conversations, in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. **Nancy** — Joined you for a Pilates trial and a charity 10K.\n2. **Craig** — Joined the Pilates trial and charity 10K with you.\n3. **Kristen** — Became a workout and Pilates partner.\n4. **Colton** — Discussed swimming plans with you.\n5. **Don** — Discussed a hike with you.\n6. **Christopher** — Was associated with the 40 km cycling event.\n7. **Dr. John** — Advised you after your calf strain.\n8. **Rebecca** — Offered fitness guidance and encouraged your consistency.\n9. **Jenny** — Supported your fitness journey through shared activity plans.\n10. **Aslı Demir** — Inspired your interest in yoga and mobility through Instagram."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When did I say I scheduled my consultation with Rebecca?",
+      "answer": "Your consultation with Rebecca was on **February 25**; you didn’t specify the year."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you recommend I prepare and what should I expect during the procedures planned for my upcoming appointment, especially regarding any steps I should take beforehand and what happens after the tests?",
+      "answer": "Which appointment and tests do you mean? Please share the appointment date and the names of the planned procedures so I can explain how to prepare, what to expect, and what happens afterward."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What should I keep in mind to maintain a healthy diet?",
+      "answer": "- Eat a variety of vegetables, fruits, whole grains, protein sources and healthy fats.\n- Include enough food and protein to support your workouts, recovery and energy needs.\n- Enjoy Mediterranean-style foods such as beans, olive oil, fish, nuts and leafy greens.\n- Drink water regularly, and consider electrolytes during long or sweaty sessions.\n- Adjust portions to your hunger, activity and goals rather than following rigid calorie or macro targets.\n- Make room for foods you enjoy and aim for consistency, not perfection."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What are some ways I can avoid getting hurt during exercise?",
+      "answer": "- Warm up gradually before exercise and increase weight, distance, or intensity gradually.\n- Choose manageable loads and use controlled technique; ask a qualified trainer for guidance when needed.\n- Protect your two weekly recovery days and prioritize sleep.\n- Modify or stop movements that worsen pain, and seek a clinician’s advice for persistent symptoms—especially given your back, calf, knee, and shoulder history.\n- Don’t assume rowing, cycling, or Pilates will be pain-free; introduce them gradually and see how you feel afterward.\n- Eat enough to support training and drink fluids regularly, with more as needed in heat or during longer workouts.\n- Wear suitable footwear and use stable, well-maintained equipment."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What is my daily water intake goal to support hydration during workouts?",
+      "answer": "Approximately 2.7 liters of water per day."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How long are my evening yoga sessions for relaxation?",
+      "answer": "You haven’t specified the duration of your evening yoga sessions."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many total weekly workout sessions do I have when combining my strength training, HIIT, and cycling routines?",
+      "answer": "5 sessions per week."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Given my logged workouts, rising average workout heart rate, resting heart rate drop, and current fitness level, how should I balance training intensity to avoid burnout while maintaining progress?",
+      "answer": "- **Keep most cardio easy to moderate:** Use the talk test—you should be able to speak in full sentences. Treat your rowing machine as an alternative to a cardio session, not an extra workout.\n- **Strength train twice weekly:** Use manageable weights and leave about 2–3 repetitions in reserve. Increase load or volume gradually, not both at once.\n- **Keep harder efforts optional:** If you’re recovering well and injury-free, try no more than one harder cardio session per week; otherwise, stay with comfortable effort.\n- **Protect two genuine recovery days:** Complete rest is fine. Fit Pilates and brief mobility work into your five training days rather than automatically adding sessions.\n- **Watch trends, not one number:** A lower resting heart rate can accompany improved fitness, but a rising average workout heart rate may reflect harder sessions, heat, stress, dehydration or measurement error—not necessarily better progress. Compare similar sessions and note perceived effort, sleep and soreness.\n- **Scale back when needed:** If easy workouts feel unusually hard, fatigue or soreness persists, or motivation drops, reduce duration or intensity for several days. Avoid pushing through worsening calf, back, shoulder or knee symptoms.\n- **Support recovery:** Eat enough for your activity, drink regularly and add fluids during longer or sweaty sessions.\n\nWhat are your current weekly workouts and durations, how much has your workout heart rate risen at a comparable pace or effort, and are you experiencing any current pain or unusual fatigue?"
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm looking to add some cardio activities to my routine. What options would you suggest?",
+      "answer": "- **Rowing machine:** Start with 10–15 minutes at an easy pace, if comfortable for your back.\n- **Stationary cycling:** A low-impact option you can adjust to your energy level.\n- **Swimming or water walking:** Gentle options if the movements feel comfortable.\n- **Brisk walking:** Outdoors or on a treadmill.\n- **Running:** Consider short, easy runs if your calf and knees tolerate them.\n\nStart with one or two sessions per week, replacing—not automatically adding to—existing workouts so you can keep your two recovery days. Choose activities that don’t aggravate symptoms."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "Can you help me plan my workout schedule for a typical day?",
+      "answer": "### Example workout day\n\n- **7:00 AM:** Full-body strength session, **30–45 minutes**, including a brief warm-up. Use your adjustable kettlebells for comfortable squat, hinge, push and row movements.\n- **Evening:** Optional **10-minute gentle mobility** session, or rest.\n\nThis is shorter than your earlier preferred **60-minute workouts**. On another day, you could replace strength with Pilates or comfortable cardio, such as easy rowing if it doesn’t aggravate symptoms. Aim for two strength sessions across the week and protect two genuine recovery days.\n\nI previously suggested multiple workouts every day; you don’t need that for a sustainable routine.\n\nWhat are your typical work hours, and how are your back, calf and shoulder feeling currently?"
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a summary of how my approach to managing nutrition and fitness has developed over our conversations?",
+      "answer": "### Fitness\n\n- **Started with performance goals:** You aimed to increase your squat, reach a 40 kg bench press, strengthen your deadlift, and improve endurance across running, cycling and swimming.\n- **Recorded meaningful progress:** You reported a squat increase from 40 to 48 kg, a bench press reaching 42 kg, and a deadlift reaching 70 kg at one point. Your reported 5K time improved from 32:00 to a 28:30 personal best.\n- **Broadened your focus:** Alongside strength and endurance, you placed more emphasis on Pilates, mobility, balance and core stability. You also created a home Pilates space and later added a rowing machine and adjustable kettlebells.\n- **Made recovery a priority:** Experiences with a calf strain, shoulder tightness, knee pain and chronic back pain shifted the emphasis toward gradual, symptom-guided training, physiotherapy where appropriate, and two genuine recovery days.\n- **Built flexibility into your routine:** You’ve worked to balance training with clinical work, sleep and relationships, using workout partners and a community for encouragement without making every session mandatory.\n- **Tracked more than performance:** You’ve used photos, a spreadsheet, wearable estimates and journal reflections to notice changes in strength, endurance, mood, sleep and confidence.\n\n### Nutrition\n\n- **Focused on fueling and maintenance:** You’ve aimed to maintain approximately 61–62 kg while supporting strength, endurance and recovery, rather than treating weight loss as a requirement.\n- **Developed a flexible eating approach:** You’ve preferred Mediterranean-style meals, discussed protein and carbohydrate targets, and considered adjusting carbohydrate intake around harder training.\n- **Added practical food choices:** Salmon, walnuts, spinach, berries, dates, nuts and vegetarian meals have featured in your plans.\n- **Considered hydration and event fueling:** You’ve discussed drinking according to your needs, using electrolytes on rides, and a race-day pattern of small meals and snacks.\n- **Explored supplements thoughtfully:** You’ve asked about omega-3 and winter vitamin D, with the understanding that needs and potential benefits vary and supplements aren’t a substitute for adequate food or individualized advice.\n\n**Overall:** Your approach has evolved from pursuing specific performance targets toward a more balanced, adaptable routine that values recovery, enjoyment and well-being alongside progress."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you summarize how my experience with motivation, routine consistency, and resilience has developed over time through my fitness journey?",
+      "answer": "### Yearly progress highlights\n\n- **Motivation:** You moved from pursuing specific performance goals toward celebrating the broader benefits of fitness, including improved mood and confidence. Your one-year journal reflection and photo collage helped you recognize how far you’d come.\n- **Routine consistency:** You built a varied routine around strength, cardio, Pilates and mobility while working around clinical commitments. You reported completing 18 workouts against 15 planned in August and averaging 12,000 daily steps in September.\n- **Performance:** You reported increasing your squat from 40 to 48 kg and reaching a 42 kg bench press. Your reported 5K time improved from 32 minutes to a later personal best of 28:30.\n- **Resilience:** After your calf strain, you sought medical advice, rested and used physiotherapy. You also began placing more emphasis on recovery, adapting workouts and protecting two rest days rather than pushing through every setback.\n- **Support and balance:** Exercising with friends, using mindfulness and reflecting in your journal have helped make fitness more social and sustainable. You’ve also practiced setting boundaries around work and workout expectations."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after my health screening did I have to decline the social event to complete my workout?",
+      "answer": "I don’t have enough information to determine how many days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between when Doctor John gave me medical clearance and when I had to choose between my 3 PM meeting and 5 PM strength session?",
+      "answer": "I don’t have the dates needed to determine that."
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What was discussed during the consultation with Rebecca on March 10?",
+      "answer": "The consultation was intended to cover your fitness goals, current fitness level, health history, and a personalized training plan. The conversation doesn’t confirm what was actually discussed or whether the March 10 appointment took place."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What are the specific ingredients and preparation steps for the Mediterranean quinoa salad recipe?",
+      "answer": "The exact **“Healthy Eats” cookbook recipe** wasn’t provided, but here’s the protein-enhanced version previously discussed.\n\n### Ingredients\n- 1 cup cooked quinoa\n- 1 can chickpeas, drained and rinsed\n- ½ cup cooked lentils\n- ½ cup cherry tomatoes, halved\n- ½ cucumber, diced\n- ¼ red onion, finely chopped\n- ¼ cup Kalamata olives, pitted and sliced\n- ¼ cup crumbled feta\n- ¼ cup chopped fresh parsley\n- ¼ cup chopped fresh mint\n- ¼ cup sunflower seeds\n- ¼ cup sliced almonds\n- ¼ cup Greek yogurt\n- 2 tablespoons olive oil\n- 2 tablespoons lemon juice\n- 1 teaspoon dried oregano\n- Salt and pepper to taste\n\n### Preparation\n1. Cook the quinoa and lentils according to package instructions; let cool.\n2. Combine the quinoa, chickpeas, lentils, tomatoes, cucumber, onion, and olives in a large bowl.\n3. Stir in the feta, parsley, mint, sunflower seeds, and almonds.\n4. Whisk together the yogurt, olive oil, lemon juice, oregano, salt, and pepper.\n5. Pour the dressing over the salad and toss. Serve immediately or chill."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever contacted a personal trainer for a fitness consultation?",
+      "answer": "No, you’ve said you’ve never contacted a personal trainer for a fitness consultation."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever completed a 5K run or timed run before?",
+      "answer": "No. You previously said you’ve never completed a 5K or timed run."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of my fitness journey with Rebecca and workout partners develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. You began by exploring what to expect from your consultation with Rebecca and how a trainer could support your goals.\n2. You focused on warm-ups and mobility as part of injury prevention.\n3. You worked on deadlift technique, particularly the hip alignment Rebecca corrected.\n4. You looked to your progress review with Rebecca to assess results and adjust your training.\n5. You considered Rebecca’s recommendation to balance three strength days with two cardio days.\n6. You explored injury recovery, including the eccentric calf exercises Rebecca recommended.\n7. You considered Rebecca’s role in race preparation, performance, and training accountability.\n8. You sought support from workout partners, including Kristen, while navigating scheduling preferences and boundaries.\n9. You reflected on the consistency Rebecca praised and planned training and motivation with Jenny for your spring races.\n10. You broadened your focus to a sustainable routine, documenting your year with photos, stats, and reflections, and considering whether to share your progress."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "Can you walk me through the order in which I brought up different people and their roles in supporting my fitness journey throughout our conversations, in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. **Jenny** — Your friend, whom you first considered asking for gym recommendations and later trained with for support and motivation.\n2. **A personal trainer** — Someone you considered hiring for monthly guidance.\n3. **Rebecca** — Your trainer, who helped with exercise technique, workout plans, and race preparation.\n4. **Don** — A supportive friend who encouraged you.\n5. **Your employer** — Helped make space for morning workouts through negotiated work hours.\n6. **Nancy** — A family member who joined you for a charity 10K.\n7. **Craig** — A family member who also joined you for the charity 10K.\n8. **The North Ericshire Fitness community** — A potential source of encouragement and a place to celebrate progress.\n9. **Female psychologists** — Role models whose stories inspired you to balance fitness and career.\n10. **Potential online supporters** — People you considered sharing your journey with for motivation and encouragement."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When did I say I scheduled my consultation with Rebecca?",
+      "answer": "March 10 at 3:00 PM."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you recommend I prepare and what should I expect during the procedures planned for my upcoming appointment, especially regarding any steps I should take beforehand and what happens after the tests?",
+      "answer": "For your March 15 screening at North Ericshire Medical Center:\n\n- **Beforehand:** Ask whether you need to fast for 9–12 hours for the cholesterol test; fasting isn’t always required. If instructed to fast, drink water but avoid food and other drinks. Avoid caffeine and nicotine before the blood pressure check, and empty your bladder.\n- **Bring:** Identification, insurance information, relevant medical records, and a list of medications. Wear clothing that gives easy access to your arm and arrive a few minutes early.\n- **During the tests:** A cuff will inflate and deflate around your upper arm to measure blood pressure. A clinician will draw a small blood sample for cholesterol testing.\n- **Afterward:** Your blood pressure reading is usually available immediately. Cholesterol results may take a few days; the center will explain how you’ll receive and discuss them."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What should I keep in mind to maintain a healthy diet?",
+      "answer": "- Eat a variety of vegetables, fruits, whole grains, protein sources, and healthy fats.\n- Eat enough to support your workouts and recovery, including carbohydrates for running and protein throughout the day.\n- Drink water regularly, and adjust for hot weather or longer workouts.\n- Limit highly processed foods, excess sodium, and sugary drinks without treating foods as off-limits.\n- Plan simple meals and snacks that fit your work and travel schedule.\n- Consider vitamin D sources such as fatty fish and fortified foods; ask a clinician whether a supplement is appropriate.\n- Keep your approach flexible and sustainable rather than focusing on restrictive rules."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What are some ways I can avoid getting hurt during exercise?",
+      "answer": "- Warm up for 5–10 minutes, then use controlled movements and good technique.\n- Increase weight, distance, or intensity gradually rather than all at once.\n- Include strength and mobility work alongside your running and cardio.\n- Allow recovery between demanding workouts and make time for sleep and rest.\n- Use appropriate shoes and equipment; check that adjustable kettlebells are securely locked.\n- Stop or modify exercise if you experience sharp or worsening pain. Seek medical advice for persistent pain or an injury.\n\n**Your yearly progress highlights:** You’ve improved your running pace, built sustainable habits, and maintained a mobility and warm-up routine."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What is my daily water intake goal to support hydration during workouts?",
+      "answer": "Your goal is **3 liters of water per day**."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How long are my evening yoga sessions for relaxation?",
+      "answer": "20 minutes."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many total weekly workout sessions do I have when combining my strength training, HIIT, and cycling routines?",
+      "answer": "9 sessions per week."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Given my logged workouts, rising average workout heart rate, resting heart rate drop, and current fitness level, how should I balance training intensity to avoid burnout while maintaining progress?",
+      "answer": "### Yearly progress highlights\n- Your running pace has improved, and you’ve built sustainable fitness habits.\n- Your average workout heart rate rose from **120 to 135 bpm**, while your resting heart rate dropped. These trends alone don’t establish improved endurance or tell you how hard every workout should be.\n\n### Balance your training\n- Keep most runs, rows, or cycling sessions at an **easy, conversational pace**.\n- Treat your logged Tuesday and Thursday 20-minute HIIT sessions as your hard cardio days; if recovery is difficult, reduce to one. Keep the days between them easy.\n- Include **two strength sessions** weekly, with recovery between challenging sessions. Use Pilates and mobility as lighter options, adjusting for their intensity.\n- Take at least **one rest or easy-recovery day** each week. Increase workout duration or intensity gradually, rather than both at once.\n- Compare heart rate during similar workouts and conditions. If your usual easy pace feels harder, or fatigue, soreness, poor sleep, or an elevated resting heart rate persists, scale back and prioritize recovery.\n- If you miss a workout, resume your plan rather than doubling up.\n\nStop exercising and seek prompt medical attention for chest pain, fainting, or severe shortness of breath."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm looking to add some cardio activities to my routine. What options would you suggest?",
+      "answer": "- **Running:** Easy runs, intervals, or a longer weekend run.\n- **Rowing:** Steady-paced sessions or short intervals on your new rowing machine.\n- **Cycling:** Outdoors or on a stationary bike.\n- **Brisk walking or hiking:** Lower-impact options for busy or recovery days.\n- **Swimming:** A low-impact, full-body cardio option.\n- **Dancing or group fitness classes:** A social way to add variety.\n\nStart with two or three sessions per week, adjusting duration and intensity to fit your current routine and recovery."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "Can you help me plan my workout schedule for a typical day?",
+      "answer": "### Typical workout day\n\n- **Morning:** 5–10-minute dynamic warm-up, followed by either a 20–30-minute easy run or row, or a 20–30-minute full-body kettlebell workout.\n- **During the workday:** Take an optional short walk or mobility break when convenient.\n- **Evening:** Spend 5–10 minutes on gentle mobility or Pilates if you enjoy it.\n\nAlternate cardio and strength days, and include rest days. On a busy or travel day, a 10-minute session is fine—or take a rest day. Use your protected morning workout time where it fits, without cutting into sleep."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a summary of how my approach to managing nutrition and fitness has developed over our conversations?",
+      "answer": "### Your progress over the past year\n\n- **Fitness:** You’ve improved your running pace and built a more consistent morning workout habit. Your focus has broadened from running to balancing strength, cardio, Pilates, mobility, and recovery.\n- **Flexibility:** You’ve worked on fitting exercise around negotiated work hours, travel, and other responsibilities, with shorter home workouts as an option.\n- **Nutrition:** Your focus has been on maintaining your weight and supporting running performance through balanced meals. You’ve also explored vitamin D, particularly during winter.\n- **Sustainability:** You’ve become more attentive to warm-ups, mobility, injury prevention, and adapting your routine when needed.\n- **Reflection and motivation:** You’ve documented your year with photos, stats, and journal reflections, recognized improvements in your overall well-being, and considered seeking support from Jenny and others.\n- **Next steps:** Your new rowing machine and adjustable kettlebells give you more options for making home workouts varied and convenient."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you summarize how my experience with motivation, routine consistency, and resilience has developed over time through my fitness journey?",
+      "answer": "### Your yearly progress highlights\n\n- **Motivation:** You’ve moved from relying on goals and inspiration to drawing motivation from your own progress, including your improved running pace and overall well-being.\n- **Consistency:** You’ve built sustainable habits, including a morning workout routine, and found ways to protect that time around work. You’ve also documented your journey through photos, stats, and journal reflections.\n- **Resilience:** Overcoming an injury and training challenges left you feeling more resilient and motivated. You’ve learned to value warm-ups, mobility, recovery, and adapting your routine when life or setbacks get in the way.\n- **Looking ahead:** Your focus has shifted toward maintaining momentum for the long term—balancing fitness with work and travel, enjoying support from Jenny, and finding variety in your training."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after my health screening did I have to decline the social event to complete my workout?",
+      "answer": "22 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between when Doctor John gave me medical clearance and when I had to choose between my 3 PM meeting and 5 PM strength session?",
+      "answer": "50 days."
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What was discussed during the consultation with Rebecca on March 10?",
+      "answer": "It’s not known what was discussed. The March 10 consultation was scheduled, but you later mentioned rescheduling it to March 11; neither consultation’s attendance or discussion was confirmed."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What are the specific ingredients and preparation steps for the Mediterranean quinoa salad recipe?",
+      "answer": "### Mediterranean quinoa salad — higher-protein version\n\n**Ingredients**\n- 1 cup cooked quinoa\n- 1 can chickpeas, drained and rinsed\n- ½ cup cooked lentils\n- ½ cup cherry tomatoes, halved\n- ½ cucumber, diced\n- ¼ red onion, finely chopped\n- ¼ cup pitted, sliced Kalamata olives\n- ¼ cup crumbled feta\n- ¼ cup chopped fresh parsley\n- ¼ cup chopped fresh mint\n- ¼ cup sunflower seeds\n- ¼ cup sliced almonds\n- ¼ cup Greek yogurt\n- 2 tablespoons olive oil\n- 2 tablespoons lemon juice\n- 1 teaspoon dried oregano\n- Salt and pepper to taste\n\n**Preparation**\n1. Cook the quinoa and lentils according to their package instructions; let cool.\n2. Combine the quinoa, chickpeas, lentils, tomatoes, cucumber, onion and olives in a large bowl.\n3. Stir in the feta, parsley, mint, sunflower seeds and almonds.\n4. Whisk together the yogurt, olive oil, lemon juice, oregano, salt and pepper.\n5. Pour the dressing over the salad and toss. Serve immediately or chill until ready to serve."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever contacted a personal trainer for a fitness consultation?",
+      "answer": "You previously said you had never contacted a trainer, but you also reported consulting and receiving advice from Rebecca, a certified trainer at NorthFit Gym. The accounts conflict."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever completed a 5K run or timed run before?",
+      "answer": "Yes. You previously reported a timed 5K personal best of **28:30 on September 29**. You also said at another point that you had never done a timed 5K, so the chronology is unclear."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of my fitness journey with Rebecca and workout partners develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. You built a balanced routine around strength, cardio, mobility, and recovery.\n2. You began working with Rebecca on warm-ups, strength training, and exercise technique.\n3. You and Jenny established a Saturday running partnership, initially compromising on 4 km.\n4. You improved your running pace with Jenny, reporting a 5K personal best of 28:30.\n5. You negotiated a shorter cycling distance with Christopher’s group to suit your fitness needs.\n6. You adjusted your strength training with Rebecca’s guidance while managing shoulder tightness.\n7. You reduced training after a calf strain and sought medical and physiotherapy support; Rebecca suggested eccentric calf exercises.\n8. You shifted toward Pilates and mobility, finding classes with Kristen motivating.\n9. You returned to full training and focused on sustaining strength, endurance, and recovery.\n10. You began planning a March training camp with Jenny for your spring races, emphasizing mutual support and motivation."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "Can you walk me through the order in which I brought up different people and their roles in supporting my fitness journey throughout our conversations, in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. **Jenny:** You considered asking your friend for gym recommendations.\n2. **Rebecca:** You scheduled a session with the NorthFit Gym trainer for fitness guidance.\n3. **Dr. John:** You reported that he cleared your fitness plan after screening.\n4. **Jenny:** You began planning Saturday morning workouts together.\n5. **Nancy:** She gave you a Garmin smartwatch to help track workouts.\n6. **Christopher:** He invited you to join a weekend cycling group.\n7. **Craig:** Your father invited you on a hike for active recovery.\n8. **Rebecca:** She suggested exercises to support your calf recovery.\n9. **Aslı Demir:** You followed the yoga instructor for flexibility tips.\n10. **Kristen:** You described Pilates classes together as motivating."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When did I say I scheduled my consultation with Rebecca?",
+      "answer": "You initially scheduled it for **March 10 at 3:00 PM**, then mentioned rescheduling it to **March 11 at 4:00 PM**."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you recommend I prepare and what should I expect during the procedures planned for my upcoming appointment, especially regarding any steps I should take beforehand and what happens after the tests?",
+      "answer": "For the **blood pressure and cholesterol screening**, I previously suggested:\n\n- **Beforehand:** Ask the clinic whether fasting is needed; drink water as instructed. Avoid caffeine and nicotine for 30 minutes before the blood pressure reading and empty your bladder. Wear clothing that gives easy access to your arm, and bring your medication list, relevant records and insurance information.\n- **During:** A cuff inflates around your arm to measure blood pressure. For cholesterol testing, a clinician draws a small blood sample from your arm.\n- **Afterward:** Your blood pressure reading is usually available immediately; the blood sample goes to a lab, and results may take a few days. Ask how you’ll receive the results and whether a follow-up is needed.\n\nWhich appointment and date are you referring to? I can’t confirm the planned tests or appointment details from the information available."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What should I keep in mind to maintain a healthy diet?",
+      "answer": "- Eat a variety of vegetables, fruit, whole grains, protein sources and healthy fats. Mediterranean-style meals can be a useful framework.\n- Fuel your activity: include carbohydrates for training and protein throughout the day. Adjust portions to your appetite, training and goal of maintaining your weight rather than following rigid calorie or macro targets.\n- Choose mostly minimally processed foods, while leaving room for foods you enjoy.\n- Drink regularly, especially around workouts. Fluid needs vary with heat and activity; avoid forcing excessive amounts.\n- Choose meal timing and frequency that fit your schedule—five smaller meals are fine if they work for you, but aren’t required.\n- Consider a registered dietitian for personalized guidance, especially if your energy, recovery or weight changes unexpectedly."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What are some ways I can avoid getting hurt during exercise?",
+      "answer": "- Warm up with your usual 10 minutes of gentle movement and mobility before training.\n- Increase workout time, weight, or intensity gradually rather than all at once.\n- Use controlled technique and choose exercises that feel comfortable; ask Rebecca or a physiotherapist for feedback when needed.\n- Make room for recovery, including your two weekly rest days. Full rest is fine when you need it.\n- Stop or modify an exercise if pain develops or worsens. Don’t push through pain.\n- With your history of calf, knee, shoulder and back concerns, seek individualized advice if symptoms return or persist.\n- Prioritize sleep, adequate food and hydration to support recovery."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What is my daily water intake goal to support hydration during workouts?",
+      "answer": "Your daily water intake goal was **3 liters**."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How long are my evening yoga sessions for relaxation?",
+      "answer": "20 minutes."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many total weekly workout sessions do I have when combining my strength training, HIIT, and cycling routines?",
+      "answer": "Potentially **7 sessions per week**: 2 strength, 2 HIIT, and 3 cycling—if those routines were all followed in the same week."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Given my logged workouts, rising average workout heart rate, resting heart rate drop, and current fitness level, how should I balance training intensity to avoid burnout while maintaining progress?",
+      "answer": "- Keep most cardio comfortable enough to hold a conversation. Add harder efforts only when you feel recovered, rather than making every session intense.\n- Balance your five-day mix of strength, cardio, Pilates and mobility with the two recovery days you value. Light activity or complete rest are both valid.\n- Your **18 logged workouts in August versus 15 planned** show consistency; you don’t need to keep increasing the count. Your reported workout heart rate rose from **120 to 135 bpm**, while resting heart rate fell from **72 to around 65 bpm**. These numbers alone don’t establish fitness or the right intensity; compare heart rate alongside workout type, effort, sleep and recovery.\n- If fatigue, soreness, worsening sleep or declining performance persist, reduce session length or intensity and take extra rest. Resume gradually when you feel better.\n- Adjust or stop movements that aggravate your back, calf, knee or shoulder. Seek clinical advice for persistent or worsening symptoms; seek urgent care for chest pain, fainting or unusual breathlessness."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm looking to add some cardio activities to my routine. What options would you suggest?",
+      "answer": "- Brisk walking\n- Easy running or trail running\n- Cycling or stationary biking\n- Easy rowing on your new machine\n- Swimming, if comfortable for your shoulder\n- Low-impact dance or aerobics\n\nStart with a comfortable duration and gradually build up. Choose activities that don’t aggravate your back, knee, shoulder, or calf, and keep rest days in your schedule."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "Can you help me plan my workout schedule for a typical day?",
+      "answer": "**Example workout day**\n\n- **Before 7:00 AM:** Get ready and have water available.\n- **7:00 AM:** Warm up for 10 minutes with easy cycling and gentle joint mobility.\n- **After warm-up:** Choose one planned session—strength, comfortable cardio or Pilates—based on your weekly priorities and available time.\n- **Afterward:** Allow time to cool down, shower and eat before work.\n- **Evening:** Optional gentle mobility if it feels good, or simply rest.\n\nKeep two weekly rest days; full rest is fine. If time is tight, shorten the main session rather than adding it to another day. Your current session lengths aren’t clear, so this example doesn’t assume a change in duration.\n\nHow much time do you have before work, and are your back, shoulder, knee or calf bothering you currently?"
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a summary of how my approach to managing nutrition and fitness has developed over our conversations?",
+      "answer": "### Nutrition\n\n- You moved from earlier targets of **1,800 calories and a 40/30/30 carbohydrate–protein–fat split** to exploring approximately **1,900 calories and 96 g of protein** to support muscle gain, while also wanting to maintain your weight. More recently, you reported **61 kg and 19% body fat** as levels you’d like to maintain.\n- You’ve explored adapting meals to training, including more carbohydrate on heavy days, smaller meals for energy, and Mediterranean-style dishes. You’ve also shown interest in omega-3 foods, turmeric and ginger.\n- You’ve paid attention to hydration, most recently reporting **2.7 litres of water daily**, and use electrolyte tablets on rides.\n- You’ve considered how supplements fit your goals, including creatine, omega-3 and vitamin D, while asking about their suitability and safety.\n\n### Fitness: yearly progress highlights\n\n- Your approach has become more varied, combining **strength, cardio, Pilates and mobility** in a five-day routine, alongside recovery days. You’ve also added a rowing machine and adjustable kettlebells to your home gym.\n- You reported your **squat increasing from 40 to 48 kg in four weeks** and most recently mentioned managing a **42 kg bench press**. Repetitions and testing conditions weren’t specified.\n- You reported improving your **5K from 32 to 29 minutes**, followed by a **28:30 personal best**, and more recently a **5:30 min/km pace over 10K**.\n- After a calf strain, you reduced cycling intensity, consulted Dr. John and pursued physiotherapy; you later reported returning to full training. You’ve also paid more attention to warm-ups, mobility and recovery.\n- You’ve used workout logs, photos and journal reflections to review your progress, while exploring ways to make the routine flexible around work, travel and relationships."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you summarize how my experience with motivation, routine consistency, and resilience has developed over time through my fitness journey?",
+      "answer": "### Your fitness journey: key highlights\n\n- **Motivation:** Running with Jenny, Pilates with Kristen, and your own progress have helped keep you engaged. You’ve also found encouragement through your fitness community.\n- **Routine consistency:** You exceeded your initial March goal with **12 workouts versus 10 planned**, and later logged **18 workouts in August versus 15 planned**. Your routine has evolved to include strength, cardio, Pilates, and mobility, supported by workout logs and Sunday reviews.\n- **Resilience:** You adjusted your training during shoulder and calf setbacks, sought guidance, and later reported returning to full training and feeling resilient. Your experience has reinforced the value of adapting and allowing recovery.\n- **Overall progress:** You reported improving your 5K from **32 to 28:30**, increasing your squat from **40 to 48 kg** over four weeks, and reaching **85% of your annual fitness goals** by December 20. Those achievements sit alongside your growing focus on sustainable habits and well-being."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after my health screening did I have to decline the social event to complete my workout?",
+      "answer": "17 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between when Doctor John gave me medical clearance and when I had to choose between my 3 PM meeting and 5 PM strength session?",
+      "answer": "50 days."
+    }
+  ]
+}

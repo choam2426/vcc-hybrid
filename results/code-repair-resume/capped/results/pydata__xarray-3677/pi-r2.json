@@ -1,0 +1,34 @@
+{
+  "iid": "pydata__xarray-3677",
+  "arm": "pi",
+  "repeat": 2,
+  "checkpointPass": false,
+  "historyTokens": 5497,
+  "compaction": {
+    "contextTokens": 384,
+    "summaryChars": 1533
+  },
+  "toolCalls": {
+    "bash": 2,
+    "read": 3,
+    "edit": 3
+  },
+  "recallCalls": 0,
+  "endReason": "work-limit",
+  "responses": {
+    "work": 8,
+    "recallOnly": 0,
+    "total": 8
+  },
+  "cost": {
+    "compact": 0.0034830000000000004,
+    "resume": 0.0175482
+  },
+  "tokens": {
+    "compact": 5935,
+    "resume": 33473
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 43628.733711000066
+}

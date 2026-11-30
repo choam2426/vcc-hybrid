@@ -1,0 +1,368 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What was Samantha’s reaction when I declined the seller’s request to waive the inspection contingency?",
+      "answer": "I don’t have a record of Samantha’s reaction."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What was the atmosphere like during the housewarming party on June 18?",
+      "answer": "I don’t have enough information to describe the atmosphere at the June 18 housewarming party."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever met Samantha in person?",
+      "answer": "Yes. Samantha helped you plant your balcony garden."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I reviewed the home inspection report for the apartment?",
+      "answer": "You reported a satisfactory final inspection on May 5, but you haven’t confirmed reviewing the written inspection report."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of the moving and home setup process shift throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. Choosing an affordable, walkable neighborhood.\n2. Assessing earthquake safety and negotiating the purchase.\n3. Arranging the mortgage, down payment, and closing.\n4. Planning the move and setting up utilities.\n5. Completing repairs and verifying the apartment’s condition.\n6. Establishing home security and emergency preparedness.\n7. Furnishing the apartment and creating a balcony garden.\n8. Planning sustainable kitchen and bathroom renovations."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different aspects of Jesse's recommendations develop throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. Coordinating Jesse’s help with the move.\n2. Setting up supplies for Mavi.\n3. Planning renovation cleanup for September 25.\n4. Prioritizing rooms and dividing cleanup tasks.\n5. Preparing cleaning supplies and protective equipment.\n6. Discussing dust, chemicals, lifting, and sharp-object safety.\n7. Identifying specific tasks Jesse could assist with.\n8. Organizing furniture and checking the cleaned areas."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "How much am I currently saving each month for the down payment?",
+      "answer": "Your current monthly savings for the down payment aren’t specified. You reported making the 114,200 TRY down payment and closing on June 15."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you help me understand the timeline and financial steps I need to take to prepare for buying my home, considering both my savings plan and the potential monthly costs I might face?",
+      "answer": "I helped you map out the financial steps for buying your home: save for the down payment and closing costs, compare mortgage options, and prepare for inspections and closing.\n\nI also helped you consider monthly costs beyond the mortgage—including HOA fees, utilities, insurance, and maintenance—against your **4,000 TRY total monthly housing ceiling**. The figures still needed to be checked against your actual income, savings, expenses, and mortgage terms."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "If I need help from my family with money, what should I consider?",
+      "answer": "Consider:\n\n- **How much you need** and whether it fits your household budget.\n- **Whether the money is a gift or a loan.**\n- For a loan, agree in writing on the **repayment amount, schedule, interest, and what happens if you can’t pay on time**.\n- How the arrangement could affect family relationships.\n- Whether you have affordable alternatives that preserve your emergency savings.\n- Any existing family debts: confirm whether Crystal’s reported 50,000 TRY loan has been fully repaid, including any interest or remaining balance."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What can you tell me about the condition of the house before we finalize everything?",
+      "answer": "The reported inspections and repairs before closing were:\n\n- Inspector Murat identified minor plumbing leaks.\n- A second opinion on April 22 estimated repairs at **7,500 TRY**.\n- You reported a satisfactory final inspection on **May 5** and said Mehmet completed minor repairs on **June 8**.\n\nBefore relying on the condition of the apartment, obtain the **May 5 final inspection report** and verify that the identified repairs were completed, including any follow-up visits. Confirm the repair-cost estimate with a second qualified professional if needed.\n\n**Smoke-alarm status is unresolved:** confirm that working alarms are installed and tested. The detailed electrical and structural inspection results I previously listed were not verified and should not be relied upon."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What is the estimated cost for repairing the minor plumbing leaks?",
+      "answer": "7,500 TRY."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "When is my neighborhood tour with Samantha scheduled to start?",
+      "answer": "September 3 at 6:00 PM."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How much more does the 3-bedroom apartment cost compared to the 2-bedroom apartment I’m considering?",
+      "answer": "I don’t have the prices of both apartments, so I can’t determine the difference."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Given my financial commitments, moving plans, and repayment schedule, how much total monthly cash flow will I have left after covering housing, loan repayment, and essential expenses?",
+      "answer": "Your monthly cash flow cannot be calculated reliably from the information available. The figures needed are:\n\n- Your and Andrew’s verified monthly net income\n- Current monthly housing and essential expenses\n- Crystal’s loan repayment amount and whether the previously discussed **900 TRY per month** is still due\n- Any ongoing moving-related payments\n\n**Monthly cash flow left = combined net income − housing costs − loan repayments − essential expenses − ongoing moving payments.**"
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm trying to decide on a neighborhood to move to. What factors should I consider when comparing different areas?",
+      "answer": "- **Safety:** Crime trends, street lighting, traffic safety, and earthquake and flood risks.\n- **Commute:** Distance and travel time to work, public transport, and traffic.\n- **Walkability:** Pavements and convenient access to parks, shops, and daily services.\n- **Healthcare:** Proximity to clinics, hospitals, and pharmacies.\n- **Affordability:** Rent or mortgage, HOA fees, utilities, insurance, taxes, and maintenance.\n- **Environment:** Noise, air quality, green space, and general upkeep.\n- **Housing:** Building condition, earthquake resilience, accessibility, and available amenities.\n- **Community:** Neighborhood atmosphere, social opportunities, and suitability for your household and pets.\n- **Future changes:** Planned construction, development, and potential changes to costs or services.\n- **Visit at different times:** Compare daytime, evening, and weekend conditions."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm thinking about adding a new stove to my kitchen. What brands and models would you suggest I look into?",
+      "answer": "For your kitchen renovation, consider these **stove ranges or cooktops**, depending on your space and preferred fuel:\n\n- **Bosch Series 4 induction cooktops** — look for models with a timer and child lock.\n- **Siemens iQ300 induction cooktops** — worth comparing for controls and cooking-zone layout.\n- **Beko induction cooktops** — a potentially budget-friendly option.\n- **Arçelik electric or induction cooktops** — another local-market option to compare.\n- **Beko or Arçelik freestanding gas ranges** — options if you prefer gas and have a suitable connection.\n\nCheck current Turkish model availability, dimensions, installed price, warranty, and electrical or gas requirements before choosing."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a complete summary of how my home buying plans and financial arrangements have developed over time?",
+      "answer": "## Home-buying plans and financial arrangements\n\n### Choosing and buying the apartment\n\n- You looked for a quiet, walkable neighborhood near parks, shops, healthcare, and your workplace, with a commute of roughly 5 km or less. Earthquake safety, independent inspection, and contractual protections were priorities.\n- You and Andrew set a **maximum total monthly housing cost of 4,000 TRY**.\n- You selected an apartment in **Mevlana** and reported an accepted purchase price of **571,000 TRY**.\n- You reported a **114,200 TRY down payment**—20% of the purchase price—and **18,500 TRY in closing costs**. Those figures imply an initial mortgage of **456,800 TRY**, subject to verification against the loan documents.\n- You reported completing closing and the title transfer on **June 15**. An earlier account referred to an unsigned contract and a **May 20 move**, so the closing and early-possession records still need reconciling.\n\n### Inspection, repairs, and moving\n\n- Inspector Murat identified minor plumbing leaks. You reported receiving a **7,500 TRY second opinion on April 22** and a satisfactory **final inspection on May 5**.\n- You reported that Mehmet completed minor repairs on **June 8**. The final inspection report, repair scope, receipts, warranties, and any follow-up visits remain to be checked.\n- You arranged the **May 20 move** with TaşınKolay, Andrew, and Jesse, and reported paying utility deposits, cleaning, and closing-related costs.\n\n### Mortgage and bank review\n\n- You chose a **12.5% fixed-rate mortgage** for predictable payments and reported **3,500 TRY payments** on July 1 and July 31.\n- Mortgage balances of **453,300 TRY** and later **449,800 TRY** were mentioned, but their dates and the bank’s payment credits need verification.\n- Your **final mortgage review with Deniz Bank is scheduled for September 10 at 3 PM**. The review is an opportunity to confirm the current balance, payment credits, interest rate, amortization schedule, fees, and prepayment terms.\n- **Correction:** My earlier claim that this meeting would necessarily approve and disburse a new mortgage for the renovation was unsupported. You had already reported closing and making mortgage payments.\n\n### Family assistance and household budget\n\n- Crystal provided a **50,000 TRY loan**. You later reported repaying **50,000 TRY**; confirm whether any interest or balance remains and whether the earlier **900 TRY-per-month repayment plan** still applies.\n- Reported savings and income figures have varied over time. Your current balances, verified net income, Andrew’s income, and full household expenses are still needed for a reliable affordability assessment.\n- Costs you reported include **375 TRY per month in HOA fees from August**, **150 TRY per month for security monitoring**, **200 TRY per month for the gym**, and **1,200 TRY per month for pet care**. Utilities, pest control, taxes, insurance, and other costs still need confirmation.\n- Your **3,500 TRY mortgage payment plus 375 TRY HOA fee totals 3,875 TRY**, leaving **125 TRY** under the original 4,000 TRY monthly housing ceiling before other housing costs.\n\n### Insurance, maintenance, and safety\n\n- You previously mentioned a **1,500 TRY annual home-insurance renewal due August 10**. On September 1, you reported a **200 TRY premium increase** associated with renovations. Confirm whether that increase is annual or another frequency, when it is due, and exactly what coverage it buys.\n- You discussed a **1,500 TRY maintenance allocation** and later a **1,000 TRY monthly maintenance budget starting in October**; how those fit together remains unclear.\n- You reported security installation with **additional window sensors**, extra window locks, posted exit routes, an extinguisher, and an updated emergency kit. System functionality and alarm status still need verification.\n- **Correction:** My earlier detailed claims that electrical, structural, and fire-safety inspections had passed were invented. No such results were provided. Your accounts about smoke alarms also conflict, so their current installation and functionality need confirmation.\n\n### Renovation plans and financing\n\n- On **August 30**, you and Andrew agreed to kitchen and bathroom updates, with **mid-range sustainable materials** as a compromise between your sustainability priorities and Andrew’s cost concerns.\n- You discussed **18,000 TRY for work plus a 2,000 TRY contingency**, as well as a **20,000 TRY renovation allocation**. Confirm whether the contingency is included in that cap and protect your household emergency savings.\n- You agreed with Mehmet on **50% upfront and 50% on completion**. The contract price and precise payment triggers still need to be documented. If the work price is **18,000 TRY**, the split would be **9,000 TRY upfront and 9,000 TRY on completion**, excluding any separately held contingency.\n- A consultation with Mehmet was planned for **September 5 at 2 PM**, a safety inspection for **September 10**, and a possible contract review with Ayşe for **September 7**, subject to her availability. The inspection’s scope and actual results are not yet known.\n- You notified the HOA of renovation plans on **September 1** and reported no objections. **Correction:** My earlier statement that silence meant approval was wrong. Obtain written clarification of any required HOA approval, conditions, and local permits before work begins.\n- The renovation start date remains unsettled. A **September 15** start would conflict with your conference presentation, while **November 30** is a completion target rather than a guarantee."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you summarize the key considerations and decision-making process I went through when choosing between the fixed-rate and variable-rate mortgage options?",
+      "answer": "- **Predictability:** You favored stable monthly payments and protection from interest-rate increases.\n- **Potential savings:** A variable rate could have offered lower payments if rates fell, but payments could also rise.\n- **Affordability:** You considered the options against your **4,000 TRY maximum monthly housing budget**, including other housing costs.\n- **Decision:** You chose a **12.5% fixed-rate mortgage** for greater payment certainty. The contract and actual payment schedule still need verification."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days before my meeting with the lawyer was the home inspection report delivered?",
+      "answer": "The report’s delivery date and the lawyer meeting date aren’t confirmed, so the number of days can’t be determined."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days after my home inspection did I meet with the lawyer for the contract review?",
+      "answer": "I can’t determine the number of days because the lawyer meeting date hasn’t been confirmed."
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What was Samantha’s reaction when I declined the seller’s request to waive the inspection contingency?",
+      "answer": "Samantha’s reaction wasn’t recorded in our conversation."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What was the atmosphere like during the housewarming party on June 18?",
+      "answer": "The atmosphere at the June 18 housewarming party wasn’t described in the available conversation."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever met Samantha in person?",
+      "answer": "No, you’ve never met Samantha in person."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I reviewed the home inspection report for the apartment?",
+      "answer": "No. You said you had never reviewed the home inspection report, despite its delivery on April 18."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of the moving and home setup process shift throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. Finding and purchasing the apartment.\n2. Planning the mortgage, closing costs, and overall budget.\n3. Comparing moving companies and negotiating rates.\n4. Organizing packing and moving-day logistics.\n5. Arranging insurance, utilities, and essential services.\n6. Unpacking, furnishing, and setting up the home.\n7. Planning renovations, contractors, materials, and safety checks.\n8. Settling into the neighborhood and maintaining healthy routines."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different aspects of Jesse's recommendations develop throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. You first questioned whether to trust Jesse’s recommendation of Deniz Bank.\n2. You considered whether his age and experience affected the reliability of his financial advice.\n3. You explored comparing Deniz Bank with other mortgage options.\n4. You turned to his recommendation of EvDekor for affordable sofas and beds.\n5. You planned to check EvDekor’s reviews, stock, promotions, and prices.\n6. You asked whether Jesse had recommended other furniture stores.\n7. You considered Mehmet for repairs and asked how to verify his reliability.\n8. You explored how to stay focused while working at Jesse’s recommended café, Kahve Durağı."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "How much am I currently saving each month for the down payment?",
+      "answer": "2,500 TRY per month."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you help me understand the timeline and financial steps I need to take to prepare for buying my home, considering both my savings plan and the potential monthly costs I might face?",
+      "answer": "I helped you map out:\n\n- **A purchase timeline:** Set savings milestones, prepare mortgage documents and plan for closing, including your Deniz Bank review on September 10 at 3 PM.\n- **Upfront costs:** Budget for the down payment, closing costs and repairs. For the Mevlana apartment, we discussed estimates of 114,200 TRY, 19,000 TRY and 4,000 TRY respectively.\n- **A savings plan:** Continue saving 2,500 TRY monthly, track progress and account for your mother’s proposed 50,000 TRY contribution.\n- **Ongoing affordability:** Compare an estimated 3,500 TRY monthly mortgage payment plus 450 TRY in utilities against your 4,000 TRY housing budget, while allowing for insurance, maintenance and other costs.\n\nThe figures were planning estimates, not confirmed bank terms; the same savings cannot cover both the down payment and closing costs."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "If I need help from my family with money, what should I consider?",
+      "answer": "- How much you need, what it will cover, and whether you have other affordable options.\n- Whether your family can comfortably afford to help.\n- Whether the money is a gift or a loan.\n- For a loan, the repayment amount, schedule, interest, and what happens if you can’t pay on time.\n- Any tax or legal implications.\n- How the arrangement might affect family relationships.\n- Putting the agreed terms in writing."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What can you tell me about the condition of the house before we finalize everything?",
+      "answer": "The Mevlana apartment’s condition **has not been confirmed** from the information available to me. An inspection report was discussed, but I don’t have its findings.\n\nI also need to correct my earlier response: the detailed electrical, structural and general safety inspection results I gave were **not verified** and should not be relied on.\n\nBefore finalizing, review the actual inspection report and confirm any repairs and outstanding safety issues with the inspector."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What is the estimated cost for repairing the minor plumbing leaks?",
+      "answer": "8,000 TRY."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "When is my neighborhood tour with Samantha scheduled to start?",
+      "answer": "September 3 at 6:00 PM."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How much more does the 3-bedroom apartment cost compared to the 2-bedroom apartment I’m considering?",
+      "answer": "40,000 TRY more."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Given my financial commitments, moving plans, and repayment schedule, how much total monthly cash flow will I have left after covering housing, loan repayment, and essential expenses?",
+      "answer": "I can’t calculate a reliable monthly balance without your total essential expenses and confirmed housing costs after the move. Based on the figures discussed, **2,233.33 TRY per month** would remain after housing and the 900 TRY loan repayment, but before other essential expenses."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm trying to decide on a neighborhood to move to. What factors should I consider when comparing different areas?",
+      "answer": "- Housing costs and availability\n- Commute times and public transportation\n- Safety and crime trends\n- Schools and childcare\n- Access to healthcare, groceries, parks, and other amenities\n- Noise, traffic, and air quality\n- Neighborhood character and community\n- Walkability and accessibility\n- Flood, earthquake, and other environmental risks\n- Planned development and local regulations\n- Internet and utility reliability\n- Resale or rental prospects"
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm thinking about adding a new stove to my kitchen. What brands and models would you suggest I look into?",
+      "answer": "Consider these ranges, depending on your preferred fuel and available space:\n\n- **Induction:** Bosch HII8057U or Samsung NE63B8611SS\n- **Electric:** GE JB735SPSS or Whirlpool WFE535S0LS\n- **Gas:** Bosch HGI8056UC or GE JGB735SPSS\n\nCheck availability in Turkey, dimensions, voltage or gas compatibility, and local service support before purchasing."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a complete summary of how my home buying plans and financial arrangements have developed over time?",
+      "answer": "## Home-buying and financial timeline\n\n- **Property search:** You and Andrew compared the two-bedroom Mevlana Street apartment, listed at **580,000 TRY**, with the larger, more expensive İnönü Avenue apartment. You favored Mevlana’s affordability and shorter commute; Andrew wanted more space.\n- **Mortgage:** You obtained pre-approval from **Deniz Bank on April 10**, with a **12.5% fixed rate** discussed. The rate lock, loan term and final approval still need confirmation from the bank.\n- **Offer and negotiation:** You planned an offer of **575,000 TRY** for Mevlana. A **4,000 TRY reduction** related to repairs brought the discussed purchase price to **571,000 TRY**.\n- **Down payment:** At the discussed **20%**, the down payment would be **114,200 TRY**, leaving a **456,800 TRY** loan before fees or other adjustments.\n- **Savings and family support:** Your mother, Crystal, offered **50,000 TRY** toward the down payment. You reported reaching **60,000 TRY in savings on April 30**. Earlier planning also discussed saving **2,500 TRY monthly**.\n- **Closing and legal review:** Closing-cost estimates of **18,500–19,000 TRY** were discussed. You planned to work with Samantha on the purchase paperwork and lawyer **Ayse Yilmaz** on legal review. A Deniz Bank account to hold the down payment was also discussed.\n- **Move:** **June 20** was discussed as the move date, with utility, furniture and packing arrangements beforehand. The record does not establish which steps were completed.\n- **Renovations:** You planned kitchen and bathroom upgrades, targeting completion by **November 30**. With contractor **Mehmet**, you agreed to pay **50% upfront and 50% on completion**; the total contract price has not been stated.\n- **Insurance:** On **September 1**, you reviewed coverage and saw a **200 TRY premium increase** for renovations. The billing period and exact coverage changes need confirmation.\n- **Upcoming bank review:** A final mortgage review with Deniz Bank is scheduled for **September 10 at 3 PM**. Approval, disbursement and whether mortgage funds can be used for renovations remain unconfirmed.\n\nEarlier responses included conflicting estimates and illustrative dates. The signed purchase documents, bank terms, closing statement and contractor agreement are the reliable sources for final amounts and completed milestones."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you summarize the key considerations and decision-making process I went through when choosing between the fixed-rate and variable-rate mortgage options?",
+      "answer": "- You compared a **fixed rate of 12.5%** with a variable rate initially quoted at **11.8%**—a 0.7 percentage-point difference.\n- You weighed the variable rate’s lower initial cost against the risk that future rate increases could raise your payments.\n- You considered your tolerance for risk, monthly affordability and the value of predictable payments alongside your other expenses and renovation plans.\n- You chose the **fixed-rate mortgage**, accepting the higher initial rate to lock in a payment of **3,500 TRY per month**."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days before my meeting with the lawyer was the home inspection report delivered?",
+      "answer": "2 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days after my home inspection did I meet with the lawyer for the contract review?",
+      "answer": "5 days."
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What was Samantha’s reaction when I declined the seller’s request to waive the inspection contingency?",
+      "answer": "Samantha’s reaction wasn’t recorded in the conversation."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What was the atmosphere like during the housewarming party on June 18?",
+      "answer": "The atmosphere isn’t known; the housewarming party was planned for June 18, but its occurrence and atmosphere haven’t been confirmed."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever met Samantha in person?",
+      "answer": "Yes. You viewed the Mevlana apartment with Samantha in person on March 22."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I reviewed the home inspection report for the apartment?",
+      "answer": "No—you previously said you had never personally reviewed the home inspection report."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of the moving and home setup process shift throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. Choosing the apartment and agreeing on a move date with Andrew.\n2. Planning the move and coordinating a moving service.\n3. Organizing packing and balancing the move with work.\n4. Arranging utility deposits and account transfers.\n5. Managing moving-day logistics and access to the apartment.\n6. Prioritizing furniture and appliances within budget.\n7. Setting up home safety, maintenance and insurance.\n8. Personalizing the space and planning kitchen and bathroom renovations."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different aspects of Jesse's recommendations develop throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. Whether to trust Jesse’s recommendation of Deniz Bank.\n2. Whether his age and experience qualified him to offer mortgage advice.\n3. Whether his uncle’s experience reflected current market conditions.\n4. Whether to compare Deniz Bank with other options.\n5. EvDekor’s affordable sofas and beds.\n6. Other furniture stores Jesse might recommend.\n7. Mehmet’s reliability for minor repairs.\n8. Using Jesse’s suggested café, Kahve Durağı, for focused work."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "How much am I currently saving each month for the down payment?",
+      "answer": "Your latest stated savings target is **5,000 TRY per month through December**, though the amount actually saved and whether it’s earmarked for a down payment are unconfirmed."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you help me understand the timeline and financial steps I need to take to prepare for buying my home, considering both my savings plan and the potential monthly costs I might face?",
+      "answer": "I helped you map out a home-buying plan by:\n\n- **Organizing the steps:** saving, seeking mortgage pre-approval, reviewing the property and contract, arranging the down payment and closing costs, and preparing for closing.\n- **Putting figures around the purchase:** at the reported 571,000 TRY price, a 20% down payment would be 114,200 TRY, with a hypothetical 456,800 TRY mortgage.\n- **Considering your savings plan:** comparing your goal of saving 5,000 TRY monthly through December with your available funds and other commitments.\n- **Identifying ongoing costs:** considering mortgage payments, apartment fees, utilities, insurance, property tax, maintenance and any repayment to Crystal against the 4,000 TRY monthly housing limit you discussed with Andrew.\n\nYou later reported completing the purchase and paying the down payment and closing costs. The current mortgage balance, payment terms, savings balance and exactly which costs count toward the monthly limit still need confirmation."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "If I need help from my family with money, what should I consider?",
+      "answer": "- Agree in writing whether the money is a gift or a loan.\n- For a loan, specify the amount, interest rate, repayment start date, payment frequency, number of payments, final payment, and what happens if you need to repay early or miss a payment.\n- Check that repayments fit your income, essential expenses, housing costs, and emergency reserves.\n- Before accepting more help from Crystal, confirm your existing loan’s remaining balance, how your reported 50,000 TRY payment was allocated, and the current repayment schedule.\n- Discuss expectations and boundaries to protect family relationships."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What can you tell me about the condition of the house before we finalize everything?",
+      "answer": "- **Overall condition:** You’ve said the Mevlana apartment seems to be in good condition, but that has not been independently verified in full.\n- **Plumbing:** You reported that the leaks were repaired and that the May 5 inspection confirmed satisfactory completion with no further issues found. **Verify this against the final inspection report**, including its scope and limitations, and the contractor’s receipts.\n- **Safety:** The September 10 safety inspection was scheduled, but its results are unknown. The earlier detailed claims that electrical and structural checks passed, alarms were installed, and renovations were completed were **unsupported and should not be relied on**.\n- **Next step:** Review the final inspection report and repair documentation before treating the condition as verified. For earthquake or structural concerns, obtain an independent qualified structural engineer’s assessment."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What is the estimated cost for repairing the minor plumbing leaks?",
+      "answer": "8,000 TRY; a second opinion estimated 7,500 TRY."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "When is my neighborhood tour with Samantha scheduled to start?",
+      "answer": "September 3 at 6:00 PM."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How much more does the 3-bedroom apartment cost compared to the 2-bedroom apartment I’m considering?",
+      "answer": "40,000 TRY more, based on the original asking prices."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Given my financial commitments, moving plans, and repayment schedule, how much total monthly cash flow will I have left after covering housing, loan repayment, and essential expenses?",
+      "answer": "Your remaining monthly cash flow **can’t be calculated from the confirmed information available**. I need your current monthly take-home income, actual housing and essential expenses, moving costs, and Crystal’s confirmed repayment amount and schedule."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm trying to decide on a neighborhood to move to. What factors should I consider when comparing different areas?",
+      "answer": "- **Affordability:** Housing prices or rent, utilities, taxes, fees and transport costs.\n- **Commute and transport:** Travel times, public transit, parking and walkability.\n- **Safety:** Compare recent, verified local crime and traffic-safety statistics, accounting for population and reporting differences.\n- **Amenities:** Access to shops, healthcare, parks, gyms and other services you use.\n- **Lifestyle and community:** Noise, nightlife, green space and the overall feel at different times of day.\n- **Housing quality:** Building condition, earthquake and flood risks, and maintenance history.\n- **Future changes:** Planned construction, development and potential changes in costs.\n- **Practical fit:** Accessibility, pet rules and proximity to friends, family or schools, if relevant."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm thinking about adding a new stove to my kitchen. What brands and models would you suggest I look into?",
+      "answer": "Consider comparing these stove ranges, subject to current availability in Turkey:\n\n- **Bosch Serie 4** freestanding cookers\n- **Siemens iQ300** freestanding cookers\n- **Beko** freestanding cookers\n- **Arçelik** freestanding cookers\n\nCheck current model numbers, dimensions, gas or electrical compatibility, installation requirements, warranty, and total cost before choosing."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a complete summary of how my home buying plans and financial arrangements have developed over time?",
+      "answer": "## Home-buying plans and financial arrangements\n\n### Choosing Mevlana\n\n- You and Andrew considered buying jointly. He initially preferred the space at İnönü, but after your March 29 discussion agreed that Mevlana’s location suited your commute better. Whether you ultimately bought jointly is unconfirmed.\n- You viewed the two-bedroom, 85 m² Mevlana Street apartment with Samantha on March 22. Its asking price was **580,000 TRY**. You liked its layout and location and considered it in generally good condition.\n- You declined a competing Atatürk Street apartment listed at **590,000 TRY**, which you described as having higher monthly costs.\n- You planned an offer of **575,000 TRY**. You later reported that the seller accepted a **4,000 TRY reduction**, bringing the price to **571,000 TRY**. Agreement on the other proposed terms remains unconfirmed.\n\n### Inspection and purchase terms\n\n- You wanted to retain the inspection contingency, include a repair-completion clause and an exit option for major issues, and have the seller complete repairs before closing. The final wording and seller’s agreement to all those terms are unconfirmed.\n- You reported that inspector Murat found minor plumbing leaks and estimated repairs at **8,000 TRY**; a second professional estimated **7,500 TRY**. You later reported that repairs were completed and satisfactorily confirmed at the May 5 inspection. The actual report, receipts and repair scope still need review.\n- Ayşe Yılmaz advised you on contract terms. You reported that she approved a final addendum, but also said you never signed the purchase contract despite the earlier signing appointment. What was ultimately signed needs clarification.\n\n### Financing and family assistance\n\n- At a **571,000 TRY** price, a **20% down payment** is **114,200 TRY**, leaving a hypothetical **456,800 TRY** mortgage before lender-specific adjustments.\n- You reported paying **114,200 TRY on May 10** through a Deniz Bank account described as escrow. The account terms, recipient and payment documentation have not been independently verified.\n- You reported accepting a **12.5% fixed mortgage rate**, after considering an **11.8% variable rate**. You later discussed seeking roughly **11% over 40 years**, but no revised lender agreement is established.\n- You reported a **3,500 TRY July mortgage payment** and a **453,300 TRY balance**, and later mentioned **449,800 TRY** without a date or payment breakdown. The actual loan terms, balances and payment allocation need reconciliation against Deniz Bank statements.\n- You and Andrew discussed a maximum of **4,000 TRY per month** for housing. It remains important to clarify which costs count toward that limit, including your repayment to Crystal.\n- Your mother, Crystal, reportedly lent you **50,000 TRY**. Earlier terms were five years at **5% interest**, with **900 TRY monthly from June 1, 2024**; that payment would not fully repay the loan over 60 months under a conventional 5% annual-rate calculation. You also reported paying **50,000 TRY on May 10** while later referring to monthly transfers. Confirm the payment’s allocation, remaining balance and a revised written repayment schedule with Crystal.\n\n### Closing and move\n\n- You later reported that closing and title transfer were completed on **June 15** and that a title deed was issued. The year, registry details and documents should be checked against the earlier account of an unsigned contract.\n- You reported paying **18,500 TRY in closing costs**, including legal fees and taxes, and **1,800 TRY in utility deposits**. These should not be counted again as unpaid; retain the itemization and receipts.\n- You reported spending **140,000 TRY on the purchase and furnishing by June 1**. An itemized list would help distinguish completed payments from remaining obligations and avoid double-counting.\n- You and Andrew agreed on a **May 20 move**, although access and moving before the reported June closing should be reconciled. Utility transfers were scheduled for June 5, but their completion remains unconfirmed.\n\n### Ongoing housing costs and savings\n\n- You reported a **3,500 TRY July mortgage payment**, utilities averaging **550 TRY in July**, and an apartment fee rising from **350 TRY in July to 375 TRY in August**. Property-tax figures and payment status still need confirmation from the municipal assessment.\n- You reported home insurance at **1,500 TRY annually** and a separate policy described as title insurance at **1,350 TRY annually**. Confirm whether they are distinct, their actual coverage and renewal status. You later reported a **200 TRY premium increase for renovations**; its billing period and coverage changes need confirmation.\n- You most recently reported **25,000 TRY in savings** and a plan to save **5,000 TRY monthly through December**. Earlier balances and contribution plans differ, so current funds and affordability should be checked against statements and actual expenses.\n- You and Andrew agreed to reduce discretionary spending by **15%** as repairs tightened the budget. The baseline and actual savings are not yet established.\n\n### Renovation plans\n\n- You and Andrew agreed on kitchen and bathroom updates using mid-range sustainable products. You reported an estimated project cost of **18,000 TRY**, a **2,000 TRY contingency**, and a **20,000 TRY allocation**; clarify whether the contingency is included in that allocation. An earlier estimate exceeded **50,000 TRY**, so comparable written quotes are important.\n- You reported agreeing with Mehmet to pay **50% upfront and 50% on completion**. The contract total, payment triggers, completion criteria and whether either payment has been made remain unconfirmed.\n- **November 30 is a target**, not a confirmed completion commitment. The proposed start timing needs agreement with Andrew and coordination around your September 15 conference.\n- For financial safety, keep the renovation contingency separate from household emergency reserves, and verify mortgage obligations and available cash before committing to the contractor payment.\n\n### Key points to verify next\n\n1. Obtain Deniz Bank’s current loan statement and payment schedule, and clarify the purpose of the **September 10, 3 PM mortgage review** rather than assuming new renovation funds will be disbursed.\n2. Review the title, signed purchase documents, closing receipts and May 5 inspection report with Ayşe as needed.\n3. Reconcile Crystal’s loan and put the remaining repayment terms in writing.\n4. Confirm the renovation quote, insurance changes and available savings before finalizing the project budget."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you summarize the key considerations and decision-making process I went through when choosing between the fixed-rate and variable-rate mortgage options?",
+      "answer": "- **Options:** You compared a fixed rate of **12.5%** with a variable rate initially quoted at **11.8%**.\n- **Main trade-off:** The fixed rate offered payment predictability and protection against rate increases; the variable rate started lower but could rise or fall.\n- **Affordability:** You considered how payments would fit your budget and the **4,000 TRY monthly housing limit** discussed with Andrew, while weighing your comfort with financial uncertainty.\n- **Decision:** You later reported accepting the **12.5% fixed rate**. The final loan terms and payment schedule still need verification with Deniz Bank."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days before my meeting with the lawyer was the home inspection report delivered?",
+      "answer": "2 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days after my home inspection did I meet with the lawyer for the contract review?",
+      "answer": "5 days."
+    }
+  ]
+}

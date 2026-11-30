@@ -1,0 +1,47 @@
+{
+  "iid": "pylint-dev__pylint-7080",
+  "arm": "vcc",
+  "repeat": 3,
+  "checkpointPass": false,
+  "historyTokens": 10997,
+  "compaction": {
+    "contextTokens": 674,
+    "summaryChars": 2696
+  },
+  "toolCalls": {
+    "vcc_recall": 3,
+    "bash": 10,
+    "read": 7
+  },
+  "recallCalls": 3,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 17,
+    "recallOnly": 3,
+    "total": 21
+  },
+  "atCheckpoint": {
+    "reached": true,
+    "responses": {
+      "work": 8,
+      "recallOnly": 3,
+      "total": 11
+    },
+    "recallCalls": 3,
+    "cost": 0.0138136,
+    "tokens": 58008,
+    "pass": false,
+    "testError": "ailing.py:1:0: W0611: Unused import re (unused-import)\nE         \nE         -----------------------------------\nE         Your code has been rated at 0.00/10\nE         \nE         \nE       assert 20 == 0\n\ntests/test_self.py:146: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_self.py::TestRunTC::test_ignore_path_recursive_current_dir\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.32s\n"
+  },
+  "cost": {
+    "compact": 0,
+    "resume": 0.034734
+  },
+  "tokens": {
+    "compact": 0,
+    "resume": 162470
+  },
+  "pass": false,
+  "testError": "ailing.py:1:0: W0611: Unused import re (unused-import)\nE         \nE         -----------------------------------\nE         Your code has been rated at 0.00/10\nE         \nE         \nE       assert 20 == 0\n\ntests/test_self.py:146: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_self.py::TestRunTC::test_ignore_path_recursive_current_dir\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.38s\n",
+  "elapsedMs": 124706.96999600017
+}

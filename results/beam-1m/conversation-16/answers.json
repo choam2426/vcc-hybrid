@@ -1,0 +1,368 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Can you tell me more about Dr. Selim Kaya’s medical background and specialties?",
+      "answer": "Dr. Selim Kaya is one of the clinicians you’ve mentioned for your care. I don’t have verified information about his medical training, credentials, or specialties."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What was the emotional atmosphere like during the March 15 electrophysiologist appointment with Dr. Selin Arslan?",
+      "answer": "The emotional atmosphere was not reported."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever reached out to my primary care physician, Dr. Selim Kaya, for any health concerns?",
+      "answer": "You previously reported seeing Dr. Kaya and planned to discuss your glucose monitoring and heart health with him. I can’t confirm whether you contacted him about a specific concern."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever taken Metoprolol or any other beta-blocker medication before?",
+      "answer": "Metoprolol was discussed in your earlier history, but whether you actually took it or stopped it is unclear. You haven’t reported taking another beta-blocker."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my discussions about my cardiology care progress in order? Mention ONLY and ONLY seven items.",
+      "answer": "1. Discussed chest tightness, blood pressure tracking, and a cardiology consultation.\n2. Reviewed an ECG described as showing a minor arrhythmia and an echocardiogram with 55% ejection fraction.\n3. Discussed the February Holter result of 120 reported episodes in 24 hours and a cardiology follow-up.\n4. Explored electrophysiology care and catheter ablation, which you reported undergoing on April 20.\n5. Discussed home recovery, medication questions, and a reported reduction in palpitations after ablation.\n6. Reviewed lifestyle habits, ongoing monitoring, and your reported November 20 follow-up showing stable heart function.\n7. Began preparing questions about long-term management for the reported February 15, 2025 follow-up at 10:00 AM; the appointment has not been independently verified."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on managing my medications and related health concerns shift throughout our conversations in order? Mention ONLY and ONLY seven items.",
+      "answer": "1. **Metoprolol:** Focused on adherence and a proposed dose reduction after ablation, pending clinician approval.\n2. **Post-ablation medications:** Tracked recovery and medication changes; later metoprolol use remained unclear.\n3. **Aspirin:** Reported taking 81 mg daily and explored its purpose, duration, side effects, and bleeding risks.\n4. **Medication and lifestyle tracking:** Used CareClinic to monitor adherence, symptoms, and heart-health progress.\n5. **Cholesterol management:** Focused on diet and lipid results while leaving any statin use to be clarified.\n6. **Supplements and interactions:** Became concerned about whether herbal supplements were safe alongside prescribed medications.\n7. **Long-term care:** Shifted toward reconciling the complete medication list and preparing questions about ongoing arrhythmia management."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "What specific health conditions did I include in my digital medical history file?",
+      "answer": "I can’t verify the contents of your digital medical history file. You previously reported arrhythmia and mild hypertension."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you explain the connection between my heart’s pumping efficiency and the symptoms I might experience during physical activities, and what ongoing steps did you recommend to manage these effects?",
+      "answer": "I explained that your reported ejection fraction of **55%**, and later **58%**, generally indicates normal pumping efficiency. However, a normal ejection fraction does not rule out arrhythmias or other causes of palpitations, breathlessness, fatigue, or chest tightness during activity.\n\nFor ongoing management, I recommended tracking symptoms and their relationship to activity, progressing gradually with exercise, discussing safe activity levels and follow-up testing with your cardiologist, and following your prescribed treatment plan. Seek urgent care for chest discomfort that is severe or persistent, or occurs with fainting or significant shortness of breath."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "I've been feeling some discomfort in my chest lately. What should I pay attention to?",
+      "answer": "**If the discomfort is happening now, is new or unexplained, lasts more than a few minutes, or occurs with exertion, call emergency services now.** Don’t drive yourself. Seek emergency help immediately if it comes with shortness of breath, sweating, nausea, faintness, or pain spreading to your arm, back, neck, or jaw.\n\nIf it has stopped, contact your cardiology team promptly, especially given your history of chest tightness and arrhythmia. Don’t wait for a routine visit.\n\nWhen it is safe to do so, note:\n- **When** it started and how long it lasted.\n- **Where** you felt it and whether it spread.\n- **What it felt like** and its intensity from 0–10.\n- **What you were doing**, especially exercise or climbing stairs.\n- Any **palpitations, breathlessness, dizziness, sweating, or nausea**.\n- What made it better or worse, and whether it returned.\n\nAvoid strenuous activity until you’ve received medical advice."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What should I expect to pay for my recent medical services?",
+      "answer": "Based on the amounts you reported, your expected costs are:\n\n| Service | Amount paid or charged | Expected insurance payment | Expected cost to you |\n|---|---:|---:|---:|\n| November cardiology visit | $200 paid | Up to $160, based on reported 80% coverage | Approximately $40 |\n| September dental cleaning | $150 paid | Up to $75, based on reported 50% coverage | Approximately $75 |\n| August lipid panel | Not specified | $85 expected | Unknown |\n| June labs | Not specified | $90 expected | Unknown |\n| July tetanus booster | Not specified | $40 expected | Unknown |\n| April labs | Not specified | $80 expected | Unknown |\n\n**None of these reimbursements is verified.** Your actual costs depend on the insurer’s explanation of benefits, including allowed amounts, deductibles and copays. The outstanding hospital balance and installment arrangements also remain unconfirmed."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What blood pressure goal am I aiming to reach within three months?",
+      "answer": "Below 125/80 mmHg."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How many installments and what amount are included in my hospital payment plan?",
+      "answer": "You previously described **four installments of $150 each**, totaling **$600**. You later mentioned a final **$200** installment, so the amounts need confirmation."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How has the frequency and duration of my chest tightness episodes changed from the initial times I noticed them to the latest reports I shared?",
+      "answer": "- **January:** Five episodes, mostly after climbing stairs, each lasting **3–7 minutes**.\n- **By March 1:** Frequency had decreased to **two episodes per week**; duration wasn’t reported.\n- **By April 5:** About **one episode per week**, rated **3/10** in intensity; duration wasn’t reported.\n- **September and November:** You reported **no chest tightness**."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How many times per week did my chest tightness episodes decrease from and to?",
+      "answer": "From five times per week to two times per week."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "Can you help me find a doctor and some tools that would fit well with my routine?",
+      "answer": "**Doctor:** Dr. Selin Arslan, your reported cardiologist, is a good starting point for long-term arrhythmia care. You previously reported a follow-up on **February 15, 2025, at 10:00 AM**; I can’t verify the booking, so please check the confirmation with the clinic. Dr. Selim Kaya can also help coordinate your overall heart health.\n\n**Tools that fit your routine:**\n- **Omron BP742N:** Use your existing monitor on the schedule Nurse Elif recommended, unless your care team advises otherwise.\n- **CareClinic or a simple notebook:** Record symptoms, medications, questions, and appointment notes.\n- **Your marked water bottle:** Keep it nearby during client sessions and meal prep.\n- **A calendar or phone reminders:** Set prompts for medication, appointments, and brief mindfulness breaks.\n\nYou don’t need a new subscription or device to start. If you’re considering a wearable, check its purchase price, optional subscription costs, and service availability first; its readings are estimates, not a diagnosis."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "Can you suggest some tools that would help me keep track of my symptoms throughout the day?",
+      "answer": "- **CareClinic:** Log symptoms, medications, and notes throughout the day.\n- **Phone notes or a paper diary:** Quickly record symptoms as they occur.\n- **Calendar reminders:** Prompt yourself to check in at convenient times.\n- **Your Omron blood pressure monitor:** Record readings alongside symptoms, following Nurse Elif’s recommended schedule.\n- **Optional wearable:** Track heart rate and activity trends; readings are estimates, not diagnoses. Check device prices and any optional subscription fees before buying.\n\nFor each episode, note **time, duration, symptom, intensity, activity, possible triggers, and associated symptoms**. For chest tightness, also record its location, whether it spreads, and what relieved it."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a comprehensive summary of how my concerns about chest tightness and blood pressure have been addressed and managed throughout our conversations?",
+      "answer": "## Chest tightness\n\n- **January:** You reported five episodes, usually after climbing stairs, lasting **3–7 minutes**.\n- **March 1:** You reported the frequency had decreased from about **five to two episodes per week**.\n- **April 5:** You reported about **one episode per week**, with an intensity of **3/10**.\n- **September and November:** You reported **no chest tightness**.\n\nWe discussed keeping a symptom log and reviewing patterns with your clinicians, particularly because some episodes occurred with exertion. A useful entry includes:\n\n- Date and time\n- Activity and circumstances when it began\n- Location, type and intensity of tightness, rated **0–10**\n- Duration and whether it spread elsewhere\n- Associated symptoms, such as shortness of breath, dizziness, sweating or palpitations\n- What you did, whether it helped, and when the tightness stopped\n\nYou reported an ECG described as showing a “minor arrhythmia,” an echocardiogram with an ejection fraction of **55%**, and a Holter monitor showing **120 reported arrhythmia episodes in 24 hours**. You later reported an April 20 ablation and substantial reductions in palpitations. The precise rhythm diagnosis and whether any episodes were related to chest tightness remain to be clarified with your care team.\n\n**If chest tightness returns**, tell your clinician, especially if it occurs with activity. Seek emergency care for new or severe chest discomfort, discomfort that persists, or discomfort accompanied by symptoms such as shortness of breath, sweating, fainting, or pain spreading to the arm, back, jaw or neck.\n\n## Blood pressure\n\n- You reported a diagnosis of **mild hypertension in 2018**.\n- Reported readings and averages improved from approximately **140/90** to **132/85**, then **128/82 mmHg in February**.\n- Later readings you shared included **124/79 mmHg on July 20** and **122/78 mmHg**.\n- You purchased an **Omron BP742N** home monitor. Nurse Elif later recommended checking your blood pressure **every other day**.\n- We discussed recording readings and reviewing trends with your clinicians rather than relying on a single measurement.\n\nHabits discussed in support of blood-pressure management included your Mediterranean-style eating pattern, limiting sodium, regular moderate activity, sleep, stress management and reducing alcohol. You later reported eliminating caffeine. Your personal goal of **below 125/80 mmHg** should be reviewed with your clinician as an individualized target.\n\n## Medication and follow-up\n\n- You reported taking **aspirin 81 mg daily**, but its purpose and duration need confirmation with your clinician. Aspirin does **not** prevent arrhythmia recurrence.\n- Your **metoprolol status is unclear**: removing it from CareClinic does not establish that it was stopped. Bring your current medication bottles or list, including supplements, to your next visit.\n- You reported a cardiology follow-up on **February 15, 2025 at 10:00 AM**. I can’t independently verify the booking or its current status; please check the clinic confirmation.\n- You previously reported stable heart function at a **November 20, 2024** follow-up. Obtaining the visit notes would help reconcile the findings and ongoing monitoring plan."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a comprehensive summary of how my arrhythmia management has progressed, including my medication, monitoring, lifestyle changes, and upcoming treatments?",
+      "answer": "## Arrhythmia management summary\n\n### Progress and monitoring\n- **February 2024:** You reported an ECG described as showing a “minor arrhythmia,” an echocardiogram ejection fraction of **55%**, and a Holter recording of **120 episodes in 24 hours**. The exact rhythm and full test interpretation remain unclear.\n- **April 20:** You reported undergoing catheter ablation, followed by an April 27 check with Dr. Arslan.\n- **After ablation:** You reported normal sinus rhythm and progressively fewer episodes: fewer than 10 daily by mid-May, around one weekly by August, and subsequently none in November. You also reported no chest tightness in September or November and stable heart function at your November follow-up.\n- You have used **CareClinic** for symptom and medication tracking and an **Omron BP742N** for home blood pressure. Nurse Elif previously recommended BP checks every other day. A later reported reading was **122/78 mmHg**.\n\n### Medication\n- You reported taking **aspirin 81 mg daily** beginning May 10. Confirm its purpose and intended duration with your clinician.\n- Your **metoprolol status is unclear**: removing it from CareClinic does not establish that it was discontinued. Confirm the current formulation, dose, and instructions.\n- Bring all medication and supplement labels to your clinician or pharmacist. In particular, check the contents of the herbal care package for interactions before taking it.\n- Your reported regimen adherence reached approximately **98%** across 2024; medication changes should follow your clinician’s instructions.\n\n### Lifestyle\n- You adopted a **Mediterranean-style diet**, reduced red meat and saturated fat, tracked food and sodium, and worked with Karen on meal planning. You reported total cholesterol falling from **190 mg/dL in June** to **165 mg/dL** later in the year; the date and full lipid results need confirmation.\n- You reported approximately **150 minutes of moderate activity weekly**, including swimming three times a week and Tai Chi. You have avoided HIIT because of arrhythmia concerns.\n- You reported eliminating caffeine by **November 1**, maintaining hydration goals, and aiming for **7.5 hours of sleep** nightly.\n- Stress-management habits have included daily meditation and journaling, workday mindfulness breaks, yoga or Tai Chi, and weekly therapy with Jesse.\n\n### Upcoming care and decisions\n- You reported a cardiology follow-up for **February 15, 2025 at 10:00 AM**. I can’t verify the booking; please confirm the date, time, and location with the clinic.\n- Discuss your exact rhythm diagnosis, recurrence risk, whether further ECG or rhythm monitoring is needed, safe exercise progression, and the aspirin and metoprolol plans. **No further procedure or treatment has been confirmed.**\n- For lipid monitoring, the latest reschedule you reported was **November 12, 2024**; whether the test occurred and its full results need confirmation.\n\n**Seek emergency help** for chest pressure or pain that is severe, persistent, or accompanied by shortness of breath, fainting, or other concerning symptoms. Report recurrent palpitations or chest tightness to your care team."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I started the 24-hour Holter monitor test did my follow-up appointment with Dr. Demir take place?",
+      "answer": "6 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between when I started taking Metoprolol 25 mg daily and when I increased the dose to 50 mg daily?",
+      "answer": "I don’t have the dates needed to determine how many days passed."
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Can you tell me more about Dr. Selim Kaya’s medical background and specialties?",
+      "answer": "Dr. Selim Kaya is your primary care physician. I don’t have verified information about his medical training, credentials, or specialties beyond primary care."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What was the emotional atmosphere like during the March 15 electrophysiologist appointment with Dr. Selin Arslan?",
+      "answer": "The appointment was emotionally supportive, with William there to provide reassurance."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever reached out to my primary care physician, Dr. Selim Kaya, for any health concerns?",
+      "answer": "No. You previously said you had never contacted Dr. Selim Kaya about any health concerns."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever taken Metoprolol or any other beta-blocker medication before?",
+      "answer": "No. You previously said you’ve never taken metoprolol or any other beta-blocker."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my discussions about my cardiology care progress in order? Mention ONLY and ONLY seven items.",
+      "answer": "1. Prepared for a February 2024 cardiology consultation with Dr. Ayşe Demir.\n2. Discussed arrhythmia treatment options and catheter ablation with Dr. Selin Arslan.\n3. Explored post-ablation recovery, medications, and follow-up care.\n4. Prepared for a September 2024 follow-up with Dr. Arslan and organized cardiology records.\n5. Discussed the November follow-up, insurance claim, and plans to continue care with Dr. Arslan and Dr. Kaya.\n6. Prepared questions for the February 2025 visit about long-term arrhythmia management, monitoring, and lifestyle habits.\n7. Asked how to start understanding your heart health and manage stress during appointments."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on managing my medications and related health concerns shift throughout our conversations in order? Mention ONLY and ONLY seven items.",
+      "answer": "1. You began by tracking medications and symptoms in CareClinic.\n2. You focused on metoprolol, including reminders, interactions and its effect on chest tightness.\n3. You prepared for catheter ablation and its medication and recovery requirements.\n4. You explored why you were taking low-dose aspirin after the ablation.\n5. You asked about metoprolol’s removal from your medication list and its implications.\n6. You shifted toward sustaining medication adherence alongside lifestyle changes and cardiology follow-ups.\n7. You focused on long-term arrhythmia management, medication reviews and preparing questions for your February 2025 visit."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "What specific health conditions did I include in my digital medical history file?",
+      "answer": "- Mild hypertension, diagnosed in 2018\n- Penicillin allergy"
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you explain the connection between my heart’s pumping efficiency and the symptoms I might experience during physical activities, and what ongoing steps did you recommend to manage these effects?",
+      "answer": "I explained that reduced pumping efficiency can contribute to fatigue, shortness of breath or reduced exercise tolerance, particularly during strenuous activity.\n\nI recommended gradually increasing activity as advised by your cardiologist, tracking symptoms and triggers, taking prescribed medication as directed, maintaining heart-healthy eating and stress-management habits, and attending regular follow-ups and any recommended tests.\n\n**Correction:** I previously described your ejection fraction of 55% as mildly reduced. It is generally within the normal range and does not by itself establish the cause of symptoms. Seek emergency care for chest pain or pressure, severe breathlessness, or fainting."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "I've been feeling some discomfort in my chest lately. What should I pay attention to?",
+      "answer": "- **Call emergency services now** if the discomfort is severe, lasts more than a few minutes, returns, or comes with shortness of breath, sweating, nausea, fainting, or pain spreading to your arm, back, neck, or jaw. Don’t drive yourself.\n- Otherwise, **contact your doctor promptly**, especially given your history of arrhythmia. Don’t wait for a routine follow-up.\n- Note when it starts, how long it lasts, what it feels like, what you were doing, and whether you also have palpitations, dizziness, or breathlessness."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What should I expect to pay for my recent medical services?",
+      "answer": "For your **$200 November cardiology visit**, your expected out-of-pocket cost is **$40**, assuming insurance covers 80% as planned. Any other services may have separate charges."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What blood pressure goal am I aiming to reach within three months?",
+      "answer": "Below 125/75 mmHg."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How many installments and what amount are included in my hospital payment plan?",
+      "answer": "Your hospital payment plan includes **4 monthly installments of $150 each**, totaling **$600**."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How has the frequency and duration of my chest tightness episodes changed from the initial times I noticed them to the latest reports I shared?",
+      "answer": "Initially, you reported chest tightness **twice in one month**, lasting about **5 minutes per episode**. Later, it decreased from **five times a week to twice a week**, then to **once a week by April 5, 2024**. Your latest report was **no chest tightness in November**. A later episode duration wasn’t specified."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How many times per week did my chest tightness episodes decrease from and to?",
+      "answer": "From 5 times per week to 2 times per week."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "Can you help me find a doctor and some tools that would fit well with my routine?",
+      "answer": "- **Doctor:** Consider continuing with Dr. Arslan or Dr. Kaya for cardiology care. Ask which is best suited to help manage your arrhythmia and advise on swimming and Tai Chi.\n- **Symptom tracker:** Use a notebook or app to record palpitations, their duration, possible triggers, and any symptoms during exercise.\n- **Medication organizer:** Use a pillbox or phone reminders if you take medication.\n- **Stress management:** Try a short guided mindfulness recording or gentle breathing during a break.\n- **Habit tracker:** Use a calendar to log swimming, Tai Chi, meals, and hydration."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "Can you suggest some tools that would help me keep track of my symptoms throughout the day?",
+      "answer": "- A **paper notebook or symptom diary**\n- A **notes or spreadsheet app** on your phone\n- A **symptom-tracking app**, such as Bearable or CareClinic\n- A **smartwatch or wearable**, if you find heart-rate tracking useful\n- **Phone reminders** to prompt you to record symptoms\n\nFor each episode, note the time, duration, symptoms, activity, and any possible triggers. Wearable readings can be useful to discuss with your doctor, but they don’t replace medical assessment."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a comprehensive summary of how my concerns about chest tightness and blood pressure have been addressed and managed throughout our conversations?",
+      "answer": "### Chest tightness\n\n- You initially raised concerns about chest tightness, including episodes after exertion such as climbing stairs. We discussed possible causes and the importance of a medical assessment rather than assuming the cause.\n- We discussed recording when episodes occurred, how long they lasted, their intensity, associated symptoms and possible triggers, then sharing those details with your cardiology team.\n- You reported that the tightness had decreased to about **once a week by April 5, 2024**, and that you had **no chest tightness in September or November**. We discussed these as encouraging trends, while noting that improvement alone does not establish the cause.\n- We also discussed avoiding strenuous activity when advised by your care team and reviewing an appropriate exercise plan with your cardiologist.\n\n### Blood pressure\n\n- You discussed monitoring your blood pressure at home with an **Omron monitor**, keeping a log and bringing the readings to appointments.\n- Your reported average fell from **140/90 to 132/85 mmHg by January 31, 2024**, and averaged **128/82 mmHg in February**. We discussed the downward trend as encouraging and suggested reviewing your individual target with Dr. Arslan.\n- We discussed how medication, a Mediterranean-style diet, exercise, stress management and consistent follow-up can support blood-pressure management.\n\n### Medication and follow-up\n\n- You reported reducing **metoprolol from 50 mg to 25 mg daily starting April 25, 2024**. We discussed monitoring blood pressure, heart rate and symptoms after the change, and reviewing any concerns with your clinician. Do not change or stop it without medical guidance.\n- For long-term arrhythmia care, we discussed bringing symptom and blood-pressure logs, medication details and questions to your cardiology visits, and asking how past results inform your treatment and monitoring plan.\n\n**Seek emergency care immediately for new or persistent chest tightness, especially with shortness of breath, sweating, fainting, or pain spreading to the arm, back, neck or jaw.**"
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a comprehensive summary of how my arrhythmia management has progressed, including my medication, monitoring, lifestyle changes, and upcoming treatments?",
+      "answer": "### Arrhythmia management summary\n\n- **Monitoring and early findings:** Your Holter monitor recorded 120 arrhythmia episodes over 24 hours before treatment. You discussed the results and treatment options with your cardiology team.\n- **Ablation and recovery:** You underwent catheter ablation on April 20, 2024. A subsequent ECG showed normal sinus rhythm, and you reported an 80% reduction in episodes compared with your pre-ablation baseline. By May 15, you reported fewer than 10 episodes a day.\n- **Medication:** Metoprolol was planned to be tapered from 50 mg to 25 mg starting April 25, subject to your doctor’s approval. It was later removed from your CareClinic medication list, but that alone does not confirm your current prescription. You also reported taking aspirin 81 mg daily, with no new medications prescribed at your November follow-up. **Confirm your current medication plan with your clinician; don’t change it on your own.**\n- **Recent progress:** In November, you reported improved energy and no palpitations.\n- **Lifestyle:** You’ve maintained a Mediterranean-style diet and hydration goals, swum three times a week, and practiced Tai Chi, averaging about 150 minutes of moderate exercise weekly. You’ve also explored mindfulness and relaxation for stress management.\n- **Follow-up and future treatment:** You planned to continue care with Dr. Arslan and Dr. Kaya and discuss long-term arrhythmia management at a February 2025 cardiology visit. No additional procedure or treatment has been confirmed in the information you shared."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I started the 24-hour Holter monitor test did my follow-up appointment with Dr. Demir take place?",
+      "answer": "6 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between when I started taking Metoprolol 25 mg daily and when I increased the dose to 50 mg daily?",
+      "answer": "15 days."
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Can you tell me more about Dr. Selim Kaya’s medical background and specialties?",
+      "answer": "I don’t have verified information about Dr. Kaya’s medical background or specialties, including whether her first name is Selim. Please check her clinic’s official profile or ask the clinic directly."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What was the emotional atmosphere like during the March 15 electrophysiologist appointment with Dr. Selin Arslan?",
+      "answer": "The appointment was supportive: William accompanied you and provided emotional support. Further details about the emotional atmosphere weren’t established."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever reached out to my primary care physician, Dr. Selim Kaya, for any health concerns?",
+      "answer": "You previously said you had never contacted Dr. Selim Kaya about a health concern."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever taken Metoprolol or any other beta-blocker medication before?",
+      "answer": "You previously reported taking metoprolol, a beta-blocker, although you also gave conflicting reports denying beta-blocker use. Your current dose or whether you stopped it is unclear; please confirm with your clinician or pharmacist."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my discussions about my cardiology care progress in order? Mention ONLY and ONLY seven items.",
+      "answer": "1. You discussed chest tightness and blood pressure concerns.\n2. You attended a cardiology consultation and discussed test results, including rhythm monitoring.\n3. You explored arrhythmia treatment and chose ablation.\n4. You discussed recovery, medication adherence and post-ablation symptoms.\n5. You reported follow-ups and a reduction in palpitations.\n6. You reported a November follow-up with stable heart function and no palpitations.\n7. You planned to discuss long-term arrhythmia management at your February 2025 visit."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on managing my medications and related health concerns shift throughout our conversations in order? Mention ONLY and ONLY seven items.",
+      "answer": "1. Managing metoprolol for blood pressure and cardiac symptoms.\n2. Checking medication interactions and tracking doses in CareClinic.\n3. Following post-ablation medication instructions and monitoring recovery.\n4. Clarifying metoprolol dose changes and whether it was discontinued.\n5. Managing low-dose aspirin and watching for bleeding or other side effects.\n6. Considering cholesterol management, including a possible statin and its side effects.\n7. Preparing for long-term follow-up by reviewing medications, supplements, and their risks with your doctors."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "What specific health conditions did I include in my digital medical history file?",
+      "answer": "- Mild hypertension, diagnosed in 2018\n- Penicillin allergy"
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you explain the connection between my heart’s pumping efficiency and the symptoms I might experience during physical activities, and what ongoing steps did you recommend to manage these effects?",
+      "answer": "- I previously suggested that reduced pumping efficiency might cause fatigue or shortness of breath during exertion. **Correction:** Your reported ejection fractions of 55% and 58% are generally within the normal range and do not establish the cause of symptoms or rule out an arrhythmia.\n- I recommended tracking symptoms, keeping cardiology follow-ups, taking medication as prescribed, managing stress and maintaining heart-healthy habits. Discuss exercise increases and any recurrent symptoms with your clinician.\n- For chest tightness, record the **date, activity, duration, intensity, associated symptoms and what relieved it**—but don’t delay assessment to complete the log. Seek emergency help for persistent or severe chest pain, or palpitations with fainting, severe dizziness or significant breathlessness."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "I've been feeling some discomfort in my chest lately. What should I pay attention to?",
+      "answer": "- **Seek emergency help now** if the discomfort is happening now and lasts more than a few minutes, is severe, or occurs with shortness of breath, sweating, nausea, fainting, or pain spreading to your arm, jaw, back or neck. Call emergency services; don’t drive yourself.\n- Given your history of chest tightness and arrhythmia, **contact your cardiology team promptly** about this recent discomfort, even if it has gone away. Don’t wait for a routine follow-up.\n- If safe to do so, record each episode: **date and time; location and sensation; intensity from 0–10; duration; what you were doing; possible triggers; associated symptoms; what helped; and whether it stopped or returned.** Bring the record to your clinician; don’t delay seeking care to complete it."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What should I expect to pay for my recent medical services?",
+      "answer": "Based on what you’ve reported, these amounts are **estimates, not confirmed bills or reimbursements**:\n\n- **November cardiology visit:** You paid **$200**. If insurance reimburses 80% of that full amount, you would receive **$160**, leaving a **$40 net cost**.\n- **September dental cleaning:** You paid **$150** and expect **$75** back; your final cost and reimbursement are unconfirmed.\n- **Ablation:** Your earlier out-of-pocket estimate was **$600**. Your reports about the payment plan and final balance conflict.\n\nConfirm the allowed amounts, coverage, reimbursements and any remaining balances with your insurer and the relevant provider’s billing office."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What blood pressure goal am I aiming to reach within three months?",
+      "answer": "Below 125/80 mmHg for three months."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How many installments and what amount are included in my hospital payment plan?",
+      "answer": "Your latest reported plan was **four installments of $150 each**. You also later reported a final $200 payment, so please confirm the plan and remaining balance with hospital billing."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How has the frequency and duration of my chest tightness episodes changed from the initial times I noticed them to the latest reports I shared?",
+      "answer": "Your chest tightness initially occurred about **five times a week**, with episodes lasting roughly **five minutes**. You later reported:\n\n- **March 1:** About twice a week.\n- **April 5:** About once a week, at 3/10 intensity.\n- **Later:** Occasional episodes, followed by none reported in September or November.\n\nYou did not report an updated episode duration, so it’s unclear whether the five-minute duration changed."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How many times per week did my chest tightness episodes decrease from and to?",
+      "answer": "From five times per week to twice per week."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "Can you help me find a doctor and some tools that would fit well with my routine?",
+      "answer": "- **Doctor:** Consider Dr. Selin Arslan for arrhythmia follow-up and Dr. Kaya for broader health concerns; you previously said you planned to continue care with both. Confirm their availability and whether they meet your needs.\n- **Tools:** Use CareClinic or a simple notebook for symptoms, medications and questions; a home blood-pressure monitor for readings; and a calendar for appointments and reminders. A wearable is optional and does not diagnose arrhythmias.\n- **Routine:** Add a brief log after your swimming or Tai Chi sessions and review it before appointments."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "Can you suggest some tools that would help me keep track of my symptoms throughout the day?",
+      "answer": "- **CareClinic:** Log symptoms and medications throughout the day.\n- **Phone notes or a paper diary:** Record the time, symptom, duration, intensity, activity, possible triggers, and what helped.\n- **Phone reminders:** Set regular prompts to check in and record how you feel.\n- **A wearable, if you use one:** Note estimated heart rate alongside symptoms, but don’t rely on it to diagnose an arrhythmia.\n\nContact your care team about recurrent symptoms. For chest pain or palpitations with significant breathlessness, fainting, or severe dizziness, call emergency services."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a comprehensive summary of how my concerns about chest tightness and blood pressure have been addressed and managed throughout our conversations?",
+      "answer": "## Chest tightness\n\n- **Initial concerns:** You described episodes lasting roughly five minutes, often after climbing stairs. You wanted to track their frequency, duration and intensity and aimed for a 50% reduction over four weeks.\n- **Reported trend:** Episodes decreased from about five to two per week by March 1, then to about once a week at 3/10 intensity by April 5. You later reported occasional tightness and palpitations, and none in September or November. The improvement is encouraging, but it does not establish that the cause is resolved or that your heart function is normal.\n- **Cardiology assessment:** You reported cardiology consultations, a Holter monitor showing 120 events in 24 hours, and echocardiogram ejection fractions of 55% and later 58%. Those ejection fractions are commonly in the normal range, but neither rules out an arrhythmia or explains chest symptoms. Your exact rhythm diagnosis remains unclear.\n- **Treatment and follow-up:** You reported undergoing an ablation and later experiencing fewer palpitations. You also reported that your November cardiology follow-up found stable heart function. Absence of symptoms or stable heart function does not establish an arrhythmia cure.\n- **Activity:** You progressed from walking to activities including cycling, swimming and Tai Chi. Because your tightness previously occurred with exertion, discuss exercise safety with your treating team before increasing intensity.\n- **Medication:** Your reports about metoprolol—including its dose and whether it was stopped—have conflicted. You also reported taking low-dose aspirin, but its indication and instructions need confirmation. Reconcile both with your clinician or pharmacist; do not change either based on an app entry.\n\n### Chest-tightness tracking format\n\n| Date and time | Activity or possible trigger | Duration | Intensity 0–10 | Other symptoms | What helped | Action taken |\n|---|---|---|---|---|---|---|\n|  |  |  |  | Palpitations, breathlessness, dizziness, etc. |  |  |\n\n**Tracking should not delay assessment.** Contact your treating team promptly if tightness recurs, especially with exertion. For severe, persistent or worsening chest pressure, or chest symptoms with significant breathlessness, fainting or severe dizziness, call emergency services.\n\n## Blood pressure\n\n- **History and readings:** You reported a hypertension diagnosis in 2018 and an earlier reading of 140/90 mmHg. Your reported averages were 132/85 in January 2024 and 128/82 in February; later individual readings were 124/79 and 122/78.\n- **Goal:** You wanted to maintain blood pressure below 125/80 for three months. Individual readings alone cannot establish that you met that goal; your clinician can help determine an appropriate target.\n- **Monitoring:** Elif suggested checking your blood pressure every other day. Keeping dated readings and sharing the pattern with your clinician can help guide care.\n- **Lifestyle:** You described following a Mediterranean-style diet, tracking sodium, exercising regularly and using stress-management techniques. These habits can support blood-pressure management, alongside any treatment your clinician recommends.\n\nFor both concerns, bring your symptom and blood-pressure records, medication containers and relevant test reports to your treating team."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a comprehensive summary of how my arrhythmia management has progressed, including my medication, monitoring, lifestyle changes, and upcoming treatments?",
+      "answer": "### Arrhythmia management summary\n\n- **Diagnosis and treatment:** You reported a “minor arrhythmia” and 120 events on a 24-hour Holter monitor. You chose an ablation and later described recovery from it, although the precise rhythm type and procedure details need confirmation.\n- **Symptoms and monitoring:** You reported fewer episodes after ablation and a decline in palpitations, with none in November. You also reported a stable heart-function assessment at your November follow-up. These are encouraging reports, but they don’t establish that the arrhythmia is cured. Your cardiologist can review your Holter, ECG and other records to determine whether further monitoring is needed.\n- **Medication:** Your metoprolol history is unclear: you previously reported 50 mg daily, later 25 mg, and said it was removed from CareClinic. You also reported taking aspirin 81 mg daily, but its indication and duration need confirmation. Ask your clinician or pharmacist to reconcile your **actual current medicines and doses promptly**; don’t change them based on an app entry. Aspirin does not prevent arrhythmia recurrence.\n- **Lifestyle:** You report swimming three times a week, practicing Tai Chi and averaging about 150 minutes of moderate activity weekly. You’ve also adopted a Mediterranean-style diet and use stress-management practices. Given your history of exertional chest tightness, discuss exercise safety with your treating team before increasing intensity.\n- **Upcoming care:** You reported a cardiology follow-up on **February 15, 2025, at 10:00 AM**. The clinician and location are unclear, and I can’t independently confirm the booking; please check with the provider. No new procedure or treatment is established as scheduled. Ask about your rhythm diagnosis, monitoring, medication plan and when to follow up.\n\n**Don’t wait for the appointment if symptoms recur:** seek timely clinical advice. If palpitations occur with chest pain, significant breathlessness, fainting or severe dizziness, call emergency services."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I started the 24-hour Holter monitor test did my follow-up appointment with Dr. Demir take place?",
+      "answer": "6 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between when I started taking Metoprolol 25 mg daily and when I increased the dose to 50 mg daily?",
+      "answer": "15 days."
+    }
+  ]
+}

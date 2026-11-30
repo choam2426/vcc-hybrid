@@ -1,0 +1,33 @@
+{
+  "iid": "pytest-dev__pytest-5840",
+  "arm": "pi",
+  "repeat": 2,
+  "checkpointPass": false,
+  "historyTokens": 5677,
+  "compaction": {
+    "contextTokens": 609,
+    "summaryChars": 2434
+  },
+  "toolCalls": {
+    "read": 5,
+    "bash": 5
+  },
+  "recallCalls": 0,
+  "endReason": "work-limit",
+  "responses": {
+    "work": 8,
+    "recallOnly": 0,
+    "total": 8
+  },
+  "cost": {
+    "compact": 0.0034162000000000003,
+    "resume": 0.0214292
+  },
+  "tokens": {
+    "compact": 4985,
+    "resume": 44786
+  },
+  "pass": false,
+  "testError": "est_subdirs0/test/conftest.py'): <module 'conftest' from '/tmp/pytest-of-root/pytest-39/test_setinitial_conftest_subdirs0/test/conftest.py'>} = <_pytest.config.PytestPluginManager object at 0x781eb7c8c730>._conftestpath2mod\n\n/compact-bench/e1/work/pytest-dev__pytest-5840.D3/testing/test_conftest.py:170: AssertionError\n=========================== short test summary info ============================\nFAILED testing/test_conftest.py::test_setinitial_conftest_subdirs[test] - Ass...\n1 failed in 0.10s\n",
+  "elapsedMs": 70188.12222100003
+}

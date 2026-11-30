@@ -1,0 +1,368 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Could you share the agenda and outcomes of the weekly Zoom meetings Denise suggested starting March 22, 2024?",
+      "answer": "I don’t have a verified record of the agenda or outcomes of the weekly Zoom meetings Denise suggested starting March 22, 2024."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "Can you provide the content and structure of the business plan draft started on March 10, 2024?",
+      "answer": "I don’t have the content or structure of the business plan draft started on March 10, 2024. Please share the draft or its notes."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I completed any modules in the \"Startup Basics\" course?",
+      "answer": "Your reported completion status for “Startup Basics” is conflicting, so I can’t confirm whether you completed any modules."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever attended any launch events for the app?",
+      "answer": "Yes. You reported attending a soft-launch event at North Hub on June 2, 2024, and an EU launch event there on January 9, 2025."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of my business partnerships and app development evolve throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. Building the initial app prototype and completing mood tracking and appointment scheduling.\n2. Developing clinic partnerships and launching early patient pilots, including Healing Minds.\n3. Refining usability and onboarding based on beta-user and clinic feedback.\n4. Expanding the Istanbul pilot and exploring corporate wellness partnerships.\n5. Adding coaching services, freelance coaches, and potential upsells.\n6. Growing through referrals, influencer marketing, and the CityCare partnership.\n7. Planning EU expansion, including market research, legal review, and summit networking.\n8. Recognizing that multilingual app versions were not yet complete and planning a phased localization and support rollout."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different aspects of social media marketing evolve throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. Establishing a consistent visual brand.\n2. Preparing social media content for the soft and public launches.\n3. Building influencer partnerships through Denise.\n4. Collaborating with Sylvia on promotions.\n5. Tracking follower growth and campaign effectiveness.\n6. Giving Sylvia more creative input through monthly brainstorming.\n7. Planning EU-focused awareness and influencer campaigns.\n8. Coordinating localized EU marketing with broader launch plans."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When did I decide to apply for the microloan instead of accepting the angel investment offer?",
+      "answer": "I can’t verify a date when you made that decision."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "What strategies did you recommend to prepare and support the select group involved in the initial rollout to ensure their engagement and feedback were effectively managed?",
+      "answer": "- Provide clear onboarding instructions and localized support materials.\n- Train support agents to answer questions and escalate issues.\n- Offer participants a dedicated feedback channel.\n- Collect feedback through surveys and check-ins; track survey response rates.\n- Monitor participation, activation, retention, and support requests by language.\n- Review feedback regularly, address priority issues, and tell participants what changed."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "How did my marketing campaign in May perform?",
+      "answer": "You reported spending **4,000 TRY on marketing by May 19, 2024**. No verified May campaign results or open rates are available."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "How is the pilot program coming along so far?",
+      "answer": "- **Istanbul pilot:** Approximately 250 users were reported against a target of 300; the exact count and level of participation need confirmation.\n- **Corporate wellness pilot:** 120 employees reportedly enrolled, though active participation is unconfirmed.\n- **EU pilot:** Planned for February 15, 2025, subject to readiness. No multilingual app versions have yet been completed.\n- **Satisfaction and retention:** Reliable results remain unverified."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many users have signed up for the beta program?",
+      "answer": "75 users signed up in the first week."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "What is the upsell rate for coaching services with the current onboarding email sequence?",
+      "answer": "The reported coaching upsell conversion rate is **14%**, but its timeframe, denominator, and connection to the current onboarding email sequence are unverified."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many followers do my influencer partnerships reach in total after Denise secured the new contracts?",
+      "answer": "25,000 combined followers."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Given my decision to decline the acquisition offer and focus on upselling coaching services, how can I balance funding needs, mentorship goals, and user retention strategies to sustainably grow my app?",
+      "answer": "- **Fund essential work first:** Verify your cash balance, monthly costs, and existing commitments. Prioritize coaching delivery, support, privacy, and product stability; expand only when the budget allows.\n- **Test coaching economics:** Confirm the 99 TRY/month offer, coach capacity, and contracts. Track coaching conversion, delivery cost, cancellations, and contribution margin before scaling. Consider grants or limited equity only if a clear funding gap remains and the terms protect your control.\n- **Use mentorship deliberately:** Ask Omar for a weekly 45-minute review of pricing, funding options, and growth priorities. Seek legal and clinical advice separately when needed.\n- **Protect retention:** Improve onboarding, gather voluntary feedback, and track activation, cohort retention, and cancellation reasons. Keep coaching optional and avoid pressuring users with sensitive or unsupported claims.\n- **Grow in stages:** Run small, measurable coaching and referral tests before increasing marketing spend. Review results and workload weekly, and pause initiatives that strain support capacity or cash flow."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning to bring on some external help for an upcoming project. How should I structure the agreements to handle changes in project scope effectively?",
+      "answer": "Include these provisions in each agreement:\n\n- **Scope and deliverables:** Define the work, acceptance criteria, timeline, assumptions, and exclusions.\n- **Change requests:** Require a written description of each proposed change and its reason.\n- **Impact assessment:** Document the effect on fees, deadlines, staffing, and dependencies before approval.\n- **Approval authority:** Name who can approve changes for each party.\n- **Written change orders:** Require both parties to approve changes before additional work begins.\n- **Pricing:** Specify rates or a method for estimating additional work, payment milestones, and any spending cap.\n- **Disagreements and termination:** Explain how disputed changes, unfinished work, and termination fees will be handled.\n- **Confidentiality and data protection:** Define access, security, data handling, and breach-reporting responsibilities.\n- **Intellectual property:** Clarify ownership and permitted use of deliverables and pre-existing materials.\n\nHave a qualified lawyer review the agreement for the relevant jurisdiction."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm planning the next phase of my product rollout. How would you suggest structuring the release?",
+      "answer": "Structure the rollout in phases, with a go/no-go review before each expansion:\n\n1. **Confirm the baseline:** Verify current product features, Istanbul pilot participation, budget, and support capacity. Treat multilingual versions as incomplete.\n2. **Strengthen the Istanbul pilot:** Work toward 300 users while measuring activation, retention, feedback, and support demand.\n3. **Prepare one EU market:** Choose a market based on validated demand and available resources. Complete and test its priority language, support materials, and human escalation pathways.\n4. **Run a controlled EU pilot:** Enroll a limited cohort only after legal, privacy, security, clinical-safety, localization, and support checks are complete. Review results weekly.\n5. **Expand gradually:** Address pilot issues before adding users, languages, or markets. Proceed to a broader launch only when readiness and funding are confirmed."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a summary of how my partnership plans with Denise have developed and progressed over time?",
+      "answer": "- **2021:** You met Denise at university. She later proposed collaborating on your mental-health and wellness app, with you focusing on clinical and telehealth logistics and Denise on marketing.\n- **Early growth:** Denise developed influencer partnerships, including a group with a reported combined following of 25,000.\n- **October 2024:** Denise hired Stephanie as a part-time marketing assistant. You later considered proposing Stephanie’s promotion to expand marketing capacity; her acceptance and compensation remain unconfirmed.\n- **November 2024:** Denise secured the CityCare clinic partnership. You planned to formalize the agreement, establish regular communication, and explore joint marketing.\n- **EU expansion:** Denise became involved in EU marketing planning and influencer coordination. You also discussed her representing the company at a health-tech summit in March 2025; the event details and attendance remain to be confirmed.\n- **Working arrangements:** Your recurring meeting reportedly moved to **Wednesday at 7 p.m.** in January 2025, pending Denise’s confirmation and clarification of the time zone.\n- **Current priorities:** Coordinate EU marketing and budgets, clarify responsibilities and workload, and make sure launch plans reflect your latest update that no multilingual app versions have been completed."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a thorough summary of everything we've covered about developing and managing my wellness app, including the strategic, financial, partnership, and user engagement aspects we've discussed so far?",
+      "answer": "# Wellness app: consolidated summary\n\n## 1. Vision and strategy\n\n- Build an accessible mental-health and wellness app combining clinical psychology, digital tools, coaching, and potentially private-practice and telehealth services.\n- Grow through subscriptions, corporate wellness, clinic partnerships, referrals, and carefully selected funding.\n- Retain strategic control, manage workload, and use freelancers and delegation where practical.\n- Expand gradually: strengthen the Istanbul pilot, validate demand and operational capacity, then enter selected EU markets through a controlled pilot.\n- Maintain clinical-safety, privacy, security, and legal safeguards, and avoid unsupported health-outcome claims.\n\n## 2. Product development\n\n- You reported completing mood tracking and appointment scheduling by April 10, 2024, and a five-feature prototype by May 18. The complete feature list and current release status still need confirmation.\n- Google Fit integration was reported, along with an **18% improvement in mood-tracking accuracy**; the measurement method has not been established.\n- Other discussed or reported capabilities include journaling, a dashboard, coaching scheduling, teletherapy referrals, loyalty points, referral tracking, and chatbots. Their present implementation and availability need verification.\n- The brand uses calming blue and white, with the reported logo colors **#4A90E2** and white.\n- A freelance developer was selected at **150 TRY/hour**. Daily cloud sync was reported, although independent backups and restoration testing remain unverified.\n\n## 3. Istanbul and international expansion\n\n### Istanbul\n\n- Targets evolved from 100 and 200 users to a **300-user pilot**.\n- Approximately **250 Istanbul pilot users** were reported by January 9, 2025. The exact count, cohort definition, activation, and retention remain to be confirmed.\n- The immediate objective is to validate the current count and develop a cost-controlled plan to reach 300 without exceeding support capacity.\n\n### EU\n\n- Germany and France were discussed as priority markets, with a preference for a phased, research-led launch and dedicated local support.\n- Discussed milestones include a **February 15, 2025 pilot** and potential **Q2 2025 full market entry**, subject to readiness. Other dates concerning marketing, support, and approvals need reconciliation.\n- You later clarified that **no multilingual app version has been completed**. Earlier claims that English and German versions were complete should therefore not be relied on.\n- The approach is to choose an initial market and language, translate and professionally review the essential user journey, test with native speakers, and expand only after legal, safety, support, and budget checks.\n- An alleged “EU software license” application was discussed, but its authority, type, and status are unknown. A general EU-wide software license should not be assumed.\n\n### Support and chatbot readiness\n\n- Two part-time multilingual support agents were reportedly hired to start January 5, 2025. Their languages, actual hours, training, and coverage need confirmation.\n- A **24-hour response-time SLA** was discussed; it does not mean 24/7 staffing or resolution within 24 hours.\n- EU support chatbots were reportedly launched January 7, but their integration, capabilities, and safety controls are unverified.\n- Priorities include multilingual testing, clear support boundaries, human handoff, crisis escalation, privacy safeguards, and monitoring.\n\n## 4. Partnerships and services\n\n- **Healing Minds:** A partnership was reported on May 10, 2024, for a 30-patient pilot. Participation and outcomes remain unclear.\n- **Michael’s clinic:** Several satisfaction figures were reported, including **98% satisfaction** with referral and coaching programs. Survey methods and denominators need verification. A January 2025 expansion to 30 patients was discussed but not established as completed.\n- **Global Health Corp:** A corporate wellness pilot was reported as launched September 1, with **120 employees enrolled** and **88% satisfaction** reported later. Active participation, the satisfaction denominator, and signed terms remain unverified.\n- **CityCare:** Denise reportedly secured a partnership on November 12. The next steps are to confirm terms, formalize the agreement, define measures, and obtain permissions before joint promotion.\n- **Coaching:** A **99 TRY/month** personalized-coaching add-on was discussed or introduced. Reports about signed freelancer contracts conflict; uptake, coach capacity, service boundaries, and profitability need confirmation.\n- **Referrals:** Tracking and backend integration were reportedly implemented. Reported sign-up increases of **15%** and **18%** lack verified baselines and attribution.\n\n## 5. Funding and finances\n\n- You rejected several loans and acquisition or investment offers, including an **80,000 TRY loan** in November 2024, generally favoring sustainable growth and limited dilution.\n- Investments reportedly accepted were **30,000 TRY for 10% equity from Roger** and **40,000 TRY for 12% from William**. Transaction documents, ownership, and the current capitalization table need verification.\n- A later offer of **50,000 TRY for 15%** was discussed; acceptance or receipt was not confirmed.\n- Reported spending by May 19, 2024 included **12,000 TRY for development** and **4,000 TRY for marketing**. Monthly expenses were revised to **8,500 TRY** starting in June.\n- Reported September revenue was **8,500 TRY** against **11,000 TRY expenses**. November revenue was **11,000 TRY** against **13,000 TRY expenses**, a **2,000 TRY shortfall**.\n- A reported **12,000 TRY January marketing budget** needs reconciliation with the **14,000 TRY total January expense forecast** and **12,000 TRY revenue forecast**. Actual cash balance, committed costs, and runway remain unconfirmed.\n- Company registration accounts conflict: one report says the LLC was registered; another says registration was never completed.\n\n## 6. Users, research, and engagement\n\n- Reported active-user and subscriber figures were:\n  - **September 19:** 700 active users and 250 paying subscribers.\n  - **October 24:** 900 active users and 320 paying subscribers.\n  - **November 29:** 1,100 active users and 400 paying subscribers.\n- Definitions, periods, and overlap between cohorts need confirmation.\n- Market research reportedly generated **210 survey responses** by April 9, with **78% interested** in mental-health app features. The number invited and response rate are unknown.\n- A November survey reportedly showed **65% interest in multilingual support**, and an October survey reportedly showed **70% referral interest**. Denominators and response rates are unknown.\n- Satisfaction-survey accounts conflict: earlier figures included **92% positive feedback from 400 respondents**, while you later said no user satisfaction survey had ever been conducted. The source and records need checking before any results are used.\n- Reported onboarding conversion rose from **18% to 25%** by July 7: an increase of **7 percentage points**, or approximately **38.9% relative**.\n- A loyalty campaign reportedly had **150 participants**, with **60% active usage**; the definitions are unconfirmed.\n- Engagement priorities include onboarding completion, cohort retention, feature adoption, support experience, and carefully evaluated loyalty and referral programs.\n\n## 7. Marketing and email\n\n- Denise leads marketing, while Sylvia has supported influencer activity and creative work. Stephanie was hired as a part-time marketing assistant at **2,500 TRY/month**; a proposed promotion remains subject to discussion.\n- A **3,000 TRY Sylvia EU influencer campaign** was discussed for January 15, 2025. Its relationship to the larger January marketing budget needs confirmation.\n- The EU-specific onboarding campaign was reported to have a **48% first-week open rate**; recipient count, delivered-email denominator, and measurement method were not provided.\n- Earlier claimed expected open-rate improvements from personalization were unsupported and should be disregarded. Open tracking can also be affected by email privacy features.\n- Email improvements discussed include localized subject lines, relevant onboarding guidance, and controlled testing. Sensitive mental-health information should not appear in subject lines or be used for personalization without appropriate legal and privacy review.\n- Denise’s possible attendance at a **March 2025 EU health-tech summit** offers networking and market-learning opportunities, balanced against cost, workload, privacy, and reputational risks. Her actual attendance and any partnership insights are unconfirmed.\n\n## 8. Privacy, safety, and operations\n\n- GDPR-related documents were reportedly submitted to a lawyer, and an approval was reported in August 2024, though its issuer and scope are unknown.\n- Security audits were reported in June and September 2024, with minor September issues reportedly resolved. Two-factor authentication was reportedly implemented.\n- A further audit was scheduled for **January 15, 2025**; completion and findings need confirmation.\n- An EU legal-advisor meeting was scheduled for January 12 to review market entry. Topics include health-data processing, vendors, international transfers, product classification, chatbot design, and clinical-safety obligations.\n- HelpDesk Pro was selected at **3,000 TRY/month**, with a **24-hour response SLA**. Ticket volumes reportedly rose **25% in October** while the SLA was maintained; the baseline is unspecified.\n\n## 9. Team and management\n\n- You prefer structured weekly planning, buffer time, manageable workloads, delegation, and weekly rather than daily check-ins.\n- Denise’s latest reported recurring meeting time was **Wednesday at 7 PM**, pending confirmation of availability and time zone.\n- Biweekly retrospectives were reported, including one on January 9, 2025. Its actual notes and action items have not been supplied.\n- Earlier responses incorrectly presented hypothetical retrospective findings, deadlines, and a “Partnership Manager” assignment as established facts. **No specific owner or morale issue has been verified from that retrospective.**\n- Weekly therapy, yoga or meditation, and weekend hikes were discussed as ways to protect your own well-being.\n\n## 10. Immediate priorities\n\n1. Verify the company’s registration, ownership, investment documents, cash balance, and contractual commitments.\n2. Confirm the Istanbul pilot count and define the path to 300 users.\n3. Rebuild the January cash-flow forecast and reconcile marketing spending with total expenses.\n4. Establish the actual state of the app, multilingual development, chatbot, and support coverage.\n5. Select one initial EU market and set explicit legal, clinical, security, localization, and support launch gates.\n6. Review clinic, corporate, and coaching agreements and confirm participation and service capacity.\n7. Retrieve original research, survey, and retrospective records before using reported results or assigning retrospective actions.\n8. Track acquisition, activation, retention, support performance, costs, revenue, and—when reporting email performance—open rates with their periods and denominators."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days are there between my app prototype deadline and the new public launch date after the delay?",
+      "answer": "44 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many months passed between when I met Michael at the psychology conference and when we discussed our business ideas?",
+      "answer": "I don’t have the dates needed to determine how many months passed."
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Could you share the agenda and outcomes of the weekly Zoom meetings Denise suggested starting March 22, 2024?",
+      "answer": "Denise suggested weekly Zoom meetings every Friday at 7 p.m., starting March 22, 2024. The actual agendas and meeting outcomes weren’t provided in the available conversation."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "Can you provide the content and structure of the business plan draft started on March 10, 2024?",
+      "answer": "The actual draft text isn’t available. The plan was started **March 10, 2024**, with a target of **12 pages by April 20, 2024**. Its proposed structure was:\n\n1. **Cover page:** Business name, date and contact information.\n2. **Table of contents.**\n3. **Executive summary:** Business overview, mission, objectives and financial highlights.\n4. **Company description:** Background, structure, mission and vision.\n5. **Market analysis:** Industry trends, target audience, market size and competitors.\n6. **Organization and management:** Team structure, leadership and advisors.\n7. **Products and services:** Offerings, development status and distinguishing features.\n8. **Marketing and sales strategy:** Marketing channels, sales approach and distribution.\n9. **Funding request:** Amount sought and intended use.\n10. **Financial projections:** Income statement, balance sheet, cash flow and break-even analysis.\n11. **Appendices:** Supporting documents and additional data.\n\nThe business concept discussed was **mental health technology integrating clinical psychology with digital tools**."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I completed any modules in the \"Startup Basics\" course?",
+      "answer": "You’ve given conflicting information: you previously said you completed 3 of 6 modules, but later said you hadn’t completed any."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever attended any launch events for the app?",
+      "answer": "You said you had never attended an app launch event before the one planned at North Hub on June 2, 2024. I can’t confirm whether you attended that event."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of my business partnerships and app development evolve throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. Evaluating an early local clinic offer against the app’s independence and accessibility.\n2. Building clinic partnerships and using them to reach early users.\n3. Improving the app using user feedback and engagement data.\n4. Growing awareness through influencer partnerships and marketing.\n5. Expanding the business model to include corporate wellness and related features.\n6. Strengthening Istanbul clinic relationships and planning pilot launches.\n7. Preparing for EU expansion through legal, security and customer support work.\n8. Addressing the gap in multilingual app development with a phased localization plan."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different aspects of social media marketing evolve throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. Establishing a social media presence and selecting platforms.\n2. Planning launch teasers and promotional content.\n3. Delegating social media work to Sylvia and organizing Instagram content.\n4. Running targeted social media advertising.\n5. Tracking campaign performance with analytics and UTM links.\n6. Sharing real user experiences to build trust.\n7. Developing influencer partnerships and promoting referrals.\n8. Expanding into EU-focused campaigns and local influencer collaborations."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When did I decide to apply for the microloan instead of accepting the angel investment offer?",
+      "answer": "The exact date isn’t established. You planned to make the funding decision by April 25, 2024."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "What strategies did you recommend to prepare and support the select group involved in the initial rollout to ensure their engagement and feedback were effectively managed?",
+      "answer": "- Prepare the **50 beta users from Michael’s clinic and Denise’s network** with tutorials, FAQs, and user guides.\n- Communicate the launch date and required steps regularly to build anticipation.\n- Offer webinars, live Q&A sessions, and demonstrations to encourage engagement.\n- Provide clear support channels, such as email, chat, or a dedicated support page.\n- Invite users to test the app in real-world scenarios and set up channels to collect their feedback.\n- Monitor engagement and app performance, respond promptly to issues, and make iterative improvements.\n- Continue sharing updates and providing support after launch."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "How did my marketing campaign in May perform?",
+      "answer": "I don’t have verified performance results for your May marketing campaign. Its open rate is also unavailable."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "How is the pilot program coming along so far?",
+      "answer": "The Istanbul pilot had **85 sign-ups by August 14, 2024**, exceeding initial projections. The user participation rate and more recent progress are not available."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many users have signed up for the beta program?",
+      "answer": "48 users."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "What is the upsell rate for coaching services with the current onboarding email sequence?",
+      "answer": "The current upsell rate isn’t specified. The onboarding emails increased it by 12%, but the previous rate is unknown."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many followers do my influencer partnerships reach in total after Denise secured the new contracts?",
+      "answer": "40,000 followers in total."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Given my decision to decline the acquisition offer and focus on upselling coaching services, how can I balance funding needs, mentorship goals, and user retention strategies to sustainably grow my app?",
+      "answer": "- **Fund to milestones:** Forecast cash runway and coaching costs; prioritize revenue and non-dilutive funding, then approach investors such as William if needed. Negotiate terms that preserve your control.\n- **Use mentorship deliberately:** Ask Omar for regular guidance on EU market selection, pricing, partnerships, and expansion milestones.\n- **Upsell responsibly:** Offer coaching as an optional, clearly priced addition. Test a small pilot and scale only if conversion, delivery costs, and satisfaction support it.\n- **Protect retention:** Keep the core app valuable without coaching, improve onboarding, and use feedback to address churn. Avoid pressuring users or implying coaching replaces clinical care.\n- **Review monthly:** Track runway, coaching conversion and margin, active users, retention, and satisfaction; adjust spending and expansion plans based on results."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning to bring on some external help for an upcoming project. How should I structure the agreements to handle changes in project scope effectively?",
+      "answer": "Use a **master services agreement** with a separate **statement of work (SOW)** for each project or phase. Include:\n\n- **Baseline scope:** Deliverables, acceptance criteria, milestones, dependencies, responsibilities and exclusions.\n- **Pricing:** Hourly rates or fixed fees, payment milestones, expense rules and any spending cap.\n- **Change procedure:** Require a written change request describing the revised scope and its effect on cost, schedule and deliverables.\n- **Approval authority:** Name who can approve changes for each party. Require written approval before extra work begins.\n- **Pause and dispute process:** Specify what happens if a change is urgent, rejected or disputed.\n- **Exit terms:** Define notice, payment for completed work, handover and ownership of deliverables.\n- **Review cadence:** Schedule regular scope and budget reviews to catch changes early.\n\nHave a lawyer review the agreements for the relevant jurisdiction."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm planning the next phase of my product rollout. How would you suggest structuring the release?",
+      "answer": "Structure the next phase as a **staged EU release**:\n\n1. **Choose a pilot market and language** based on demand, support capacity, and localization effort.\n2. **Prepare the essentials:** localize core app journeys, safety information, and support resources; test with native speakers.\n3. **Complete legal and security reviews** with Roger, including data protection and any country-specific requirements.\n4. **Run a limited beta** with a small user group; monitor usability, safety, support requests, and retention.\n5. **Expand gradually** only after resolving critical issues and confirming support readiness.\n6. **Review results before each new market or language** and adjust the rollout plan accordingly."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a summary of how my partnership plans with Denise have developed and progressed over time?",
+      "answer": "- **Initial consideration:** You considered partnering with Denise, whom you met at university in 2021, based on your good rapport, her reliability, and your shared business goals.\n- **Trial partnership:** You planned a three-month trial to launch a pilot telehealth service and website. You would handle therapy services and telehealth logistics; Denise would lead marketing and social media, with weekly check-ins.\n- **Formalization:** You planned to discuss roles, financial contributions, resources, and a formal agreement, while evaluating the partnership through the pilot.\n- **Business growth:** Denise’s involvement expanded into marketing and external partnerships, including securing a clinic partnership with CityCare in November 2024.\n- **EU expansion:** Denise finalized an EU marketing plan with influencer partnerships. You also considered having her represent the company at the March 2025 EU health tech summit to build connections and support your expansion.\n\nThe conversation does not establish whether a formal agreement was signed or confirm specific partnership outcomes from the summit."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a thorough summary of everything we've covered about developing and managing my wellness app, including the strategic, financial, partnership, and user engagement aspects we've discussed so far?",
+      "answer": "## Wellness app: summary of our discussions\n\n### Product and strategy\n\n- Your app combines wellness and mental-health support, with **journaling and mood tracking** discussed as core features. We considered how each could differentiate the product and support engagement and retention.\n- We also explored **teletherapy referrals** and personalized coaching as potential ways to connect users with additional support and create premium offerings.\n- Early validation included plans to survey **200 local psychology patients**, work with clinics to reach the intended audience, pilot the questionnaire, and use the results to refine the concept.\n- We discussed a **soft launch** as a way to gather feedback and build an audience while addressing outstanding licensing requirements, rather than treating a launch date as proof that every requirement had been met.\n- A recurring strategic question has been how to balance **acquiring new users with retaining existing users**, and how to coordinate launch marketing with retention work.\n\n### Financial management and business model\n\n- We considered **paid subscriptions, a freemium model, premium features, coaching add-ons, and corporate clients** as possible revenue sources. The trade-off is making the app accessible enough to attract users while retaining a compelling reason to pay.\n- One planning target discussed was **10,000 TRY in monthly revenue by September 2024 with 200 paying subscribers**. That was a target, not a confirmed outcome.\n- We discussed a period in which **September expenses were 11,000 TRY and revenue was 8,500 TRY**, as well as a separate reported figure of **11,000 TRY in revenue from subscriptions and corporate clients**. These figures should be assessed in their respective periods rather than assumed to describe the current position.\n- Cash-flow recommendations included forecasting income and expenses, reducing non-essential costs, negotiating supplier terms, monitoring subscription conversion and churn, and diversifying revenue.\n- Funding discussions included a **50,000 TRY microloan** and the alternative of growing organically. The key trade-off was faster investment capacity versus repayment risk and reduced flexibility. We also considered the risk that avoiding debt could slow growth.\n- We discussed protecting cash flow from **corporate client delays** by diversifying customers and planning for slower-than-expected deals.\n\n### Partnerships and external relationships\n\n- **Clinics and healthcare providers:** We discussed local clinic partnerships for research, credibility, referrals, and promotion, including outreach to Istanbul clinics.\n- **Corporate wellness:** Omar suggested exploring corporate partnerships. We discussed assessing employer needs, clarifying the offer and pricing, testing potential collaborations, and balancing partnership development with the app’s existing launch commitments.\n- **Therapy providers:** Potential teletherapy partnerships could complement self-help features, subject to appropriate provider vetting, clear referral processes, and legal review.\n- **EU expansion:** Omar’s advice to focus on the EU prompted discussion of a phased entry strategy rather than assuming every market and language could be served at once.\n- **Legal advice:** Roger, the EU legal advisor, was identified as someone to consult on GDPR, chatbot integration, and market-entry requirements.\n- **Summit representation:** Denise’s planned participation in the **March 2025 EU health tech summit** could support market research, partnerships, brand visibility, and lead generation. We also discussed preparation, cost, coverage of her other work, and follow-up. Specific partnerships or competitor insights from Denise have **not been verified** in our conversation.\n\n### User engagement and marketing\n\n- We discussed social media teasers, newsletters, localized marketing, educational content, community building, and clinic outreach.\n- For onboarding, we discussed segmenting by **language preference and relevant user needs**, testing subject lines and send times, and tailoring content and next steps. Personalization should avoid unnecessarily exposing sensitive mental-health information.\n- **Known email open rate:** The EU-specific onboarding emails achieved a **48% open rate in the first week after launch**. We discussed tracking clicks and onboarding completion alongside opens; opens can be distorted by email privacy features.\n- Earlier estimates I gave for specific open-rate improvements were **unsupported and should not be treated as forecasts**. Test changes against a control instead.\n- Engagement and product measures discussed included activation, feature adoption, active users, retention, subscription conversion, user feedback, and support satisfaction. For multilingual rollouts, compare these by language where the sample size and privacy safeguards permit.\n\n### EU localization, support, and safety\n\n- You noted that you had **not completed any multilingual app versions**. We discussed choosing initial EU markets and languages, preparing the app for localization, translating critical journeys, testing with native speakers, and expanding in phases.\n- EU customer-support chatbots and a multilingual support team were discussed as ways to improve access. Priorities included cultural sensitivity, translation quality, clear human escalation, handling mental-health queries safely, and support-team training.\n- We discussed measuring chatbot quality through satisfaction, resolution and escalation rates, language-specific performance, and regular audits—not engagement alone.\n- For privacy and security, we discussed the **January 15, 2025 quarterly security audit**, data minimization, access controls, breach response, vendor agreements, data-subject rights, and assessments of higher-risk processing. Roger should advise on the applicable requirements and integration decisions.\n- An existing DPO may be able to cover EU activities if they have the required expertise, independence, accessibility, and capacity; a separate EU-only DPO is not automatically required.\n\n### Team coordination and outstanding verification\n\n- We discussed using the **January 9, 2025 retrospective** to review launch readiness, workload, communication, and morale, then tracking actions with a clear owner and due date.\n- To reduce overlapping responsibilities, the suggested approach was a shared task board, one accountable owner per deliverable, explicit handoffs, and regular reviews.\n- **Correction:** Earlier responses presented hypothetical retrospective findings, owners, and deadlines—including a Partnership Manager assignment—as if they were confirmed. They were examples, not verified decisions. The actual retrospective notes are needed to establish what was identified and who owns each action."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days are there between my app prototype deadline and the new public launch date after the delay?",
+      "answer": "30 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many months passed between when I met Michael at the psychology conference and when we discussed our business ideas?",
+      "answer": "The number of months can’t be determined because the date you met Michael wasn’t specified."
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Could you share the agenda and outcomes of the weekly Zoom meetings Denise suggested starting March 22, 2024?",
+      "answer": "Denise suggested **weekly Zoom meetings on Fridays at 7 p.m., starting March 22, 2024**, to help manage the team. The actual agendas and outcomes were not provided."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "Can you provide the content and structure of the business plan draft started on March 10, 2024?",
+      "answer": "The draft began on **March 10, 2024**, with a target of **12 pages by April 20, 2024**. Its exact text was not supplied. The proposed structure was:\n\n1. **Cover page:** Business name, date and contact information.\n2. **Table of contents.**\n3. **Executive summary:** Mission, business overview, objectives, market opportunity and financial highlights.\n4. **Company description:** Background, location, proposed structure and offering.\n5. **Market analysis:** Industry, target customers, competitors and SWOT analysis.\n6. **Organization and management:** Team, responsibilities and advisers.\n7. **Products and services:** Mental-health app, distinguishing features and development status.\n8. **Marketing and sales strategy:** Promotion, sales and distribution channels.\n9. **Funding request:** Amount sought and intended use.\n10. **Financial projections:** Revenue, expenses, cash flow and break-even analysis.\n11. **Appendices:** Supporting research and documents.\n\n“MindfulTech” was used as an example working name; the final business name and registration status are unconfirmed."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I completed any modules in the \"Startup Basics\" course?",
+      "answer": "Your reports conflict: you first said you completed 3 of 6 modules, but later said you had never completed any. Your current completion status is unconfirmed."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever attended any launch events for the app?",
+      "answer": "You reported a launch event in the first week of June 2024 and an EU launch event at North Hub on January 9, 2025. Your personal attendance at either event is not confirmed."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of my business partnerships and app development evolve throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. Defined the mental-health app’s prototype and core features.\n2. Planned a controlled soft launch through Michael’s clinic and Denise’s network.\n3. Explored funding and partnerships with investors, including William and Roger.\n4. Expanded the app and clinic relationships through coaching and scheduling features.\n5. Developed corporate wellness partnerships and considered a dashboard and personalized coaching.\n6. Pursued Istanbul growth through pilots, referrals and marketing.\n7. Shifted toward EU expansion, local partnerships and multilingual development, though no multilingual version is confirmed complete.\n8. Focused on EU launch readiness, including legal advice, customer support, chatbots and Denise’s planned summit attendance."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different aspects of social media marketing evolve throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. **Local community content:** Using local events and activities to create relatable social media posts.\n2. **Instagram audience growth:** Building Sylvia’s Instagram following and using it to promote the app.\n3. **Campaign measurement:** Tracking Instagram campaign performance and engagement.\n4. **Interactive content:** Using live Q&As to connect with followers.\n5. **Content formats:** Reviewing the role of posts and reels in growing the audience.\n6. **Referral promotion:** Using social media to encourage referral-program participation.\n7. **EU awareness:** Expanding to multiple platforms for a planned EU-focused campaign.\n8. **Influencer partnerships:** Exploring local influencers to promote the EU launch and culturally sensitive chatbot support."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When did I decide to apply for the microloan instead of accepting the angel investment offer?",
+      "answer": "No date is recorded for that decision. You initially chose Jason’s angel investment and later said you would research microloan providers and apply soon."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "What strategies did you recommend to prepare and support the select group involved in the initial rollout to ensure their engagement and feedback were effectively managed?",
+      "answer": "- Prepare the initial beta group from Michael’s clinic and Denise’s network with tutorials, FAQs and user guides.\n- Communicate the launch date, preliminary steps and regular updates.\n- Provide clear support channels, such as email, chat or a dedicated support page.\n- Invite participants to test real-world scenarios and share feedback through dedicated channels.\n- Monitor engagement and app performance, respond promptly to issues, and use feedback for iterative improvements.\n- Maintain engagement after launch through updates, ongoing support and interactive Q&A sessions."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "How did my marketing campaign in May perform?",
+      "answer": "By May 18, 2024, Sylvia’s Instagram activity had reached **620 followers** with **4 reels and 6 posts**. By May 19, you reported spending **4,000 TRY on marketing**.\n\nThe campaign’s engagement rate, email open rate and attributable sign-ups are unavailable, so its overall effectiveness can’t be determined."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "How is the pilot program coming along so far?",
+      "answer": "The Istanbul pilot has **250 users toward its 300-user Q1 2025 target** as of January 9: **83.3% of the target**, with 50 users remaining.\n\nIt’s unclear whether the 250 are enrolled or actively participating, so an **active participation rate is not yet available**."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many users have signed up for the beta program?",
+      "answer": "48 users."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "What is the upsell rate for coaching services with the current onboarding email sequence?",
+      "answer": "The reported coaching upsell rate was **14% as of September 19, 2024**. The numerator, denominator and measurement period were not provided."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many followers do my influencer partnerships reach in total after Denise secured the new contracts?",
+      "answer": "The three new influencer partners have **25,000 followers combined**. The total across all partnerships is unconfirmed."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Given my decision to decline the acquisition offer and focus on upselling coaching services, how can I balance funding needs, mentorship goals, and user retention strategies to sustainably grow my app?",
+      "answer": "- **Fund growth carefully:** Build a monthly cash-flow forecast using confirmed receipts, coaching costs and commitments. Test upselling on a small scale before increasing spending; compare any funding offers on their full terms and equity impact.\n- **Use mentorship deliberately:** Ask Omar to review the growth plan and introduce relevant contacts. Use qualified legal and financial advisers for investment terms, regulation and contracts.\n- **Upsell responsibly:** Offer coaching as an optional, clearly priced service, without pressure or targeting based on sensitive mental-health data. Confirm coach capacity, qualifications and contracts before expanding.\n- **Protect retention:** Improve onboarding, reliability and support; gather voluntary feedback and address reasons users leave.\n- **Review results together:** Track coaching upsell conversion, retention, revenue and delivery costs by period. Your reported **14% upsell rate** lacks a confirmed numerator, denominator and period, so verify those before treating it as a baseline or claiming improvement."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning to bring on some external help for an upcoming project. How should I structure the agreements to handle changes in project scope effectively?",
+      "answer": "Include a **change-control clause** covering:\n\n- **Baseline scope:** Define deliverables, specifications, exclusions, milestones, fees and acceptance criteria.\n- **Change requests:** Require a written request describing the proposed change and its impact on cost, timeline and resources.\n- **Approval authority:** Name who can approve changes for each party.\n- **Written change order:** Require both parties to approve revised scope, fees, milestones and acceptance criteria before work begins. Specify who pays for any authorized assessment.\n- **Unapproved work:** State that informal requests do not change the agreement, and define how urgent changes are authorized.\n- **Disagreements:** Specify what happens if a change is rejected or the parties cannot agree, including whether existing work continues.\n- **Related terms:** Address any effects on intellectual property, confidentiality, data protection and termination.\n\nHave qualified counsel review the agreement for the applicable jurisdiction."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm planning the next phase of my product rollout. How would you suggest structuring the release?",
+      "answer": "- **Phase 1 — Assess:** Confirm target markets, app language readiness, budget, support coverage and legal requirements with Roger.\n- **Phase 2 — Prepare:** Prioritize German for the initial Germany rollout; complete and review translations, privacy information, safety guidance and support materials.\n- **Phase 3 — Pilot:** Run a limited, legally cleared pilot with dedicated local support. Track participation, retention, feedback and safety issues.\n- **Phase 4 — Improve:** Resolve pilot issues and agree on readiness criteria before expanding.\n- **Phase 5 — Scale:** Expand gradually in Germany, then consider France after validating demand, localization and support readiness. Treat the February 15 pilot and Q2 full-entry dates as targets to reconfirm."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a summary of how my partnership plans with Denise have developed and progressed over time?",
+      "answer": "- **Initial partnership planning:** After knowing Denise since university in 2021, you considered her as a business partner, citing her reliability, good communication and shared goals. You planned to discuss roles, financial contributions and resources, try a pilot project and hold regular check-ins.\n- **Working together:** Denise became involved in marketing and business development. You reported that she secured the CityCare clinic partnership in November 2024, though the agreement’s execution and outcomes remain unconfirmed.\n- **EU expansion:** You described Denise’s EU launch marketing plan as finalized and said she had secured influencer partnerships. The contracts, deliverables and campaign execution still need verification.\n- **Ongoing coordination:** You moved your proposed weekly check-in with Denise to Wednesdays at 7 p.m. in January 2025; her agreement and the first meeting remain unconfirmed.\n- **Next opportunities:** Denise has plans to attend an EU health tech conference or summit. You mentioned events in February and March 2025, but whether they are the same event, and whether she attended, is unclear.\n\n**Still to confirm:** Your formal partnership terms with Denise—including ownership, financial contributions and decision-making responsibilities—have not been established in the information available."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a thorough summary of everything we've covered about developing and managing my wellness app, including the strategic, financial, partnership, and user engagement aspects we've discussed so far?",
+      "answer": "## App and product development\n\n- **Concept:** Your wellness app, referred to in an earlier draft as *MindfulTech*, combines psychology and digital tools. The business name and registration are not confirmed.\n- **Prototype:** You reported completing a five-feature prototype by May 18, 2024. The exact feature list needs confirmation: discussions included mood tracking, appointment booking, journaling, reminders, a resource library, community support and progress tracking.\n- **Other features:** You reported launching coaching scheduling and integrating it with the app calendar. A corporate wellness dashboard was discussed and later described as a prototype; its current readiness and integration are unconfirmed.\n- **Community:** Forums and chat groups were proposed, but their implementation is unconfirmed. Any launch should include privacy safeguards, moderation and crisis-escalation procedures.\n- **Multilingual development:** You previously reported English and German development and later referred to completion by January 5, 2025. You have since said that **no multilingual versions were completed**. Verify the actual build and release status before making launch claims.\n\n## Launch and expansion strategy\n\n- **Original launch:** You planned a controlled soft launch with a 50-user goal and reported 48 sign-ups by May 19, 2024—**96% of the goal**. The exact launch date and active participation remain unclear.\n- **Full launch:** You discussed moving the full public launch from June 15 to July 1, 2024, and reported a July 1 app update. Completion of the full launch and necessary authorizations remain unconfirmed.\n- **Istanbul:** You reported **250 users toward a 300-user Q1 2025 pilot target** by January 9: **83.3% of the target**, with 50 remaining. Confirm whether those 250 were enrolled or actively participating; no active participation rate is available.\n- **EU expansion:** Your preference is a gradual, research-led launch with dedicated local support, followed by scaling after pilot validation. Germany and then France were earlier priorities; later discussions also included Turkey, which is not an EU member.\n- **Timeline:** February 15, 2025 was discussed as an EU pilot target and Q2 2025 as a full-entry target. Other earlier references to January or February launches need reconciliation. Treat readiness and completion as unconfirmed.\n- **Market research:** You reported 65% interest in multilingual functionality in a November 20 survey, but the sample and question are unknown. Language and feature preference percentages previously presented by me were examples and should not be treated as verified results.\n\n## Legal, privacy and security\n\n- **Business registration:** You previously reported completing LLC registration but later said you had never completed it. Verify the registry and entity status with qualified Turkish counsel and an accountant.\n- **Licensing:** The Turkish authorization and the reported EU software-license application both require clarification of the authority, application type, status and legal basis. Do not assume there is a generic EU-wide software license. The March 15, 2025 approval date may be a target rather than an official deadline.\n- **EU legal advice:** You planned to meet EU legal advisor Roger on January 12, 2025. Confirm his qualifications, engagement, any conflicts and the meeting outcome. It is also unclear whether he is the same Roger previously discussed as an investor.\n- **GDPR priorities:** Map personal and health-data flows; establish applicable legal bases; review privacy notices, retention, access controls, vendors and transfers; test user-rights and breach procedures; and assess whether a data protection impact assessment or DPO appointment is required. A single qualified DPO may cover EU activities if the applicable requirements are met; a separate EU DPO is not automatically required.\n- **Security audits:** You referenced a quarterly audit scheduled for **January 15, 2025** and several earlier audits. Confirm their completion and the ongoing schedule; findings are not available. An audit does not itself guarantee compliance or safety.\n- **Security controls:** You reported implementing two-factor authentication and daily cloud sync. Confirm their coverage and recovery procedures. Cloud sync is not necessarily a backup; independent backups and restore tests need verification.\n\n## Customer support and chatbots\n\n- **Support team:** You reported hiring two part-time multilingual agents starting January 5, 2025 and establishing a 24-hour SLA. Languages, working hours, training, coverage and actual SLA performance are unknown. Confirm how the team coordinates with HelpDesk Pro and whether the SLA measures response or resolution.\n- **Chatbots:** You reported launching EU customer-support chatbots on January 7, 2025. Their vendor, languages, functionality, results, safeguards and backend integration are unknown.\n- **Mental-health queries:** Keep chatbot scope limited, provide clear human handoff and crisis resources, use clinician-reviewed testing, and minimize sensitive data. Seek legal advice before backend integration; do not assume the bots provide clinical care or reliably detect distress.\n- **Readiness:** Validate multilingual support quality, escalation routes and staffing before scaling. February 1 and February 15 were both discussed as readiness dates and need clarification.\n\n## Users, feedback and engagement\n\n- **Active users:** You reported **1,100 active users by November 29, 2024**, versus 900 on October 24. That is a reported increase of **200 users, or 22.2%**, but the activity definitions and measurement periods are unknown, so comparability is unconfirmed.\n- **Subscribers:** You reported 400 paying subscribers and a price of 49 TRY per month. At full price, that implies **19,600 TRY gross monthly**, before discounts, taxes and fees—not verified receipts. Reconcile this with reported revenue and the relevant dates.\n- **Satisfaction surveys:** Earlier reports included 92% positive feedback from 400 respondents and an 80% survey response rate; you later said you had never conducted user satisfaction surveys. Verify whether these refer to different surveys and check source records. **No reliable overall satisfaction or response percentage is currently established.**\n- **Focus groups:** Earlier Istanbul focus-group reports conflict with your later statement that you had never conducted Istanbul user focus groups. Verify the records before relying on those findings.\n- **Referral program:** You reported an 18% signup increase in the first two weeks and an earlier 15% figure. Baselines, counts, periods and attribution need reconciliation. Signup growth is not the same as engagement or referral conversion.\n- **Analytics:** Google Analytics, Mixpanel and surveys were discussed, but implementation is unconfirmed. Review health-data exposure, vendor transfers and the applicable legal basis before adding tracking tools.\n- **Metrics to establish:** Track active participation, onboarding completion, retention, support response and resolution, satisfaction, and paid conversion using defined numerators, denominators and periods. Compare percentage changes only against comparable baselines.\n\n## Marketing and communications\n\n- **Denise’s EU plan:** You described a finalized launch plan and secured influencer partnerships, but dates, contracts, deliverables and execution need verification.\n- **Sylvia’s campaign:** You reported a **3,000 TRY** influencer budget and January 15, 2025 start. Confirm execution and whether that amount is included in the broader January marketing budget. Sylvia is 17, so provide adult supervision and age-appropriate working arrangements.\n- **Instagram:** You reported 3,200 followers by January 9, up from 2,800—an increase of **400, or 14.3%**. This is follower growth, not an engagement rate; engagement-rate data are unavailable.\n- **EU onboarding email:** You reported a **48% open rate in the first week after launch**. Confirm the number of unique opens, delivered-email denominator, dates and reporting source; privacy protections can inflate opens. An earlier 45% figure was an expectation, not an observed result.\n- **Email testing:** Test subject lines one variable at a time, use neutral wording and avoid revealing mental-health information. My earlier predicted open-rate increases for personalization were unsupported and should be disregarded.\n- **EU health tech events:** You mentioned a February 2025 conference and a March summit. Confirm whether they are separate events and whether Denise registered or attended. No verified competitor or partnership insights from the summit are available; examples I previously supplied were fictional.\n- **North Hub:** You reported that Amy helped with an EU launch event on January 9, 2025. Attendance, outcomes and whether it constituted an app launch are unknown.\n\n## Partnerships and professional support\n\n- **Michael’s clinic:** You discussed coaching and referral programs, previously mentioning 15 patients and later an expansion to 30. Confirm whether 30 is a target or actual count, along with costs, terms and app use. Reported clinic satisfaction percentages lack sufficient denominator and survey context; they do not establish clinical efficacy.\n- **Global Health Corp:** You reported a corporate wellness pilot with **120 employees enrolled** and 88% satisfaction among corporate users. The satisfaction denominator and active participation rate are unknown. Employee health information needs protection from employer identification.\n- **CityCare:** You reported Denise secured a clinic partnership, while an agreement was still being planned. Confirm whether it was signed and what it permits before claiming outcomes or endorsement.\n- **Coaching contracts:** Earlier reports of signed freelancer contracts conflict with your later statement that you had never signed them. Verify the documents and obligations.\n- **Advisors and team:** Omar provides trusted strategic mentorship; Roger’s legal engagement needs confirmation; Denise supports marketing and partnerships; and Amy has helped with presentations and events. Whether the different people named William, Andrew and Stephanie are the same individuals in their respective references remains unclear.\n\n## Finances, funding and budgets\n\n- **January 2025 forecast:** You reported **14,000 TRY in expenses** and **12,000 TRY in revenue**, a **2,000 TRY forecast shortfall**. This does not by itself establish a cash deficit.\n- **January marketing:** You allocated **12,000 TRY** to EU launch and Istanbul expansion. Confirm whether it is included in the 14,000 TRY expense forecast, what has been committed and whether it is affordable. Previous detailed splits and claims that an extra 3,000 TRY was required were hypothetical.\n- **November 2024:** You reported 13,000 TRY in expenses and 11,000 TRY in revenue, a 2,000 TRY shortfall; cash balance and accounting basis remain unclear.\n- **Funding:** You discussed William’s 40,000 TRY for 12%, Roger’s 30,000 TRY for 10%, and a later EU angel offer or investment of 50,000 TRY for 15%. Verify executed agreements, receipts, entity status, rights and the current cap table before treating these as completed financing.\n- **Loans and reserves:** You reported rejecting several loan offers in favor of organic growth, equity or reserves. Current cash, reserve balance and other debt are unknown.\n- **Planning:** Reconcile cash timing, actual commitments, subscription receipts and campaign costs before authorizing additional spending.\n\n## Team management and next priorities\n\n- **Retrospectives:** You referenced a January 9, 2025 biweekly retrospective about EU readiness and morale. Its actual findings and action items were not supplied.\n- **Correction:** I previously presented morale concerns, launch gaps, assigned roles and January deadlines as if they came from that retrospective. Those were unsupported examples—including the claim that a “Partnership Manager” owned external-partner readiness. Verify the meeting notes and assign real owners.\n- **Practical next steps:**\n  1. Verify the app’s actual language, feature, security and launch status.\n  2. Reconcile registration, licensing and investment records with qualified advisors.\n  3. Confirm support coverage, chatbot safeguards and audit findings.\n  4. Rebuild the EU pilot timeline around verified readiness, budget and legal advice.\n  5. Establish privacy-conscious metrics with clear denominators and review the results before scaling."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days are there between my app prototype deadline and the new public launch date after the delay?",
+      "answer": "30 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many months passed between when I met Michael at the psychology conference and when we discussed our business ideas?",
+      "answer": "The number of months is unknown; the date you met Michael wasn’t specified."
+    }
+  ]
+}

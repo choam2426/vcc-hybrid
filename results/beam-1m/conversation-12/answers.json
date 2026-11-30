@@ -1,0 +1,368 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Can you tell me more about Cassandra's professional background and qualifications?",
+      "answer": "Cassandra is your mother and longtime mentor. She has advised you on salary negotiations, stress management, and work-life balance. Her professional background, job title, qualifications, and credentials are not confirmed."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What specific feedback did Stephanie give on the cover letter critique on February 28?",
+      "answer": "I don’t have a record of Stephanie’s specific feedback on the cover letter critique on 28-02."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever updated my LinkedIn profile?",
+      "answer": "Yes. You reported reactivating your LinkedIn profile on 05-05, though whether you updated its content is unclear."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever attended an interview at North Ericshire General Hospital?",
+      "answer": "No, you said you never attended an interview at North Ericshire General Hospital."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my discussions about career development and compensation evolve in order? Mention ONLY and ONLY seven items.",
+      "answer": "1. Targeted a senior role by 30-06-2024 and a 20% increase from your $58,000 salary.\n2. Compared offers and chose MedPsych’s $69,500 base plus a $5,000 signing bonus over the hospital’s $62,000 base plus a $3,000 signing bonus.\n3. Developed your clinical and leadership skills while discussing a possible 10% raise after six months.\n4. Pursued promotion, initially seeking a 15% increase, and reported becoming Lead Clinical Psychologist at an $82,000 base.\n5. Reported a subsequent 12% raise to $92,000 effective 01-09, plus an additional $3,000 annual training budget.\n6. Explored director-level development, telehealth leadership, and executive coaching, with a $2,000 coaching investment under consideration.\n7. Chose strategic planning as your coaching focus, setting goals for decision-making, long-term vision, risk management, stakeholder communication, and cross-departmental collaboration."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different professional tools and collaboration methods develop throughout our conversations in order? Mention ONLY and ONLY nine items.",
+      "answer": "1. **Jobscan and Grammarly** for tailoring applications and improving cover letters.\n2. **Trello** for tracking applications, offers, negotiations, and later projects.\n3. **LinkedIn and professional networking** for building connections and exchanging insights.\n4. **Slack training** to strengthen workplace communication.\n5. **EHR tools** to streamline clinical documentation.\n6. **Notion** to organize career records and leadership achievements.\n7. **Asana and Microsoft Teams** for team project management and collaboration.\n8. **Zoom and virtual discussions** for coaching, mentorship, and professional networking.\n9. **Power BI dashboards** for tracking team performance and leadership KPIs."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When did I meet Sarah at the conference?",
+      "answer": "I don’t have a confirmed date for when you met Sarah at a conference."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did my initial interaction at the conference influence the timeline and approach I took to revising my professional documents?",
+      "answer": "I don’t have enough information to determine how your initial conference interaction influenced when or how you revised your professional documents."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What time does the Cappadocia trip flight leave and return?",
+      "answer": "- **Leaves:** 15-05 at 13:00\n- **Returns:** 17-05 at 18:00"
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "How did the project perform compared to our initial goals?",
+      "answer": "- **Leadership goals:** The dashboard showed **80% goal completion as of 15-09**, up **5 percentage points** from 75% on 10-09. Whether that means 20% of goals remain depends on how the dashboard calculates completion.\n- **Process-improvement project:** It was reported **70% complete as of 20-08**, with a deadline of **15-10**. Its later status and completion are unconfirmed.\n- **Team efficiency:** You reported a **12% improvement** after introducing the strategic-planning framework, though the baseline and calculation still need verification."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many job openings have I applied to, and what area am I targeting for my search?",
+      "answer": "You reported applying to **12 job openings** and targeting **senior clinical psychology and leadership roles**, with an interest in telehealth leadership. You later said you were no longer searching externally."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "What is the annual membership fee I paid to join the Turkish Psychological Association?",
+      "answer": "The annual membership fee you paid is not known."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "Between my CBT certification course and the Advanced CBT course, which one am I planning to invest more money in?",
+      "answer": "The CBT certification course: **$1,200**, compared with **$900** for the Advanced CBT course."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How can I combine my clinical experience, use of Jobscan, telepsychology growth, and negotiation skills to maximize my chances of securing a senior role with the best contract terms?",
+      "answer": "- **Target senior roles that preserve patient contact** while offering leadership responsibility, flexibility, and a path toward director-level work.\n- **Lead with clinical and leadership evidence:** Highlight your eight years of clinical experience, leadership of a 10-person team, Advanced CBT training, and process-improvement work. Verify outcome figures and present them without patient-identifiable details.\n- **Use Jobscan selectively:** Match your CV to each role’s genuine requirements and relevant keywords; prioritize accuracy and readability over a high score.\n- **Position telepsychology as a strength:** Emphasize your experience and interest in safe, accessible remote care and telehealth leadership. Verify local legal requirements and avoid relying on unverified growth forecasts.\n- **Negotiate the whole package:** Research comparable local roles and discuss recurring base salary, bonus terms, leave, remote-work arrangements, training funds, clinical workload, patient contact, and review dates.\n- **Get the final terms in writing:** Review the contract and any bonus or reimbursement conditions before accepting; consult a contract lawyer where appropriate.\n- **Apply the same approach internally** if you prefer not to search externally: use your verified achievements to support a development and compensation discussion at MedPsych."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm looking at a few job listings and trying to figure out which ones might be the best fit for me. How would you help me narrow down the options?",
+      "answer": "I’d compare the listings against your priorities:\n\n1. **Clinical fit:** Leadership scope, patient contact, clinical specialty and team responsibilities.\n2. **Total compensation:** Base salary, bonuses, leave and professional-development funding.\n3. **Flexibility:** Remote options, working hours, on-call expectations and commute.\n4. **Growth:** Strategic-planning responsibilities and a path toward director-level work.\n5. **Sustainability:** Caseload, staffing, clinical coverage and protection of personal time.\n\nSend me the listings or their key details, and I’ll rank them against these criteria, flag missing information and suggest questions for each employer."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm exploring job opportunities and want to understand what kinds of work arrangements companies typically offer. Can you tell me about the different options available?",
+      "answer": "- **On-site:** Work primarily at the employer’s location.\n- **Hybrid:** Split time between the workplace and a remote location.\n- **Fully remote:** Work away from the workplace, subject to employer and location requirements.\n- **Flexible hours:** Adjust start and finish times, sometimes around required core hours.\n- **Compressed workweek:** Work full-time hours over fewer days.\n- **Part-time:** Work fewer hours than a full-time employee.\n- **Job sharing:** Two people share one position’s responsibilities.\n- **Shift work:** Work scheduled hours that may include evenings, nights, or weekends.\n- **Contract or freelance:** Work under a fixed-term or project-based agreement.\n- **Temporary or seasonal:** Work for a limited period or during busy seasons."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a comprehensive summary of how my career planning and job search have developed over our conversations?",
+      "answer": "## Career direction\n\n- You began with **8 years of clinical experience** and a goal of moving into a senior psychology role by **30-06-2024**, targeting a **20% increase** on your previous **$58,000 annual salary**.\n- Your priorities included leadership responsibility, meaningful patient contact, flexible or remote work, professional development, and protected time with Sharon.\n- Over time, your goal evolved toward **director-level leadership**, with particular interest in strategic planning and possible specialization in **telehealth leadership development**.\n- You later said you were **not searching externally** and wanted to focus on internal growth at MedPsych.\n\n## Job search and preparation\n\n- You tailored applications using **Jobscan and Grammarly**, tracked opportunities in **Trello**, and later organized career material in **Notion**.\n- You reported **12 applications since 01-03**, including five rejections and three nonresponses; you said all pending applications had closed by **22-04**. Earlier application counts differed.\n- Sarah helped improve your reported Jobscan cover-letter impact score from **65% to 85%**. You practiced negotiation and interview responses, although reports about mock interviews with Sarah later conflicted.\n- You joined the **Turkish Psychological Association on 31-03**, attended its conference on **07-04**, and attended a workplace-diversity webinar on **12-05**, where you reported making three contacts.\n- You used networking and mentoring support from Cassandra, Nicolas, Sarah, and other contacts. You reactivated LinkedIn on **05-05**.\n\n## Offers and move to MedPsych\n\n- **North Ericshire General Hospital:** You reported an offer of **$62,000 annual base salary**, 20 vacation days, and a negotiated **$3,000 signing bonus**. You declined it on **14-04**.\n- **MedPsych Clinic:** You reported final initial terms of **$69,500 annual base salary**, a **$5,000 signing bonus**, and a full-remote option. You consulted a contract lawyer on **13-04** and discussed negotiation with Cassandra.\n- You started at MedPsych on **01-05-2024 at 09:00**. You reported enjoying the work and collaboration and received positive feedback about your leadership potential.\n- Some onboarding and earlier interview histories were reported inconsistently and remain unresolved.\n\n## Clinical and leadership development\n\n- You completed an **Advanced CBT course**, reporting a **95% final score**, and wanted to retain and develop your clinical skills alongside leadership.\n- You reported that using MedPsych’s EHR reduced documentation time by **15%**.\n- You explored leadership training, mentorship, conflict resolution, telepsychology, strategic planning, and data analysis. You chose **strategic planning** as a particular development priority.\n- You built a portfolio with **five leadership achievements and two patient success stories**, with the intention of keeping career records organized and privacy-safe.\n\n## Promotion and compensation\n\n- You completed a promotion interview on **20-06 at 10:00** with **five senior staff members**; the location is unknown.\n- You reported a promotion offer on **23-06**, followed by promotion to **Lead Clinical Psychologist**. The terms you described included **$82,000 annual base salary**, **35 vacation days**, and a **$2,000 annual training stipend**.\n- You began the leadership role on **01-07**, leading a **10-person clinical team**.\n- Following a **30-08 performance review**, you reported a **12% raise to $92,000 effective 01-09** and an additional **$3,000 annual training budget**.\n- You also referred to a **$4,000 bonus** as confirmed. Its payment and terms, the training-budget relationship, and the written salary details remain to be verified.\n\n## Leadership projects and results\n\n- You reported introducing a patient-intake protocol on **18-07**, associated with a **15% reduction in wait times**. You separately reported a **10% improvement in team patient-satisfaction scores**; both outcomes need validation before wider use.\n- A **30-07 team engagement survey** reportedly showed **90% satisfaction**. Its question, response rate, and respondent count remain unknown.\n- You prioritized **process improvement before team expansion**, with a project deadline of **15-10**. You reported **70% project completion as of 20-08**.\n- You reported implementing a strategic-planning framework on **09-09**, associated with a **12% improvement in team efficiency**. The baseline and measurement method still need verification.\n- Your leadership KPI dashboard reportedly showed **75% goal completion as of 10-09** and **80% as of 15-09**. These leadership figures are separate from the process-improvement project’s completion percentage and do not, by themselves, establish project success or on-time delivery.\n- You have used or explored **Asana, Trello, Microsoft Teams, and Power BI** for coordination, tracking, and analysis.\n\n## Executive coaching and future preparation\n\n- You considered a **$2,000 executive-coaching investment** to support strategic planning and director-level readiness.\n- Your stated coaching goals are stronger **decision-making, long-term vision, risk management, stakeholder communication, and cross-departmental collaboration**.\n- Earlier, you described a program starting **01-09**, reported completing three sessions, and mentioned **Thursday sessions from 18:00–19:00**, a **one-hour duration**. More recently, you described looking for a coach. The program’s current status, cadence, contract, and reimbursement remain unclear.\n- You also described **Friday 16:00–18:00** strategic-planning time and wanted development to remain compatible with clinical work and personal boundaries.\n- You were invited by Sylvia to a professional ethics seminar on **10-10**; its year, time, location, duration, cost, and program are unconfirmed.\n\n## Current priorities\n\n1. Complete the process-improvement project by **15-10**, while protecting patient safety and team capacity.\n2. Define and validate project and leadership metrics before presenting results.\n3. Clarify your coaching status and use strategic-planning development to prepare for future director-level responsibilities.\n4. Verify written compensation, bonus, leave, and training-budget terms.\n5. Explore telehealth leadership and applicable local requirements without relying on unverified job-market growth forecasts.\n6. Maintain patient contact, professional relationships, and protected time with Sharon while continuing internal career development."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a clear summary of how my job search and interview preparation have progressed over the past few weeks?",
+      "answer": "- **Job search:** You previously reported submitting 12 applications since 01-03, with five rejections and three non-responses. By 22-04, you said all pending applications had closed. More recently, you decided to focus on internal growth and **not search externally**.\n- **Preparation:** You worked on tailored applications, negotiation and structured interview responses. Some earlier reports about mock interviews with Sarah conflict with your later account, so their completion is unconfirmed.\n- **Offers:** You declined North Ericshire General Hospital’s offer and accepted MedPsych’s reported **$69,500 base salary plus a $5,000 signing bonus**.\n- **Advancement:** You completed a promotion interview on **20-06 at 10:00** with five senior staff members; the location is unknown. You were subsequently promoted to Lead Clinical Psychologist.\n- **Current focus:** You’re developing internally toward director-level responsibilities while retaining meaningful patient contact. You reported a later raise to **$92,000 effective 01-09**, subject to written confirmation."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days did I have between meeting Sarah at the Istanbul conference and the deadline she suggested for updating my resume?",
+      "answer": "I don’t have a confirmed date for meeting Sarah or the résumé deadline she suggested, so I can’t calculate the number of days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days do I have between finishing my resume optimization and starting my new job at MedPsych Clinic?",
+      "answer": "I can’t determine the number of days without the date you finished optimizing your resume. You started at MedPsych Clinic on **01-05-2024**."
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Can you tell me more about Cassandra's professional background and qualifications?",
+      "answer": "Cassandra is your mother and a career mentor. She has shared experience negotiating contracts and advised you on benefits, interview preparation, and work-life balance. I don’t have verified details of her job titles, education, or professional qualifications."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What specific feedback did Stephanie give on the cover letter critique on February 28?",
+      "answer": "Stephanie’s specific feedback on the cover letter wasn’t stated in the conversation."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever updated my LinkedIn profile?",
+      "answer": "You’ve given conflicting accounts: you previously said you had updated your LinkedIn profile, but later said you had never updated it."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever attended an interview at North Ericshire General Hospital?",
+      "answer": "No, you said you had never attended an interview at North Ericshire General Hospital."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my discussions about career development and compensation evolve in order? Mention ONLY and ONLY seven items.",
+      "answer": "1. You assessed your $58,000 clinical psychology salary and explored better-paid opportunities.\n2. You sought help with job searching, senior-role applications, interviews, and salary negotiation.\n3. You considered a 10% raise after six months and how to discuss it with HR.\n4. You prepared for a performance review and a potential 12% raise.\n5. You discussed securing a raise and leadership role through 2025 and what that meant for your career.\n6. You explored director-level clinical psychology roles in Turkey by 2028 and the skills needed to advance.\n7. You considered $2,000 executive coaching to develop strategic planning skills, including your Thursday 6–7 PM sessions (one hour)."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different professional tools and collaboration methods develop throughout our conversations in order? Mention ONLY and ONLY nine items.",
+      "answer": "1. Explored telepsychology as a way to deliver and manage clinical services.\n2. Considered how to balance digital collaboration with in-person leadership.\n3. Started using Asana for leadership project management on June 25.\n4. Explored assigning tasks and tracking team workflows in Asana.\n5. Turned to Microsoft Teams for team communication and collaboration starting July 5.\n6. Considered balancing Teams-based collaboration with in-person interactions.\n7. Started using Power BI on September 1 to track team performance.\n8. Developed KPI dashboards to identify improvements and communicate progress.\n9. Focused on executive coaching for strategic planning and cross-departmental collaboration; your scheduled sessions are **one hour**, Thursdays from 6–7 PM."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When did I meet Sarah at the conference?",
+      "answer": "November 12, 2023."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did my initial interaction at the conference influence the timeline and approach I took to revising my professional documents?",
+      "answer": "At the Istanbul conference, Sarah suggested updating your résumé by **March 15**. That gave you a deadline and prompted you to seek her feedback on both your résumé and cover letter, tailoring them to the roles you planned to pursue."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What time does the Cappadocia trip flight leave and return?",
+      "answer": "Departs May 15 at 13:00; returns May 17 at 18:00."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "How did the project perform compared to our initial goals?",
+      "answer": "As of September 15, the leadership KPI dashboard showed **80% goal completion**, with 20% remaining. The dashboard alone doesn’t establish whether the project was ahead of or behind the original schedule."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many job openings have I applied to, and what area am I targeting for my search?",
+      "answer": "You’ve applied to **18 job openings**, targeting hospitals around **North Ericshire**, including nearby towns slightly beyond a 50 km radius."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "What is the annual membership fee I paid to join the Turkish Psychological Association?",
+      "answer": "$175 per year."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "Between my CBT certification course and the Advanced CBT course, which one am I planning to invest more money in?",
+      "answer": "The CBT certification course: $1,200, compared with $900 for the Advanced CBT course."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How can I combine my clinical experience, use of Jobscan, telepsychology growth, and negotiation skills to maximize my chances of securing a senior role with the best contract terms?",
+      "answer": "- **Target senior roles:** Highlight clinical outcomes, team leadership, service development, risk management, and strategic planning in your CV and interviews.\n- **Tailor each application with Jobscan:** Compare your CV with the job description, incorporate relevant keywords truthfully, and review the final document yourself. Remove confidential patient information before uploading it.\n- **Show telepsychology readiness:** Emphasize relevant remote-care experience, digital tools, patient privacy, and clinical governance. Research each employer’s telepsychology plans and applicable Turkish requirements.\n- **Prepare negotiation evidence:** Document measurable achievements, research comparable roles, and define your preferred terms, minimum acceptable offer, and alternatives.\n- **Negotiate the whole contract:** Discuss salary, bonuses, benefits, working hours, remote-work expectations, caseload, decision-making authority, professional development funding, leave, and termination terms.\n- **Get the offer in writing:** Review the complete contract before accepting, and seek qualified legal advice if any terms are unclear."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm looking at a few job listings and trying to figure out which ones might be the best fit for me. How would you help me narrow down the options?",
+      "answer": "I’d compare each listing against your goals and priorities:\n\n- **Career direction:** Potential to advance toward director-level clinical psychology or leadership roles.\n- **Responsibilities:** Opportunities to build strategic planning, decision-making, and team leadership skills.\n- **Qualifications:** Match with your clinical credentials and the role’s requirements in Turkey.\n- **Practical fit:** Compensation, location, schedule, and work-life balance.\n- **Growth and culture:** Development opportunities and an inclusive workplace.\n\nSend me the listings and your must-haves, and I’ll rank the options and highlight any gaps or questions to ask employers."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm exploring job opportunities and want to understand what kinds of work arrangements companies typically offer. Can you tell me about the different options available?",
+      "answer": "Common work arrangements include:\n\n- **On-site:** Work primarily at the employer’s location.\n- **Remote:** Work away from the employer’s location, either within a specified region or from various locations.\n- **Hybrid:** Split time between on-site and remote work.\n- **Full-time or part-time:** Work a standard schedule or fewer hours.\n- **Flexible hours:** Adjust your start and end times, sometimes around required core hours.\n- **Compressed workweek:** Work your agreed hours over fewer days.\n- **Shift work:** Work scheduled shifts, which may include evenings, nights, or weekends.\n- **Job sharing:** Share one position’s responsibilities and hours with another employee.\n- **Contract, freelance, or temporary work:** Work for a defined period or project, sometimes as an independent contractor."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a comprehensive summary of how my career planning and job search have developed over our conversations?",
+      "answer": "## Career planning and job-search summary\n\n### Initial career goals\n\n- You set a goal of securing a **senior clinical psychologist role by June 30, 2024**, with a target salary increase of **20%**.\n- You discussed drawing on your eight years of experience, tailoring applications, preparing for interviews, and building a portfolio.\n- You considered opportunities in both **North Ericshire and Istanbul**, weighing role fit, compensation, location, and longer-term advancement.\n\n### Job search and advancement\n\n- You used application-tracking approaches, including Trello, to organize opportunities and follow-ups.\n- You discussed submitting **12 applications from March 1** and closing the pending application process by April 22.\n- Our conversations covered interview preparation, evaluating potential offers, negotiating compensation—including a figure of **$82,000**—and considering benefits such as a **$2,000 annual training stipend**.\n- You later discussed updating your application status to **“Promoted”** and reported securing a raise and a leadership role through 2025. We also discussed how to build on that position rather than treating it as a guarantee of future job security.\n\n### Leadership development\n\n- Your focus shifted toward demonstrating leadership impact and preparing for **director-level roles**.\n- You tracked leadership KPIs, including a reported **80% goal-completion figure as of September 15**, and considered how to communicate progress and prioritize the remaining goals. The exact meaning of 80% depends on how the dashboard calculates it.\n- You began using **Power BI on September 1** to track team performance and explored dashboards, trends, and areas for improvement.\n- You also considered how to lead an international team inclusively and use its diversity to strengthen collaboration.\n\n### Coaching and professional development\n\n- Andrew suggested exploring **executive coaching**, with a stated cost of **$2,000**. You chose **strategic planning** as your focus and planned to assess the cost against the potential benefits.\n- Your coaching goals are stronger decision-making, a clearer long-term vision, better risk management, improved stakeholder communication, and stronger cross-departmental collaboration.\n- You planned to look for a coach with relevant strategic-planning expertise. You also mentioned coaching on **Thursdays from 6–7 p.m.**, a **one-hour session**, and reserved **Fridays from 4–6 p.m.** for strategic planning.\n- You considered attending Sylvia’s professional ethics seminar on **October 10** to develop ethical judgment and professional connections; its duration has not been established.\n\n### Longer-term direction\n\n- You explored the outlook for **director-level clinical psychology roles in Turkey by 2028** and the clinical, operational, and leadership experience that could strengthen your candidacy.\n- The previously discussed **18% growth figure was not substantiated**; it should not be relied on without a source. Earlier claims that a Ph.D. or particular certifications are required should likewise be checked against Turkish regulations and individual job postings.\n- Across your plans, you have also emphasized maintaining work–life balance, including protecting personal time and making room for your Fethiye trip."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a clear summary of how my job search and interview preparation have progressed over the past few weeks?",
+      "answer": "- **Job search:** You submitted 12 applications beginning March 1 and tracked them in Trello. You also received positive feedback from MedPsych Clinic’s HR team.\n- **Interview preparation:** You organized your portfolio and interview materials in Notion, considered mock interviews with Sarah, and prepared for an internal promotion interview at MedPsych Clinic scheduled for June 20.\n- **Outcome:** You progressed to a promotion and secured a leadership role and raise, shifting your focus toward succeeding in leadership and preparing for future director-level opportunities."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days did I have between meeting Sarah at the Istanbul conference and the deadline she suggested for updating my resume?",
+      "answer": "124 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days do I have between finishing my resume optimization and starting my new job at MedPsych Clinic?",
+      "answer": "52 days."
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Can you tell me more about Cassandra's professional background and qualifications?",
+      "answer": "I don’t have verified information about Cassandra’s professional background or qualifications. You’ve mentioned that she advised you on work-life balance and suggested consulting a lawyer, but that doesn’t establish her profession or credentials."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What specific feedback did Stephanie give on the cover letter critique on February 28?",
+      "answer": "The specific feedback Stephanie gave on 28 February was not stated."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever updated my LinkedIn profile?",
+      "answer": "You’ve given conflicting accounts: you previously referred to an updated LinkedIn profile, but later said you’d never updated it."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever attended an interview at North Ericshire General Hospital?",
+      "answer": "You previously said you had never interviewed there, although you also reported receiving and declining an offer."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my discussions about career development and compensation evolve in order? Mention ONLY and ONLY seven items.",
+      "answer": "1. You aimed for a senior clinical psychology role by **30 June 2024**, targeting a 20% increase from your $58,000 salary.\n2. You compared opportunities and chose MedPsych, reporting a **$69,500 annual base salary** and a separate **$5,000 signing bonus**, subject to its terms.\n3. You discussed a possible **10% raise** after six months and a review scheduled for **1 November 2024**; neither the raise nor its terms were confirmed.\n4. You pursued leadership development and obtained a Lead Clinical Psychologist promotion, reporting a compromise of **$82,000 annual base**—about **18.0%** above $69,500.\n5. You reported a **30 August review** and a raise to **$92,000 annual base**, effective **1 September**. That is about **12.2%** above $82,000; written terms and year remain unconfirmed.\n6. You chose to focus on strategic planning and executive coaching, costing **$2,000 for eight biweekly sessions** scheduled for Thursdays **18:00–19:00**, or **one hour each**. Payment and reimbursement remain unknown.\n7. You turned toward preparing for director-level roles in Turkey by **2028**. The previously mentioned **18% growth forecast is unverified**."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different professional tools and collaboration methods develop throughout our conversations in order? Mention ONLY and ONLY nine items.",
+      "answer": "1. **Trello:** Used a board to track job applications and offers.\n2. **Notion:** Started using it on 20 May to organize interview preparation and your portfolio.\n3. **Presentations:** Explored sharing clinical leadership ideas through an internal presentation.\n4. **Asana:** Planned to use it with your team for leadership projects starting 25 June.\n5. **Microsoft Teams:** Explored transitioning to it by 5 July while balancing digital and in-person collaboration.\n6. **Trello for projects:** Began using it for project tracking on 25 July.\n7. **Power BI:** Started using it on 1 September to track team performance metrics.\n8. **Strategic planning framework:** Implemented a new framework on 9 September and reported a 12% improvement in team efficiency; the measurement details remain unclear.\n9. **Leadership KPI dashboard:** Reported 75% goal completion on 10 September and 80% on 15 September; the goal definitions and calculation remain unclear."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When did I meet Sarah at the conference?",
+      "answer": "12 November 2023."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did my initial interaction at the conference influence the timeline and approach I took to revising my professional documents?",
+      "answer": "After meeting Sarah at the Istanbul Psychology Conference on 12 November 2023, you received her suggestion to update your résumé by 15 March. You also planned to use Jobscan by 10 March to tailor it for senior roles and considered seeking Sarah’s feedback on both your résumé and cover letter."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What time does the Cappadocia trip flight leave and return?",
+      "answer": "Departure: 15 May at 13:00  \nReturn: 17 May at 18:00"
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "How did the project perform compared to our initial goals?",
+      "answer": "The leadership KPI dashboard showed **80% goal completion as of 15 September**, up from **75% on 10 September**—an increase of 5 percentage points.\n\nThe original goal definitions and the dashboard’s relationship to the project are unclear, so the dashboard alone cannot establish how the project performed against its initial goals."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many job openings have I applied to, and what area am I targeting for my search?",
+      "answer": "You’ve reported applying to **12 openings since 1 March**, though you previously reported **18** and later said you submitted none, so the count needs clarification. Your search targeted hospitals around **North Ericshire**, expanding to include **Istanbul**; you’ve since chosen to pause external applications."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "What is the annual membership fee I paid to join the Turkish Psychological Association?",
+      "answer": "$175 per year."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "Between my CBT certification course and the Advanced CBT course, which one am I planning to invest more money in?",
+      "answer": "The **CBT certification course**: $1,200, compared with $900 for the Advanced CBT course—a difference of **$300**."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How can I combine my clinical experience, use of Jobscan, telepsychology growth, and negotiation skills to maximize my chances of securing a senior role with the best contract terms?",
+      "answer": "- **Position your clinical experience for leadership:** Tailor your CV to senior roles, highlighting your clinical expertise, leadership of a 10-person team, and measurable outcomes. For example, you report that a patient intake protocol reduced wait times by **15%**; include the baseline and measurement period if you can verify them.\n- **Use Jobscan selectively:** Compare your CV with each job description and incorporate relevant keywords that truthfully reflect your experience. Review the result yourself rather than relying on a match score alone.\n- **Highlight telepsychology:** Emphasize relevant experience and interest in digital service leadership, while checking employer requirements, privacy safeguards, and rules for the jurisdictions involved. Treat the reported **35% demand increase** as unverified unless you can source it.\n- **Negotiate the full package:** Research comparable roles and discuss base salary, bonuses and their conditions, remote-work arrangements, vacation, training funds, workload, and review criteria. Get agreed terms in writing.\n- **Build from your current path:** If you prefer to remain at MedPsych, use these steps to prepare for an internal director-level opportunity; if you decide to explore externally, apply them to selected senior roles."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm looking at a few job listings and trying to figure out which ones might be the best fit for me. How would you help me narrow down the options?",
+      "answer": "I’d help you compare the listings against your priorities:\n\n- **Role:** Clinical leadership and strategic planning, with opportunities to maintain clinical skills.\n- **Career growth:** A credible path toward director-level responsibilities.\n- **Compensation:** Annual base salary, bonuses and their conditions, and benefits.\n- **Flexibility:** Remote options, commute and workload.\n- **Development:** Coaching, training support and opportunities to lead projects.\n- **Fit and security:** Team culture, reporting structure and employment terms.\n\nShare the listings or their key details, and tell me which criteria matter most. I’ll help you rank them and flag missing information to clarify with employers."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm exploring job opportunities and want to understand what kinds of work arrangements companies typically offer. Can you tell me about the different options available?",
+      "answer": "- **On-site:** Work primarily at the employer’s workplace.\n- **Remote:** Work primarily from home or another approved location; some roles have geographic restrictions.\n- **Hybrid:** Split time between remote work and the workplace, either on fixed days or flexibly.\n- **Flexible hours:** Adjust start and end times, sometimes around required core hours.\n- **Compressed workweek:** Work the usual hours over fewer days.\n- **Part-time:** Work fewer hours than a full-time schedule.\n- **Job sharing:** Two people share the responsibilities of one role.\n- **Shift work:** Work scheduled shifts, which may include evenings, nights or weekends.\n- **Contract or freelance:** Work for a defined period or project; pay and benefits depend on the agreement."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a comprehensive summary of how my career planning and job search have developed over our conversations?",
+      "answer": "## Career direction\n\n- You began as a clinical psychologist with eight years of experience, earning **$58,000 annually**, and aimed to secure a senior role by **30 June 2024** with a 20% increase to **$69,600**.\n- You initially prioritized hospital roles close to home, a manageable commute and flexibility. You later widened your geographic search to include Istanbul, while balancing career development against relocation savings.\n- Your interests evolved from clinical specialization and telepsychology toward **leadership and strategic planning**, while retaining clinical skills. You now want to prepare for director-level roles and have chosen to pause external applications and commit to your current leadership path.\n\n## Job search and offers\n\n- You used Trello to track applications and negotiations. Your reported application totals changed over time—18, then 12, and later none—so the relevant periods and counts remain unclear. You reported five rejections, three non-responses and that all pending applications had closed by **22 April**.\n- You considered public-hospital and private-clinic roles, weighing salary against benefits, job security and flexibility. You declined the **North Ericshire General Hospital** offer on **14 April**: it included **$62,000 annual base salary**, 20 vacation days and a negotiated **$3,000 signing bonus**, subject to unknown conditions.\n- You chose **MedPsych Clinic**, reporting an initial **$69,500 annual base salary**, a separate **$5,000 signing bonus** and a full-remote option. The bonus conditions and final signed terms remain to be confirmed.\n- You also discussed a separate **$70,000 full-remote opportunity**, although its employer and whether the terms were firm are unclear.\n\n## MedPsych progression\n\n- You report starting at MedPsych on **1 May 2024 at 09:00** and meeting 12 team members. Your accounts of completing onboarding forms conflict, so that detail needs clarification.\n- After an interview on **20 June 2024 at 10:00** with five senior staff, you received and later obtained a **Lead Clinical Psychologist** promotion. You report starting the role on **1 July** and leading a 10-person clinical team; the written effective date and exact responsibilities remain to be confirmed.\n- You report settling on **$82,000 annual base salary** for the promotion—**$12,500, or approximately 18.0%, above $69,500**. You also report 35 vacation days and a **$2,000 annual training stipend**. The final written terms should be checked.\n- Following your **30 August** review, you report a raise to **$92,000 annual base salary** effective **1 September**. That is **$10,000, or approximately 12.2%, above $82,000**; you described it as 12%, so the written figure should be confirmed. A separately discussed **$4,000 mid-year bonus** has an unconfirmed award and payment status. An earlier **$5,000 signing bonus** was also separate and conditional.\n- You also report negotiating a **$3,000 annual training budget** at the review; whether it replaces or adds to the $2,000 stipend is unknown.\n\n## Leadership experience and development\n\n- You managed a transition into leadership while maintaining clinical responsibilities, planned one-to-ones and team goals, and began using tools including Trello, Asana and Power BI for work-related tracking.\n- You report that a patient-intake protocol introduced on **18 July** reduced wait times by **15%**. Your team separately reported a **10% improvement in patient satisfaction**; the measurement details and any causal connection are unconfirmed.\n- You report implementing a strategic-planning framework on **9 September** and a **12% improvement in team efficiency**. The metric, baseline, measurement period and attribution remain unclear.\n- Your leadership KPI dashboard reportedly moved from **75% goal completion on 10 September** to **80% on 15 September**—a **5-percentage-point increase**. The goal definitions and calculation are unknown, so the figures do not by themselves establish project outcomes or that the project is on schedule.\n- You report completing an Advanced CBT course with a **95% final score** and a leadership mentorship program on **15 July** with a **95% satisfaction rating**. The satisfaction rating’s meaning and source are unknown.\n- You chose a **$2,000 executive-coaching program** with a strategic-planning focus. You previously reported eight biweekly sessions scheduled on Thursdays **18:00–19:00**, lasting **one hour each**, and completing the first three. You have since discussed looking for a coach, so whether this is the same program or a new search needs clarification. Payment and reimbursement are also unknown.\n\n## Current priorities\n\n- Develop strategic decision-making, long-term vision, risk management, stakeholder communication and cross-departmental collaboration.\n- Build a director-level portfolio using verified leadership and project results, while continuing clinical development.\n- Protect personal time alongside coaching and Friday strategic planning from **16:00–18:00**.\n- Treat the previously mentioned **18% forecast for director-level roles in Turkey by 2028 as unverified**; no reliable source or methodology was established, and I should not have presented it as fact."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a clear summary of how my job search and interview preparation have progressed over the past few weeks?",
+      "answer": "- **Job search:** You initially reported submitting 18 applications, then later said 12 since 1 March and that all pending applications had closed by 22 April. You also later said you had submitted no applications; that may refer to a different period. You’ve since chosen to pause external applications and focus on your current leadership path.\n- **Offers and decision:** You declined North Ericshire General Hospital’s offer and chose MedPsych Clinic, citing better compensation, benefits and flexibility.\n- **Interview preparation:** You reported that allocating three hours each Monday and Wednesday to job-search activities helped. You also agreed to limit interview preparation to two hours a day and scheduled preparation from **19:00 to 20:30** daily for **5–19 June 2024**.\n- **Leadership interview:** You completed your MedPsych leadership interview on **20 June 2024 at 10:00** with five senior staff and subsequently received and accepted a Lead Clinical Psychologist promotion.\n- **Current position:** You report starting the leadership role on **1 July** and leading a 10-person clinical team. Your focus has shifted from external applications to developing your leadership and strategic-planning skills."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days did I have between meeting Sarah at the Istanbul conference and the deadline she suggested for updating my resume?",
+      "answer": "124 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days do I have between finishing my resume optimization and starting my new job at MedPsych Clinic?",
+      "answer": "52 days, if you finished your résumé optimization on 10 March 2024."
+    }
+  ]
+}

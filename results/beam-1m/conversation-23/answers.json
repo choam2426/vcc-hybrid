@@ -1,0 +1,368 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Can you provide the exact recipe adjustments made to adapt chicken tikka to a vegetarian version using paneer?",
+      "answer": "I don’t have a record of the exact adjustments made to that recipe."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What were the specific safety protocols I followed when using the immersion blender from Arçelik?",
+      "answer": "The conversation does not specify what safety protocols you followed when using the immersion blender or confirm that it was an Arçelik model."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever gone to Kadıköy Market to shop for ingredients?",
+      "answer": "Yes. You visited the Kadıköy holiday food market on December 23 and bought Turkish delights and kadayıf."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever attended any cooking workshops before?",
+      "answer": "Yes, you’ve attended several cooking workshops and classes:\n\n- **June 15:** Mediterranean Flavors course — fee not stated.\n- **July 5:** FotoCafe food-photography workshop with Sarah — **300 TRY**.\n- **August 12:** Taste of Asia Japanese cooking class with Brandy — fee not stated.\n- **November 12:** French masterclass at Le Cordon Bleu Istanbul — **600 TRY**.\n\nYou also enrolled in an Ethiopian cooking workshop rescheduled from **March 14 to March 15**, for which you paid **490 TRY**; attendance has not been confirmed."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different culinary activities and cooking projects evolve throughout our conversations in order? Mention ONLY and ONLY seven items.",
+      "answer": "1. Built foundational Turkish cooking skills and joined a home-cooking community.\n2. Expanded into Mediterranean and Italian dishes, including meals with Allison.\n3. Explored Japanese cooking and food photography, then launched **Flavors & Frames** with Sarah.\n4. Practiced Mexican dishes and co-hosted a Latin cooking demonstration.\n5. Studied Korean cooking, experimented with kimchi, and hosted a livestream.\n6. Explored Korean–Mexican fusion, French cooking and videos, then Moroccan tagines and events.\n7. Shifted toward Ethiopian cooking, including injera practice, a vegetarian adaptation, a workshop and a communal dinner plan."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my mentions about cooking and food-related activities with Amanda develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. **March 30:** You attended “Cook & Learn” with Amanda.\n2. **August 20:** Amanda helped photograph dishes for *Flavors & Frames*.\n3. **September 10:** You co-hosted a Casa de Sabor cooking demonstration with Amanda for 40 attendees, with positive feedback.\n4. **November 10:** Amanda’s promotion and photography supported your fusion event with Brandy; you reported a 15% follower increase.\n5. **December 24:** Amanda helped with your apartment gathering for 12 guests.\n6. **February 2025:** Amanda volunteered to help promote and film your Moroccan livestream.\n7. **February 22:** Amanda managed chat during the Moroccan livestream with Sarah. You reported both around **250** and **400 live viewers**; the discrepancy remains unresolved.\n8. **After the livestream:** You reported that Amanda’s help increased blog followers by **20%**.\n9. **Later:** Amanda agreed to help plan your **April 28 Ethiopian dinner**.\n10. **Most recently:** You asked which tasks you could delegate to Amanda so she would feel involved; her specific role remains to be agreed."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "How far away did I say my mom lives from me?",
+      "answer": "You haven’t said how far away your mom lives."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "What approach did you recommend for preparing the dishes so that the flavors and textures come out just right, especially considering how to handle the leaves and balance the seasoning?",
+      "answer": "Wash and chop the leaves, then simmer until tender. Add berbere gradually, taste, and adjust the seasoning and water to balance the flavor and texture."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What should I consider when sourcing ingredients for my recipe?",
+      "answer": "- **Budget:** Keep total weekly groceries, including specialty ingredients, within 260 TRY.\n- **Inventory:** Check your existing teff flour and berbere before buying more.\n- **Authenticity:** Prioritize ingredients central to the dish; clearly identify substitutions.\n- **Dietary needs:** Choose vegetarian ingredients for Sarah and confirm any gluten-free and cross-contact requirements.\n- **Quality and safety:** Check freshness, packaging, expiry dates, storage requirements, and allergen labels.\n- **Availability and cost:** Compare current prices, brands, unit prices, and delivery fees across local and online sellers.\n- **Seasonality:** Favor affordable local produce when suitable.\n- **Quantity and waste:** Buy only what you can use or store safely; bulk buying is worthwhile only when it saves money."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What options do you have for cooking classes?",
+      "answer": "Your cooking-class options and previous courses include:\n\n- **Taste of Africa Ethiopian workshop:** Scheduled for **March 15**, rescheduled from March 14; fee **490 TRY**. Confirm the date and time with the organizer.\n- **Spice House Moroccan workshop:** You enrolled for **January 10, 2025**; fee and attendance unconfirmed.\n- **Korean cooking online course:** Four weeks, starting **October 1**; fee **380 TRY**. Completion unconfirmed.\n- **Le Cordon Bleu Istanbul French masterclass:** Attended **November 12**; fee **600 TRY**.\n- **Taste of Asia Japanese class:** Attended **August 12**, with the course extended to August 19; fee unknown.\n- **Mediterranean Flavors:** Completed **June 15**; fee unknown."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many participants are registered for the cooking contest?",
+      "answer": "The number of registered participants isn’t specified."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How much did I pay for the Indian cooking workshop that includes additional materials?",
+      "answer": "The fee for the Indian cooking workshop, including additional materials, isn’t specified in the information available to me."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How did my spending on spices, cookware, and pantry staples compare across the first three months, and what pattern can I see in how I allocated my budget each month?",
+      "answer": "The available records don’t include a month-by-month breakdown of spending on **spices, cookware, and pantry staples for the first three months**, so I can’t reliably compare the categories or identify a monthly allocation pattern."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Considering my progress and challenges, how has my confidence and skill evolved from starting Turkish meze to mastering tabbouleh and increasing fiber intake through Mediterranean dishes?",
+      "answer": "Your confidence appears to have grown from learning Turkish meze to practicing Mediterranean dishes more independently and analytically. You reported mastering **24 dishes by February 20**, including dishes beyond Turkish cuisine, and increased your use of legumes and whole grains by **25% since January**, supporting your fiber goal.\n\nYour sauce emulsification improved after five practice sessions, and you reported **85% accuracy** recreating Allison’s eggplant recipe. Those repeated attempts suggest growing persistence as well as skill.\n\nI don’t have a recorded assessment of when or how you mastered **tabbouleh**, so I can’t verify that milestone or measure the change in your confidence precisely."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "Can you help me organize a cooking plan that breaks down what I should focus on each week?",
+      "answer": "### Weekly cooking plan\n\n| Week | Focus | One manageable practice |\n|---|---|---|\n| 1 | Ethiopian flavors | Make vegetarian misir wat; record spice amounts and feedback in Evernote. |\n| 2 | Injera | Follow a tested fermentation recipe; allow several days and cook covered on one side. |\n| 3 | Vegetables | Make gomen and practice serving it with lentils and injera. |\n| 4 | Mushroom stew | Refine your vegetarian doro-wat-inspired alternative with Sarah’s feedback. |\n| 5 | Communal meal | Practice serving the dishes together; check guests’ dietary needs. |\n| Dinner week | April 28 dinner | Confirm the menu with Amanda and Sarah; begin injera fermentation ahead of the April 27 prep block or arrange ready-made injera. |\n\nAim for one cooking session each week, protect your rest time, and keep groceries within **260 TRY per week**. Confirm your current Saturday-only cooking and Sunday rest agreements with Sarah.\n\nThe Ethiopian workshop was moved from **March 14 to March 15** and cost **490 TRY**; confirm the revised booking with the organizer."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "How should I organize my cooking sessions and blog posts throughout the day to keep everything running smoothly?",
+      "answer": "- **Morning:** Check your recipe, ingredients, budget, and work commitments; make a short shot list.\n- **Cooking session:** Prepare ingredients, cook, and record key steps. Build in time for cleanup.\n- **Afternoon:** Photograph the finished dish in natural light.\n- **Afterward:** Save recipe notes, photos, and feedback in Evernote; draft or edit the post.\n- **Publishing:** Aim for Mondays and Thursdays if that agreement with Amanda still applies.\n- **Protect rest:** If your Saturday-only cooking and Sunday rest agreement still applies, schedule cooking on Saturdays and confirm any exceptions with Sarah and Amanda."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a summary of how my cooking journey with Amanda developed over time, including our shared experiences, learning, and events?",
+      "answer": "- **March 30:** You attended “Cook & Learn” with Amanda, sharing a learning experience early in your cooking journey.\n- **August 20:** After you and Sarah launched **Flavors & Frames**, Amanda helped photograph your dishes.\n- **September 10:** You and Amanda co-hosted a **Casa de Sabor cooking demo** that received positive feedback from **40 attendees**.\n- **November:** Amanda supported your fusion work through promotion and photography. After the November 10 Casa de Sabor event, you reported a **15% follower increase**; the event photos received **120 likes and 25 comments**.\n- **December 24:** Amanda helped with your apartment gathering for **12 guests**, where you served a vegetarian tagine for Sarah.\n- **February 22:** Amanda helped promote and film your Moroccan livestream with Sarah and managed the chat. You reported that her help increased blog followers by **20%**. The stream generated many questions and strong likes, comments, shares, and replay engagement. Your live-viewer reports were **around 250** and later **400**; that discrepancy remains unresolved.\n- **Next:** Amanda agreed to help plan your **April 28 Ethiopian dinner**. Her specific role is still to be decided together.\n\nYour collaboration has grown from **learning and attending events together** into co-hosting demonstrations, creating visual content, supporting livestreams, and planning meals."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "I've been working on mastering a variety of cooking skills and dishes over several months, including learning new cuisines, improving techniques, and planning meals. Can you give me a detailed summary of how my culinary journey has progressed, highlighting the key milestones, skill developments, and strategies I've used to stay on track and expand my expertise?",
+      "answer": "## Culinary journey: key milestones\n\n- **Building your repertoire:** You reported mastering **22 dishes by December 20** and **24 by February 20**, expanding from Turkish cooking into French, Moroccan, and other cuisines.\n- **Community and learning:** You joined **Global Home Cooks Turkey on March 1**, documented experiments in Evernote, and completed the **Mediterranean Flavors course on June 15** with a self-reported **92%** score.\n- **Early recognition:** You placed **second** in the Kadıköy cooking contest on **April 28**. During Allison’s June visit, you cooked four Turkish dishes; she praised them and asked for seconds of the stuffed eggplants and hummus.\n- **Japanese cooking:** You practiced knife skills and sushi rolling, made vegetarian sushi for Sarah, and attended the **Taste of Asia class with Brandy on August 12**, reporting an **88%** final score.\n- **Mexican cooking:** You held three practice sessions, worked on tacos and mole, and made gluten-free corn-masa taco shells. Your two September 9 mole attempts were too thick and lacked depth, giving you specific variables to improve.\n- **Korean cooking:** You enrolled in a four-week course starting **October 1**, made three kimchi batches, and prepared vegetarian bibimbap. Course completion is unconfirmed.\n- **Fusion cooking:** Guests rated your Korean–Mexican tacos **9.2/10**. You also co-hosted the **November 10 Casa de Sabor fusion event with Brandy**, attended by **60 people**.\n- **French cooking:** You attended a French masterclass on **November 12**, practiced temperature control with a sous-vide cooker, and hosted a **December 18 dinner** rated **9.5/10** by guests.\n- **Moroccan cooking:** You practiced tagine five times in December, prepared a vegetarian tagine for Sarah, and hosted a **February 20 dinner** rated **9.7/10** by guests.\n- **Ethiopian cooking:** You developed a mushroom-based vegetarian doro-wat alternative and previously reported four injera fermentation practices. You later described yourself as having no Ethiopian cooking experience, so your exact practical starting point needs clarification. Your Ethiopian dinner is planned for **April 28**.\n\n## Skills you’ve developed\n\n- **Technique:** You practiced sauce emulsification over five sessions, reported **85% accuracy** recreating Allison’s eggplant recipe, and worked on knife skills, sushi rolling, fermentation, slow cooking, and temperature control.\n- **Vegetarian and gluten-free adaptations:** Alongside Sarah’s vegetarian meals, you experimented with chickpea-flour pasta, corn-masa taco shells, and gluten-free ratatouille. Sarah’s precise gluten-free needs and cross-contact precautions still need confirming.\n- **Presentation and photography:** You attended a **July 5 FotoCafe workshop with Sarah**, practiced ceramic plating, and increasingly documented dishes visually.\n- **Recipe analysis:** You’ve identified specific problems and possible causes—for example, excess chocolate and insufficient chile toasting in your mole—and used repeated practice to guide adjustments.\n\n## Sharing and collaboration\n\n- You and Sarah launched **Flavors & Frames on August 15**, initially reporting **500 followers**. You filmed four French videos together; the first reportedly reached **1,500 views**.\n- Amanda has supported photography, promotion, filming, and chat, and has agreed to help plan the Ethiopian dinner. Brandy has collaborated on classes and events.\n- Your **October 20 Korean livestream drew 350 live viewers**. Your February 22 Moroccan livestream generated questions and strong engagement, though the reported live-viewer count remains unresolved: **around 250** in one account and **400** in another.\n\n## Strategies keeping you on track\n\n- **Structured iteration:** Record ingredients, timing, photos, results, and feedback in Evernote; change one variable at a time.\n- **Learning through community:** Combine tutorials and workshops with cooking groups, classes, guest feedback, and collaborative events.\n- **Budget awareness:** Work toward your **260 TRY weekly grocery budget**, check pantry supplies first, compare actual prices, and track specialty purchases separately from equipment and courses.\n- **Manageable planning:** Balance cooking with psychology work and rest. You previously agreed to cook on Saturdays, rest on Sundays, and post on Mondays and Thursdays; check which boundaries and exceptions still work for everyone.\n- **Next focus:** Confirm the Ethiopian dinner menu and dietary needs, agree on Amanda’s role, and plan injera fermentation ahead rather than leaving it all for the **April 27, 4 PM** prep block."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I agreed to cook vegetarian moussaka for Sarah's birthday did I actually celebrate her birthday with the dish?",
+      "answer": "I can’t determine the number of days because the date you agreed to cook it isn’t available. You celebrated with the moussaka on March 15."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between the cooking workshop Amanda and I attended and the Kadıköy cooking contest where I placed 2nd?",
+      "answer": "29 days."
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Can you provide the exact recipe adjustments made to adapt chicken tikka to a vegetarian version using paneer?",
+      "answer": "The exact adjustments weren’t recorded. The available detail is that you made a paneer version of chicken tikka for Sarah on May 18."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What were the specific safety protocols I followed when using the immersion blender from Arçelik?",
+      "answer": "The safety precautions discussed were holding the container firmly and avoiding overfilling it. You didn’t specify which precautions you personally followed."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever gone to Kadıköy Market to shop for ingredients?",
+      "answer": "No, you said you’ve never shopped at Kadıköy Market."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever attended any cooking workshops before?",
+      "answer": "You previously said you had never attended a cooking workshop. You paid 420 TRY for an Indian cooking workshop and 490 TRY for an Ethiopian cooking workshop, but haven’t confirmed attending either."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different culinary activities and cooking projects evolve throughout our conversations in order? Mention ONLY and ONLY seven items.",
+      "answer": "1. Began exploring Turkish cooking and beginner-friendly global recipes.\n2. Expanded into Mediterranean dishes and shared meals with Sarah and Amanda.\n3. Added Indian cuisine and practiced family recipes while participating in a cooking contest.\n4. Explored Japanese dishes, including sushi and ramen.\n5. Focused on Mexican cooking, including tacos and mole, and filming with Sarah.\n6. Hosted a Moroccan dinner and sought feedback on the meal.\n7. Turned to Ethiopian cuisine, practicing injera and vegetarian dishes while planning a workshop, communal dinner, and video series."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my mentions about cooking and food-related activities with Amanda develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. You considered cooking for Amanda and mentioned her interest in Turkish street food.\n2. Amanda recommended a spice shop on Bağdat Avenue.\n3. You attended a Lebanese cooking workshop together at Cook & Learn on March 30.\n4. You planned cooking sessions with Amanda and Sarah and agreed to enter a cooking contest with Amanda.\n5. You planned an April 22 Mediterranean-themed dinner with Amanda and Sarah.\n6. You and Amanda prepared global finger foods for a June 22 picnic at Fenerbahçe Park.\n7. Amanda photographed your dishes for your cooking blog on August 20.\n8. You planned a Mexican dinner with Amanda and friends and co-hosted a September 10 cooking demonstration with her.\n9. Amanda helped promote and film a cooking live stream and manage its chat.\n10. You included Amanda in plans for Moroccan and Ethiopian dinners, and she agreed to help plan the Ethiopian event."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "How far away did I say my mom lives from me?",
+      "answer": "15 km away."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "What approach did you recommend for preparing the dishes so that the flavors and textures come out just right, especially considering how to handle the leaves and balance the seasoning?",
+      "answer": "Blanch fresh grape leaves briefly, or rinse canned leaves. Fill them with rice, finely chopped onion and herbs, season with salt and pepper, and roll snugly. Simmer gently until the rice and leaves are tender. Adjust the seasoning to taste, adding lemon or sumac for brightness."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What should I consider when sourcing ingredients for my recipe?",
+      "answer": "- Authenticity and suitability for the dish\n- Freshness, quality, and seasonal availability\n- Local availability and reliable suppliers\n- Cost and your 260 TRY weekly grocery budget\n- Dietary preferences, allergies, and cross-contamination\n- Affordable substitutions and their effect on flavor\n- Storage life, package size, and potential waste"
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What options do you have for cooking classes?",
+      "answer": "- **Ethiopian cooking workshop at Taste of Africa:** 490 TRY, already paid. You discussed moving it from March 14 to March 15; confirm the date with the organizer.\n- **Other options:** International cuisine workshops at Cook & Learn or classes offered by local cooking studios. Fees and availability would need to be confirmed."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many participants are registered for the cooking contest?",
+      "answer": "50 participants."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How much did I pay for the Indian cooking workshop that includes additional materials?",
+      "answer": "420 TRY."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How did my spending on spices, cookware, and pantry staples compare across the first three months, and what pattern can I see in how I allocated my budget each month?",
+      "answer": "| Month | Spices | Cookware | Pantry staples | Total |\n|---|---:|---:|---:|---:|\n| April | 100 TRY | 200 TRY | 100 TRY | 400 TRY |\n| May | 100 TRY | 200 TRY | 100 TRY | 400 TRY |\n| June | 100 TRY | 200 TRY | 100 TRY | 400 TRY |\n| **Total** | **300 TRY** | **600 TRY** | **300 TRY** | **1,200 TRY** |\n\n**Pattern:** The proposed allocation was the same each month: 50% for cookware, 25% for spices, and 25% for pantry staples. These were planned amounts, not confirmed spending."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Considering my progress and challenges, how has my confidence and skill evolved from starting Turkish meze to mastering tabbouleh and increasing fiber intake through Mediterranean dishes?",
+      "answer": "- After four practice sessions with Turkish meze, including hummus and ezme, you felt **30% more confident**, although complex recipes still felt intimidating.\n- You persisted through frustration with Lebanese tabbouleh, mastering it after **three attempts over five days** by May 3.\n- You also broadened your focus from technique to nutrition, increasing your fiber intake by **15%** through Mediterranean dishes featuring ingredients such as legumes and vegetables."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "Can you help me organize a cooking plan that breaks down what I should focus on each week?",
+      "answer": "### Weekly Ethiopian cooking plan\n\n- **Week 1 — Foundations:** Practice misir wat and gomen; get familiar with berbere and cooking onions.\n- **Week 2 — Injera:** Practice fermenting and cooking injera. Record the timing, temperature, flavor, and texture.\n- **Week 3 — Vegetarian dishes:** Refine your mushroom doro wat alternative and try shiro using prepared shiro flour.\n- **Week 4 — Bring it together:** Serve injera with two or three dishes as a communal meal. Ask guests for feedback on flavor and texture.\n\nKeep groceries within your **260 TRY weekly budget**, and adjust the pace around work and other commitments. Your Ethiopian workshop fee was **490 TRY**."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "How should I organize my cooking sessions and blog posts throughout the day to keep everything running smoothly?",
+      "answer": "- **Morning:** Choose a recipe, review your schedule, and prepare ingredients and equipment.\n- **Late morning:** Cook and photograph key steps; note measurements and adjustments.\n- **Afternoon:** Taste, clean up, and draft the blog post while the details are fresh.\n- **Evening:** Edit photos, proofread, and schedule the post. Plan the next session and leave time to rest."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a summary of how my cooking journey with Amanda developed over time, including our shared experiences, learning, and events?",
+      "answer": "- **Getting started:** You and Amanda bonded over cooking, talked about Turkish street food, and planned meals with friends. She also recommended a spice shop on Bağdat Avenue.\n- **Learning together:** You enjoyed a cooking workshop at the **Cook & Learn studio on March 30**, and explored Lebanese street food and other workshops afterward.\n- **Cooking and celebrating:** You planned a Mediterranean dinner with Sarah and Amanda, considered participating in a cooking contest together, and prepared global finger foods for a June 22 picnic at Fenerbahçe Park.\n- **Sharing your work:** Amanda helped photograph dishes for your blog, *Flavors & Frames*, on August 20. You later co-hosted a September 10 cooking demonstration that received positive feedback from 40 attendees.\n- **Growing as collaborators:** Amanda contributed event photography and social-media promotion, helped with live-stream promotion and filming, and managed chat for a cooking stream. You also discussed respecting her boundaries around the blog’s posting schedule.\n- **Recent and upcoming meals:** Amanda was among the guests for your Moroccan dinner plans, and she agreed to help plan your Ethiopian dinner event, where you hope to share dishes such as injera and your mushroom-based vegetarian doro wat alternative."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "I've been working on mastering a variety of cooking skills and dishes over several months, including learning new cuisines, improving techniques, and planning meals. Can you give me a detailed summary of how my culinary journey has progressed, highlighting the key milestones, skill developments, and strategies I've used to stay on track and expand my expertise?",
+      "answer": "## Your culinary journey\n\n### Building a global repertoire\n\n- You began exploring cooking through Turkish dishes, including plans to make Adana kebab for Sarah and Amanda.\n- By **June 15**, you reported mastering **10 global dishes**, including Italian pasta and Indian curry.\n- You expanded into **Japanese cuisine**, practicing sushi rolling with a bamboo mat and working on presentation. A Japanese cooking class with Brandy also became part of your learning journey.\n- By **August 20**, your repertoire had grown to **16 global dishes**, including Japanese and Mexican recipes. You also practiced plating tacos with colorful garnishes.\n- You explored **Korean cuisine**, practicing bibimbap presentation with colorful vegetables and working toward mastering bibimbap and kimchi.\n- By **December 20**, you reported mastering **22 global dishes**, including French and Moroccan recipes.\n- By **February 20**, you had reached **24 global dishes** and were considering a deeper focus on one cuisine rather than only adding new recipes.\n\n### Developing techniques and presentation\n\n- **Rolling and plating:** You practiced sushi rolling, taco garnishing, bibimbap presentation, and serving tagine in ceramic dishes.\n- **Temperature control and safety:** You worked on sous-vide cooking for a French dinner, including planning ahead and considering food-safety precautions.\n- **Fermentation:** You practiced injera batter fermentation **four times in February**, focusing on improving its consistency and learning more about injera’s cultural significance.\n- **Adaptation:** You created a **mushroom-based vegetarian alternative to doro wat for Sarah** and explored other vegetarian dishes, including misir wat, shiro, and gomen.\n\n### Cooking for and learning with others\n\n- You planned dinners for friends, including a **French dinner** and a **Moroccan dinner on February 20**. Your Moroccan dinner received a **9.7/10 rating**.\n- You explored more structured feedback, including asking guests specific questions about **flavor and texture** and using a simple scorecard.\n- You streamed cooking live with **Sarah on February 22** and began planning a collaborative Ethiopian cooking video series with her.\n- You invited **Amanda** to help plan an Ethiopian dinner event and considered giving her responsibility for guest coordination, presentation, or feedback.\n- Your preference for **communal meals** shaped your plans for sharing injera and Ethiopian dishes while learning about their cultural context.\n\n### Your Ethiopian cuisine focus\n\n- You set a goal of learning dishes such as **injera and doro wat by April 30**, while exploring vegetarian alternatives and communal menu planning.\n- You planned to attend the **“Taste of Africa” festival in Istanbul on March 20** to explore dishes and cultural traditions.\n- You considered moving an Ethiopian workshop from **March 14 to March 15** to accommodate your schedule. You reported paying a **490 TRY workshop fee**.\n- You explored documenting recipes and cultural notes in a blog and sharing your learning through videos.\n\n### Strategies for staying on track\n\n- **Specific milestones:** You tracked the number of dishes mastered and set cuisine- and technique-specific goals.\n- **Repeated practice:** You returned to skills such as sushi rolling and injera fermentation rather than treating one attempt as the finish line.\n- **Budget awareness:** You monitored cooking expenses and set a **260 TRY weekly grocery budget**, considering how to prioritize specialty ingredients.\n- **Time management:** You weighed cooking against work and other commitments, including whether to skip the **March 16 psychology seminar** to focus on your workshop.\n- **Collaboration and feedback:** You used shared meals, guest reactions, potential scorecards, and plans with Sarah and Amanda to keep learning social and practical.\n- **Cultural appreciation:** You looked beyond recipes to learn about ingredients, serving traditions, and the significance of communal dining."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I agreed to cook vegetarian moussaka for Sarah's birthday did I actually celebrate her birthday with the dish?",
+      "answer": "3 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between the cooking workshop Amanda and I attended and the Kadıköy cooking contest where I placed 2nd?",
+      "answer": "29 days."
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Can you provide the exact recipe adjustments made to adapt chicken tikka to a vegetarian version using paneer?",
+      "answer": "You mentioned making a paneer version for Sarah on May 18, but the exact recipe adjustments and quantities weren’t recorded."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What were the specific safety protocols I followed when using the immersion blender from Arçelik?",
+      "answer": "You haven’t specified which safety protocols you personally followed when using your Arçelik immersion blender."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever gone to Kadıköy Market to shop for ingredients?",
+      "answer": "Yes. You visited the Kadıköy holiday food market on December 23 and bought Turkish delights and kadayif; purchases of cooking ingredients weren’t confirmed."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever attended any cooking workshops before?",
+      "answer": "Yes. You attended a Japanese cooking class with Brandy on August 12, where you made sushi rolls, tempura and miso soup. The class was extended to August 19; its fee is unknown.\n\nYou also enrolled in other cooking workshops and courses, but your attendance at those is unconfirmed."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different culinary activities and cooking projects evolve throughout our conversations in order? Mention ONLY and ONLY seven items.",
+      "answer": "1. Italian cooking: practiced dishes including risotto and tiramisu.\n2. Japanese cuisine: focused on sushi and ramen, including a class with Brandy.\n3. Mexican cuisine: worked on tacos and mole, alongside a cooking demo.\n4. Korean cuisine: explored bibimbap and kimchi, plus Korean-Mexican fusion.\n5. French cuisine: practiced ratatouille and coq au vin, and explored sous-vide cooking.\n6. Moroccan cuisine: focused on tagine and couscous, a dinner party, and a live stream with Sarah.\n7. Ethiopian cuisine: shifted toward injera and doro wat, a vegetarian alternative, a workshop, and a collaborative video series with Sarah."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my mentions about cooking and food-related activities with Amanda develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. You and Amanda prepared global finger foods for a summer picnic on June 22.\n2. You mentioned Amanda helping photograph dishes for *Flavors & Frames* on August 20.\n3. You reported co-hosting a cooking demo with Amanda on September 10 for 40 attendees.\n4. You planned a Mexican dinner featuring tacos and mole for Sarah, Amanda and Brandy on September 10.\n5. You planned a Korean dinner with bibimbap and kimchi for Sarah, Amanda and Brandy on October 18.\n6. You planned a French dinner for Sarah, Allison, Amanda and Brandy on December 18, and later reported that it went smoothly.\n7. You hosted a holiday party on December 24 with Amanda’s help and made a vegetarian tagine for Sarah.\n8. You planned a Moroccan dinner for Amanda and the other guests on February 20 and later reported a 9.7/10 rating.\n9. You said Amanda helped promote and film your February 22 Moroccan live stream with Sarah and managed the chat.\n10. You said Amanda agreed to help plan your upcoming Ethiopian dinner and asked what tasks you could delegate to her."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "How far away did I say my mom lives from me?",
+      "answer": "15 km away."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "What approach did you recommend for preparing the dishes so that the flavors and textures come out just right, especially considering how to handle the leaves and balance the seasoning?",
+      "answer": "Sauté onions and garlic, then add the remaining ingredients and simmer until tender. Wash and chop leafy greens, cooking them until wilted and tender. Add berbere and salt gradually, then taste the **cooked** dish and adjust the seasoning."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What should I consider when sourcing ingredients for my recipe?",
+      "answer": "- **Budget:** Keep the full week’s groceries within your 260 TRY limit; include delivery fees.\n- **What you already have:** Check your teff flour and berbere before buying more. You paid 310 TRY total for both; their brands and quantities are unknown.\n- **Recipe priorities:** Buy only the ingredients and quantities needed; compare unit prices and package sizes.\n- **Brands and availability:** Compare labeled brands and current prices where you shop. Fresh produce is often unbranded; availability and prices vary.\n- **Dietary needs:** Check labels for allergens and animal-derived ingredients, especially when cooking for Sarah.\n- **Quality and storage:** Check freshness, expiry dates and storage instructions to reduce waste."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What options do you have for cooking classes?",
+      "answer": "- **Taste of Africa Ethiopian workshop:** March 15, rescheduled from March 14; you paid **490 TRY**. The year and attendance are unconfirmed.\n- **Spice House Moroccan workshop:** January 10, 2025; fee and attendance unconfirmed.\n- **Casa de Sabor Mexican workshop:** September 5; stated fee **450 TRY**, payment and attendance unconfirmed.\n- **Four-week online Korean cooking course:** Starts October 1; **380 TRY**.\n- **Taste of Asia Japanese class:** Began August 12 and was extended through August 19; you attended on August 12 with Brandy. Fee unknown.\n- **French masterclass:** Initially planned for November 12 at a stated **600 TRY**; a separate mention describes a masterclass moved from November 13 to 15. Whether they are the same event and whether you attended are unconfirmed."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many participants are registered for the cooking contest?",
+      "answer": "50 participants."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How much did I pay for the Indian cooking workshop that includes additional materials?",
+      "answer": "420 TRY."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How did my spending on spices, cookware, and pantry staples compare across the first three months, and what pattern can I see in how I allocated my budget each month?",
+      "answer": "The **proposed budget**, not confirmed spending, was the same each month:\n\n| Month | Spices | Cookware | Pantry staples | Total |\n|---|---:|---:|---:|---:|\n| April | 100 TRY | 200 TRY | 100 TRY | 400 TRY |\n| May | 100 TRY | 200 TRY | 100 TRY | 400 TRY |\n| June | 100 TRY | 200 TRY | 100 TRY | 400 TRY |\n\nThe pattern was **50% for cookware, 25% for spices and 25% for pantry staples** each month. Actual spending by category was not provided."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Considering my progress and challenges, how has my confidence and skill evolved from starting Turkish meze to mastering tabbouleh and increasing fiber intake through Mediterranean dishes?",
+      "answer": "- **Turkish meze:** You reported feeling 30% more confident preparing meze, although complex recipes still felt daunting.\n- **Lebanese tabbouleh:** You persisted through three attempts over five days to get it right by May 3, despite feeling frustrated—a sign of growing patience and recipe skills.\n- **Mediterranean dishes:** You set a goal of increasing your fiber intake by 15%, exploring ingredients such as lentils, legumes and whole grains. Your baseline and whether you reached that increase aren’t known.\n\nOverall, you’ve moved from building confidence with meze to working through a challenging recipe and connecting your cooking with a nutrition goal."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "Can you help me organize a cooking plan that breaks down what I should focus on each week?",
+      "answer": "### Weekly cooking plan\n\n- **Week 1:** Make misir wat (red lentil stew) and record what you’d adjust.\n- **Week 2:** Focus on injera fermentation using a trusted recipe; allow several days and don’t taste raw batter.\n- **Week 3:** Practice cooking injera and serve it with gomen (greens).\n- **Week 4:** Practice doro wat and your mushroom-based vegetarian alternative for Sarah.\n- **Week 5:** Combine injera, misir wat, gomen and your mushroom dish for a communal-style meal; ask guests for feedback.\n\nUse your usual **Saturday afternoon** cooking slot. Check with Sarah before scheduling any fermentation or other preparation outside Saturday."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "How should I organize my cooking sessions and blog posts throughout the day to keep everything running smoothly?",
+      "answer": "- **Saturday afternoon:** Set aside a manageable block for cooking and photography, followed by cleanup and brief recipe notes.\n- **Monday or Thursday:** Draft, edit and publish blog posts, allowing time to review photos and recipes.\n- **Sunday:** Keep the day free for rest, as agreed with Sarah.\n- **Before scheduling extras:** Check work deadlines and agree with Sarah on whether prep or reheating outside Saturday is acceptable."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a summary of how my cooking journey with Amanda developed over time, including our shared experiences, learning, and events?",
+      "answer": "- **August:** Amanda helped photograph dishes for your blog, *Flavors & Frames*. You also hosted a December holiday party with her help, though the details of her contribution aren’t recorded.\n- **September 10:** You reported co-hosting a Casa de Sabor cooking demo with Amanda for 40 attendees and receiving positive feedback. Brandy had invited you to co-host a demo that day; whether it was the same event is unclear.\n- **November:** You credited Amanda’s event promotion with helping grow your blog following. You mentioned both a 15% and a 20% increase at different points, but it’s unclear whether those figures refer to the same campaign.\n- **December:** Amanda helped with your December 24 holiday party. You also planned to invite her to your French dinner, which you later said went smoothly and received a 9.5/10 rating; attendance is unconfirmed.\n- **February:** You planned a Moroccan dinner with Amanda among the invitees and later reported a 9.7/10 rating. For your February 22 Moroccan livestream with Sarah, Amanda volunteered to help with promotion and filming, and you later said she managed the chat. You reported conflicting figures of around 250 and 400 live viewers.\n- **Ethiopian cooking plans:** Amanda is among the people you planned to invite to your April 28 dinner and has agreed to help with event planning. Her specific tasks haven’t yet been settled."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "I've been working on mastering a variety of cooking skills and dishes over several months, including learning new cuisines, improving techniques, and planning meals. Can you give me a detailed summary of how my culinary journey has progressed, highlighting the key milestones, skill developments, and strategies I've used to stay on track and expand my expertise?",
+      "answer": "## Culinary journey: key milestones\n\n- **Growing repertoire:** You reported mastering 10 dishes by June 15, completing 13 global dishes by July 20, and mastering 16 by August 20, 22 by December 20 and 24 by February 20. Your criteria for mastery and the full dish list weren’t specified.\n- **Italian cooking:** You reported making three Italian dishes independently, including risotto and tiramisu, and an 85% success rate by a measure you didn’t specify. You became more comfortable attempting complex dishes.\n- **Japanese cooking:** You explored sushi and ramen, watched eight *Japanese Home Cooking* episodes in July and practiced sushi rolling. Rolls falling apart became a technique to work on. At the August 12 class you attended with Brandy, you made sushi rolls, tempura and miso soup and gained confidence. You said the class was extended by a week to August 19; its fee wasn’t given.\n- **Mexican cooking:** You practiced colorful taco plating, experimented with mole and used local tomatoes. Two mole attempts came out too thick and lacked flavor depth, helping you identify areas to refine. You also reported co-hosting a September 10 demo with Amanda for 40 attendees and receiving positive feedback.\n- **Korean cooking:** You worked on bibimbap presentation, vegetarian tofu variations and kimchi fermentation. You reported making three kimchi batches and identified fermentation safety, spice balance and rice texture as areas for improvement. You enrolled in a four-week online course starting October 1 for **380 TRY**; the outcome wasn’t reported.\n- **French cooking:** You explored ratatouille, coq au vin, classic plating and sous-vide. You reported four sous-vide practice sessions in November and later made coq au vin with Allison. Your December 18 French dinner reportedly went smoothly and received **9.5/10**; the rating method and guest count are unknown.\n- **Moroccan cooking:** You reported five tagine practices in December, experimented with traditional ceramics and made a vegetarian tagine for Sarah. Your February 20 Moroccan dinner reportedly received **9.7/10**; the exact menu and rating method are unknown. You also streamed with Sarah on February 22 and reported positive feedback, though the reported viewer counts conflict.\n- **Ethiopian cooking:** You set a goal of learning injera and doro wat by April 30, reported four injera-fermentation practices in February and developed a mushroom-based vegetarian alternative for Sarah. More recently, you said you had no Ethiopian cooking experience, so the extent and results of those earlier practices need clarification. You’re also planning an Ethiopian dinner and a video series with Sarah.\n\n## Skills you’ve developed\n\n- **Technique and troubleshooting:** You’ve focused on sushi rolling, fermentation, slow-cooked sauces, tagine and sous-vide, using difficulties such as loose sushi rolls and thick mole to identify what to practice next.\n- **Presentation and photography:** You’ve practiced colorful taco and bibimbap plating, French presentation, Moroccan ceramics and Ethiopian communal-style plating.\n- **Vegetarian adaptations:** You’ve planned food for Sarah across cuisines, including tofu bibimbap, vegetarian tagine and your mushroom-based Ethiopian stew alternative.\n- **Hosting and collaboration:** You’ve planned multi-dish dinners, cooked with Allison, collaborated with Sarah and involved Amanda in event support. Your reported French and Moroccan dinner ratings provide encouraging overall feedback, although the specific guest comments are not known.\n- **Sharing your work:** You and Sarah launched *Flavors & Frames* on August 15 and added recipes, photos and technique notes over time. You also reported filming four French cooking videos together and said the first reached **1,500 views**.\n\n## Strategies that have helped you stay on track\n\n- **Set cuisine and technique goals:** You previously focused on one culture about every six weeks and later preferred one technique per month.\n- **Learn from several sources:** You’ve combined classes, tutorials, personal practice and feedback from family and guests.\n- **Keep feedback actionable:** You’ve considered asking guests specific questions about flavor and texture and using a scorecard.\n- **Plan around commitments:** You agreed to cook on Saturdays and protect Sunday rest. Earlier daily cooking schedules were suggestions, not plans you adopted.\n- **Watch spending:** You’ve tracked cooking expenses and discussed a **260 TRY weekly grocery budget**, while recognizing that specialty purchases need planning.\n- **Build cultural understanding:** You’ve explored the significance of dishes and communal dining alongside learning recipes.\n\nYour upcoming Ethiopian workshop is planned for **March 15**, after the proposed move from March 14, and you reported paying **490 TRY**. Its format and your attendance are not yet confirmed."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I agreed to cook vegetarian moussaka for Sarah's birthday did I actually celebrate her birthday with the dish?",
+      "answer": "3 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between the cooking workshop Amanda and I attended and the Kadıköy cooking contest where I placed 2nd?",
+      "answer": "29 days."
+    }
+  ]
+}

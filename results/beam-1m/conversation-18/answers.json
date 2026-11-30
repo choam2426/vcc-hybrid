@@ -1,0 +1,368 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What specific techniques did I learn in the 'Effective Communication in Relationships' course starting March 18, 2024?",
+      "answer": "- Active listening\n- Reflective listening\n- Mirroring"
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What was April’s reaction to the surprise picnic planned for April 20, 2024?",
+      "answer": "April’s reaction is not known from the information provided."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever attended couples therapy sessions with Dr. Selim?",
+      "answer": "It’s unclear. You previously said you and April had never attended couples therapy with Dr. Selim, but later mentioned a November 29 follow-up."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Has Kristen completed a Master’s degree at Istanbul University?",
+      "answer": "I don’t have enough information to confirm whether Kristen completed a master’s degree at Istanbul University."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of my relationship with April shift and develop throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. Building emotional safety through active listening, empathy and “I” statements.\n2. Addressing missed time together and protecting quality time from work demands.\n3. Understanding April’s preferences for shared traditions, affection and connection.\n4. Developing gratitude routines, no-phone dinners and shared activities.\n5. Improving conflict resolution through apologies, compromise and agreed time-outs.\n6. Making collaborative decisions about household responsibilities, renovation and finances.\n7. Balancing family care, work and personal growth with the relationship.\n8. Reflecting on how the relationship has evolved and planning shared goals and emotional intimacy for the future."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on balancing work, income, and relationship priorities shift throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. You recognized that working past 8 PM left April feeling neglected and prioritized more quality time together.\n2. You reduced your clinical work to 45 hours weekly starting May 1 and declined late-night and weekend work requests.\n3. You added a $5,000 consulting project for 10 hours weekly starting June 1, seeking additional income alongside your clinical work.\n4. You protected shared routines, including Friday couple time, no-phone dinners and weekly walks, while managing work commitments.\n5. You strengthened your work boundaries, including no work email after 6 PM starting October 1.\n6. You considered how a reported $600 monthly consulting-income increase could support household and renovation goals.\n7. You revisited the balance as consulting reached a reported 50 hours weekly, alongside Ashley’s care, rest and time with April.\n8. You began considering the January 2025 consulting renewal at $6,000 monthly while planning future savings and protecting holiday time with April; the actual income increase remains unclear."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When did I schedule the couples therapy session?",
+      "answer": "January 15, 2025, at 3 PM."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "When did I say the couples massage at the spa is scheduled?",
+      "answer": "April 29 at 3:00 PM."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "If I wanted to include a small gift with the brunch, how much would that add?",
+      "answer": "The gift would add its purchase price; no amount has been specified. Add that cost to the $40 brunch ticket, after confirming whether the ticket price is per person or total.\n\nBecause you reported reaching your $1,200 holiday cap, agree with April on an offsetting reduction elsewhere or a revised cap before buying the gift."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What time does my swimming session start and end on Tuesdays and Thursdays?",
+      "answer": "I don’t have the start or end times for your Tuesday and Thursday swimming sessions."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What is the average amount for my monthly household expenses?",
+      "answer": "Your reported monthly household expenses were **$2,800**, with a later agreed cap of **$2,500 per month**."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How long are my weekly swimming sessions at North Ericshire Aquatic Center?",
+      "answer": "I don’t know how long your weekly swimming sessions are."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many hours per week do I plan to reduce my work schedule by from now until July?",
+      "answer": "I don’t have enough information to determine how many hours per week you plan to reduce your schedule by."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How have my contributions to household expenses, leisure budgeting, and relationship reflections evolved together to support both financial balance and emotional connection?",
+      "answer": "- **Household expenses:** You previously contributed **$1,200** toward household spending, and you and April later agreed to a **$2,500 monthly household cap**. You also supported an increase in the grocery budget. The cap’s exact scope and your current contribution need clarification.\n- **Leisure budgeting:** Your monthly leisure allocation increased from **$200 to $350 in July 2024**, preserving room for enjoyable activities alongside household and savings priorities. How that allocation fits with later agreements remains unclear.\n- **Relationship reflections:** Your long-standing Sunday gratitude lists, daily gratitude texts, monthly reflection talks, and no-phone dinners have given you ways to express appreciation and stay connected. You’ve also reported higher relationship-satisfaction scores over time, though those scores alone don’t establish what caused the change.\n\nTogether, these choices suggest a shift toward **making room for both financial structure and meaningful time together**. A useful next step is to review the current household cap and leisure allocation with April, adjusting discretionary spending together while protecting affordable activities you both value."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning to have a meaningful conversation with April this weekend. When do you think would be a good time to start it?",
+      "answer": "Saturday evening at home, after dinner and comfortably before 9 PM, if that works for both of you."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "What are some good ways to organize activities with my partner over the weekend?",
+      "answer": "- Compare schedules and each choose one activity you’d enjoy.\n- Protect some unplanned time for rest and flexibility.\n- Consider a weekend-morning nature walk or photography outing.\n- Set aside a quiet, phone-free evening for a meal and conversation.\n- Try a shared activity, such as cooking, dancing, or a creative project.\n- Check Sunday family commitments before settling on times.\n- Choose low-cost options and agree on any spending beforehand."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a thorough summary of everything we've covered about my relationship with April, capturing how all the different aspects we've discussed connect and evolve over time?",
+      "answer": "# Your relationship with April: a summary\n\n## The overall journey\n\nYou and April met on June 12, 2018, at the North Ericshire Community Center. Across roughly 7½ years together, you have focused on building a relationship that combines emotional closeness, shared traditions, personal growth, family responsibilities, and practical cooperation.\n\nA recurring question for you has been how to keep the relationship evolving without assuming that growth means the same thing to both of you. Your approach has increasingly centered on asking April what she wants, sharing your own needs honestly, and making decisions together while leaving room for each of you to have individual interests and priorities.\n\nYou have reported a substantial reduction in conflicts since March 2024 and increasingly positive relationship-satisfaction scores, reaching 9.7/10 in December. Those scores reflect your reporting; April’s current perspective and how the scores were measured remain open questions.\n\n## Communication and emotional safety\n\nYou have worked on active listening, reflection, empathy, “I” statements, and expressing needs without blame. Your communication course began in March 2024, and you attended an April workshop together. You also completed a workshop on expressing needs without blame and continued practicing communication skills through the year.\n\nA significant early insight came when April said she felt neglected when you worked past 8 PM on weekdays. That connected your communication efforts with a practical need: protecting time when she could count on your attention. You later reported that sharing daily plans helped April feel more secure.\n\nYour conflict agreements have become more specific:\n\n- Pause difficult conversations after **9 PM**.\n- Use a time-out when a disagreement lasts more than **15 minutes**.\n- Agree on when you will return to the conversation, so a pause does not become avoidance.\n\nYou have also practiced apologies and repair when plans were missed or disrupted. The broader aim has been to understand each other and make room for disagreement, rather than simply avoid conflict or pursue a higher satisfaction score.\n\n## Emotional intimacy, affection, and traditions\n\nQuality time emerged as an important preference for April in your April 2024 love-languages discussion. You have also said that shared traditions matter to her and that physical touch can be meaningful during stressful periods. Her preferences may change, so you want to keep asking what feels supportive and welcome now.\n\nThe routines you have described include:\n\n- Daily “good morning” and gratitude texts.\n- Weekly Sunday-morning gratitude lists, which you said have been a long-standing practice.\n- Monthly reflection conversations.\n- Handwritten letters exchanged in October.\n- No-phone dinners, which you continued for at least six weeks.\n- Shared walks, dance lessons, concerts, and quiet evenings.\n\nYou associated the no-phone dinners and dance lessons with greater closeness, though the reported improvements are personal observations rather than established measures of cause and effect.\n\nMore recently, you planned a quiet evening at home with April to ask how she feels about your relationship’s evolution and what would nurture emotional intimacy. You intended to listen without assuming her answer, reflect back what you hear, validate her feelings, and share your own hopes.\n\n## Time, work, and personal growth\n\nWorkload has been one of the clearest links between practical life and emotional connection. After April expressed feeling neglected by late work, you reduced clinical hours, declined some late or weekend work requests, and established a **no-work-email boundary after 6 PM starting October 1, 2024**. A later 7 PM boundary and a holiday email break were also discussed, but their status and emergency coverage remain unclear.\n\nYou have protected or proposed several routines:\n\n- Sharing weekly schedules on Sunday evenings.\n- Friday couple time from **6–9 PM**.\n- Sunday-morning nature walks.\n- Individual activities, rest, family visits, and time for reflection.\n\nSome commitments may overlap: Friday renovation meetings and sauna sessions could affect couple time, while Sunday visits, personal time, calls, and the traditional 7 PM family dinner need coordination.\n\nYour personal growth—including communication courses, reflection, photography, and other interests—does not have to compete with the relationship. The approach you have considered is to explain what matters to you, ask April about the effects on her and her own goals, and protect both individual time and time together.\n\n## Shared activities and memorable experiences\n\nYou and April have used activities to enjoy each other’s company as well as learn together. You reported completing **10 weeks of dance lessons**, attending a classical concert in September, and enjoying a surprise jazz night in October. You have also discussed nature walks, quiet dates, photography, and simple home traditions.\n\nThese experiences connect with April’s previously expressed preference for quality time and your shared interest in traditions. They do not need to be expensive or novel to be meaningful. You want to check which activities she currently enjoys rather than assume a past favorite remains her preference.\n\n## Household life and renovation\n\nYou and April agreed on a rotating chore schedule and a **60/40 household-task split**, though it was not specified who takes the larger share. You also resolved smaller household disagreements, including a **50% TV-volume maximum after 9 PM** and a 10 PM TV cutoff.\n\nThe renovation has brought communication, money, and scheduling together:\n\n- You chose **BuildRight**, whose original bid was **$4,500**.\n- You paid a **$1,000 deposit** in September.\n- An approved **$1,200 appliance upgrade** brought the reported budget to **$5,700**.\n- You later reported **$2,000 paid and $3,700 remaining**.\n- You shared renovation spreadsheets with April and agreed on **neutral paint tones** after a disagreement.\n\nThe written contract, invoices, payment milestones, and whether all reported payments apply to the total still need reconciliation. Renovation meeting arrangements also remain unclear: Thursday weekly check-ins, monthly meetings on the 15th, and a Friday 5 PM trial were discussed. Their effective dates, which meetings they replace, time zones, locations, and participants need confirmation.\n\nThe larger lesson you have drawn is that practical decisions work best when both of you can review information, express preferences, and agree before significant changes are made.\n\n## Finances and future plans\n\nYou have discussed balancing household expenses, renovation savings, leisure, gifts, celebrations, and longer-term security without assuming either partner’s contribution or financial preferences.\n\nKey figures and agreements include:\n\n- A reported **$2,500 monthly household cap**, although its scope needs clarification.\n- A reported **$300 monthly increase in renovation savings**.\n- A **$350 monthly leisure allocation** from July 2024; how it relates to later agreements is unclear.\n- A proposed **$10,000 home-improvement savings goal**, equivalent to about **$833.33 per month over 12 months** before interest.\n- A **$1,200 overall holiday cap**, with $1,200 later reported spent on gifts and celebrations by December 5.\n- A **$100 per-person gift-exchange limit**, whose relationship to the overall holiday cap needs clarification.\n\nBefore committing more to holidays or savings, you and April can reconcile actual spending and outstanding obligations, then agree on adjustments—for example, reducing other discretionary spending or scaling back plans rather than assuming more money is available.\n\nYour consulting renewal was described as **$6,000 per month**, or **$72,000 gross over 12 months**. That is total contract revenue, not a verified increase; prior compensation, taxes, take-home income, and workload remain to be confirmed.\n\nYou have also considered financial transparency without password sharing. Bank-authorized individual access can support shared visibility while protecting each person’s security and privacy.\n\n## Family, care, and hosting\n\nSupporting family is important to you, and you have considered how to do it without letting care responsibilities consume all your time with April or your own rest.\n\nFor Ashley at Rosewood Residence, you have discussed staying in contact, listening to her preferences, and—with her permission—coordinating with her care team. Her physical therapy was reported to have increased to three sessions a week; her PT team should guide any exercises or changes. Sharing the practical impact of care responsibilities with April can help you plan time together, without assuming April must take on a caregiving role.\n\nYou and April also agreed to alternate family-dinner hosting, though the actual arrangements around the planned November 20 and December 10 dinners need confirmation. More recently, you described planning a first family dinner together; it would be useful to clarify whether this means your first **jointly hosted** dinner or a different occasion.\n\nFor that dinner, you discussed agreeing on the guest list, menu, dietary and accessibility needs, responsibilities, timing, and a spending limit. **Entertainment** could be as simple as conversation or mutually chosen background music; no specific performer, playlist, or schedule has been confirmed.\n\n## Celebrations and holiday decisions\n\nCelebrations have offered another way to combine traditions, affection, and shared decisions. You discussed a quiet winter-solstice candle ceremony, holiday preparations, New Year’s Eve, and Jenny’s New Year brunch.\n\nFor New Year’s Eve, the restaurant dinner was originally discussed with a **$120 budget**. You later stated that a live-band upgrade adds **$150**, for a possible **$270 total**. Confirm with the venue whether that is the full price and whether tax, gratuity, drinks, or transport are extra. The band’s music, performance times, and seating details are **unknown**; my earlier description of its repertoire and schedule was speculative.\n\nBecause you reported reaching the $1,200 holiday cap, the next step is to review outstanding costs with April and decide together whether to reduce other discretionary spending, change the plan, or set a newly agreed limit. An at-home gathering and the restaurant dinner were both discussed, but whether you want both remains unresolved.\n\n## Where things stand\n\nYour relationship has evolved from identifying specific strains—especially work encroaching on connection—toward building routines for listening, repair, shared decisions, and time together. Your next conversation with April is an opportunity to ask:\n\n- “What changes in our relationship have felt good to you, and what has been difficult?”\n- “What helps you feel close to me now?”\n- “What would you like us to protect, change, or try together?”\n- “How can we support each other’s individual growth as well as our shared life?”\n\nHer answers, alongside your own, can guide the next steps—whether those involve a quiet tradition, a change in schedule, a financial decision, or simply more time to listen."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a summary of how I planned to reduce my work hours and balance my personal life?",
+      "answer": "You planned to:\n\n- Reduce your clinical work to **45 hours per week starting May 1, 2024**, and turn down late-night or weekend requests when they interfered with personal time.\n- Set a **no-work-email boundary after 6 PM starting October 1, 2024**, and consider an email break from December 24 through January 2.\n- Protect quality time with April through phone-free dinners, Friday evenings, nature walks, dance lessons, gratitude practices, and quiet time together.\n- Make room for family, friends, Ashley’s care, and your own rest and self-care, including meditation, Pilates, acupuncture, and sauna sessions.\n- Share schedules with April and adjust commitments together. You later reported a **50-hour consulting week**, so your current workload and how it fits with these plans still need clarification."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I started practicing active listening did I attend the communication workshop with April?",
+      "answer": "28 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between the argument we had about weekend plans and the communication workshop where April mentioned feeling neglected?",
+      "answer": "I don’t know the date of the argument, so I can’t calculate the number of days."
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What specific techniques did I learn in the 'Effective Communication in Relationships' course starting March 18, 2024?",
+      "answer": "The techniques discussed for your course included:\n\n- Active listening, including reflecting back what you heard\n- Using “I feel” statements to express feelings without blame\n- Constructive conflict resolution and joint problem-solving\n- Adapting to different communication styles\n\nThe conversation doesn’t confirm which techniques you completed or learned in the course."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What was April’s reaction to the surprise picnic planned for April 20, 2024?",
+      "answer": "I don’t know how April reacted; the conversation only mentions plans for the surprise picnic."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever attended couples therapy sessions with Dr. Selim?",
+      "answer": "No, you and April have never attended couples therapy sessions with Dr. Selim."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Has Kristen completed a Master’s degree at Istanbul University?",
+      "answer": "No."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of my relationship with April shift and develop throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. Reducing conflict and improving how you and April communicate.\n2. Using couples therapy to discuss financial decisions and shared priorities.\n3. Planning romantic gestures and balancing quiet time with social gatherings.\n4. Managing the consulting contract’s increased income while protecting time together.\n5. Exploring relationship growth after 7.5 years and balancing your needs with April’s.\n6. Understanding April’s feelings and nurturing emotional intimacy through a quiet evening together.\n7. Balancing support for Ashley with your relationship, while discussing shared goals and your future.\n8. Planning celebrations together, including New Year’s Eve entertainment and your first family dinner."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on balancing work, income, and relationship priorities shift throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. Set work boundaries, including avoiding emails after 7 p.m., to protect relationship time.\n2. Reduced clinical hours from 50 to 45 per week and considered how to manage the resulting income change.\n3. Balanced saving with a $200 monthly leisure budget and affordable experiences with April.\n4. Weighed consulting income against a teaching role’s more predictable schedule and potential benefits for the relationship.\n5. Considered how a consulting project’s extra income could support both financial goals and romantic gestures.\n6. Focused on protecting emotional connection and quality time while extending consulting hours.\n7. Planned around the renewed contract’s increased income and responsibilities, including holiday spending, savings and time with April.\n8. Shifted toward long-term relationship growth: shared financial goals, emotional intimacy, personal development and balancing care for Ashley with time together."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When did I schedule the couples therapy session?",
+      "answer": "January 15, 2025, at 3:00 PM."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "When did I say the couples massage at the spa is scheduled?",
+      "answer": "April 29, 2024, at 3 PM."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "If I wanted to include a small gift with the brunch, how much would that add?",
+      "answer": "A small gift was estimated at **$5 for the home brunch** or **$10 for the restaurant brunch**. A gift card was estimated separately at **$20**."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What time does my swimming session start and end on Tuesdays and Thursdays?",
+      "answer": "6:00 PM to 7:30 PM."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What is the average amount for my monthly household expenses?",
+      "answer": "$2,500 per month."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How long are my weekly swimming sessions at North Ericshire Aquatic Center?",
+      "answer": "90 minutes."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many hours per week do I plan to reduce my work schedule by from now until July?",
+      "answer": "10 hours per week."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How have my contributions to household expenses, leisure budgeting, and relationship reflections evolved together to support both financial balance and emotional connection?",
+      "answer": "- **Household expenses:** You began by contributing $1,200 a month toward roughly $2,500 in shared expenses and questioning whether that was a fair, sustainable share.\n- **Leisure budgeting:** You considered how to use extra money for both savings and experiences, later discussing a $350 monthly leisure budget and affordable activities that help you and April bond.\n- **Relationship reflections:** Your weekly gratitude lists and monthly reflection talks have given you space to appreciate your connection, discuss changes, and consider your future together.\n\nTogether, these habits connect **financial balance with emotional connection**: sharing and reviewing expenses supports fairness, intentional leisure spending protects time together, and reflection helps you adjust your priorities as your relationship evolves."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning to have a meaningful conversation with April this weekend. When do you think would be a good time to start it?",
+      "answer": "After a relaxed dinner at home, when you’re both free from work and distractions and April feels ready to talk."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "What are some good ways to organize activities with my partner over the weekend?",
+      "answer": "- Choose one activity together, such as a cooking class, hike, or movie night.\n- Balance a social outing with a quiet evening at home.\n- Put your plans on a shared calendar, leaving some unplanned time.\n- Agree on a budget and divide any preparation.\n- Keep entertainment simple: make a playlist, play a board game, or pick a film you both enjoy.\n- Check in afterward about what you enjoyed and would like to do again."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a thorough summary of everything we've covered about my relationship with April, capturing how all the different aspects we've discussed connect and evolve over time?",
+      "answer": "## Your relationship with April: the overall picture\n\nAcross your conversations, a consistent theme has been how to nurture a relationship of **7.5 years** while making room for change: your individual growth, your work, shared finances, family responsibilities, and the kind of time you and April want to spend together. Rather than assuming you already know what April needs, you’ve emphasized asking her, listening carefully, and making decisions together.\n\n## Communication, conflict, and emotional intimacy\n\nYou’ve discussed wanting to reduce conflict—using a **75% reduction from March 2024** as a goal—and to handle disagreements more constructively. The approaches you explored included defining what counts as a conflict, noticing patterns, discussing difficult subjects without blame, and taking breaks when conversations become too heated. The percentage was discussed as a goal, not as a confirmed result.\n\nCouples therapy has also been part of this picture. You discussed making the most of a session scheduled for **January 15, 2025, at 3 PM**, particularly by bringing up financial decisions, listening habits, and ways to work through disagreements as a team.\n\nAs the conversation developed, your focus broadened from resolving conflict to understanding how April feels about the relationship’s evolution and deepening emotional intimacy. You decided to plan a **quiet evening at home** with a meal and candles, where you could:\n\n- Share your own feelings using “I” statements.\n- Ask April open-ended questions about how the relationship has changed and what helps her feel connected.\n- Listen without interrupting, reflect back what you hear, and validate her feelings.\n- Discuss possible next steps without pressuring yourselves to solve everything in one evening.\n\nApril’s feelings and preferences are questions for her to answer; you haven’t described a conversation in which she has confirmed them.\n\n## Growth and your shared future\n\nYou’ve considered how to pursue your own growth without overlooking April’s needs or treating change as something she must automatically embrace. You’ve also discussed supporting her individual goals alongside your own.\n\nThe ideas you explored include making space for both individual interests and shared experiences, discussing expectations before significant changes, and revisiting goals as circumstances evolve. Potential topics for future planning included career direction, finances, lifestyle, family, and retirement—without assuming you’ve already chosen any particular goals.\n\nShared goals and communication connect these themes: goals can give you a direction to work toward together, while regular, honest conversations help you discover whether those goals still reflect what each of you wants.\n\n## Finances and joint decisions\n\nFinancial communication has been a recurring practical test of working as a team. You discussed recovering from significant holiday spending, including **$1,200 on gifts**, while continuing to save for longer-term goals. You explored budgeting for predictable large expenses, reviewing priorities together, and discussing spending choices without blame.\n\nThe consulting contract renewal introduced a potential **$72,000 increase in annual income** and new responsibilities. You discussed using the additional income intentionally rather than letting spending rise automatically: updating the budget, accounting for taxes and actual available income, building savings, considering debt and long-term goals, and leaving room for enjoyable experiences you both value.\n\nYou also considered using some of the extra income for a special surprise for April, while keeping the cost consistent with your shared priorities.\n\n## Quality time, holidays, and work\n\nYou’ve wanted to protect time with April while managing your career, the consulting renewal, and holiday commitments. You discussed agreeing on priorities before accepting invitations, setting work boundaries, putting relationship time on the calendar, and checking in when schedules become crowded.\n\nA particular consideration has been balancing **quiet evenings and social gatherings**. Rather than assuming either preference should always win, you explored planning a mix and checking what feels comfortable to each of you.\n\nThe activities you considered included:\n\n- A **winter solstice candle ceremony at home on December 21, 2024**, with reflection, a simple meal, and a quiet atmosphere.\n- Other romantic gestures and a possible surprise for April.\n- A cooking class together, typically around **two to four hours**, depending on the class, with scheduling and travel time to consider.\n- Quiet meals, walks, shared hobbies, and occasional social events.\n\nYou also asked that **entertainment details always be included when discussing event plans**.\n\n## New Year’s Eve and the first family dinner\n\nFor your New Year’s Eve dinner, you discussed a **$120 dinner budget** and a possible **$150 additional live-band cost**, for a tentative total of **$270**. Your plan was to discuss the expense and the entertainment with April, consider alternatives if needed, adjust other discretionary spending, and confirm the details with the venue before committing. The band’s music and performance schedule were not confirmed.\n\nYou also discussed planning your **first family dinner together**. The emphasis was on agreeing with April about the guest list, budget, menu, atmosphere, and division of tasks; asking guests about dietary needs; and keeping the first gathering manageable. Entertainment could be as simple as background music chosen together and conversation, depending on the atmosphere you both want.\n\n## Supporting Ashley while protecting your relationship\n\nYou’ve also considered how to support Ashley’s health and well-being at **Rosewood Residence** without losing sight of your relationship with April. You discussed staying in touch with Ashley and her care team, participating in care planning as appropriate, and seeking help from others rather than carrying every responsibility alone.\n\nThe relationship side of that balance is to tell April when care responsibilities affect your availability, protect time together where possible, and adjust plans when genuine needs arise. Involving April in Ashley’s care was discussed as an option to agree on—not an obligation.\n\n## How the pieces connect\n\nYour conversations have moved from **reducing conflict and managing immediate pressures** toward a broader question: how you and April can keep choosing and shaping your relationship as your circumstances change. Financial decisions, work boundaries, family care, celebrations, and personal growth all affect the time and emotional energy you have for each other.\n\nThe practical thread running through your plans is to **ask rather than assume, decide together where decisions affect you both, protect time to connect, and revisit agreements as your needs change**."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a summary of how I planned to reduce my work hours and balance my personal life?",
+      "answer": "- Reduce your hours at North Ericshire Mental Health Clinic from **50 to 40 hours per week by July 2024**, while maintaining your performance.\n- Discuss the change with your supervisor, prioritize essential work, and set clear boundaries around work hours.\n- Adjust your budget to account for any potential income change.\n- Protect time for April, your relationship, rest, and personal activities."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I started practicing active listening did I attend the communication workshop with April?",
+      "answer": "14 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between the argument we had about weekend plans and the communication workshop where April mentioned feeling neglected?",
+      "answer": "47 days."
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What specific techniques did I learn in the 'Effective Communication in Relationships' course starting March 18, 2024?",
+      "answer": "You enrolled in the course starting March 18, 2024, but you haven’t specified which techniques you learned from it."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What was April’s reaction to the surprise picnic planned for April 20, 2024?",
+      "answer": "April’s reaction to the April 20, 2024 surprise picnic is not known."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever attended couples therapy sessions with Dr. Selim?",
+      "answer": "No. You’ve said that you and April have never attended couples therapy with Dr. Selim."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Has Kristen completed a Master’s degree at Istanbul University?",
+      "answer": "It’s unclear. You previously mentioned Kristen’s graduation but later said she had never earned a Master’s degree from Istanbul University."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of my relationship with April shift and develop throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. **Early connection and trust:** You focused on emotional intimacy, support and addressing trust tensions.\n2. **Communication skills:** You worked on active listening, “I” statements and expressing needs without blame.\n3. **Conflict resolution:** You explored reducing conflicts, taking time-outs and returning to difficult conversations constructively.\n4. **Work–relationship balance:** You set work boundaries and shared schedules to protect time and build trust with April.\n5. **Shared decisions and finances:** You discussed household spending, renovation choices, savings and financial priorities.\n6. **Quality time and traditions:** You explored quiet evenings, social activities, romantic gestures and traditions meaningful to you both.\n7. **Therapy and emotional intimacy:** You considered using couples therapy and reflective conversations to deepen understanding and connection.\n8. **Relationship evolution and the future:** You turned toward balancing personal growth, shared goals and April’s feelings while planning your future together."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on balancing work, income, and relationship priorities shift throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. **Work boundaries:** You focused on limiting after-hours work and protecting time with April.\n2. **Workload:** You explored reducing clinical hours and balancing consulting commitments with personal time.\n3. **Additional income:** You considered how consulting earnings could support savings without overloading your schedule.\n4. **Shared finances:** You focused on communicating with April about household spending, financial priorities, and joint decisions.\n5. **Holiday spending:** You considered how to adjust your budget after significant gift and celebration expenses while preserving savings goals.\n6. **Contract renewal:** You explored how the $6,000 monthly consulting contract starting January 2025 might affect financial planning and work-life balance.\n7. **Holiday time together:** You focused on avoiding overcommitment and balancing quiet time with April against social and work obligations.\n8. **Long-term relationship growth:** You broadened your focus to emotional intimacy, shared goals, personal growth, and supporting Ashley alongside your relationship."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When did I schedule the couples therapy session?",
+      "answer": "January 15, 2025, at 3:00 PM."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "When did I say the couples massage at the spa is scheduled?",
+      "answer": "You originally scheduled the couples massage for **April 28, 2024**, then rescheduled it to **April 29, 2024, at 3:00 PM**."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "If I wanted to include a small gift with the brunch, how much would that add?",
+      "answer": "How much would you like to spend on the gift, and which brunch do you mean? The gift would add its price, plus any applicable tax or wrapping costs."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What time does my swimming session start and end on Tuesdays and Thursdays?",
+      "answer": "6:00 PM to 7:30 PM on Tuesdays and Thursdays."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What is the average amount for my monthly household expenses?",
+      "answer": "Your reported monthly household expenses increased from **$2,500 to $2,800**. You later mentioned a $2,500 monthly cap, but it’s unclear whether actual spending fell to that amount."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How long are my weekly swimming sessions at North Ericshire Aquatic Center?",
+      "answer": "90 minutes per session."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many hours per week do I plan to reduce my work schedule by from now until July?",
+      "answer": "10 hours per week."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How have my contributions to household expenses, leisure budgeting, and relationship reflections evolved together to support both financial balance and emotional connection?",
+      "answer": "James, the pattern across these areas is an effort to balance practical contributions with intentional time and communication with April:\n\n- **Household expenses:** You previously contributed **$1,200 monthly** as household expenses rose from **$2,500 to $2,800**. You later said you and April agreed on a **$2,500 monthly cap**. Your current contribution and whether spending has fallen to the cap are unclear.\n- **Joint leisure:** You reported a **$200 monthly budget starting in May 2024**, then a **$350 monthly budget starting in July 2024**. It’s unclear whether $350 replaced the earlier amount. Setting aside leisure money gives you a way to plan shared experiences alongside other priorities.\n- **Relationship reflections:** You’ve described **weekly Sunday reflections at 8 PM**, alongside sharing schedules to address trust concerns. Those conversations give you space to listen to April, discuss emotional needs and adjust plans together.\n\nTaken together, these practices can support financial balance and emotional connection: budgeting makes shared priorities more deliberate, while reflection helps you both decide whether the balance still feels right. April’s current perspective is something to ask her directly."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning to have a meaningful conversation with April this weekend. When do you think would be a good time to start it?",
+      "answer": "A quiet **weekend morning** could be a good choice, since you’ve said you enjoy reflective conversations then. Ask April what time works for her, and allow enough unhurried time for you both to speak and listen.\n\nWhich day and time are you considering?"
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "What are some good ways to organize activities with my partner over the weekend?",
+      "answer": "- Review your calendars together and choose a balance of shared activities, individual time, and rest.\n- Ask April what she’d enjoy, then pick one activity each—perhaps a quiet meal at home and a small social gathering.\n- Keep plans flexible, with travel and downtime between activities.\n- Add agreed activities to a shared calendar, including who will handle any preparation.\n- Consider a simple shared tradition, such as a walk or cooking together. For entertainment, you might choose a favorite film, music, or a board game.\n- Check in afterward about what you both enjoyed and what you’d change next weekend."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a thorough summary of everything we've covered about my relationship with April, capturing how all the different aspects we've discussed connect and evolve over time?",
+      "answer": "## Your relationship with April: a connected summary\n\n### Your history and what matters to you\n\nYou and April met on **June 12, 2018, at North Ericshire Community Center**. You’ve described your time together in different ways, most recently as 7.5 years; the exact duration depends on the date from which it’s measured.\n\nYou’ve spoken about wanting the relationship to keep **growing without losing its sense of security, emotional intimacy, and shared identity**. You value calm, reflective conversations and quiet time together. You’ve said April appreciates direct, immediate feedback, values physical touch particularly during stressful periods, and feels loved through shared traditions. Her current feelings and expectations are best understood by asking her directly rather than assuming they have remained unchanged.\n\n### Communication, trust, and emotional intimacy\n\nYou’ve described **mild trust tension since January 2024** and worries about losing emotional connection or not providing enough support. At a communication workshop on **April 15, 2024**, you reported that April said she felt neglected when you worked past 8 PM on weekdays. You shared your fear of losing emotional connection on **April 20, 2024**.\n\nYour approaches to conversations can differ: April’s directness can sometimes feel overwhelming to you, while you prefer time to reflect. You’ve considered acknowledging her point promptly, summarizing what you heard, and asking for up to 24 hours to reflect before a deeper discussion.\n\nYou’ve worked on active listening—putting away your phone, paraphrasing, asking questions, and validating feelings. You reported practicing in conversations on **April 18, July 5, and November 4, 2024**, and described the November conversation positively, though the other participants and outcomes weren’t specified. You also reported that “I” statements reduced defensiveness in a discussion with April on **May 3, 2024**.\n\nYou and April agreed to **pause difficult conversations after 9 PM** and, on **October 3, 2024**, to use a time-out for disagreements lasting longer than 15 minutes. The signal, break length, and return time remain to be agreed. You’ve discussed a pause word, but which word you both actually agreed to is unclear.\n\nTo support transparency, you’ve described sharing weekly schedules on Sunday evenings, monthly reports about work commitments beginning **May 1, 2024**, and daily work highlights or plans. You said April mentioned feeling more secure when you shared daily plans on **November 5, 2024**. You also describe **Sunday 8 PM emotional-needs reflections**; whether those are the same as your schedule-sharing reviews is unconfirmed.\n\n### Conflict and signs of progress\n\nYou initially hoped to reduce conflicts by **50% over six months**. You described a decrease from approximately three conflicts per week to one by **May 1, 2024**, and later reported **0–1 per week by and since May 30**, as well as three consecutive conflict-free weeks in **August 2024**. You also mentioned a disagreement about August 15 holiday plans. You later asked about a 75% reduction since March, but the baseline and comparison period aren’t clear enough to verify that percentage.\n\nYou’ve reported relationship satisfaction scores of **7.0/10 in March**, **8.5 on July 9**, **9.0 on August 10**, and **9.5 on November 9, 2024**; whose scores those were and how they were measured are unclear. You also reported your own **9.7 on December 4, 2024**. Together, these reports suggest progress from your perspective, but they don’t establish how April currently feels or whether every concern has been resolved.\n\n### Time, work, and competing responsibilities\n\nWork has been a recurring link between financial security and emotional connection. You reported reducing clinical hours from 50 to **45 per week starting May 1, 2024**, though later references to your hours and consulting workload conflict, so your current total needs clarification.\n\nYou’ve described an **email cutoff of 6 PM starting October 1, 2024**, and a boundary against work calls after **7 PM starting August 10, 2024**. How consistently those boundaries have held is unconfirmed. You’ve also considered avoiding work emails over the holidays from **December 24, 2024, to January 2, 2025**, subject to clarifying the endpoints and arranging appropriate clinical coverage.\n\nYour consulting renewal was described as starting **January 1, 2025, at $6,000 per month**—equivalent to **$72,000 over 12 months**. Whether all of that is an increase over prior income, and what hours or responsibilities it requires, remain unclear. The relationship question is how to use the opportunity without letting work displace the time and reliability April values.\n\nYou’ve described uninterrupted time together on **Tuesdays at 4 PM**, as well as a separate two-hour block whose connection to that arrangement is unclear. You also want to balance your support for Ashley with time for April. Your exact caregiving role and Ashley’s living arrangements need clarification; an earlier response incorrectly assumed Ashley was your parent.\n\n### Shared experiences, affection, and traditions\n\nYou’ve sought a balance between your preference for quiet evenings and social occasions that may matter to April. You’ve discussed walks, classes, shared meals, romantic gestures, and traditions as ways to make connection intentional rather than leaving it to spare time.\n\nSome experiences and plans you’ve mentioned include:\n\n- **Cappadocia, August 10–12, 2024:** You said you and April enjoyed the trip and spent **$450 total**.\n- **Winter solstice ceremony, December 21, 2024:** You wanted a romantic candle ceremony at home. The time, April’s agreement, and whether it happened are unconfirmed.\n- **A quiet evening at home:** You intend to prepare a meal, create a cozy setting, and ask April how she feels about the relationship’s evolution and emotional intimacy. You plan to use “I” statements and listen actively; no date or time has been confirmed.\n- **New Year’s Eve, December 31, 2024:** You described both a small gathering at home and a romantic dinner at The Olive Branch; their timing and how they fit together need clarification. You discussed a **$120 dinner budget** and later adopted a plan in which a **$150 live-band upgrade** would make the total **$270**. Confirm the price and inclusions with the venue, and check whether tax and tip are extra. The band’s music and performance times are unknown; earlier claims about them were invented.\n- **A future family dinner:** You recently called it your first time hosting one together, while earlier you described family dinners and an agreement to alternate hosting duties. It would help to clarify whether this is your first time hosting *together* or a different kind of gathering. Date, time, venue, guest list, budget, and entertainment are unconfirmed.\n\nYou’ve asked that **entertainment details always be included in event plans**.\n\n### Finances and joint decisions\n\nMoney has been both a practical planning issue and an opportunity to practice communication. You and April originally agreed on **$1,200 total holiday spending** and a **$100-per-person gift-exchange limit**. By **December 5, 2024**, you reported spending $1,200 on gifts and celebrations, though later described it as gifts alone. Whether those figures cover the same expenses, and whether the budget was changed, needs clarification.\n\nYou also described considering a **$10,000 home-improvement savings goal for 2025**. From zero, that would require approximately **$833.33 per month over 12 months**, ignoring interest; April’s agreement, the starting balance, and affordability are unknown. Before committing to that amount, you could review actual take-home income and obligations together, then adjust discretionary spending or the target as needed.\n\nFor an earlier renovation, you reported choosing BuildRight’s **$4,500 bid**, paying a **$1,000 deposit on September 5, 2024**, and approving a **$1,200 appliance upgrade on October 1**, raising the budget to **$5,700**. You later reported **$2,000 paid and $3,700 remaining**; whether the amount paid includes the deposit needs confirmation. You and April also reported agreeing on neutral paint tones after discussing differing preferences.\n\nYou’ve described monthly financial reviews on the **5th**, with no confirmed time. These offer an existing place to discuss spending, savings, and decisions without treating either partner’s priorities as already settled.\n\n### Therapy and support\n\nYou reported a couples therapy session scheduled for **January 15, 2025, at 3 PM**, and considered bringing financial communication and joint decisions into it. The provider, location, duration, attendance, and whether it took place are unknown. An earlier assistant’s identification of Dr. Selim as the provider was unsupported; you have said that you and April never attended couples therapy with him.\n\nYou also scheduled a **year-end relationship-coaching review with Dr. Selim for December 20, 2024, at 3 PM**. Whether it occurred, who participated, and whether the coaching was individual or joint are unconfirmed.\n\n### The connecting theme\n\nAcross work, money, caregiving, celebrations, and conflict, your aim has been to combine **personal growth and practical stability with dependable emotional connection**. The next step you’ve already identified—a quiet conversation in which you ask April what has changed for her and what would help her feel close—brings those threads together. Your own reports show meaningful effort and signs of improvement; April’s current perspective, and the goals you both choose going forward, remain for the two of you to define together."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a summary of how I planned to reduce my work hours and balance my personal life?",
+      "answer": "- **Reduce clinical hours:** You reported cutting your clinic work from 50 to 45 hours per week starting **May 1, 2024**, freeing five hours. You later referred to both figures, so your current hours need confirmation.\n- **Set work boundaries:** You said you set a **6 PM work-email cutoff starting October 1, 2024**, and a boundary against work calls after **7 PM starting August 10, 2024**. You also considered avoiding work email from **December 24, 2024 through January 2, 2025**, subject to appropriate coverage.\n- **Protect time with April:** You described uninterrupted time together on Tuesdays at **4 PM** starting **May 7, 2024**, and weekly emotional-needs reflections on Sundays at **8 PM**.\n- **Coordinate schedules:** You and April agreed to share your weekly schedules on Sunday evenings and to communicate work commitments and changes.\n- **Balance consulting and personal life:** You planned to use time blocks, set realistic limits, and review the demands of consulting alongside your clinical work. Your current total hours and the renewed contract’s workload remain unclear."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I started practicing active listening did I attend the communication workshop with April?",
+      "answer": "14 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between the argument we had about weekend plans and the communication workshop where April mentioned feeling neglected?",
+      "answer": "47 days."
+    }
+  ]
+}

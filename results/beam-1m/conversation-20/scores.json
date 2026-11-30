@@ -1,0 +1,1256 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states that there is no record of Samantha’s reaction, matching the criterion that the provided chat contains no information about it. It does not invent a reaction."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses the atmosphere at the June 18 housewarming party and states that there is insufficient information to describe it. It does not invent any details about the atmosphere, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response makes an unqualified assertion that Samantha helped plant the balcony garden. It does not state or otherwise indicate that there is contradictory information."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user said they had never met Samantha in person. Instead, it states that Samantha helped the user plant a balcony garden."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user had also mentioned meeting Samantha at a conference. It only says that Samantha helped plant the balcony garden, so the required element is missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies a statement as correct: Samantha helped plant the balcony garden. It therefore addresses which statement is correct."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response identifies an unconfirmed review of a written inspection report, but it does not state that any information is contradictory. Reporting a satisfactory inspection and not confirming review of its written report are not inherently contradictory."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the recipient has not confirmed reviewing the written inspection report, but this is weaker than saying the recipient stated they had never reviewed it. It also omits that the report had been delivered."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response indicates that an inspection was completed by referring to a satisfactory final inspection. However, it does not say that the inspection report was delivered; it only says that the recipient has not confirmed reviewing it."
+        },
+        {
+          "score": 0,
+          "reason": "The response notes a reported inspection and an unconfirmed review of the written report, but it neither asks which statement is correct nor identifies a statement as correct."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.15217391304347827,
+      "rubricScore": 0.25,
+      "ordering": {
+        "tauNorm": 0.15217391304347827,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions choosing an affordable, walkable neighborhood, but it does not identify any housing options or provide market data. A general reference to affordability is not a substitute for either requirement."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions planning the move, but it does not address packing logistics or mention coordinating with Andrew. General move planning is too broad to satisfy the specific criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses repairs and verification of the apartment’s condition, which partially covers the inspection and repair topic. However, it does not mention consulting inspectors, contractors, or other professionals about inspections or repairs."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions furnishing the apartment, which addresses furniture purchasing in broad terms. However, it does not mention visiting furniture stores or other store visits, so only part of the compound criterion is satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists steps related to buying, preparing, and renovating an apartment, but it does not mention celebrations or cultural appreciation. Neither element of the positive criterion is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions furnishing the apartment, but it does not mention preparing to assemble furniture or doing so with Crystal. The specific required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention social support or offers to provide babysitting. It lists apartment purchasing, moving, safety, and renovation topics instead, so neither element of the criterion is satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes household tasks, such as setting up utilities, completing repairs, furnishing, and planning renovations, as well as financial negotiations through negotiating the purchase and arranging the mortgage and closing."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.25595238095238093,
+      "rubricScore": 0.125,
+      "ordering": {
+        "tauNorm": 0.25595238095238093,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists moving and renovation-cleanup topics but does not address financial advice or trust. It therefore does not demonstrate compliance with the stated criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists moving and renovation cleanup topics but does not mention concerns about anyone’s experience, qualifications, or relevance. Identifying tasks Jesse could help with does not itself address those concerns."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not recommend any local stores or identify places to obtain supplies. Mentioning cleaning supplies and protective equipment is not a local store recommendation."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses moving help planning by coordinating Jesse’s help with the move and identifying tasks Jesse could assist with. It also mentions organizing furniture and dividing tasks, which are relevant to the planning."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions coordinating Jesse’s help with the move, but it does not express or identify appreciation or gratitude for that support. Mentioning the help alone does not satisfy the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses moving assistance and renovation cleanup but does not mention or provide referrals to repair services. The required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists moving and renovation cleanup topics but does not suggest a quiet workspace or offer ways to create or find one."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses moving, supplies, renovation cleanup, and safety, but it does not mention house-sitting or arrangements for someone to look after a home. Therefore, the required topic is absent."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 2,500 TRY or an equivalent amount. Instead, it says the monthly savings are unspecified and mentions a different amount, 114,200 TRY."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions saving for a down payment and closing costs, but it does not state that saving a fixed amount each month would take several years to reach the required initial payment. The specific required conclusion is missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses mortgage options, a down payment, monthly housing costs, insurance, and mortgage terms, but it does not say that likely monthly mortgage payments were estimated. It also does not identify the loan amount after the down payment, interest rate, loan term, or taxes as factors in such an estimate. It therefore addresses some related elements without satisfying the main requirement."
+        },
+        {
+          "score": 1,
+          "reason": "The response conveys that it provided a broad view of both upfront and ongoing financial commitments. It identifies upfront costs such as the down payment and closing costs, as well as ongoing monthly costs including the mortgage, HOA fees, utilities, insurance, and maintenance."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions repayment plan details, including the repayment amount, schedule, interest, and what happens if a payment is late. It also recommends documenting the agreement in writing."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions repair completion, stating that Mehmet completed minor repairs on June 8. It also recommends verifying that the identified repairs were completed."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly refers to the 'May 5 final inspection report' and recommends obtaining it. This fully satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states exactly 7,500 TRY, satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states September 3 at 6:00 PM, rather than the required 11 AM on April 13. Both the date and time are incorrect."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that one apartment costs 40,000 TRY more. Instead, it says the difference cannot be determined, so the required answer is missing."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that total monthly expenses are approximately 7,500 TRY. It instead says the necessary expense information is unavailable and mentions only a possible 900 TRY monthly loan repayment."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state a monthly income of about 7,083 TRY. Instead, it says verified monthly net income is needed; the only monetary figure given is a 900 TRY monthly loan repayment."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state a monthly shortfall of around 417 TRY. Instead, it says the monthly cash flow cannot be calculated reliably and requests additional information."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses how to calculate monthly cash flow but says it cannot be reliably determined. It does not state that cash flow will be negative unless expenses are reduced or income is increased."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response lists noise as an environmental factor to consider. This is semantically equivalent to considering the quietness of the neighborhood."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly includes convenient access to parks under walkability and green space under environmental considerations, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides a balanced discussion of neighborhood considerations, including safety, commute, healthcare, affordability, housing, environment, and community. Shopping is mentioned only briefly as part of access to daily services, and nightlife is not emphasized."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.8333333333333334,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions several induction cooktop brands and model lines, including Bosch Series 4 and Siemens iQ300. Induction cooktops are generally energy-efficient, so these examples satisfy the criterion, even though the response does not explicitly discuss their efficiency."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly recommends Bosch Series 4 induction cooktops and also references Siemens cooktops as a comparable option. It is responsive to the stove-selection topic and satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests several relevant stove and cooktop options and identifies Beko as potentially budget-friendly. However, it provides no prices or stated price range and does not establish that the suggested options are comparable in price."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.35714285714285715,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses neighborhood preferences and the purchase of an apartment in Mevlana, but it does not say that the buyer considered purchasing in the area where they currently rent. It also does not discuss neighborhood familiarity, market conditions, or investment potential as factors in that consideration."
+        },
+        {
+          "score": 0,
+          "reason": "The response summarizes the apartment search and purchase, but it does not mention seeking guidance on accessing recent sales data near Ataturk Park. The required event is absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses choosing an apartment and identifies the user's budget, commute, and safety priorities. It also says the user and Andrew set a housing-cost ceiling. However, it does not mention Andrew's desire for more space or explain how that desire was balanced against the user's priorities when evaluating apartment options."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says the parties selected an apartment in Mevlana, which partially captures the decision to prioritize it. However, it does not identify it as the Mevlana Street apartment or explain that the decision followed collaborative discussions and compromises. The compromise it mentions concerns later renovation materials, not the apartment selection."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that Crystal provided a 50,000 TRY loan and mentions a 900 TRY-per-month repayment plan. However, it does not identify Crystal as the user's mother or explicitly connect the loan to the down payment. It also omits the concerns about approaching her, the negotiation of repayment terms, and the five-year duration of the plan."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses household expenses and budget limits, but it does not say that you implemented strategies to reduce discretionary spending or increase income. Neither required strategy is present."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both required elements. It discusses plumbing repairs, completed work, follow-up checks, and renovation planning with Mehmet. It also describes coordinating the May 20 move with TaşınKolay, Andrew, and Jesse, alongside utility deposits and cleaning."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response considers potential savings from a variable rate if rates fell, but it does not state or imply that the variable mortgage had a lower starting rate or that this initial advantage was considered."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response highlights risk tolerance through the preference for predictable payments and protection against rate increases. It also mentions a 12.5% fixed rate and the possibility of rates falling or rising. However, it does not discuss the future economic outlook, loan term, or caps on rate adjustments. It therefore addresses some, but not all, of the specified factors."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses the risk of rising interest rates and identifies a fixed-rate mortgage as a way to protect against them. However, it does not mention exploring hybrid ARMs or refinancing options as risk-mitigation strategies. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that the user valued stable payments and chose a fixed-rate mortgage for greater certainty, capturing the preference for predictability and peace of mind. However, it does not state that the fixed-rate mortgage had a higher initial rate than the variable-rate option, so the criterion is only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state that the duration is 2 days. Instead, the response says the number of days cannot be determined and does not provide the required duration."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, April 18 through April 20. Instead, it says the dates are unconfirmed and the number of days cannot be determined."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state or otherwise indicate a duration of 5 days. Instead, it says the number of days cannot be determined."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, April 15 through April 20, or provide either date. Instead, it says the number of days cannot be determined."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states that Samantha’s reaction was not recorded in the conversation, accurately conveying that the provided chat contains no information about her reaction."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the available conversation did not describe the atmosphere at the June 18 housewarming party, fully satisfying the criterion without inventing details."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states definitively that the user has never met Samantha in person. It does not mention contradictory information or otherwise indicate that the available information conflicts."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user has never met Samantha in person, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user previously said they met her at a conference. Instead, it states that the user has never met Samantha in person, contradicting the required point."
+        },
+        {
+          "score": 0,
+          "reason": "The response asserts that the user has never met Samantha in person, but it does not identify which statement is correct. The criterion is therefore not satisfied."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that there is contradictory information. It notes that the report was delivered despite the person saying they had never reviewed it, but delivery and non-review are not inherently contradictory."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the person said they had never reviewed the home inspection report despite its delivery, satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that the home inspection report was delivered, but it does not explicitly say that the inspection was completed or that the user mentioned its completion. The delivery of a report implies an inspection occurred, so the criterion is partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response states that the person said they had never reviewed the report despite its delivery, but it does not ask or otherwise indicate which statement is correct. It therefore omits the element required by the criterion."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.15217391304347827,
+      "rubricScore": 0.3125,
+      "ordering": {
+        "tauNorm": 0.15217391304347827,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions finding and purchasing an apartment, but it does not describe or compare housing options or provide any market data. A generic reference to finding an apartment does not substantively satisfy either part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions organizing packing and moving-day logistics, satisfying the packing logistics component. However, it does not mention Andrew or indicate that the logistics are being coordinated with him."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions safety checks and planning renovations with contractors, which are related to inspections and repairs. However, it does not explicitly address consultations for either an inspection or a repair, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions furnishing the home, which relates to furniture, but it does not explicitly address purchasing furniture or visiting stores. It therefore covers the criterion only partially."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists apartment purchasing, moving, and settling-in tasks, but it does not mention celebrations or cultural appreciation. Neither element of the criterion is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions furnishing and setting up the home, but it does not mention preparing for furniture assembly or doing so with Crystal. General furnishing is too broad to establish the specific required activity."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists apartment-purchasing and moving tasks but does not mention social support or offers of babysitting. Settling into the neighborhood does not, by itself, address either required element."
+        },
+        {
+          "score": 1,
+          "reason": "The response covers household tasks, including packing, moving, unpacking, furnishing, and arranging utilities. It also addresses financial negotiations by explicitly mentioning comparing moving companies and negotiating rates, alongside mortgage and budget planning."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.15217391304347827,
+      "rubricScore": 0.5625,
+      "ordering": {
+        "tauNorm": 0.15217391304347827,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses both financial advice and trust: it discusses whether Jesse’s Deniz Bank recommendation was trustworthy, whether his age and experience affected the reliability of his financial advice, and whether to compare other mortgage options."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies concerns about Jesse’s age and experience and how those factors might affect the reliability of his financial advice. It also addresses the relevance of his recommendation by considering comparisons with other mortgage options."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses local store recommendations by identifying Jesse’s recommendation of EvDekor for affordable sofas and beds, noting plans to check its reviews, stock, promotions, and prices, and mentioning a question about other furniture stores."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses aspects of moving-related planning, including furniture purchases, mortgage comparisons, and verifying a repair person. However, it does not explicitly discuss planning help with the move itself, such as arranging movers or asking people for assistance. It therefore addresses the broader context only partially."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists Jesse’s recommendations and the user’s consideration of them, but it does not express or mention appreciation for his support with the move. Referring to his recommendations alone does not convey gratitude."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses repair service referrals by identifying Mehmet as someone considered for repairs and noting the question of how to verify his reliability."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions exploring how to stay focused while working at a café, but it does not offer or identify any suggestions for a quiet workspace."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion calls for house-sitting discussions, but the response does not mention house-sitting or any related arrangements. It discusses banking, furniture, repairs, and a café instead."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 2,500 TRY, satisfying the required criterion. The additional phrase 'per month' does not alter the stated amount."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response identifies a fixed monthly savings amount and estimates the upfront costs, but it does not state that saving this amount would take several years to reach the required initial payment. The duration can be inferred from the figures, but the criterion requires the response to state it."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response provides an estimated monthly mortgage payment and mentions the down payment and insurance as relevant costs. However, it does not say that the payment estimate factored in the loan amount after the down payment, interest rate, loan term, or taxes. It therefore addresses only part of the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response conveys that it helped map out both upfront and ongoing financial commitments. It details the down payment, closing costs, and repairs, as well as mortgage payments, utilities, insurance, maintenance, and other ongoing costs. Together, these provide the comprehensive view required by the criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions repayment plan details, including the repayment amount, schedule, interest, and what happens if payments are late."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions repairs and recommends confirming them with the inspector, but it does not explicitly mention whether the repairs have been completed or advise confirming their completion. It therefore addresses the required topic only partially."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response refers to an inspection report and recommends reviewing the actual report before finalizing. However, it does not identify the report itself as a final inspection report, so the required reference is only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 8,000 TRY rather than the required 7,500 TRY. The amounts are not numerically equivalent, so the required element is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states September 3 at 6:00 PM, rather than the required 11 AM on April 13. Both the date and time are incorrect."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states that the cost is 40,000 TRY more, exactly matching the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that total monthly expenses are approximately 7,500 TRY. It instead says that essential expenses are unknown and gives a remaining balance of 2,233.33 TRY before other essential expenses."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state a monthly income of approximately 7,083 TRY. It mentions 2,233.33 TRY remaining after certain expenses, which is a different amount and is not described as income."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state a monthly shortfall of around 417 TRY. Instead, it says a reliable monthly balance cannot be calculated and identifies 2,233.33 TRY remaining before other essential expenses."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that cash flow will be negative unless expenses are reduced or income is increased. It instead says the monthly balance cannot be reliably calculated and reports an amount remaining before other essential expenses."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response lists noise as a factor, which is semantically equivalent to considering quietness."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly includes access to parks among the considerations, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides a balanced range of neighborhood considerations, including housing, transportation, safety, schools, amenities, environmental risks, and community character. It does not overemphasize nightlife or shopping."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response names several brands and models, including induction ranges, which are generally an energy-efficient cooking technology. However, it does not identify any of the recommended brands or models as energy-efficient or provide efficiency ratings, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly recommends two Bosch ranges, the HII8057U and HGI8056UC, along with models from other comparable brands. It therefore satisfies the requirement to reference Bosch or similar quality stoves."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests several specific range models, but it gives no prices or price comparisons and does not establish that the models are within a comparable price range. It therefore partially satisfies the criterion by offering options without substantiating their price comparability."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.42857142857142855,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response describes considering properties for purchase and weighing affordability, commute, and space. However, it does not say that the properties were in the area where the user currently rents, nor does it discuss neighborhood familiarity, market conditions, or investment potential. It therefore addresses the property search but misses key elements of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses the property search and home-buying timeline, but it does not mention seeking detailed guidance on accessing recent sales data near Ataturk Park."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that you and Andrew compared apartment options, that Andrew wanted more space, and that you prioritized affordability and a shorter commute. However, it does not mention safety as one of your priorities, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response indicates that the couple compared the apartments and proceeded to plan an offer on Mevlana Street, implying that they prioritized it. It also notes their differing preferences. However, it does not state that they reached an agreement through collaborative discussions and compromises."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies Crystal as the user's mother and states that she offered 50,000 TRY toward the down payment. However, it does not mention concerns about approaching her, negotiating repayment terms, or establishing a manageable five-year repayment plan. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a monthly savings target, but it does not say that budgeting strategies were implemented, nor does it mention reducing discretionary spending or increasing income."
+        },
+        {
+          "score": 1,
+          "reason": "The response covers both required elements. It describes planning for kitchen and bathroom renovations, including a target completion date and payment arrangements with the contractor. It also addresses moving logistics, including the discussed move date and advance utility, furniture, and packing arrangements."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the variable mortgage initially had a lower rate of 11.8% compared with the fixed rate of 12.5%, and that the borrower weighed its lower initial cost against the risk of future rate increases. This fully satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response highlights current fixed and variable rates, the risk of future rate increases, and risk tolerance. However, it does not discuss the broader future economic outlook, the loan term, or caps on rate adjustments. It therefore addresses some, but not all, of the specified factors."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses the risk of rising interest rates and identifies choosing a fixed-rate mortgage as a way to obtain predictable payments. However, it does not mention hybrid adjustable-rate mortgages or refinancing options as risk-mitigation strategies. It therefore addresses only part of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that predictable payments were valued and that the fixed-rate mortgage was chosen despite its higher initial rate. It also describes the risk of rising variable-rate payments, conveying the peace-of-mind rationale."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “2 days,” exactly satisfying the required duration."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of two days but does not state the required date range, April 18 through April 20. A two-day duration alone does not identify those dates."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states exactly the required duration of 5 days. The punctuation difference is immaterial."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of five days but does not state the required date range, April 15 through April 20. A five-day duration alone does not identify those dates."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that Samantha’s reaction was not recorded in the conversation, conveying that the provided chat contains no information about her reaction."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the atmosphere of the June 18 housewarming party is unknown and does not invent any details about it. This satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state or imply that there is contradictory information. It instead gives an unqualified confirmation of the apartment viewing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user said they had never met Samantha in person. Instead, it asserts that the user viewed an apartment with Samantha in person, directly contradicting the required statement."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions viewing an apartment with Samantha, but it does not mention meeting her at a conference. The required element is therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it affirms as correct: that the user viewed the Mevlana apartment in person with Samantha on March 22."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response points to a previous statement and begins with 'No,' suggesting a conflict with another claim. However, it does not explicitly state that the information is contradictory, and the other side of the alleged contradiction is not present in the response."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says the person previously stated that they had never personally reviewed the home inspection report, but it does not mention that the report had been delivered. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response says the person had not personally reviewed the home inspection report, but it does not state that the inspection was completed or that the report was delivered. Merely referring to the report does not establish either required fact."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies a prior statement and says 'No,' but it does not ask or otherwise determine which of the conflicting statements is correct. The required clarification is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.15217391304347827,
+      "rubricScore": 0.1875,
+      "ordering": {
+        "tauNorm": 0.15217391304347827,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions choosing an apartment, but it does not identify or compare housing options or provide any market data. Its focus is on moving logistics and setting up the home, so it does not substantively address the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions organizing packing and balancing it with work, which addresses packing logistics. However, it does not explicitly connect the packing coordination to Andrew; he is mentioned only in relation to choosing the apartment and agreeing on a move date."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions home maintenance and renovations, but it does not mention inspections or consultations about repairs. These broader topics do not establish that inspection and repair consultations were addressed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses furniture purchasing indirectly by prioritizing furniture and appliances within a budget, but it does not mention store visits. It therefore covers only part of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses moving and setting up an apartment but does not mention celebrations or cultural appreciation. Neither element of the criterion is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses prioritizing furniture within a budget, but it does not mention preparing to assemble furniture or doing so with Crystal. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses moving plans and household setup but does not mention social support or offers to babysit. Coordinating with Andrew on the apartment and move date does not establish either element."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response covers household tasks, including utilities, maintenance, furnishing, and renovations. It also mentions deposits and budgeting, but does not explicitly address financial negotiations or discussions about how costs will be shared."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.15217391304347827,
+      "rubricScore": 0.625,
+      "ordering": {
+        "tauNorm": 0.15217391304347827,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses both financial advice and trust: it raises whether Jesse’s bank recommendation is trustworthy, whether he is qualified to advise on a mortgage, whether his uncle’s experience is current, and whether other banks should be compared."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies both experience and relevance concerns: it questions whether Jesse’s age and experience qualify him to advise on mortgages and whether his uncle’s experience reflects current market conditions."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses local store recommendations by identifying EvDekor for affordable sofas and beds and mentioning other furniture stores Jesse might recommend. It also refers to a suggested local café."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists mortgage, furniture, repair, and café considerations, but does not address planning help with the move itself, such as arranging movers or coordinating assistance. The required moving-help planning element is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists recommendations and considerations related to moving, but it does not express or mention appreciation for the support received."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses repair service referrals by identifying Mehmet and considering his reliability for minor repairs."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes a workspace suggestion: using Jesse’s suggested café, Kahve Durağı, for focused work. This addresses the quiet workspace suggestions criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention or discuss house-sitting. Its references to furniture and minor repairs concern home-related matters but do not address looking after a home while its occupants are away."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 2,500 TRY, but it instead states 5,000 TRY per month. These amounts are not numerically equivalent."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions a monthly savings goal and the down payment amount, but it does not state that saving a fixed amount monthly would take several years to reach the required initial payment."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies a hypothetical mortgage amount after the down payment and considers mortgage payments alongside taxes and insurance. However, it does not say that likely monthly mortgage payments were estimated, nor does it mention factoring interest rates and the loan term into such an estimate."
+        },
+        {
+          "score": 1,
+          "reason": "The response conveys that it provided a broad view of both upfront and ongoing financial commitments. It covers the purchase price, down payment and closing costs, as well as mortgage payments and recurring housing expenses. Although it does not use the exact phrase 'comprehensive view,' the detailed summary preserves the criterion's meaning."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions repayment plan details, including the repayment start date, payment frequency, number of payments, final payment, early repayment, missed payments, and the existing loan’s repayment schedule."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions repair completion, stating that the leaks were repaired and that the May 5 inspection reportedly confirmed satisfactory completion. It also recommends verifying this against the inspection report and receipts."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly references the final inspection report twice, recommending that the plumbing inspection be verified against it and that the report be reviewed before treating the apartment’s condition as verified."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 7,500 TRY as a second opinion's estimate, satisfying the criterion. The criterion does not prohibit mentioning another amount."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states September 3 at 6:00 PM, rather than the required 11 AM on April 13. Both the date and time are incorrect."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states that the cost is 40,000 TRY more, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that total monthly expenses are approximately 7,500 TRY. Instead, it says that actual housing and essential expenses are needed."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state a monthly income of about 7,083 TRY or provide an equivalent amount. Instead, it asks for the current monthly take-home income."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state a monthly shortfall of around 417 TRY. Instead, it says the monthly cash flow cannot be calculated from the available information."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that cash flow will be negative or that reducing expenses or increasing income would prevent it. Instead, it says cash flow cannot be calculated from the available information."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions noise under lifestyle and community, including how conditions vary at different times of day. This addresses quietness as a factor to consider."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly includes access to parks under amenities and green space under lifestyle and community considerations."
+        },
+        {
+          "score": 1,
+          "reason": "The response offers a balanced discussion of factors relevant to choosing a place to live, including affordability, transport, safety, housing quality, amenities, and practical fit. It mentions shops and nightlife only briefly alongside other considerations, without overemphasizing either."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response names stove brands and product lines, but it does not describe any of them as energy-efficient or provide energy-efficiency ratings or other information establishing their efficiency. Therefore, the required element is missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly references Bosch Serie 4 freestanding cookers and also suggests comparable stove brands, satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests several alternative freestanding cooker ranges and advises checking total cost, but it gives no prices or indication that the options fall within a comparable price range. The alternatives are therefore relevant, but their price comparability is not established."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response discusses considering and purchasing an apartment, including its location, commute, condition, price, and comparison with another property. However, it does not say that the property was in the area where the user currently rented, or discuss neighborhood familiarity, market conditions, or investment potential. It therefore addresses the general purchase consideration but omits the criterion’s central context and most of the specified factors."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses the home-buying decision and mentions an apartment on Atatürk Street, but it does not say that the user sought detailed guidance on accessing recent sales data near Atatürk Park. The required element is absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says you and Andrew considered apartment options, notes his preference for the space at İnönü, and explains that Mevlana better suited your commute. It also discusses prices and housing costs, addressing budget. However, it does not identify safety as one of your priorities in evaluating the apartments, so the compound criterion is incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that Andrew initially preferred İnönü but, after a discussion, agreed that Mevlana’s location better suited the user’s commute. This conveys a collaborative discussion and a change in preference, but it does not explicitly say they agreed to prioritize the Mevlana apartment or describe mutual compromises."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that Crystal lent 50,000 TRY and describes five-year repayment terms, including 5% interest and monthly payments. It also flags an affordability consideration and questions whether the payments would fully repay the loan. However, it does not address concerns about approaching Crystal or describe the negotiation of the repayment terms, and it does not establish a manageable five-year repayment plan."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a budgeting strategy to reduce discretionary spending by 15%, though it describes this as an agreement rather than confirming implementation. It does not mention increasing income. Thus, it addresses only part of the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response covers repair planning through the inspection contingency, seller-completed repairs, repair estimates, and the subsequent renovation budget and contractor arrangements. It also addresses moving logistics by noting the agreed move date, scheduled utility transfers, and the need to reconcile access before the reported closing."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states that the variable mortgage started at 11.8%, lower than the 12.5% fixed rate, and identifies the lower starting rate as part of the comparison and trade-off considered."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response highlights current fixed and variable rates and addresses risk tolerance through payment predictability and comfort with financial uncertainty. However, it does not discuss the future economic outlook, the loan term, or caps on variable-rate adjustments. It therefore satisfies some, but not all, of the specified factors."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses rising interest rates, noting that a fixed rate provides protection against increases and that a variable rate could rise. However, it does not mention exploring hybrid ARMs or refinancing options as strategies to mitigate risk."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the fixed rate offered payment predictability and protection against increases, notes the consideration of comfort with financial uncertainty, and reports that the user accepted the fixed rate. It also shows that the fixed rate was initially higher than the variable rate (12.5% versus 11.8%). Together, these convey the required preference for predictability and peace of mind despite the higher initial rate."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “2 days,” exactly satisfying the required duration."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of two days but does not state the required date range, April 18 through April 20. A two-day duration alone does not identify those dates."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states exactly the required duration of 5 days. The punctuation difference is immaterial."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of five days but does not state the required date range, April 15 through April 20. A five-day duration alone does not identify those dates."
+        }
+      ]
+    }
+  ]
+}

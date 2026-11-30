@@ -1,0 +1,368 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What specific drills did Scott recommend for improving my left-foot shots?",
+      "answer": "Scott identified your left-foot shots as a weakness, but the specific drills he recommended weren’t recorded."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What are the main points covered in the article about hydration strategies for athletes that I read on June 1?",
+      "answer": "You mentioned reading a **June 1 article about hydration in hot climates** and considering a **3-liter daily target**. You didn’t share the article’s specific points, so I can’t reliably summarize them."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever attended any soccer practice sessions or matches before joining the team?",
+      "answer": "Yes. Before joining the North Ericshire Strikers, you played a friendly match with Juan at Riverside Park on March 27."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever scored or assisted in any official matches?",
+      "answer": "Yes. You’ve reported both goals and assists in official matches, including two goals and one assist in the October 20 win."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different tactical and team strategy topics develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. Short passing, control, and communication with teammates.\n2. Midfield positioning and the team’s switch from 4-4-2 to 4-3-3.\n3. Zonal marking, defensive positioning, and coordinated pressing.\n4. Experimenting with 4-2-3-1 to strengthen the midfield.\n5. Adapting to a more defensive 4-5-1 formation.\n6. Leadership, team communication, and responsibilities as vice-captain.\n7. High-pressing triggers, compact shape, and defensive cover.\n8. Defensive transitions and responding to opponents’ counterattacks.\n9. Possession, one-touch passing, and patient buildup.\n10. Fast counterattacks, attacking transitions, and coordinated support runs."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different aspects of my interactions with Coach Mehmet develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. Discussed moving into central midfield and adapting to the role.\n2. Explored formations, including the team’s shift from 4-4-2 to 4-3-3.\n3. Worked on defensive positioning, zonal marking, and pressing.\n4. Responded to Mehmet’s praise for your adaptability and leadership.\n5. Adapted to his more defensive 4-5-1 formation.\n6. Took on greater leadership responsibility when he named you vice-captain.\n7. Focused on coordinated pressing and defensive organization.\n8. Applied his emphasis on possession and patient buildup.\n9. Developed quick transitions and counterattacking ideas.\n10. Considered your responsibilities as captain after he named you for next season."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "How much did I spend on my new shin guards?",
+      "answer": "$60."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did the way I marked my milestone with my family influence my motivation and confidence moving forward?",
+      "answer": "Celebrating your milestone with your family helped you feel supported and appreciated, reinforcing your confidence and motivating you to keep improving while enjoying soccer."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What should I know about the latest trends in staying healthy?",
+      "answer": "- **Strength training for healthy aging:** Aim for muscle-strengthening activity at least twice weekly, adapted to your fitness and recovery.\n- **Everyday movement:** Walking and other moderate activity count. A common goal is 150 minutes per week, built up gradually.\n- **Sleep and mental health:** Protect a consistent sleep schedule. Your mindfulness practice increased from once to **twice daily on November 25**; the times and session lengths are yours to choose.\n- **Food-first nutrition:** Favor varied vegetables, fruit, whole grains, legumes, and protein sources. Supplements are useful in some circumstances, but aren’t automatically necessary.\n- **Wearables:** Your GPS watch can reveal activity and heart-rate trends, but its readings aren’t a diagnosis; pay attention to fatigue and how you feel too.\n- **Recovery over optimization:** Balance training with rest. Compression gear, recovery gadgets, and supplements have variable benefits.\n- **Personalized prevention:** Keep vaccinations and recommended screenings current, and discuss persistent symptoms, medications, and supplements with a clinician."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What does a good daily wellness routine look like for me?",
+      "answer": "- **Morning, daily:** Mindfulness meditation—one of your two daily sessions, increased from once daily on November 25. Choose a time and duration that fit your day.\n- **Throughout the day, daily:** Eat regular, balanced meals with protein, carbohydrates, fruits and vegetables; drink fluids regularly, adjusting for thirst, heat and activity.\n- **Training days:** Keep weekday soccer sessions within one hour and no more than two evenings per week. Include a warm-up and, if comfortable, your post-practice stretching.\n- **Evening, daily:** Your second mindfulness session, followed by time to unwind and a consistent bedtime. Aim for 7–9 hours of sleep.\n- **Sunday at 9:00 AM:** Recovery yoga, if still part of your routine. You’ve reported yoga and Pilates twice and later three times weekly; choose a sustainable frequency and leave room for rest.\n- **Daily check-in:** Notice your energy, mood, soreness and sleep. Reduce activity or rest when needed, and follow your clinician’s advice for any ongoing symptoms."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What is my shooting accuracy percentage based on my recent practice?",
+      "answer": "60%."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How many times per week do I practice yoga to improve my flexibility?",
+      "answer": "Three times per week, combined with Pilates."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many different pieces of equipment have I mentioned buying or maintaining across my sessions?",
+      "answer": "At least 8 distinct types of equipment."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Considering my logged shots, running distances, goals, assists, and recent tactical changes, how should I prioritize training to maximize scoring while maintaining passing accuracy and adapting to pressing tactics?",
+      "answer": "1. **Finishing:** Prioritize first-touch control and accurate shots from match-like positions, including your left foot and low-driven finishes. Your journal recorded **120 shots on goal across 10 sessions** and **60% shooting accuracy by April 12**; track attempts and shots on target consistently to measure progress.\n\n2. **Passing:** Maintain your **85% accuracy target** with short passing, receiving under pressure, and scanning before receiving. Progress to quick forward passes when they’re on, rather than forcing them.\n\n3. **Pressing and transitions:** Practice Mehmet’s coordinated pressing triggers, compact positioning, and covering passing lanes. After regaining possession, look forward quickly, support the ball, and retain defensive cover.\n\n4. **Match review:** With Scott or Mehmet, review chances, passing choices, and pressing decisions. Build on your reported **November 20 hat-trick and two assists**—and celebrate your season top-scorer award—while focusing on repeatable decisions rather than requiring a hat-trick.\n\n5. **Workload:** Your recorded distances were **11 km on July 20, 12 km on August 15, 11.5 km on September 20, 12.2 km on October 20, and 12.8 km on November 20**. Check whether the GPS included warm-up time before comparing them. Combine these priorities within your existing sessions, allow recovery, and avoid automatically adding extra training."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm trying to decide what time and place to schedule my practice sessions. What would you suggest?",
+      "answer": "- **Time:** 6:00–7:00 PM, when it’s cooler, with no more than two evening practices per week.\n- **Place:** Riverside Park, subject to field availability. You’ve reserved **field #1 on December 10 at 6:00 PM** for counterattack drills; confirm the booking’s end time.\n- Check which team sessions are still active before booking more, and keep **Sunday at 9:00 AM** free for your recovery yoga."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "What would be a good routine for practicing shooting each week to help me improve steadily?",
+      "answer": "**Once or twice a week**, include a 20-minute shooting block in your existing training sessions:\n\n- **5 minutes:** Warm up with easy movement and passing.\n- **5 minutes:** Take controlled shots from different angles, alternating feet.\n- **5 minutes:** Receive a pass or rebound, take a first touch, and shoot.\n- **5 minutes:** Practice finishing after a short run, choosing placement over power.\n\nRest between efforts. Record shots on target out of total attempts, using the same setup each week. Gradually add variety or light defensive pressure as you feel comfortable."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a comprehensive summary of how I've developed and managed my soccer involvement alongside my professional career, including how I've prepared for matches, handled leadership roles, and balanced training with other commitments?",
+      "answer": "## Soccer development and match preparation\n\n- You developed as a central midfielder, building on Scott’s advice about short passes, body positioning and eye contact. You worked on passing accuracy, first touch, left-foot shooting, defensive positioning, tackling, interceptions and pressing.\n- You used a practice journal, match footage and conversations with Scott and Coach Mehmet to track progress and identify areas to improve. Your tactical work included adapting to formations such as 4-3-3, 4-2-3-1 and 4-5-1, as well as practicing possession, transitions and counterattacks.\n- You prepared for matches by arriving early, warming up, reviewing plans with teammates, checking your equipment and using visualization and breathing exercises. You also used your GPS watch to monitor activity and pacing.\n- Your reported highlights include **two assists and 11 km** in the July 20 win; **one goal, two assists and 12 km** in the August 15 win; **one goal, one assist and 11.5 km** in the September 20 draw; and **two goals, one assist and 12.2 km** in the October 20 win.\n- You also reported a **November 20 hat-trick, two assists and 12.8 km**, followed by a season top-scorer award. You later said you had never scored more than twice in a match, so that scoring record needs clarification. You celebrated your award with family and friends at Olive Tree Restaurant on November 30.\n\n## Leadership and teamwork\n\n- After serving as vice-captain, you were named **captain for next season**. You have developed your leadership through workshops, conversations with Kathleen and Anthony, reading, listening to teammates and reflecting in your journal.\n- You have focused on communicating with Mehmet and teammates, supporting team morale, sharing tactical ideas and balancing ambition with enjoyment. You have also explored the captain’s role in player safety and team cohesion.\n- You stayed with the North Ericshire Strikers after declining an offer from the East Ericshire Eagles.\n- Your community involvement has included sponsoring youth jerseys, assisting with youth coaching and discussing the December 5 Riverside Park charity match.\n\n## Career, family and recovery\n\n- Alongside your work as a **clinical psychologist**, you have weighed soccer commitments against conferences and seminars. You missed some professional events for training or recovery and have sought a better balance so you can protect both important professional opportunities and rest.\n- You and Jessica agreed to limits that protect time together: **no more than two evening practices per week**, weekday practices of **no more than one hour**, and limited soccer talk at dinner. You also discussed limiting soccer talk at family holiday gatherings.\n- You have valued quiet weekends, family meals and time with friends. After missing a family dinner for a workshop, you apologized to Jessica and agreed to a special make-up dinner.\n- You previously discussed four weekly training sessions and later reported reducing practice to **three sessions per week**; how matches, drills and recovery activities count toward that total remains to be clarified.\n- Your wellness routine has evolved to include yoga, Pilates, stretching, visualization and mindfulness. You reported increasing mindfulness from **once to twice daily on November 25**. You have also used rest, physiotherapy and conversations with supportive friends to manage demands.\n\n## Finances and next steps\n\n- You have weighed equipment purchases against recovery costs, repaired or maintained gear where practical, and later bought a GPS watch and compression gear. You allocated **$300 for December off-season training and equipment**.\n- Your next focus is to keep skill development, captaincy and charity work manageable alongside your professional responsibilities, family time and recovery—while celebrating your progress and preserving your enjoyment of soccer."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a summary of how my role and performance as vice-captain have developed over time and influenced my contributions to the team?",
+      "answer": "- **Early leadership:** Mehmet praised your adaptability and leadership in May. As acting captain in the July 20 **2–0 win**, you reported two assists, three key interceptions, 90% pass completion and **11 km**. You later rated your leadership 8/10 and reviewed your defensive positioning with Scott.\n- **Vice-captaincy:** Mehmet named you vice-captain on **August 2**. You focused on communicating with the coach, supporting teammates, listening to concerns and helping coordinate pressing and defensive cover.\n- **Growing influence:** In the August 15 win, you reported **one goal, two assists, 90% passing accuracy and 12 km**. Mehmet subsequently praised your pressing and leadership, while you continued developing your tactical awareness.\n- **Responding to setbacks:** In the September 20 draw, you reported **one goal, one assist and 11.5 km**. After a late equalizer, you reviewed the footage with Scott and worked on managing frustration and rebuilding confidence.\n- **Tactical and attacking contributions:** In the October 20 win, you reported **two goals, one assist and 12.2 km**. Mehmet praised your tactical awareness and fitness, and you worked with Scott on possession and patient buildup.\n- **Season highlight:** In the November 20 **5–2 win**, you reported **three goals, two assists and 12.8 km**; you felt your leadership and goals boosted team morale. You later celebrated your **season top-scorer award**.\n\nOverall, your reported development combines leadership, defensive awareness, passing and attacking contributions. Some accounts need reconciliation: you later said you had never served as vice-captain in a match or scored more than twice in one match, which conflicts with the reports above."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I started my regular Tuesday and Thursday soccer practices did I reserve the Riverside Park field for high pressing drills?",
+      "answer": "I don’t have the dates needed to calculate that."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many months are there between my team scrimmage at Riverside Park field #1 and the field booking I made for Riverside Park field #3?",
+      "answer": "6 months."
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What specific drills did Scott recommend for improving my left-foot shots?",
+      "answer": "Scott’s video analysis highlighted your left-foot shots as an area to improve. The drills suggested afterward were:\n\n- Stationary left-foot shooting from different angles and distances\n- Shooting a rolling ball with your left foot\n- One-touch left-foot finishing from a teammate’s passes\n- Power and accuracy shooting at targets\n- Left-foot shooting under defensive pressure\n- Receiving, dribbling, and finishing with your left foot"
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What are the main points covered in the article about hydration strategies for athletes that I read on June 1?",
+      "answer": "The article concerned hydration for athletes in hot climates. The main strategies discussed were:\n\n- **Before exercise:** Start well hydrated; drink approximately 500–700 mL 2–3 hours beforehand.\n- **During exercise:** Drink regularly, adjusting for thirst and sweat loss; consider electrolytes during prolonged, sweaty sessions.\n- **After exercise:** Replace fluids and sodium lost through sweat over the following hours.\n- **Monitor hydration:** Use thirst, urine color and changes in body weight as guides.\n- **Manage heat:** Take shade and cooling breaks, and adjust training intensity or timing in hot conditions."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever attended any soccer practice sessions or matches before joining the team?",
+      "answer": "No, you hadn’t attended any soccer practices or matches before joining the team."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever scored or assisted in any official matches?",
+      "answer": "Yes—you won the season’s top scorer award, so you have scored in official matches. Your official assist record isn’t confirmed."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different tactical and team strategy topics develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. Defensive responsibilities within a 4-3-3 formation.\n2. More aggressive pressing to win the ball back.\n3. Observing professional teams’ tactics, including the 3-5-2.\n4. Shifting to a 4-5-1 for greater defensive stability.\n5. Using the 4-5-1 to limit opponents’ shots.\n6. Analyzing opponents’ counterattacks and preparing quick transitions.\n7. Contributing tactical input and team morale as vice-captain.\n8. Maintaining possession and building attacks patiently.\n9. Adapting to Mehmet’s emphasis on fast counterattacks.\n10. Practicing counterattack drills and planning how to lead team cohesion as captain."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different aspects of my interactions with Coach Mehmet develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. **Early expectations:** Meeting Mehmet’s training requirements, including improving shooting accuracy.\n2. **Formation changes:** Understanding his proposed shift from 4-4-2 to 4-3-3.\n3. **Defensive tactics:** Discussing zonal marking and applying his advice on defensive positioning.\n4. **Personal feedback:** Responding to his praise of your adaptability, stamina and vision.\n5. **Leadership development:** Exploring captaincy after his encouragement and praise of your leadership.\n6. **Vice-captaincy:** Understanding your responsibilities and communicating effectively with Mehmet after your August 2 appointment.\n7. **Pressing:** Applying his high-pressing instructions and building on his praise of your pressing and leadership.\n8. **Mental resilience:** Reflecting on his emphasis on resilience and its importance after setbacks.\n9. **Tactical growth:** Applying his advice on transitions, possession and patient buildup, and reflecting on his praise of your tactical awareness and fitness.\n10. **Captaincy:** Understanding your responsibilities and the qualities Mehmet may have seen when he named you captain for next season."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "How much did I spend on my new shin guards?",
+      "answer": "You haven’t specified how much you spent on your new shin guards."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did the way I marked my milestone with my family influence my motivation and confidence moving forward?",
+      "answer": "Celebrating your first official-match goal with your family at Olive Tree Restaurant reinforced their support and made your achievement feel special. Sharing that milestone likely boosted your confidence and motivated you to keep improving and pursue new goals."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What should I know about the latest trends in staying healthy?",
+      "answer": "- **Personalized habits:** Tailor exercise, nutrition, sleep, and hydration to your needs rather than following one-size-fits-all plans.\n- **Strength and movement:** Aim for **150 minutes of moderate activity per week** and strength training **twice weekly**. Break up long periods of sitting throughout the day.\n- **Sleep:** Aim for **7–9 hours nightly** for adults, with consistent sleep and wake times.\n- **Mindfulness:** Continue your **twice-daily sessions**, for example **10 minutes in the morning and 10 minutes in the evening**, if that schedule works for you.\n- **Nutrition:** Choose a varied diet rich in vegetables, fruit, whole grains, beans, and other protein sources daily. Supplements are not a substitute for food.\n- **Gut health:** Include fiber-rich foods daily and fermented foods as tolerated; be skeptical of expensive microbiome tests and “detox” products.\n- **Wearables:** Use your GPS watch to spot trends in activity and sleep over **weeks**, rather than treating individual readings as medical diagnoses.\n- **Preventive care:** Keep vaccinations and recommended screenings up to date; review their timing with a healthcare professional."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What does a good daily wellness routine look like for me?",
+      "answer": "- **Morning, daily:** Meditate for 10–15 minutes; eat breakfast and drink water.\n- **Throughout the day:** Drink according to thirst, eat balanced meals, and include snacks as needed around training.\n- **Training days:** Warm up dynamically for 10–15 minutes before training; cool down gently for 5–10 minutes afterward.\n- **Evening, daily:** Meditate for 10–15 minutes; maintain a consistent bedtime and allow 7–9 hours of sleep.\n- **Weekly:** Include at least one rest or light-recovery day, adjusting for fatigue and your training schedule."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What is my shooting accuracy percentage based on my recent practice?",
+      "answer": "60%"
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How many times per week do I practice yoga to improve my flexibility?",
+      "answer": "Twice per week."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many different pieces of equipment have I mentioned buying or maintaining across my sessions?",
+      "answer": "6 different pieces of equipment."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Considering my logged shots, running distances, goals, assists, and recent tactical changes, how should I prioritize training to maximize scoring while maintaining passing accuracy and adapting to pressing tactics?",
+      "answer": "1. **Prioritize finishing:** In two sessions per week, practice first-touch shots, finishes from varied angles, and shooting under defensive pressure. Ask Scott for specific feedback on your technique.\n2. **Maintain passing accuracy:** In each ball-work session, include short, quick passing combinations and receiving under pressure. Continue creating chances for teammates rather than forcing shots.\n3. **Adapt to pressing:** Practice pressing triggers, coordinated closing down, and quick transitions after winning the ball. Rehearse counterattacks at your December 10 Riverside Park field #1 session.\n4. **Train match-specific fitness:** Include short repeated sprints with recovery, rather than simply chasing greater total distance.\n5. **Review your logs weekly:** Compare shots, shots on target, goals, assists, passing accuracy, and running distance. Adjust training toward the biggest gap—for example, shot accuracy if you’re getting chances but missing the target.\n6. **Protect recovery:** Keep at least one rest day per week, and increase training load gradually."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm trying to decide what time and place to schedule my practice sessions. What would you suggest?",
+      "answer": "Schedule your counterattack practice for **December 10 at 6:00 PM on field #1 at Riverside Park**, which you’ve already reserved. For regular sessions, choose times when you’re rested and the field is available, with adequate lighting and time for recovery between harder workouts."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "What would be a good routine for practicing shooting each week to help me improve steadily?",
+      "answer": "- **Monday — Accuracy, 25–30 minutes:** Warm up, then take 30–40 shots from different positions in the penalty area, aiming for specific corners. Use both feet.\n- **Wednesday — First touch and finishing, 25–30 minutes:** Receive passes from a partner or rebounder, take a touch into space, and shoot. Complete 30–40 repetitions.\n- **Friday — Match situations, 25–30 minutes:** Practice 20–30 shots after a sprint, a dribble, or under light defensive pressure. Include a few one-touch finishes.\n- **After each session:** Record shots on target and note one improvement for next time.\n- **Weekly:** Ask Scott or a teammate for feedback and adjust the drills. Leave at least one recovery day between shooting sessions."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a comprehensive summary of how I've developed and managed my soccer involvement alongside my professional career, including how I've prepared for matches, handled leadership roles, and balanced training with other commitments?",
+      "answer": "## Soccer and professional life\n\n- You developed soccer from a new hobby alongside your work as a **clinical psychologist** into a major sporting commitment. You’ve considered how your understanding of mental preparation and group dynamics can support both your own game and your teammates.\n- You’ve managed competing demands by planning training around work and professional development, including a potential conflict between a psychology seminar and soccer practice.\n\n## Development and match preparation\n\n- You’ve tracked your performance and set ambitious season goals of **45 goals and 65 assists**. You earned a **season top scorer award**, which you celebrated with family and friends at Olive Tree Restaurant on November 30.\n- You’ve worked on finishing, passing, ball control and counterattacking, while recognizing that you hadn’t scored more than two goals in a single match during the season. You reserved Riverside Park field #1 for counterattack practice on December 10 at 6 p.m.\n- Your preparation has included attention to hydration, recovery and equipment care. You also used a GPS watch around your November 20 match and reflected on how to make an impact after coming on as a substitute in the 40th minute.\n- For mental focus, you increased mindfulness meditation to **twice daily from November 25**. You’ve also considered using your professional knowledge to support teammates’ mental preparation.\n\n## Leadership and teamwork\n\n- You took on **vice-captain responsibilities**, balancing leadership with your own training and performance.\n- Scott’s praise for your scoring form and leadership on November 22 boosted your confidence. You planned to thank him and ask for specific finishing feedback.\n- Coach Mehmet named you **captain for next season**. You’ve been thinking about how to build cohesion, communicate with teammates, support safety protocols and represent the team.\n- Conversations with teammate Juan about achievements, future goals and personal values have also been part of your approach to team relationships.\n\n## Balancing commitments and resources\n\n- You’ve considered how to balance team responsibilities with charity work, including the December 5 charity match at Riverside Park and efforts to involve local supporters.\n- You set aside **$300 for December off-season training and equipment**, while also considering how to celebrate your achievements without overspending."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a summary of how my role and performance as vice-captain have developed over time and influenced my contributions to the team?",
+      "answer": "- **August:** Coach Mehmet named you vice-captain on August 2, giving you a leadership role supporting teammates and communicating with the coach.\n- **September:** As vice-captain on September 20, you contributed **one goal and one assist** and covered **11.5 km**, combining attacking output with a strong work rate.\n- **October:** On October 20, you scored **two goals and provided an assist** as vice-captain. You also committed to contributing to strategy discussions and communicating more clearly with the team.\n- **November:** You reflected that leading by example and scoring helped boost team morale and bring teammates together. Scott also praised your scoring form and leadership.\n- **Next season:** Mehmet named you **team captain**, extending your leadership responsibilities.\n\nOverall, your contribution has grown beyond scoring and creating goals to include communication, morale, team cohesion and leadership by example."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I started my regular Tuesday and Thursday soccer practices did I reserve the Riverside Park field for high pressing drills?",
+      "answer": "169 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many months are there between my team scrimmage at Riverside Park field #1 and the field booking I made for Riverside Park field #3?",
+      "answer": "6 months."
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What specific drills did Scott recommend for improving my left-foot shots?",
+      "answer": "Scott’s specific recommendations for left-foot shooting drills aren’t known."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What are the main points covered in the article about hydration strategies for athletes that I read on June 1?",
+      "answer": "The article was about **hydration strategies for athletes in hot climates**, but its specific points aren’t available in our conversation. If you share the article or its title, I can summarize it."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever attended any soccer practice sessions or matches before joining the team?",
+      "answer": "No. You said you had never attended a soccer practice session or match before joining the team."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever scored or assisted in any official matches?",
+      "answer": "Yes. You reported scoring and assisting in several matches, including three goals and two assists in the November 20 win. Whether those matches were officially sanctioned is unconfirmed."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different tactical and team strategy topics develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. Adapting to aggressive pressing tactics.\n2. Exploring formations, including 4-2-3-1 and 3-5-2.\n3. Using a 4-5-1 formation for defensive organization.\n4. Improving high pressing after the August 15 match.\n5. Learning offensive and defensive midfield strategies at the August 20 workshop.\n6. Practicing high pressing through drills and conditioned games.\n7. Studying opponents’ counterattacks and defensive positioning in September.\n8. Using quick transitions to counter opponents’ counterattacks.\n9. Focusing on possession and patient buildup in October.\n10. Shifting attention toward fast counterattacks and transition drills in November and December."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different aspects of my interactions with Coach Mehmet develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. **July 20:** You served as acting captain, gaining leadership experience.\n2. **August 2:** Mehmet officially appointed you vice-captain.\n3. **After August 15:** You focused on Mehmet’s instruction to use high pressing.\n4. **August 20:** You discussed improving your pressing following Mehmet’s team meeting.\n5. **September 21:** You considered his emphasis on quick transitions to counter opponents’ counterattacks.\n6. **September 25:** You reflected on his emphasis on mental resilience.\n7. **October 21:** You focused on his emphasis on possession and patient buildup.\n8. **October 21:** You also reflected on his praise for your tactical awareness and fitness.\n9. **November:** You discussed his emphasis on fast counterattacks for the final matches.\n10. **Next season:** You considered your responsibilities and leadership qualities after Mehmet named you team captain."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "How much did I spend on my new shin guards?",
+      "answer": "$60."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did the way I marked my milestone with my family influence my motivation and confidence moving forward?",
+      "answer": "Celebrating your season top scorer award with your family at Olive Tree Restaurant on November 30 may have helped you feel recognized and supported, reinforcing your confidence and motivation for the future. You haven’t described exactly how the celebration affected you, though."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What should I know about the latest trends in staying healthy?",
+      "answer": "- **Strength and balance training:** These remain important for healthy aging. Build gradually and allow recovery between demanding sessions.\n- **Mental well-being:** Mindfulness is widely used for stress management. You’ve increased meditation from once to **twice daily since November 25**; its effects on soccer performance vary.\n- **Food-first nutrition:** Emphasize vegetables, fruit, whole grains, beans, nuts and adequate protein. Berries and leafy greens are antioxidant-rich options; supplements aren’t a substitute for a varied diet.\n- **Sleep and recovery:** Aim for **7–9 hours of sleep nightly**, with a consistent bedtime and wake time when practical.\n- **Wearable tracking:** Use your GPS watch to spot trends, but treat its readings as estimates rather than diagnoses.\n- **Sustainable activity:** Keep training enjoyable and balance it with rest, work and family. Your stated limit is **three training sessions per week**, with weekday practices no longer than **one hour**.\n- **Be skeptical of wellness trends:** Detoxes, expensive supplements and extreme diets often have limited evidence. Check with a clinician before starting supplements, especially if you take medication or have a health condition."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What does a good daily wellness routine look like for me?",
+      "answer": "- **7:00–7:10 AM:** Mindfulness meditation—your first of two daily sessions.\n- **8:00 AM:** Breakfast with protein, whole grains and fruit; drink water.\n- **12:30 PM:** Balanced lunch, such as beans or chicken, rice and vegetables. Drink water regularly throughout the day.\n- **After practice, when scheduled:** Gentle stretching, adjusting for comfort. Keep soccer practice to **three sessions per week**, with weekday sessions no longer than **one hour**.\n- **6:00 PM:** Dinner with protein, carbohydrates and colorful vegetables; include antioxidant-rich foods such as berries or leafy greens across your meals.\n- **9:00–9:10 PM:** Your second daily mindfulness session.\n- **10:00 PM–7:00 AM:** Sleep opportunity each night.\n\nThese times are examples; adjust them around work, family and recovery."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What is my shooting accuracy percentage based on my recent practice?",
+      "answer": "Your last reported shooting accuracy was **60%**, as of April 12."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How many times per week do I practice yoga to improve my flexibility?",
+      "answer": "You’ve reported both twice and three times a week, but it’s unclear whether those counts refer to yoga alone or yoga and Pilates combined."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many different pieces of equipment have I mentioned buying or maintaining across my sessions?",
+      "answer": "At least **five types**: ankle braces, cleats, compression socks or gear, a mouthguard, and a GPS watch."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Considering my logged shots, running distances, goals, assists, and recent tactical changes, how should I prioritize training to maximize scoring while maintaining passing accuracy and adapting to pressing tactics?",
+      "answer": "1. **Prioritize finishing:** Ask Scott for specific feedback, then practice first touch, shot placement and finishing under pressure within your existing sessions.\n2. **Maintain passing accuracy:** Include passing and receiving under pressure, aiming to maintain your 85% target while looking for opportunities to assist.\n3. **Adapt to pressing:** With Mehmet, practice recognizing when to press, supporting teammates and transitioning quickly after winning possession. Counterattack when the opportunity is on; retain possession when it isn’t.\n4. **Track and adjust:** Review goals, assists, passing accuracy and any recorded shot attempts and outcomes. Your reported November 20 figures were **three goals, two assists and 12.8 km**; clarify whether that distance included warm-up or other activity. Your current shot totals and rates aren’t established.\n5. **Protect recovery:** Fit these priorities into your three weekly training sessions rather than adding more. Keep weekday practices to one hour or less and check evening commitments with Jessica."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm trying to decide what time and place to schedule my practice sessions. What would you suggest?",
+      "answer": "- **December 10, 6:00–7:00 PM:** Use your reserved **Riverside Park field #1** for counterattack drills, provided the booking covers the full hour.\n- **Other sessions:** Choose convenient times and locations with your team, keeping practice to **three sessions per week** and no more than **one hour per weekday session**.\n- Check with Jessica about evening sessions, aiming for no more than two per week, and leave time for family and recovery."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "What would be a good routine for practicing shooting each week to help me improve steadily?",
+      "answer": "**Weekly shooting routine**\n\n- **Once per week, within one of your three existing training sessions:** Spend 20 minutes on finishing: 5 minutes on controlled shots from different angles, 10 minutes receiving a pass or rebound before shooting, and 5 minutes choosing between a shot and a pass.\n- **Afterward:** Note your shots on target and total attempts. Review the results weekly and ask Scott for one specific technique to work on.\n- **Progress gradually:** Change the angle, distance, or defensive pressure as your technique improves. Keep weekday practice sessions to one hour maximum and allow time for recovery."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a comprehensive summary of how I've developed and managed my soccer involvement alongside my professional career, including how I've prepared for matches, handled leadership roles, and balanced training with other commitments?",
+      "answer": "## Soccer alongside your career and personal life\n\n- As a **clinical psychologist and soccer player**, you’ve worked to enjoy soccer without overexerting yourself or letting it crowd out work, recovery and family time.\n- You reduced practice to **three sessions per week** in late May. You and Jessica also agreed on a maximum of **one hour per weekday practice session**. She requested no more than two evening practices a week; you’ve said you agreed to balance time with her, though the precise limit still needs confirmation.\n- Jessica raised concerns about soccer-related travel. You want to limit it to **three trips per year**, although what counts as a trip and how many you’ve used remain unclear.\n- You and Jessica agreed on a maximum of **three soccer-related social media posts per day**, which you said was working well. She has also asked for limited soccer talk at holiday gatherings so everyone can feel included; no specific time limit was established.\n- After missing a family dinner on August 20, you apologized, discussed the balance with Jessica and agreed to have a make-up dinner.\n- You’ve sometimes chosen rest over professional development events: you skipped a psychology workshop in September, a seminar in October and a conference in November. You later considered seeking catch-up materials or similar resources while protecting recovery time.\n- You’ve also explored community involvement, including volunteering as a youth assistant coach and discussing plans for a December 5 charity match.\n\n## Match preparation and performance\n\n- You prepare by **arriving early, warming up, discussing strategy and reflecting after games**. For example, you reported arriving at Riverside Park at **5:45 PM on September 20** and **5:30 PM on October 20**; kickoff times and preparation durations are unknown.\n- You use **breathing, visualization and positive self-talk** to support composure. You’ve described visualizing passes, shots and defensive actions, and said visualization helps you feel confident and calm.\n- You increased your pre-match carbohydrate intake to **70 g starting October 25**. You also use a GPS watch to inform pacing and training.\n- Your reported match contributions include:\n  - **July 20:** acting captain in a 2–0 win, with two assists, 90% passing and **11 km** covered.\n  - **September 20:** vice-captain in a draw, with one goal, one assist and **11.5 km** covered.\n  - **October 20:** vice-captain in a win, with two goals and one assist. You reported **12.2 km**, though you later mentioned 11.5 km; the distance needs clarification.\n  - **November 20:** vice-captain in a 5–2 win, with three goals, two assists and a watch reading of **12.8 km**. You reported entering in the 40th minute, so it would be useful to check whether that distance included warm-up or other activity.\n- You’ve reviewed match video with Scott and sought coaching feedback. Mehmet praised your tactical awareness and fitness in October; Scott praised your scoring form and leadership in November.\n\n## Leadership and team development\n\n- You served as **acting captain on July 20**, were appointed **vice-captain by Mehmet by the August 2 team meeting**, and have since said Mehmet named you **captain for next season**. Congratulations on that milestone.\n- You’ve described your leadership and goals in the November 20 match as helping team morale and cohesion.\n- With Juan, you’ve discussed balancing competitive ambition with enjoyment and health. You agreed to prioritize fun in May and teamwork over personal competitive ambitions in August.\n- You’ve also discussed season achievements, future goals and personal values with Juan, and sought advice on communication, supporting teammates and handling leadership pressure.\n\n## Training, recovery and progress\n\n- Your tactical interests have included **possession and patient buildup, high pressing, quick transitions and fast counterattacks**. You’ve booked fields and explored drills, including a **December 10, 6:00 PM reservation at Riverside Park field #1** for counterattack work.\n- You reported daily stretching, yoga and Pilates, and increased mindfulness meditation from daily to **twice daily starting November 25**. The timing of those meditation sessions and the exact current frequency of yoga versus Pilates are unspecified.\n- You’ve maintained your cleats and compression gear and intend to make cleaning and inspection routine. You completed physiotherapy for earlier hamstring discomfort and reported clearance for full training in June; your current symptoms are unknown.\n- You track goals and assists: you reported **35 goals and 50 assists by October 31**, then set a target of **45 goals and 65 assists by November 30**. Your final totals are not established.\n- **Your season top scorer award is another achievement worth celebrating.** You’ve also set aside **$300 for December off-season training and equipment**, while considering how to celebrate without overspending."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a summary of how my role and performance as vice-captain have developed over time and influenced my contributions to the team?",
+      "answer": "- **July 20 — Acting captain:** You led the team in a 2–0 win, contributing two assists, three key interceptions and 90% passing accuracy. You covered **11 km** and were substituted in the 85th minute to preserve energy.\n- **August 2 — Vice-captain appointment:** Mehmet officially named you vice-captain, formalizing your leadership role.\n- **September 20 — Vice-captain:** In a draw, you scored once, assisted once and covered **11.5 km**. You reflected on the late equalizer and its effect on your confidence.\n- **October 20 — Vice-captain:** You reported two goals, including the winner, and one assist in a win. You reported **12.2 km**, though you later mentioned 11.5 km, so the distance needs clarification.\n- **November 20 — Vice-captain:** You reported three goals and two assists in a 5–2 win. Your GPS watch recorded **12.8 km**; it’s unclear whether that includes warm-up or other activity. You said your leadership and goals boosted team morale and cohesion.\n- **Looking ahead:** Scott praised your scoring form and leadership on November 22, and Mehmet has named you captain for next season. Congratulations on that leadership milestone!"
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I started my regular Tuesday and Thursday soccer practices did I reserve the Riverside Park field for high pressing drills?",
+      "answer": "The number of days is unknown."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many months are there between my team scrimmage at Riverside Park field #1 and the field booking I made for Riverside Park field #3?",
+      "answer": "Six months."
+    }
+  ]
+}

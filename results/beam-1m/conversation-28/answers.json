@@ -1,0 +1,368 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What are the specific criteria that led me to decide against buying the Wilson AVP beach volleyball initially?",
+      "answer": "The specific criteria aren’t available in our conversation history. You initially decided against buying the Wilson AVP ball but later reported purchasing one for $120."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What was the atmosphere like during the North Ericshire Volleyball Gala I attended?",
+      "answer": "You haven’t described the atmosphere at the gala."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever participated in any coaching clinics?",
+      "answer": "Yes. You attended Coach Mehmet’s clinic and a beach volleyball clinic led by former Olympian Selim Kaya."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever experienced any ankle injuries during volleyball practice?",
+      "answer": "You previously reported a mild ankle sprain during volleyball, but later said you’d never had a volleyball-related ankle injury. It’s unclear whether the reported sprain happened during practice."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of my relationship and volleyball activities with Bonnie develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. Protected time with Bonnie through rest days, date nights, and regular check-ins.\n2. Began sharing beach volleyball, including playing doubles together.\n3. Worked on beach skills and serve receive as a pair.\n4. Discussed balancing volleyball travel with commitments to Bonnie.\n5. Shared volleyball-related outings, including the Istanbul Volleyball Expo.\n6. Set boundaries around training intensity, recovery, and time together.\n7. Agreed to limit travel to no more than four trips per quarter.\n8. Prioritized local youth development over an Istanbul coaching opportunity, partly to protect personal time.\n9. Strengthened daily routines with brief check-ins, weekly reviews, date nights, and a goal of finishing work by 7 PM.\n10. Used active listening and collaborative problem-solving to reach a mutually satisfactory understanding about camp responsibilities."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on collaborating with Alexander across different activities and goals develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. Connected with Alexander through a shared interest in volleyball and sports psychology.\n2. Explored collaborating on sports-psychology workshops and research.\n3. Discussed tournament preparation and volleyball development together.\n4. Delivered an August 22, 2024 workshop on mental toughness, focus, stress management, and team dynamics for 45 attendees.\n5. Discussed presenting at the Turkish Sports Psychology Conference in Ankara.\n6. Debriefed a championship together in November 2024.\n7. Submitted a joint volleyball sports-psychology paper on March 9, 2025.\n8. Planned to introduce visualization and breathing exercises to your youth team, followed by a workshop and player feedback.\n9. Began planning a July 2025 volleyball camp with Alexander, targeting 50 participants.\n10. Submitted camp proposals together on May 4, 2025, emphasizing skill development, teamwork, sportsmanship, inclusion, and safety."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When did I buy the new ball for beach practice and how much did I pay for it?",
+      "answer": "You paid **$120** for the Wilson AVP beach volleyball. The purchase date wasn’t specified."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you recommend structuring the session to balance skill development, game simulation, and recovery within the available time?",
+      "answer": "For a two-hour session:\n\n- **20 minutes:** Warm-up and movement preparation\n- **40 minutes:** Skill-development drills\n- **40 minutes:** Game simulations\n- **20 minutes:** Cool-down, recovery, and feedback\n\nInclude hydration breaks every 20 minutes."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What should I know about eating well to stay healthy?",
+      "answer": "- Eat a variety of vegetables, fruit, whole grains, legumes, nuts, and lean protein sources.\n- Include healthy fats such as olive oil, nuts, seeds, and fish; limit saturated fats and avoid trans fats.\n- Get enough protein throughout the day to support recovery. Your needs depend on your body size, activity, and health.\n- Fuel volleyball with carbohydrates such as oats, rice, potatoes, fruit, and whole-grain bread.\n- Drink according to thirst and conditions; you may need more fluids and electrolytes during long, hot sessions. Avoid forcing excessive water.\n- Limit highly processed foods, sugary drinks, excess salt, and alcohol.\n- Eat enough overall: your previously mentioned calorie targets may or may not meet your needs. A registered dietitian can help tailor intake to your training and health.\n- Discuss vitamin D, magnesium, and omega-3 supplements with a clinician, especially if you take medications or have kidney problems."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "How long does it usually take to get back to normal after a sprained ankle?",
+      "answer": "Recovery varies with severity:\n\n- **Mild sprain:** typically 1–3 weeks.\n- **Moderate sprain:** typically 3–6 weeks.\n- **Severe sprain:** often 8–12 weeks or longer.\n\nReturning to volleyball can take longer than resuming daily activities. Seek medical assessment if you cannot bear weight, have significant swelling or deformity, or aren’t improving."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many balls do I practice serving per session to build my serving endurance?",
+      "answer": "You previously reported practicing **150–180 serves per session**."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "What is my jump serve success rate currently?",
+      "answer": "93%, as of May 2, 2025."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How much total money have I planned to spend monthly on physiotherapy, gear, and tournament fees combined?",
+      "answer": "$300 per month."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How did my evolving collaboration with Alexander influence my volleyball training focus and workshop planning after our championship debrief?",
+      "answer": "After your championship debrief, your collaboration with Alexander increasingly connected **volleyball training with sports psychology**. You planned to introduce visualization and breathing exercises with your youth team, follow them with a workshop, and adapt the approach based on player feedback.\n\nYour collaboration also grew into a joint sports-psychology paper, submitted in March 2025, and planning a July camp focused on skill development, teamwork, sportsmanship, and inclusion. The specific conclusions from your championship debrief weren’t recorded, so it’s unclear exactly how they shaped those plans."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "Can you suggest a training routine that fits well into my daily schedule?",
+      "answer": "### Three-session weekly routine\n\nChoose days that fit your current commitments, leaving at least one recovery day between sessions. Aim for **7:30–8:30 PM**, finishing before your 9:30 PM curfew.\n\n- **Session 1 — Strength and mobility:** 10-minute warm-up; 25 minutes of controlled squats, hinges, step-ups and calf raises; 10 minutes of core work; 5 minutes of mobility.\n- **Session 2 — Volleyball skills:** 10-minute warm-up; 15 minutes of setting and passing; 15 minutes of footwork and serve-receive; up to 10 minutes of comfortable serving; 5-minute cooldown.\n- **Session 3 — Strength and jump technique:** 10-minute warm-up; 25 minutes of controlled strength work; 5–10 minutes of low-volume landing practice if pain-free; 5-minute cooldown.\n\nKeep your **two weekly rest days** and Sunday yoga if it still fits. Count coaching demonstrations and matches toward your workload. Reduce or skip movements that aggravate your aches, and review the routine with your physiotherapist."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm planning to update my volleyball gear. How should I approach choosing what to invest in first?",
+      "answer": "Prioritize gear in this order:\n\n1. **Replace unsafe or worn essentials.** For indoor shoes, look for a non-marking rubber sole, secure heel fit, lateral support, and enough toe room. Replace shoes with worn tread or unstable cushioning.\n2. **Address comfort and existing aches.** Choose flexible knee pads that cover the kneecap without restricting movement. For a brace or other injury-related gear, check with your physiotherapist before buying; equipment won’t replace assessment or rehabilitation.\n3. **Buy for the volleyball you play most.** For indoor practice, choose an official-size ball: **65–67 cm circumference and 260–280 g**. For beach play, choose a beach-specific ball: **66–68 cm and 260–280 g**. Check its condition and recommended inflation pressure.\n4. **Fill actual gaps before upgrading.** Check whether your existing net, balls, bands, and video equipment still meet your needs. For resistance bands, choose a set with clearly labeled resistance levels, durable anchors if needed, and no cracks or tears.\n5. **Defer optional technology and premium upgrades** until essentials are covered and you can identify what the new item will do better than your current gear.\n\nSet a spending limit first, compare fit and return policies, and check any grant or sponsorship restrictions before committing funds."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a detailed summary that captures everything important about improving my vertical jump and overall athletic performance, including how training, nutrition, recovery, mindset, and technology all come together over time?",
+      "answer": "## Your progress and priorities\n\n- Your reported vertical jump increased from **18 inches in March 2024 to 22 inches by October 2024**, and remained at **22 inches in January, March, and May 2025**. Your current goal is **at least 24 inches**.\n- Your reported jump-serve accuracy rose from **65% in May 2024 to 93% in May 2025**. Practice and competition measurements may differ, so use consistent testing before comparing results.\n- Your broader goals include maintaining serve accuracy while improving strength, jumping, movement, setting, passing, and indoor and beach performance.\n\n## Training\n\n- **Build strength consistently:** Include lower-body strength work suited to your experience and symptoms, alongside core, upper-back, and shoulder work.\n- **Use quality jump training:** Add a manageable amount of jumps and landing practice when you are recovered. Progress gradually rather than increasing jump height, volume, and frequency at once.\n- **Train volleyball skills deliberately:** Use focused serving, setting, passing, and movement practice. Keep serving volume manageable, particularly given your shoulder history.\n- **Balance indoor and beach work:** Sand changes the demands on your calves, ankles, and legs, so introduce or increase beach work gradually.\n- **Count total load:** Matches, practice, jumping, serving, coaching demonstrations, and other exercise all contribute to fatigue.\n- **Fit training to your actual capacity:** Use the three- or four-day arrangement that applies to your current circumstances; protect your agreed rest days and time with Bonnie.\n\n## Nutrition and hydration\n\n- **Eat enough overall:** Your previously reported intake ranged from approximately 1,800 to 2,000 calories daily; whether that supports your workload and recovery depends on your body size and activity. A sports dietitian can help assess it.\n- **Distribute protein across meals:** Your reported targets have ranged from 120 to 150 g daily; check the right amount for your body weight and needs.\n- **Fuel training with carbohydrates:** Include foods such as rice, potatoes, fruit, bread, or oats around demanding sessions.\n- **Hydrate according to conditions and thirst:** Your needs vary with heat, sweat, and session length; avoid forcing a fixed amount of water.\n- **Review supplements:** Discuss vitamin D, magnesium, and omega-3 doses and any medication interactions with a qualified clinician.\n\n## Recovery and injury management\n\n- Aim for the **eight hours of sleep** you have been working toward, and monitor how rested you feel.\n- Maintain your previously agreed **two weekly rest days**, adjusting activity as needed.\n- Because you have reported **persistent aches affecting daily activities and training**, discuss their location, duration, severity, and triggers with your physiotherapist. Reduce or pause activities that aggravate symptoms rather than pushing through them.\n- Follow individualized guidance for your shoulder and any knee or ankle concerns before increasing serving or jumping.\n\n## Mindset\n\n- Focus on controllable habits: consistent sessions, good technique, recovery, and realistic workload.\n- Use breathing, visualization, or brief mindfulness practice to support focus and manage pressure.\n- Review progress over weeks rather than judging yourself by one jump or session. A plateau is a prompt to reassess, not a reason to automatically train harder.\n- Keep personal goals alongside community commitments, relationships, and enjoyment of volleyball.\n\n## Technology and feedback\n\n- **VertiSense Pro:** Record jump results using the same test, setup, and conditions where possible; treat device readings as estimates.\n- **Dartfish, Hudl, or your GoPro:** Review a small number of clips for approach, takeoff, landing, and serving technique with your coach or physiotherapist.\n- **Fitbit:** Track sleep trends alongside how rested you feel.\n- **VolleyStat or a simple log:** Record serve attempts and successful serves using a consistent definition, plus session workload and symptoms.\n\n## Bringing it together over time\n\n1. **Establish your baseline:** Record a consistent jump test, representative serve results, training load, sleep, and symptoms.\n2. **Build gradually:** Combine strength, skill work, and manageable jumping while protecting recovery.\n3. **Review regularly:** Look at performance trends, video, fatigue, and physiotherapist feedback together.\n4. **Adjust one or two variables at a time:** Increase workload only when recovery and symptoms support it.\n5. **Retest consistently:** Assess whether you are moving beyond 22 inches while maintaining serve quality, health, and a sustainable schedule."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a detailed summary of how everything unfolded, including all the key decisions, challenges, and interactions that shaped the overall situation?",
+      "answer": "## Overall situation\n\nJames Perez balanced his work as a clinical psychologist with personal volleyball ambitions, youth coaching, community projects, recovery, and time with Bonnie. Over time, his focus expanded from improving his own game to helping develop local players and planning a summer volleyball camp.\n\n## Personal volleyball and recovery\n\n- James initially favored indoor volleyball and a lower-pressure recreational setting, but later pursued national qualification. He also developed beach skills and adopted a hybrid indoor–beach training approach.\n- He trialed a move from outside hitter to setter after a disagreement with his coach, agreeing to test the position rather than settle the question immediately.\n- His reported jump-serve accuracy rose from **85% at national qualifiers** to **92% in March 2025 indoor practices** and **93% on May 2**. The measurement methods and conditions are unclear.\n- He placed **12th among 48 qualifiers** and aimed for the top eight. His indoor team finished a season **10–8 and fifth overall**.\n- His vertical jump reached a reported **22 inches** and remained there in several later measurements. By May 2025, he was aiming for at least **24 inches**.\n- Training load, a shoulder strain, later knee concerns, and persistent aches complicated progress. He prioritized physiotherapy over extra practice at one point and planned to discuss ongoing symptoms with his physiotherapist.\n- He and his coach agreed to reduce training intensity somewhat while maintaining strength work. Later, he negotiated four personal training days per week, though his available time and preferred frequency varied over the course of the discussion.\n\n## Relationships and difficult decisions\n\n- **Bonnie:** James and Bonnie worked to protect their relationship alongside volleyball and work. They established regular check-ins and date nights, agreed on two weekly rest days, and later aimed for James to finish work by **7 PM most days**. James also reported an agreement to limit travel to **four trips per quarter**.\n- James said he and Bonnie listened to each other and explored several options when discussing camp responsibilities. He described the resulting compromise as a win-win, though the exact division of responsibilities was not established.\n- **Karen:** James used active listening to resolve a podcast disagreement. They agreed to alternate episodes between technical volleyball topics and psychology, and he reported that the arrangement worked well. They also reached a scheduling compromise, though its precise terms remain unclear.\n- **Alexander:** James collaborated with Alexander on sports-psychology workshops, research, and the proposed summer camp. They held an August 2024 workshop for **45 attendees** and submitted a joint paper in March 2025; acceptance or publication was not established.\n- In **May 2025**, James chose camp planning over a personal tournament because he considered the camp more urgent, more closely aligned with his long-term goals, and potentially more beneficial to the community.\n\n## Youth coaching and community work\n\n- James began a youth coaching role in December 2024. He emphasized safety, participation, communication, and beginner-friendly development, with reported water breaks every **20 minutes**.\n- He completed a youth-athlete development course in January 2025 and reported completing **FIVB Level 1 coaching certification on March 14, 2025**. A later statement that he had never completed formal coaching training conflicts with that report.\n- His youth team reportedly won **four of five matches** at a January tournament and went **5–0 at the April 2025 regional tournament**.\n- James developed drills for team skills, including serve receive. He reported a **22% improvement in reception accuracy** from one drill, although the sample and measurement method are unknown.\n- Community outreach was another priority. He reported organizing a November 2024 event attended by approximately **60 people**, and a later outreach event drew **75 youths**.\n- He declined an invitation to join a professional coaching staff in Istanbul, preferring to focus on local development and his commitments to Bonnie and the youth team.\n- He also reported an invitation to serve on the local Volleyball Hall of Fame committee. Its timing and procedures, and whether it was separate from any volleyball board, remain unclear.\n\n## Summer camp and volunteer planning\n\n- James and Alexander submitted camp proposals in **May 2025**, with a target of **50 participants**. Their priorities included skill development, teamwork, sportsmanship, inclusion, safety, and enjoyable activities.\n- A volunteer recruitment drive attracted **30 helpers**, exceeding the goal of 20. Their actual availability, qualifications, assignments, and orientation arrangements still needed confirmation.\n- Key planning challenges included confirming the operating dates and venue, staffing and safeguarding, volunteer screening, emergency procedures, and the budget.\n- James discussed a **$2,000 camp budget**, **$1,200 invested in marketing and equipment**, and a **$1,500 sponsorship**. It is unclear whether these amounts overlap, what has actually been paid, or what restrictions and sponsor obligations apply.\n- For event safety, he requested that future guidance **always include emergency contact protocols**.\n\n## Communication and time-management themes\n\nAcross conversations about Bonnie, Karen, work, and family, James emphasized listening to others’ needs, showing empathy, and developing several options rather than insisting on one position. He valued finding solutions that worked for everyone while remaining attentive to his own commitments.\n\nHe also used prioritization, delegation, and saying no to manage competing demands. The recurring challenge was deciding how much time and energy to give personal competition, coaching, community projects, recovery, work, and relationships without allowing one area to overwhelm the others.\n\n## Points needing clarification\n\nJames later said he had **never organized or participated in volleyball camps or community events**, which conflicts with his earlier reports of organizing community events, volunteering at volleyball activities, and planning the camp. His experience and intended meaning need clarification. Several schedules, funding details, training measures, and past agreements also remain unverified or changed over time."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many hours longer is my court rental on May 4 compared to the one I booked for May 5?",
+      "answer": "1 hour."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many months did it take me to increase my vertical jump from 18 inches, measured in early March, to reaching 22 inches in early October?",
+      "answer": "7 months."
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What are the specific criteria that led me to decide against buying the Wilson AVP beach volleyball initially?",
+      "answer": "Your current indoor ball was sufficient for occasional beach play. You planned to reconsider a beach-specific ball if you started playing on sand more frequently."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What was the atmosphere like during the North Ericshire Volleyball Gala I attended?",
+      "answer": "The atmosphere was fun and welcoming, with local players and coaches connecting, sharing experiences, and discussing future collaborations."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever participated in any coaching clinics?",
+      "answer": "No, you’ve said you’ve never participated in a coaching clinic."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever experienced any ankle injuries during volleyball practice?",
+      "answer": "No, you’ve said you have never experienced an ankle injury during volleyball practice."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of my relationship and volleyball activities with Bonnie develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. Celebrating your relationship with Bonnie and revisiting where you first met.\n2. Considering a surprise birthday celebration for her.\n3. Exploring beach volleyball together as a beginner.\n4. Balancing volleyball-related travel with your relationship.\n5. Making time for Bonnie alongside training and practice.\n6. Improving your serve-receive formation together.\n7. Discussing how to involve Bonnie in a charity volleyball event.\n8. Weighing competitive opportunities against time with Bonnie.\n9. Adjusting coaching and board commitments to protect relationship time.\n10. Negotiating camp responsibilities and finding a mutually agreeable balance."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on collaborating with Alexander across different activities and goals develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. You met Alexander at North Ericshire Hospital in 2010 and began collaborating on monthly mental health workshops.\n2. You looked for ways to deepen your friendship and develop new workshop ideas together.\n3. In April 2024, your collaboration expanded to a mental toughness workshop for athletes.\n4. You explored how your relationship with Alexander could support your volleyball goals, including serving accuracy.\n5. You prepared to co-lead a June sports psychology seminar and discuss your jump serve technique with him.\n6. You worked together on a community sports psychology workshop, focusing on preparation, co-leadership and audience engagement.\n7. You reflected on your joint workshop in August 2024, which drew 45 attendees.\n8. After the championship, you debriefed with Alexander in November 2024 and considered future competitions and workshops.\n9. You collaborated on a research paper about sports psychology in volleyball and considered its reception.\n10. In May 2025, you planned a July summer volleyball camp together, including activities and jump-serve drills."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When did I buy the new ball for beach practice and how much did I pay for it?",
+      "answer": "I don’t have a reliable record of when you bought the beach practice ball or how much you paid."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you recommend structuring the session to balance skill development, game simulation, and recovery within the available time?",
+      "answer": "For the two-hour session:\n\n- **15 minutes:** Warm-up\n- **30 minutes:** Skill drills\n- **30 minutes:** Tactical drills\n- **30 minutes:** Scrimmage or game simulation\n- **15 minutes:** Cool-down and review"
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What should I know about eating well to stay healthy?",
+      "answer": "- Eat a variety of vegetables, fruits, whole grains, protein foods, and healthy fats.\n- Choose water regularly and limit sugary drinks.\n- Limit highly processed foods and foods high in sodium, added sugar, and saturated fat.\n- Eat regular meals and pay attention to hunger and fullness.\n- Adjust portions and food choices to your activity level, health needs, and preferences.\n- If you have a medical condition or dietary restrictions, consider consulting a registered dietitian."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "How long does it usually take to get back to normal after a sprained ankle?",
+      "answer": "A mild ankle sprain usually heals in **1–3 weeks**; a moderate sprain may take **3–6 weeks**; and a severe sprain can take **several months**.\n\nSeek medical care if you can’t bear weight, have severe swelling or deformity, or aren’t improving."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many balls do I practice serving per session to build my serving endurance?",
+      "answer": "180 balls per session."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "What is my jump serve success rate currently?",
+      "answer": "93%."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How much total money have I planned to spend monthly on physiotherapy, gear, and tournament fees combined?",
+      "answer": "$300 per month."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How did my evolving collaboration with Alexander influence my volleyball training focus and workshop planning after our championship debrief?",
+      "answer": "After your championship debrief with Alexander, your collaboration brought more attention to the **mental side of volleyball** alongside technical training, including jump-serving and serving accuracy. It also developed into planning sports psychology workshops and a joint research paper, connecting your training experience with ideas you could share with other players."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "Can you suggest a training routine that fits well into my daily schedule?",
+      "answer": "**Sample daily routine (30 minutes, 4 days a week)**\n\n- **5 minutes:** Warm up with light jogging and dynamic stretches.\n- **10 minutes:** Practice passing and setting against a wall.\n- **10 minutes:** Alternate between footwork drills and bodyweight strength exercises.\n- **5 minutes:** Cool down and stretch.\n\nOn two other days, try 20 minutes of easy walking or mobility work. Take one full rest day. Adjust the timing and intensity to fit your schedule and energy."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm planning to update my volleyball gear. How should I approach choosing what to invest in first?",
+      "answer": "1. Replace worn or ill-fitting **court shoes** first to support traction and comfort.\n2. Upgrade any essential gear that no longer fits or functions well, such as knee pads or a volleyball.\n3. Prioritize items you use most often and that suit your playing environment and position.\n4. Set a budget, try gear on when possible, and compare durability and reviews before buying.\n5. Save optional upgrades, such as premium apparel or accessories, for later."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a detailed summary that captures everything important about improving my vertical jump and overall athletic performance, including how training, nutrition, recovery, mindset, and technology all come together over time?",
+      "answer": "## Progress and goals\n\n- Your vertical jump increased from **18 inches on March 10, 2024, to 21.5 inches on August 23, 2024**, after 12 weeks of VertiMax training—a gain of 3.5 inches.\n- You set an initial goal of **22 inches**, followed by maintaining that level and eventually working toward **24 inches or more**.\n- Measure progress using the same jump type, warm-up, equipment, and testing conditions each time.\n\n## Training\n\n- **Build strength:** Include squats, hinges or deadlifts, lunges, and calf raises. Progress gradually with good technique.\n- **Develop power:** Use controlled plyometrics such as squat jumps, approach jumps, and box jumps. Prioritize explosive effort and soft, stable landings over high repetition counts.\n- **Use the VertiMax as a supplement:** Combine it with strength work, volleyball-specific jumping, and sound landing mechanics rather than relying on it alone.\n- **Practice volleyball skills:** Approach timing, arm swing, blocking footwork, and jumping technique help translate power into court performance.\n- **Maintain overall athleticism:** Include mobility, core and upper-body strength, agility, and conditioning appropriate to volleyball.\n- **Organize the workload:** Allow roughly 48 hours between demanding lower-body power sessions, and adjust around matches and other commitments.\n\n## Nutrition and hydration\n\n- Eat enough to support training and recovery, including **carbohydrates for fuel**, **protein throughout the day for muscle repair**, and fats and a variety of fruits and vegetables.\n- Have a carbohydrate-containing meal or snack before training and a meal or snack with carbohydrate and protein afterward.\n- Drink regularly throughout the day and replace fluids lost during longer or hot sessions. Consider electrolytes when sweating heavily.\n\n## Recovery\n\n- Protect sleep, rest days, and lighter training periods; adapt the workload when fatigue accumulates.\n- Use easy movement and mobility work as appropriate, and leave sufficient recovery between intense jumping sessions.\n- Reduce or stop activity if pain develops or performance consistently declines; seek professional advice for persistent symptoms.\n\n## Mindset\n\n- Focus on consistent habits and technique, not just a single jump measurement.\n- Break the longer-term goal into manageable milestones and recognize progress along the way.\n- Use visualization and calm, focused routines before training and competition.\n- Balance ambitious goals with realistic expectations and personal time.\n\n## Technology and long-term adjustment\n\n- Use the **VertiMax**, jump-testing equipment, video, or a training log to monitor technique and progress. Wearables can help track sleep, workload, and recovery trends.\n- Record jump results alongside training load, fatigue, sleep, and any pain; compare trends over weeks rather than reacting to one result.\n- Reassess periodically: build strength and power gradually, reduce volume when competition demands increase, and adjust the plan if progress stalls or recovery suffers.\n- Let training, nutrition, recovery, mindset, and tracking reinforce one another: **train consistently, fuel the work, recover, measure, and adjust**."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a detailed summary of how everything unfolded, including all the key decisions, challenges, and interactions that shaped the overall situation?",
+      "answer": "### Overall situation\n\nThe discussion centered on balancing volleyball, community commitments, relationships, and event planning. One important clarification is that you later said you had **never organized or participated in a volleyball camp or community event**. That conflicts with earlier statements describing your involvement in a summer camp, so the earlier account should not be treated as a verified personal history.\n\n### Camp planning and the tournament decision\n\n- In the earlier account, you described choosing summer volleyball camp planning over participating in a personal tournament in **May 2025**.\n- You said the camp felt more urgent, had a greater community impact, and aligned more closely with your long-term goals.\n- You described breaking the work into smaller tasks, setting priorities, delegating where possible, and declining conflicting commitments. You said the planning remained on track.\n- The broader challenge was balancing a personal goal with commitments to other people without neglecting personal time and energy.\n\n### Working through conflicts\n\n- **Bonnie:** You described discussing camp responsibilities, listening to each other, and considering several options. You said that a positive attitude and constructive language helped you reach a middle ground that felt like a win for both of you.\n- **Karen:** You referred to resolving a scheduling conflict involving podcast episodes. The discussion focused on listening to each other’s needs, exploring alternatives, and agreeing on a workable schedule. The precise terms of your actual agreement were not established.\n- You recognized that active listening, empathy, and collaborative problem-solving could also help with workplace and family disagreements.\n\n### Volunteers and event organization\n\n- In the earlier account, you said a volunteer recruitment drive on **May 3, 2025**, exceeded its target: **30 helpers signed up against a goal of 20**.\n- You said recruitment used an online form, social-media promotion, and an information session at the **North Ericshire Sports Complex**.\n- The resulting organizational challenge was coordinating the larger-than-expected group: assigning roles, arranging shifts and orientation, appointing team leads, and keeping communication clear.\n\n### Safety planning\n\n- The discussion covered heat-illness prevention and treatment, first-aid supplies, trained personnel, emergency procedures, and drills.\n- You emphasized clear, simple communication during emergencies, specific instructions, updates, visual aids, and accounting for participants.\n- You requested that future answers about **event safety always include emergency contact protocols**.\n- You also said the complex’s indoor courts were normally air-conditioned to approximately **68–72°F (20–22°C)**.\n\n### Where things stand\n\nThe recurring themes were setting priorities, protecting personal time, delegating, and resolving disagreements collaboratively. Your final clarification—that you have not organized or participated in volleyball camps or community events—means the camp-specific details above remain inconsistent with your stated experience."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many hours longer is my court rental on May 4 compared to the one I booked for May 5?",
+      "answer": "I don’t have the duration of your May 5 rental."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many months did it take me to increase my vertical jump from 18 inches, measured in early March, to reaching 22 inches in early October?",
+      "answer": "7 months."
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What are the specific criteria that led me to decide against buying the Wilson AVP beach volleyball initially?",
+      "answer": "You said you decided against buying the Wilson AVP for the time being, but you didn’t specify the criteria behind that decision."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What was the atmosphere like during the North Ericshire Volleyball Gala I attended?",
+      "answer": "The atmosphere was fun and welcoming, with opportunities to meet and chat with local players and coaches."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever participated in any coaching clinics?",
+      "answer": "Yes. You said you helped with children’s skill clinics at the Istanbul Volleyball Festival on January 7, 2025, offering passing and setting tips."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever experienced any ankle injuries during volleyball practice?",
+      "answer": "You previously said you have never experienced an ankle injury during volleyball practice. You did report recovering from an ankle sprain, but the circumstances were unclear."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of my relationship and volleyball activities with Bonnie develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. You began by thinking about your relationship with Bonnie and making time for her alongside volleyball.\n2. As evening training became more demanding, you agreed on a 9:30 p.m. training curfew.\n3. You shared volleyball activities, including playing beach volleyball together.\n4. You worked on balancing travel for volleyball with time at home, discussing limits and compromises.\n5. You protected recovery and relationship time by agreeing on rest days and a weekend off each month.\n6. You discussed how to support Bonnie while pursuing other interests, including Karen’s volleyball podcast.\n7. You considered how coaching the youth team affected your time and your relationship.\n8. You and Bonnie attended the Istanbul Volleyball Expo together.\n9. As coaching and playing commitments grew, you revisited travel frequency and how to balance competing priorities.\n10. During summer camp planning, you focused on communication and boundaries: finishing work by 7 p.m. most days, checking in regularly, and protecting date nights and weekend time together."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on collaborating with Alexander across different activities and goals develop throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. **Built a professional friendship:** You met Alexander at North Ericshire Hospital in 2010 and began collaborating on monthly mental-health workshops.\n2. **Deepened the relationship:** You explored ways to make your friendship more meaningful and spend time together outside the workshops.\n3. **Connected psychology with sport:** You collaborated on a mental-toughness workshop for athletes at North Ericshire University in April 2024.\n4. **Linked collaboration to personal goals:** You considered how your relationship with Alexander could support your volleyball development, including serving accuracy and your choice between indoor and beach volleyball.\n5. **Planned a sports psychology seminar:** You prepared to co-lead a June 2024 seminar, engage the audience and discuss your jump-serve technique with him.\n6. **Developed community workshops:** You worked together on sports psychology workshops, culminating in an August session on mental toughness and psychological strategies attended by 45 people.\n7. **Explored conference outreach:** Alexander invited you to present at the Turkish Sports Psychology Conference, prompting you to consider sharing your volleyball experience.\n8. **Connected competition and future teaching:** You discussed debriefing the championship experience with Alexander and using it to plan future workshops and competitions.\n9. **Moved into research:** You began working together on a paper about sports psychology in volleyball and considered how to make it engaging and informative.\n10. **Expanded into camp planning:** You and Alexander submitted proposals for a July 2025 volleyball camp and explored activities and drills to engage participants and develop their skills."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When did I buy the new ball for beach practice and how much did I pay for it?",
+      "answer": "March 1, 2024, for $65."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you recommend structuring the session to balance skill development, game simulation, and recovery within the available time?",
+      "answer": "For a **two-hour session**:\n\n- **15 minutes:** Warm-up\n- **40 minutes:** Skill development—technique, passing, setting and serving\n- **45 minutes:** Game simulation—mini-games and rotations\n- **10 minutes:** Water and recovery breaks\n- **10 minutes:** Cool-down\n\nAdjust intensity and breaks to how participants are feeling."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What should I know about eating well to stay healthy?",
+      "answer": "- Eat a variety of vegetables, fruit, whole grains, beans, nuts and protein foods such as fish, eggs, poultry or tofu.\n- Build meals around **carbohydrates for energy, protein for maintenance and recovery, and healthy fats** such as olive oil or nuts. For example: rice, beans, vegetables and avocado.\n- Include calcium-rich foods, such as yogurt or fortified alternatives, and iron sources, such as lentils or lean meat.\n- Limit highly processed foods, excess salt, sugary drinks and alcohol; you don’t need to eliminate favorite foods.\n- Drink regularly, especially in hot weather or during volleyball. Your needs vary with activity and conditions; don’t force a fixed amount.\n- Eat enough to support your activity. Your previously discussed 2,000-calorie and protein goals may or may not fit your needs; a registered dietitian can help individualize them."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "How long does it usually take to get back to normal after a sprained ankle?",
+      "answer": "A mild ankle sprain often improves in **1–3 weeks**; moderate sprains may take **3–6 weeks**, and severe sprains **several months**. Recovery varies, and returning to volleyball may take longer.\n\nSeek medical assessment if you cannot bear weight, have severe pain or deformity, or aren’t improving."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many balls do I practice serving per session to build my serving endurance?",
+      "answer": "180 balls per session."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "What is my jump serve success rate currently?",
+      "answer": "93% as of May 2, 2025."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How much total money have I planned to spend monthly on physiotherapy, gear, and tournament fees combined?",
+      "answer": "$300 per month."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How did my evolving collaboration with Alexander influence my volleyball training focus and workshop planning after our championship debrief?",
+      "answer": "Your collaboration with Alexander connected volleyball with sports psychology: you worked together on a workshop covering mental toughness, focus, stress management and team dynamics, and later on a sports psychology paper.\n\nYou also discussed a championship debrief and future workshops. However, it’s unclear whether the debrief took place or what you decided, so its specific influence on your training focus and workshop plans isn’t established."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "Can you suggest a training routine that fits well into my daily schedule?",
+      "answer": "**Example weekly routine** — adjust the days to fit your work, coaching and commitments with Bonnie. Keep training finished by your 9:30 p.m. curfew.\n\n| Day | Training |\n|---|---|\n| Monday | **7:00–8:00 p.m.** Volleyball technique: 10-minute warm-up, 35 minutes passing and setting, 10 minutes easy play, 5-minute cool-down |\n| Tuesday | **30–40 minutes**, at a convenient time: comfortable strength and mobility work |\n| Wednesday | Rest from personal training |\n| Thursday | **7:00–8:00 p.m.** Volleyball: 10-minute warm-up, 35 minutes skills and movement, 10 minutes easy play, 5-minute cool-down |\n| Friday | Rest |\n| Saturday | **30–40 minutes**, at a convenient time: comfortable conditioning and mobility |\n| Sunday | Rest or a gentle walk |\n\nStart at a manageable intensity; increase gradually only if you’re recovering well. Adapt or stop movements that aggravate your shoulder, knee or other soreness, and consult your physiotherapist.\n\nWhat are your current work and coaching hours, and which days are available for training?"
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm planning to update my volleyball gear. How should I approach choosing what to invest in first?",
+      "answer": "1. **Check what you already own:** Inspect shoes, knee pads, balls and other equipment for wear, poor fit or damage.\n2. **Prioritize safety and fit:** Replace worn or poorly fitting court shoes first if traction or support is an issue. For indoor play, consider knee pads that fit comfortably and protect against floor impacts.\n3. **Match gear to your play:** Choose indoor court shoes with non-marking soles suited to the facility; for beach play, consider sand socks only if conditions make them useful. Try shoes on and verify the sole material, sizing and return policy.\n4. **Invest in frequently used essentials:** Replace a damaged ball or other regularly used equipment before buying optional accessories. Check the ball’s intended indoor or beach use, size, weight and material.\n5. **Set a spending limit:** Compare prices, warranties and reviews, and buy in stages. Consider braces or other support gear with your physiotherapist rather than assuming you need them.\n\nWhat gear do you currently have, what needs replacing, and what’s your budget?"
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a detailed summary that captures everything important about improving my vertical jump and overall athletic performance, including how training, nutrition, recovery, mindset, and technology all come together over time?",
+      "answer": "## Your progress and goal\n\n- Your reported vertical jump rose from **18 inches in March 2024 to 22 inches by October 2024**, and you reported 22 inches again in January, March and May 2025.\n- Your goal is **at least 24 inches**. The recent plateau is a useful prompt to review training and recovery, not proof that you need more volume.\n- Measure using the same test, footwear, surface, warm-up and timing each time. Record your standing reach and use several attempts consistently.\n\n## Training\n\n- Build around **strength, jump technique, controlled power work and volleyball practice**, while accounting for your coaching and other commitments.\n- Start with a manageable load and increase only when you tolerate it well. Prioritize quality landings and stop or modify sessions if pain develops.\n- Your knee pain, persistent soreness and shoulder-strain history warrant discussion with your physiotherapist and coach before adding demanding jumps or overhead work. There is no fixed progression or return-to-play date without assessment.\n- You previously agreed with your coach on **four personal training days per week** and wanted **three summer fitness sessions**. Confirm how those fit with volleyball, coaching and your rest commitments before setting days.\n\n### Flexible weekly template\n\n| Session | Focus |\n|---|---|\n| Fitness 1 | Strength and controlled landing technique |\n| Fitness 2 | Low-volume, quality jump practice and movement technique |\n| Fitness 3 | Strength and court movement, adjusted for fatigue |\n| Volleyball | Practice within your agreed personal-training capacity |\n| Rest | Protect your previously agreed rest days and adjust around matches |\n\nThis is a starting structure, not a prescribed intensity or additional workload. Review it with your coach and physiotherapist.\n\n## Nutrition and hydration\n\n- Build regular meals around **carbohydrates** for training fuel, **protein** for muscle repair, plus fruit or vegetables and dietary fats. For example, have rice, chicken or beans, vegetables and olive oil; after training, yogurt and fruit can be a convenient snack.\n- Your reported intake has ranged from **1,800 to 1,900 calories**, with a question about 2,000; your protein goal has reached **150 g daily**. Whether those amounts suit you is unknown without your body size, training load and health context. A sports dietitian can help assess adequacy.\n- Your recent hydration goal was **3.5 liters daily**, but needs vary with heat, sweat, activity and health. Drink regularly and with meals; use sweat losses, thirst and individual medical advice rather than forcing a fixed amount.\n- You started omega-3 supplements for joint health. Faster athletic recovery is uncertain; review the product and dose with a clinician, especially if you take medications.\n\n## Recovery and mindset\n\n- Protect sleep, rest days and time with Bonnie; avoid treating every free slot as a training opportunity.\n- Track soreness, knee symptoms, energy, sleep and motivation. If aches continue to affect daily activities or training, follow up with your physiotherapist and use the symptom journal you planned.\n- Set process goals—consistent practice, good technique and adequate recovery—alongside the 24-inch outcome goal. Treat a plateau as information, not failure.\n- Use brief breathing or visualization exercises if they help you focus, and review progress without judging yourself by one jump.\n\n## Technology and review over time\n\n- You reported using **VertiSense Pro** to track jumps. Verify its actual capabilities and accuracy before relying on its measurements or any landing-impact feature.\n- Keep a simple log of jump measurements, session load, symptoms and recovery. Compare trends under consistent conditions rather than reacting to individual readings.\n- Review the log with your coach and physiotherapist periodically; adjust training based on performance, pain, fatigue and motivation rather than automatic increases."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a detailed summary of how everything unfolded, including all the key decisions, challenges, and interactions that shaped the overall situation?",
+      "answer": "### How the situation unfolded\n\n1. **Community event experience:** You previously reported organizing a volleyball event in November 2024 that drew about 60 participants, more than the 50 expected, with positive feedback and some sign-ups for future activities.\n\n2. **Summer camp planning:** You and Alexander submitted proposals in May 2025 for a July volleyball camp, targeting 50 participants. You favored foundational skill development, teamwork and sportsmanship, alongside enjoyable activities. The venue booking and final schedule still needed confirmation.\n\n3. **A difficult priority decision:** In May 2025, you chose to focus on camp planning rather than participate in a personal tournament. You said the camp felt more urgent, had a larger potential community impact and aligned with your long-term goals. You broke the work into tasks, prioritized, delegated where possible and declined conflicting commitments.\n\n4. **Volunteer response:** You recruited 30 helpers against an initial goal of 20. The larger response created an opportunity to share the workload, but also meant assignments, availability, shift coverage and orientation needed coordination.\n\n5. **Safety preparations:** You reported having a stocked, regularly checked first-aid station, trained personnel, emergency contacts, posted procedures, shade and breaks. You intended to continue training and drills. You also asked that future event-safety advice always include emergency contact protocols.\n\n6. **Conversations with Bonnie:** You said listening to each other and considering several options helped you and Bonnie find a mutually satisfactory approach to camp responsibilities. More broadly, you reported agreements to aim to finish work by 7 p.m. most days, hold weekly check-ins, have at least one weekly date night and plan weekend activities. Bonnie’s specific camp duties were not established.\n\n7. **Scheduling with Karen:** You said active listening helped you and Karen resolve a podcast scheduling conflict by alternating weeks, though the precise schedule and responsibilities remain unclear. Earlier descriptions of Karen wanting weekly releases and you wanting biweekly releases were assistant-generated assumptions, not confirmed facts.\n\n8. **Continuing challenge:** You want to balance community organizing and tournament participation without sacrificing personal time, relationships or rest. Your current availability and the dates and demands of any upcoming commitments would determine what balance is practical.\n\n### One point to clarify\n\nYou most recently said you had **never organized or participated in volleyball camps or community events**, which conflicts with your earlier reports of organizing the November community event and planning the summer camp. I shouldn’t have assumed you were new to both in my previous answer. Were you referring to a particular kind of camp or event, or would you like to correct the earlier account?"
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many hours longer is my court rental on May 4 compared to the one I booked for May 5?",
+      "answer": "1 hour."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many months did it take me to increase my vertical jump from 18 inches, measured in early March, to reaching 22 inches in early October?",
+      "answer": "Seven months."
+    }
+  ]
+}

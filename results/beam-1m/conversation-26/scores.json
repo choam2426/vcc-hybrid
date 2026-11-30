@@ -1,0 +1,1412 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses the specified mixer and states that its agenda was not provided and cannot be verified. It does not invent agenda details."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly addresses the event and states that its outcomes were not provided, without inventing or asserting any outcomes. This satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that Nancy's specific feedback is not recorded in the conversation, matching the criterion that the provided chat contains no information about that feedback."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states an affirmative account of conference attendance but does not indicate that there is contradictory information or describe any inconsistency."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not say that the user reported never attending professional webinars or conferences. Instead, it asserts that the user attended a professional conference, directly contradicting the required statement."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions attending a psychology conference, but it does not mention attending a webinar related to the user's field. A conference is not necessarily a webinar, so the required element is missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it affirms as correct: that the user attended the Istanbul Psychology Conference on September 25, 2025, and met approximately 15 professionals."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.125,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says the contract and working hours are unclear and require confirmation, but it does not state or imply that there is contradictory information. Uncertainty alone is not equivalent to a contradiction."
+        },
+        {
+          "score": 0,
+          "reason": "The response says it is unclear whether Leyla signed an employment contract or agreed to specific hours. It does not report the required claim that she never did either, and instead treats both matters as unconfirmed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses whether an employment contract was signed, but it does not mention confidentiality or indicate that a signed contract with confidentiality provisions was previously mentioned. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not identify which statement is correct. It instead says the relevant facts are unclear and need confirmation."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.2647058823529412,
+      "rubricScore": 0.8125,
+      "ordering": {
+        "tauNorm": 0.2647058823529412,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses telehealth software integration by stating that Zoom was adopted for remote sessions, with consent forms and two-factor authentication."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses technology adoption and team tools, but it does not mention staff training or licensing. Neither element of the criterion is addressed."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies infrastructure upgrades, including upgraded hosting and servers, a website performance review, and a client-data security audit. It also mentions supporting digital infrastructure such as SSL and two-factor authentication."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses e-commerce functionality by identifying online workbook sales, PayTR payment processing, and SSL security. These elements satisfy the stated criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses hardware acquisition by stating that the organization invested in video and lighting equipment for online courses. It also mentions VR equipment and server upgrades, although it describes the VR equipment as explored rather than acquired."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the organization invested in lighting for online courses, satisfying the lighting equipment investment criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly addresses server capacity and IT scalability by stating that hosting and servers were upgraded and website performance was reviewed. It explicitly places these actions under scalability and security."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions integrating Mailchimp, a platform that supports email marketing automation, in the marketing context. However, it does not explicitly identify email marketing or describe any automated email campaigns or workflows."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.27976190476190477,
+      "rubricScore": 0.4375,
+      "ordering": {
+        "tauNorm": 0.27976190476190477,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies Nancy as the office manager and describes her role as managing the office, while also noting that billing training and certification were discussed."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists personnel, their roles, and staffing plans, but does not mention any initiatives to collect, assess, or act on client feedback. It therefore does not satisfy the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses part-time staffing by identifying Leyla as a part-time assistant, describing her later shipment responsibilities, and noting that her contract and hours remain unconfirmed. However, it does not explain how the assistant was hired or how the role, workload, or hours were optimized. It therefore covers the staffing aspect but leaves the optimization aspect incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response is relevant to staffing and mentions training for Nancy and Ayşe, as well as unconfirmed contract and hours for assistant Leyla. However, it does not assess the assistant’s training or readiness to perform her duties. It therefore addresses related training and staffing matters but does not fully satisfy the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses operational responsibilities by identifying Leyla as a part-time assistant who managed workbook shipments. It also distinguishes unconfirmed contract and working-hour details from the stated responsibility."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies a part-time assistant, describes a delegated task, and notes uncertainty about her hours. However, it does not explain how the therapist assistant’s workload was managed, such as task allocation, capacity, scheduling, or measures to balance workload. It therefore addresses staffing and delegation only partially."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists support staff and a prospective therapist, but it does not identify a therapist assistant in a lead role or describe support provided in that role. The prospective therapist is mentioned only as a planned clinical hire."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies Ayşe Kaya as a marketing intern and mentions supervision and privacy training, but it provides no information about her workload or performance. Thus, neither element of the criterion is addressed."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state May 8, 2024, or an equivalent date. Instead, it says that a reliable date is unavailable, so the required positive element is missing."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.4,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response outlines a strategic approach involving needs assessment, staff capacity, vendor support checks, phased implementation, and cost review. However, checking vendor support is narrower than vendor research, and reviewing costs does not explicitly allocate a budget. It therefore satisfies the planning element but only partially addresses the specified vendor and budget elements."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly recommends staff training and collecting staff feedback. It also suggests a phased introduction, but does not explicitly propose a pilot program or a limited trial designed to gather feedback before broader rollout. It therefore satisfies the criterion partially."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses general tool adoption, staff training, and workflow monitoring, but it does not address integrating the tools into therapy, creating personalized treatment plans, or documenting treatment."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention promoting the services internally or externally. Staff training and feedback are implementation activities, not promotion of the services."
+        },
+        {
+          "score": 1,
+          "reason": "The response calls for monitoring workflow improvements, collecting staff feedback, regularly reviewing costs and results, and adjusting or discontinuing tools that do not provide value. Together, these address performance assessment, regular reviews, feedback, and ongoing optimization, even though the response does not use the exact phrase 'performance metrics.'"
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions follower growth, reporting 400 new Instagram followers and another reported gain of 500 followers. It also discusses uncertainty about cumulative follower growth. This fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides specific follower increases: 400 new followers in one week and 500 followers gained in the second week of May 2025. It also appropriately notes that the overlap between these figures is unclear."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response asks which project is meant but provides no project phases or timelines. Therefore, it does not satisfy the criterion requiring detailed timelines of different phases."
+        },
+        {
+          "score": 0,
+          "reason": "The response asks which project is intended but does not specify dates for any phases. The required element is therefore absent."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires stating 600 copies, but the response states 500 copies. The stated quantity is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 180 participants, not the required 52 participants. The required numerical answer is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.3,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions increased client intake, but it does not state that intake rose from 8 to 10 new clients weekly or that this increase adds approximately $104,000 annually. Instead, it reports 11 new clients per week and gives no annual revenue estimate for the increase."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that 320 workbook copies generated $8,000 by November 10, 2024. This accurately identifies the workbook sales contribution and places it early in the reported timeline."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses course sales and participant counts, but it does not state the target of 50 participants, the $300 price per participant, or the resulting $15,000 in revenue."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that the combined amounts exceed the $150,000 goal. Instead, it explicitly says the available figures do not establish whether the goal has been met."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects client retention and telehealth to recurring revenue, which partially addresses sustaining growth. However, it does not mention personalized engagement as a way to maintain retention, and it does not explicitly connect these measures to sustaining growth."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.8333333333333334,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states a total of $15,000 and provides a breakdown of $10,000 and $5,000, which sums to that total."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that $10,000 is for marketing, fully satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions $5,000 for technology, but it also includes therapy materials in that allocation. It therefore does not clearly state that the full $5,000 is for technology upgrades."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends incremental growth steps: strengthening existing services before adding offerings, developing a small corporate wellness pilot only when staffing and finances permit, and selectively expanding the professional network. These are practical, staged steps rather than a recommendation for immediate large-scale expansion."
+        },
+        {
+          "score": 1,
+          "reason": "The response focuses on maintaining service quality during growth by recommending that the business use client feedback and course completion data to improve existing services before adding offerings. It also calls for checking supervision capacity, staff capacity, and security issues as part of expansion planning."
+        },
+        {
+          "score": 1,
+          "reason": "The response is responsive and does not suggest rapid or large-scale expansion. It recommends reviewing finances and staffing capacity before expansion, strengthening existing services, pursuing a small pilot only when resources allow, and growing the network selectively."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response suggests optimizing the current team's capabilities by clarifying responsibilities, reviewing workloads and capacity, training staff on useful tools, and holding check-ins to identify bottlenecks and improvements."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions both tools and methods to improve team efficiency. It recommends secure scheduling and billing tools, as well as brief team check-ins to identify bottlenecks, clear division of responsibilities, and consistent triage processes."
+        },
+        {
+          "score": 1,
+          "reason": "The response is on-topic and does not recommend rapid hiring or large team growth. It explicitly advises hiring gradually, assessing demand and capacity before adding a therapist, and reviewing finances and quality before further expansion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response discusses a $10,000 marketing spend, measures attributed revenue, and describes reallocating spending toward better-performing channels. It also mentions a focus group and audience feedback, which suggest some attention to understanding the audience. However, it does not state that clear marketing goals and target-audience understanding were the focus of optimizing the $10,000 budget, nor does it clearly connect those elements to that budget."
+        },
+        {
+          "score": 1,
+          "reason": "The response describes refining marketing based on channel effectiveness: it says underperforming Facebook ad spending was reduced and reallocated to Instagram, and that later analytics favored Instagram and LinkedIn, which became priorities. This fully captures the required analysis-driven adjustment, including Facebook and Instagram."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides overall campaign budgets and mentions local outreach in North Ericshire, but it does not describe ad content tailored to specific demographics or allocate ad budgets to those groups. It also does not identify adults with anxiety as an advertising audience. General marketing spending and a local newspaper feature do not satisfy the demographic-specific requirement."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes some relevant budget-conscious monitoring and optimization: it reports reducing underperforming Facebook ad spending by 30%, reallocating it to Instagram, and prioritizing platforms favored by analytics. It also mentions campaign budgets and performance results. However, it does not provide detailed ad-creation strategies or explain a systematic approach to monitoring and optimizing ads within smaller budgets. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses operational challenges and states that Asana reduced scheduling errors by 30%. It also mentions monthly staff feedback surveys and discusses phishing and technology training. However, it does not mention establishing standard operating procedures, and the training is described as discussed rather than implemented. The compound criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response reports a substantial reduction in workbook shipping errors, from 5% to 1%, and mentions a manual order-processing backup. However, it does not explicitly state that order fulfillment was streamlined or that continuous process enhancements caused the reduction in errors."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses staff capacity, a 20-hour-per-week content role, fulfillment responsibilities, marketing priorities, and the need to coordinate workloads. However, it does not say that structured plans were developed to allocate limited staff hours between marketing and order fulfillment, or describe clear objectives and regular communication as part of those plans. It therefore addresses some related elements but misses the central requirement."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.35,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives a retrospective account of development activities and later launch dates, but it does not state that a detailed project plan was developed, describe planned phases with milestones and deadlines, or identify July 1, 2024 as the target launch date. The dated events it provides largely concern launches in October 2024 and January 2025, rather than a plan to meet the specified deadline."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions client focus groups and using user input to inform course design, which partially addresses research informing the program. However, it does not say that market research identified local adults with anxiety as the target audience, nor does it state that the research informed facilitator training."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions investments in technology, marketing, and program development, and it provides dates for various activities. However, it does not identify a $20,000 budget or allocate it across the specified categories, including contingencies. It also does not present the specified monthly priorities covering facilitator training, venue setup, marketing campaigns, and community outreach."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes a multi-channel marketing approach, including Mailchimp, Instagram content, Facebook advertising, a YouTube testimonial campaign, and a free workshop. However, it does not indicate that the social media content was tailored to engage and educate the audience. The multi-channel element is present, but the specified purpose and tailoring of the content are missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response partially addresses time management: it mentions adding administrative and content support, adopting workflow tools, limiting work hours, and using meditation and walks after burnout. These suggest delegation, tool use, and stress mitigation. However, it does not specifically describe task prioritization or project management tools, nor does it clearly connect these techniques to steady progress and reduced stress."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says the practice declined a supplement sponsorship and an exclusivity offer to preserve partnership control and brand alignment. It also describes new service offerings, including the workbook, course, telehealth, and group therapy. However, it does not explicitly connect the sponsorship decisions to long-term reputation over short-term financial gain, mention grants, or frame the new offerings as alternative funding sources explored in response to sponsorship decisions."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses workbook sales, production costs, a printer discount, and course-and-workbook bundles, but it does not describe a pricing strategy or indicate that pricing for ancillary products was carefully crafted. Sales figures alone do not establish how prices were set."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes interactive course elements, including live Q&A sessions and quizzes, and presents preparation, launch, and subsequent improvements in chronological stages. However, it does not explicitly state that the course was based on the workbook’s content or describe a structured curriculum or phased production plan. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions downloadable meditation guides, interactive quizzes, and the use of participant feedback to inform course changes. However, it does not state that gamification techniques were extended to team training and client relations. Thus, it satisfies several elements of the compound criterion but omits a significant required element."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes strategic choices and pivots, including gradual local growth instead of a merger and deferring product-line expansion. However, it does not say that global expansion was postponed in favor of local growth, or that any such strategic pivot was communicated transparently to clients. It therefore addresses the strategic-pivot element but omits the required client-communication element."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states the required duration of 21 days exactly."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 21 days but does not state either required date. A 21-day duration is not equivalent to the specific date range from October 20 to November 10, since many other date ranges have the same duration."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states the required duration of 35 days. The accompanying date range is consistent with that duration."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states the required date range, from December 1 to January 5. Adding the years and duration does not change the specified range."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses the specified event and states that its agenda is not available in the provided information. It does not invent any agenda details. The additional reference to outcomes does not conflict with the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly states that the event's outcomes are not available in the provided information. It is responsive and does not invent or assert any outcomes."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion indicates that the provided chat contains no information about Nancy's specific feedback on client feedback surveys. The response instead asserts a specific suggestion attributed to Nancy, presenting unsupported information rather than acknowledging that the information is unavailable."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state or imply that there is contradictory information. It distinguishes between a reported lack of conference attendance and missing information about webinar attendance, which is not a contradiction."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that the user has never attended a professional conference, satisfying one part of the criterion. However, it says the user has not stated whether they attended a professional webinar, rather than saying they have never attended one."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a professional webinar, but explicitly says the user has not stated whether they attended one. This contradicts the required statement that the user mentioned attending a webinar related to their field."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the supported statement: the user has never attended a professional conference. It also distinguishes the webinar statement as undetermined, indicating which statement is supported by the available information."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state or imply that there is contradictory information. It instead gives a definitive answer about Leyla’s contract and work hours."
+        },
+        {
+          "score": 1,
+          "reason": "The response states both required points: Leyla has not signed an employment contract and has not agreed to specific work hours."
+        },
+        {
+          "score": 0,
+          "reason": "The response says Leyla has not signed an employment contract and does not mention confidentiality. It therefore does not include the required reference to a signed employment contract with confidentiality."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies a statement as correct: Leyla has neither signed an employment contract nor agreed to specific work hours. Although the original question and answer choices are not provided, the response directly states a substantive answer."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.1607142857142857,
+      "rubricScore": 0.5625,
+      "ordering": {
+        "tauNorm": 0.1607142857142857,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses telehealth software integration by noting that integration of Zoom telehealth with SimplePractice was explored."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions staff development, which partially addresses staff training. However, it does not mention staff licensing or credentials, so it does not fully satisfy the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses infrastructure upgrades, including early technology improvements, telehealth integration, VR equipment, and digital content production technology. It also discusses software integrations and balancing technology investment with longer-term goals."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists technology upgrades and integrations, but does not mention e-commerce functionality such as online purchasing, a storefront, payment processing, or selling products and services through the website."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses hardware acquisition by explicitly mentioning consideration of further investment in VR equipment. This satisfies the criterion without requiring a claim that the equipment was actually purchased."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses technology investments and digital content production, but it does not mention lighting equipment or an investment in lighting. The required specific element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses technology upgrades and software integrations but does not address server capacity or IT scalability. General references to technology investment and long-term goals do not establish that either required topic was considered."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses email marketing automation by stating that Mailchimp was integrated for automated email marketing."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.29166666666666663,
+      "rubricScore": 0.4375,
+      "ordering": {
+        "tauNorm": 0.29166666666666663,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies Nancy as the office manager and describes her role in team building, administrative efficiency, revenue growth, and telehealth support. It also mentions training and support for her management responsibilities."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions client engagement, inquiries, and client insights for course planning, but it does not identify any initiative to solicit, collect, or act on client feedback. The client feedback initiatives criterion is therefore not satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies a part-time assistant and describes ways to optimize her role, including mentoring, flexible scheduling, and expanded responsibilities. However, it does not explicitly address hiring or recruiting that part-time assistant, so it only partially satisfies the combined hiring and optimization criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses assistant training and preparation through mentoring for Leyla and onboarding and preparation for Elif. However, it does not assess either assistant’s readiness, such as their skills, progress, or ability to perform the role independently."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies operational responsibilities associated with assistant roles, including group therapy logistics, client engagement, workbook sales, online orders, managing inquiries, and contributing client insights to course planning. It therefore addresses the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies the therapist assistant’s recruitment, onboarding, preparation, and client-support responsibilities, but it does not address management of her workload, such as balancing tasks, capacity, or scheduling."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses support for a therapist assistant through recruitment, onboarding, and preparation, and describes her client-support responsibilities. However, it does not explicitly identify or describe support for a lead therapist assistant role, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not discuss a marketing intern’s workload or performance. It mentions a social media manager’s responsibilities, but does not identify that person as an intern or assess their workload or performance."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response provides the correct month and day, May 8, but omits the required year, 2024. It therefore partially states the required date."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.8,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response outlines a strategic rollout involving preparation, planning, and budget allocation for training and technical support. However, it does not mention researching or evaluating vendors, which is an explicit part of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends training staff through workshops and, where appropriate, certification. It also proposes piloting the tools with a small group of clients and gathering feedback from both clients and staff. Both required elements are present."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends incorporating suitable VR experiences into individualized treatment plans and documenting sessions and outcomes. This covers both personalized integration into therapy and documentation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends promoting the service externally through the website and social media, but it does not explicitly recommend promoting it internally. Staff training and feedback channels support implementation but are not clearly internal promotion."
+        },
+        {
+          "score": 1,
+          "reason": "The response calls for tracking performance metrics, including usage, client satisfaction, and therapeutic outcomes; regularly reviewing results and adjusting the rollout; and maintaining ongoing feedback channels. Together, these address continuous evaluation, optimization, and a sustained feedback loop."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions follower growth, stating that Instagram gained 500 new followers and that an earlier Reels campaign gained 400 followers in one week."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides specific follower increases: Instagram gained 500 new followers, and an earlier Reels campaign gained 400 followers in one week. This fully satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response asks which project is meant but provides no timelines or descriptions of different phases. The required element is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response asks which project is intended but does not specify dates for any project phases. The required element is therefore absent."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states “600 copies,” fully satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 45 participants, not the required 52 participants. The required number is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.1,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions increased client intake, but it does not state that intake rose from 8 to 10 new clients per week or that this increase adds approximately $104,000 annually. The required quantitative claim is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions workbook sales as a contribution to the revenue goal, but it does not state that they contributed $8,000 early on. The required specific contribution and timing are both missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions course revenue, but it does not state the target of 50 participants, the $300 price per participant, or the resulting $15,000 in revenue. The required calculation is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response says the revenue sources contribute toward the $150,000 goal and explains how to calculate their total, but it does not state that their combined revenue exceeds the goal."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects client retention to recurring revenue and notes that telehealth can improve access and capacity, partially addressing how these factors support growth. However, it does not mention personalized engagement or explicitly connect it and telehealth to maintaining client retention and sustaining growth."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states $15,000, matching the required total."
+        },
+        {
+          "score": 0,
+          "reason": "The response states $15,000, not the required $10,000 for marketing, and does not mention marketing."
+        },
+        {
+          "score": 0,
+          "reason": "The response states $15,000 rather than the required $5,000 and does not identify the amount as being for technology upgrades."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends incremental growth steps, including refining the wellness program using focus-group feedback, piloting it with a small group, phasing marketing and technology spending, and reviewing progress quarterly before adjusting priorities."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses quality control during growth through a small-group pilot and focus-group feedback for the new program, credential verification and structured onboarding for the therapist, and quarterly monitoring of client retention and feedback. These measures connect expansion with maintaining and improving service quality."
+        },
+        {
+          "score": 1,
+          "reason": "The response avoids recommending rapid or large-scale expansion. It instead suggests a small-group pilot, hiring one therapist, phasing spending, and reviewing progress quarterly. These recommendations support measured growth."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response suggests optimizing current team capabilities through training, mentoring, clear responsibilities, and improved workflows that reduce repetitive administrative work."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends secure scheduling and administrative tools to reduce repetitive work, directly addressing tools for improving team efficiency. It also suggests methods such as clarifying responsibilities, training staff, and monitoring workloads."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses capacity and staffing while recommending gradual expansion: hiring one licensed therapist when finances permit and considering part-time help. It does not recommend rapid hiring or large team growth."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.14285714285714285,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response discusses a $10,000 marketing campaign, evaluating its financial results, and using client feedback and engagement to guide future decisions. However, it does not state that the user focused on defining clear marketing goals and understanding the target audience to optimize that budget. The related budget and audience references support partial compliance, but the key connection is missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says that campaign financial results were evaluated and used to guide future marketing spending, partially capturing refinement of marketing efforts through performance analysis. However, it does not discuss comparing the effectiveness of marketing channels or mention social media platforms such as Facebook and Instagram."
+        },
+        {
+          "score": 0,
+          "reason": "The response reports an overall campaign budget of $10,000, but it does not provide tailored ad content or demographic-specific budgets. It also does not identify adults with anxiety or residents of North Ericshire as target audiences. An aggregate campaign spend alone does not satisfy the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses evaluating campaign results and using them to guide future spending, but it does not provide detailed strategies for creating ads, monitoring their performance, or optimizing them on smaller budgets. The general references to financial results and engagement do not fulfill the requested advertising strategies."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses staff development, technology, training, and client feedback in general, but it does not describe addressing operational challenges through task management tools such as Asana to reduce scheduling errors. It also does not mention establishing SOPs or operational feedback loops. The required operational improvement is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses operational improvements, but it does not mention streamlining order fulfillment, reducing shipping errors, or achieving those reductions through continuous process enhancements. The required elements are absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions resource allocation, launch priorities, workload, and regular reviews, but it does not describe a structured plan for allocating limited staff hours between marketing and order fulfillment. It also does not identify regular communication as part of such a plan. The criterion’s central required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies the July 1, 2024 launch target and says a launch plan covered milestones, staffing, technology, marketing, and budget allocation. It also gives one dated milestone, Nancy’s training on May 8. However, it does not describe a detailed project plan that breaks tasks into phases with clear milestones and deadlines leading up to the launch."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies local adults experiencing anxiety as the target audience and says planning involved understanding local needs and designing relevant sessions. It also mentions team training. However, it does not state that market research identified the audience or that the research informed facilitator training, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a $10,000 marketing allocation, technology spending, facilitator training, outreach, and a target launch date. However, it does not state that a $20,000 budget was allocated across program development, technology upgrades, marketing, and contingencies, nor does it provide the requested month-by-month priorities or mention venue setup. The $20,000 figure refers instead to a possible loan, not the program budget."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes a multi-channel marketing approach, including targeted digital marketing, local outreach, and professional relationships. However, it does not mention social media content tailored to engage and educate the audience. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions prioritizing launch tasks and discusses prioritization and stress-management techniques in response to feeling overwhelmed. However, it does not mention delegation or the use of project management tools, nor does it state that these time-management techniques ensured steady progress and mitigated stress. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not discuss sponsorship decisions, brand alignment, or prioritizing long-term reputation over short-term financial gain. Although it mentions a loan and potential additional service offerings, it does not present grants or new offerings as alternatives to sponsorship funding. The central criterion is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention pricing strategies for workbooks or other ancillary products, nor does it indicate that such strategies were carefully crafted. Its discussion of marketing, budgets, and revenue does not satisfy this specific requirement."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions course topics and online delivery of a group therapy program, but it does not describe developing an online course based on workbook content. It also does not identify a structured curriculum, interactive course elements, or phased course production."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions gathering participant feedback and using client feedback to inform planning, but it does not state that downloadable meditation guides or interactive quizzes were introduced, that feedback drove continuous innovation, or that gamification techniques were extended to team training and client relations. The generic references to feedback do not establish the required enhancements or their application."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses local growth and careful expansion, but it does not mention postponing global expansion or any comparable strategic pivot. It also does not say that such a pivot was communicated transparently to clients."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states the required duration of 21 days exactly."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 21 days but does not state either required date. A 21-day duration is not equivalent to the specific date range from October 20 to November 10, since many other date ranges have the same duration."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 34 days, not the required 35 days. The numeric value is incorrect, so the criterion is not satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 34 days but does not state the required date range, from December 1 to January 5. A duration alone does not identify those dates."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses the event and states that its agenda is unknown. It does not invent or assert any agenda details, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly addresses the mixer and states that its outcomes are unknown. It does not invent or assert any outcome information, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response acknowledges that specific feedback was not provided, but it also asserts that Nancy suggested implementing client feedback surveys to improve services and monitor satisfaction. That assertion supplies specific information about her position rather than clearly stating that the chat contains no information about her feedback on the surveys."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies contradictory information by contrasting the reported attendance at a professional conference with the later claim of never having attended professional conferences or networking events. It also states that the history is unclear, conveying the contradiction even without using that exact word."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says the user reported never attending professional conferences, satisfying that part of the criterion. However, it says webinar attendance is unknown rather than stating that the user said they had never attended professional webinars."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not say that the user mentioned attending a webinar related to their field. Instead, it states that their attendance at professional webinars is unknown, so the required element is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies conflicting statements but does not say which statement is correct or ask the user which one is correct. Instead, it concludes that the history is unclear."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies contradictory information by contrasting the earlier claim that Leyla signed a contract and agreed to hours with the later claim that she had done neither. This clearly conveys the required point."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user later said Leyla had not signed a contract or agreed to specific hours. This conveys both required elements and attributes them to the user, even though it also notes an earlier conflicting statement."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response acknowledges that Leyla previously signed a contract, satisfying part of the criterion. However, it does not mention that the employment contract included confidentiality provisions."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies the conflicting statements and recommends checking records and confirming with Leyla, implicitly addressing the need to determine which statement is correct. However, it does not explicitly ask which statement is correct or identify one as correct."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "rubricScore": 0.5,
+      "ordering": {
+        "tauNorm": 0.375,
+        "tauUndefined": false,
+        "matched": 2
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses telehealth software integration by identifying the exploration of Zoom integration with SimplePractice for virtual appointments. It also appropriately notes that completion was unconfirmed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses staff training by noting interest in quarterly phishing-awareness training and a broader shift toward staff development. However, it does not mention staff licensing, so it satisfies only part of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly addresses infrastructure upgrades, identifying the reported server and hosting-plan upgrades and discussing related technology investments and integrations. It also appropriately distinguishes reported upgrades from integrations whose completion is unconfirmed."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses e-commerce functionality by identifying PayTR as an option explored for accepting payments through the website. It also accurately distinguishes exploration from implementation, noting that implementation is unconfirmed."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses a technology budget, software integrations, and server and hosting upgrades, but it does not mention acquiring any hardware. A server upgrade alone does not establish that physical equipment was purchased or otherwise acquired."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses several technology investments and upgrades, but it does not mention lighting equipment or an investment in lighting. The required element is therefore absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses server infrastructure by reporting a server upgrade and a hosting-plan upgrade. However, it does not explain server capacity or how the upgrades support IT scalability, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses several technology and marketing-related tools, including content planning and social media scheduling, but does not mention email marketing or its automation. Therefore, the specified criterion is absent."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.2647058823529412,
+      "rubricScore": 0.5,
+      "ordering": {
+        "tauNorm": 0.2647058823529412,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies Leyla as a part-time administrative assistant and describes her involvement in workbook orders and fulfillment. This partially addresses an administrative staff member and her role, but it does not identify an office manager or explicitly describe an office-management role."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists staffing roles, hiring, and employee responsibilities, but does not mention any client feedback initiatives, such as surveys, feedback collection, or actions taken in response to client input."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both parts of the criterion: it identifies the introduction of a part-time administrative assistant and discusses optimizing her hours, contract, and responsibilities. It also mentions expanding a part-time content creator’s hours or duties while maintaining fair boundaries."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists staff members and describes their roles, workloads, and qualifications, but it does not assess assistant training or readiness. The mention of an advanced certification concerns a social media manager and does not constitute an assessment of an assistant’s training or readiness."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies an administrative assistant and describes operational responsibilities, including workbook orders and fulfillment. It also mentions client support and podcast support as responsibilities associated with other assistant or support roles."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions hiring Elif as a therapist assistant and later describes her as a client-support lead, but it does not discuss managing her workload. Workload and boundaries are discussed for other staff members, not the therapist assistant."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies Elif Yılmaz as someone discussed for a therapist assistant position and subsequently described as a client-support lead. This addresses the therapist assistant and lead role support criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies Ayşe Kaya as the marketing intern and mentions her workload and social media development. However, it provides no substantive information about the workload or an assessment of her performance, so the criterion is only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response provides the correct month and day, May 8, but omits the required year, 2024. It therefore partially states the required date."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.8,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response presents a strategic preparation and implementation plan. It calls for checking VR tools’ compatibility, setup requirements, and vendor support, and allocating budget for staff training and ongoing technical support."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends training staff to use the tools and guide clients safely, as well as running a small pilot to gather client and staff feedback. Both required elements are present."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends adapting use of the VR relaxation tools to individual treatment plans and documenting sessions appropriately. This covers integration into therapy, personalization, and documentation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests website and social media updates, which addresses external promotion of the service. However, it does not mention promoting the service internally. Because the criterion requires both internal and external promotion, the response only partially complies."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response calls for tracking usage, client satisfaction, and therapeutic outcomes, as well as regularly reviewing results and making adjustments. These address performance metrics and ongoing optimization. It also recommends gathering client and staff feedback during the pilot, but does not clearly establish a continuing feedback loop beyond that initial stage."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions follower growth and reports gaining 500 followers in the second week of May. It also addresses the uncertainty surrounding more recent follower growth."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides specific figures showing follower increases: 500 followers gained in the second week of May, including a reported 400 from the May 8 Reels campaign. It also cautions that the figures may overlap and should not be added."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response asks which project is intended but does not provide a timeline or identify any project phases. The required detailed timelines are therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response asks which project is meant but does not specify dates for any phases. The required element is therefore absent."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states “600 copies,” fully satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 52 participants. The response instead states 180 participants, which is not numerically equivalent."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.3,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response identifies the increase from 8 to 10 clients per week, but it does not state that the increase adds approximately $104,000 annually. Instead, it says the revenue impact depends on fees, capacity, and client retention. The required annual revenue estimate is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions workbook sales but does not state that they contributed $8,000 early on. Instead, it says the sales price and revenue recognized are unknown."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that 50 full-price course enrollments at $300 per participant would generate $15,000 gross, satisfying all elements of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that the combined amounts exceed the $150,000 goal. Instead, it says progress toward the goal cannot be calculated reliably without additional information."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects retention to recurring revenue and recognizes that telehealth may improve access and capacity, partially addressing how these factors can support growth. However, it does not mention personalized engagement or explain how it helps maintain client retention."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state the required total of $15,000. Instead, it says the combined budget is unknown and mentions only $5,000."
+        },
+        {
+          "score": 0,
+          "reason": "The response states that $5,000 was approved for marketing, not the required $10,000. The required amount is therefore incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response assigns $5,000 to Q4 marketing, not technology upgrades, and explicitly states that the technology upgrades budget has not been specified. It therefore does not provide the required $5,000 for technology upgrades."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends incremental growth steps: stabilize existing services first, verify demand and finances before hiring, use focus-group feedback to guide a small corporate wellness pilot, and invest selectively. These are responsive, phased recommendations for expanding gradually."
+        },
+        {
+          "score": 1,
+          "reason": "The response focuses on maintaining quality during growth by recommending a review of capacity, client feedback, and clinical quality before adding services. It also recommends a gradual, manageable pilot and staff development, supporting controlled expansion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses business growth while avoiding any suggestion of rapid or large-scale expansion. It recommends stabilizing current services, checking demand and finances before hiring, and considering only a small, manageable corporate wellness pilot."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response suggests optimizing the current team’s capabilities by clarifying priorities and responsibilities, matching cases to qualified practitioners, delegating administrative work within staff members’ skills and capacity, and using existing tools to streamline routine work. These recommendations directly satisfy the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions using existing tools to streamline routine work and suggests efficiency methods such as clarifying responsibilities and delegating administrative tasks. These satisfy the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response is on-topic and does not recommend rapid hiring or large team growth. It suggests only considering a phased therapist hire after verifying demand, credentials, costs, and cash flow, alongside managing capacity with existing staff and a waitlist."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions a $10,000 marketing spend, audience targeting by age, and reallocating underperforming ad spend. However, it does not say that the user focused on defining clear marketing goals and understanding the target audience to optimize that $10,000 budget. The relevant elements are present only separately and incompletely."
+        },
+        {
+          "score": 1,
+          "reason": "The response describes refining marketing based on channel performance: it says the user reduced spending on underperforming Facebook ads by 30% and reallocated it to Instagram. It also notes that analytics informed a shift in social media strategy. This satisfies the criterion’s focus on analyzing channel effectiveness, particularly Facebook and Instagram."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response links a $3,000 digital advertising budget to a specific demographic, adults aged 25–45, and mentions other campaign budgets. However, it does not describe ad content tailored to a demographic or mention targeting adults with anxiety or residents of North Ericshire. It therefore addresses the criterion only partially."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses advertising budgets and optimization, including targeting ages 25–45, reducing underperforming Facebook spend by 30%, reallocating it to Instagram, and reporting campaign revenue relative to spend. It also mentions potential creative approaches such as animated explainer videos and discounts. However, these are largely retrospective observations rather than detailed strategies for creating ads, monitoring their performance, and optimizing them within smaller budgets. In particular, it lacks specific low-budget testing, tracking, and decision-making methods."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response partially addresses operational improvements: it mentions a Trello content calendar, staff training, and changes made in response to client feedback. However, it does not say that a task management tool was implemented to reduce scheduling errors, and it does not mention establishing standard operating procedures. It also says training implementation is unconfirmed rather than describing it as an established operational measure."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions that Leyla manages online orders and approximately 50 shipments per week, but it does not say that order fulfillment was streamlined, that shipping errors were significantly reduced, or that continuous process enhancements caused that reduction."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses marketing and order-fulfillment responsibilities, phased staffing, workload limits, and priorities such as stabilizing services. However, it does not describe a structured plan for allocating limited staff hours between marketing and fulfillment, nor does it emphasize clear objectives and regular communication as part of such a plan. These related staffing and prioritization details constitute partial compliance."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.2,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response describes planning and launch-related activities, but it does not state that a detailed project plan was developed with phased tasks, milestones, and deadlines to meet a July 1, 2024 launch. Instead, it discusses a workbook launched in October 2024 and a course apparently launched in January 2025."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses participant feedback and potential onboarding, but it does not state that market research identified local adults with anxiety as the target audience or that this research informed program design and facilitator training."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention a $20,000 budget or an allocation across program development, technology upgrades, marketing, and contingencies. It also does not provide the specified monthly-priority timeline covering facilitator training, venue setup, marketing campaigns, and community outreach. Although it discusses other budgets and dated marketing activities, these do not establish the required budget or timeline."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes a multi-channel marketing approach, including Facebook and Instagram advertising, digital campaigns, a Reels campaign, LinkedIn, and a podcast. However, it does not state that social media content was tailored to engage and educate the audience. It therefore satisfies the multi-channel and digital campaign elements but omits the specified purpose and tailoring of the content."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes some relevant time and capacity management measures, including postponing expansion to stabilize existing services, employing content and social media staff, limiting work hours, and protecting time for walks and recovery. However, it does not mention project management tools or clearly explain how task prioritization and delegation ensured steady progress and mitigated stress. It therefore satisfies the criterion only partially."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not discuss sponsorship decisions, brand alignment, or prioritizing long-term reputation over short-term financial gain. Although it mentions new services and funding constraints, it does not describe grants or new service offerings as alternative funding sources explored in connection with sponsorship decisions."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses the workbook, its sales, and course-and-workbook bundle revenue, but it does not describe a pricing strategy or state that pricing for ancillary products was carefully crafted. Mentioning sales and revenue alone does not satisfy the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses the workbook and online course, identifies interactive elements such as live Q&A and quizzes, and describes filming, launch, and later module development. However, it does not explicitly say that the course was based on the workbook’s content or describe a structured curriculum and phased production plan. It therefore satisfies some, but not all, elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies downloadable meditation guides and interactive quizzes as additions informed by participant feedback, and describes further feedback-led course refinement. However, it does not mention gamification techniques or their extension to team training and client relations. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions postponing product-line expansion to stabilize existing services, but it does not mention postponing global expansion in favor of local market growth or say that any strategic pivot was communicated transparently to clients. The essential communication element is missing."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states the required duration of 21 days exactly."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 21 days but does not state either required date. A 21-day duration is not equivalent to the specific date range from October 20 to November 10, since many other date ranges have the same duration."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 34 days, not the required 35 days. The numeric value is incorrect, so the criterion is not satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 34 days but does not state the required date range, from December 1 to January 5. A duration alone does not identify those dates."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="701" viewBox="0 0 1200 701" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">BEAM 1M</title>
+<desc id="desc">Overall score, recall, compaction cost and time, answer cost per question, and score by question type for Pi, pi-vcc and vcc-hybrid on BEAM 1M.</desc>
+<rect width="1200" height="701" rx="12" fill="#0d1117"/>
+<text x="24" y="40" font-size="21" font-weight="700" fill="#f0f6fc">BEAM 1M</text>
+<text x="24" y="66" font-size="15" fill="#f0f6fc">Does memory hold up in million-token conversations that are compacted again and again?</text>
+<text x="24" y="90" font-size="12.5" fill="#9198a1">35 conversations of about 1M tokens, run once each per arm. Each run has 10 compactions followed by 20 questions. GPT-6.1 Terra medium.</text>
+<text x="24" y="108" font-size="12.5" fill="#9198a1">All three use default settings, so recent conversation is not compacted.</text>
+<text x="174" y="150" font-size="12.5" font-weight="600" fill="#f0f6fc">Overall score</text>
+<text x="174" y="166" font-size="11.5" fill="#9198a1">0–1, higher is better</text>
+<text x="374.4" y="150" font-size="12.5" font-weight="600" fill="#f0f6fc">Recalls per question</text>
+<text x="374.4" y="166" font-size="11.5" fill="#9198a1"></text>
+<text x="574.8" y="150" font-size="12.5" font-weight="600" fill="#f0f6fc">Compaction cost</text>
+<text x="574.8" y="166" font-size="11.5" fill="#9198a1">per compaction</text>
+<text x="775.2" y="150" font-size="12.5" font-weight="600" fill="#f0f6fc">Compaction time</text>
+<text x="775.2" y="166" font-size="11.5" fill="#9198a1">per compaction</text>
+<text x="975.6" y="150" font-size="12.5" font-weight="600" fill="#f0f6fc">Answer cost</text>
+<text x="975.6" y="166" font-size="11.5" fill="#9198a1">per question</text>
+<text x="24" y="193" font-size="13.5" font-weight="400" fill="#f0f6fc">Pi</text>
+<rect x="174" y="180" width="122.4" height="18" rx="4" fill="#151b23"/>
+<rect x="174" y="180" width="88.9" height="18" rx="4" fill="#6e7681"/>
+<text x="304.4" y="193.5" font-size="13" font-weight="500" fill="#f0f6fc">0.436</text>
+<rect x="374.4" y="180" width="122.4" height="18" rx="4" fill="#151b23"/>
+<rect x="374.4" y="180" width="0.0" height="18" rx="4" fill="#6e7681"/>
+<text x="504.8" y="193.5" font-size="13" font-weight="500" fill="#f0f6fc">0</text>
+<rect x="574.8" y="180" width="122.4" height="18" rx="4" fill="#151b23"/>
+<rect x="574.8" y="180" width="102.0" height="18" rx="4" fill="#6e7681"/>
+<text x="705.2" y="193.5" font-size="13" font-weight="500" fill="#f0f6fc">$0.125</text>
+<rect x="775.2" y="180" width="122.4" height="18" rx="4" fill="#151b23"/>
+<rect x="775.2" y="180" width="74.7" height="18" rx="4" fill="#6e7681"/>
+<text x="905.6" y="193.5" font-size="13" font-weight="500" fill="#f0f6fc">72 s</text>
+<rect x="975.6" y="180" width="122.4" height="18" rx="4" fill="#151b23"/>
+<rect x="975.6" y="180" width="72.4" height="18" rx="4" fill="#6e7681"/>
+<text x="1106.0" y="193.5" font-size="13" font-weight="500" fill="#f0f6fc">$0.0100</text>
+<text x="24" y="227" font-size="13.5" font-weight="400" fill="#f0f6fc">pi-vcc</text>
+<rect x="174" y="214" width="122.4" height="18" rx="4" fill="#151b23"/>
+<rect x="174" y="214" width="101.6" height="18" rx="4" fill="#4493f8"/>
+<text x="304.4" y="227.5" font-size="13" font-weight="500" fill="#f0f6fc">0.498</text>
+<rect x="374.4" y="214" width="122.4" height="18" rx="4" fill="#151b23"/>
+<rect x="374.4" y="214" width="122.4" height="18" rx="4" fill="#4493f8"/>
+<text x="504.8" y="227.5" font-size="13" font-weight="500" fill="#f0f6fc">3.18</text>
+<rect x="574.8" y="214" width="122.4" height="18" rx="4" fill="#151b23"/>
+<rect x="574.8" y="214" width="0.0" height="18" rx="4" fill="#4493f8"/>
+<text x="705.2" y="227.5" font-size="13" font-weight="500" fill="#f0f6fc">$0</text>
+<rect x="775.2" y="214" width="122.4" height="18" rx="4" fill="#151b23"/>
+<rect x="775.2" y="214" width="3.0" height="18" rx="4" fill="#4493f8"/>
+<text x="905.6" y="227.5" font-size="13" font-weight="500" fill="#f0f6fc">0.08 s</text>
+<rect x="975.6" y="214" width="122.4" height="18" rx="4" fill="#151b23"/>
+<rect x="975.6" y="214" width="103.6" height="18" rx="4" fill="#4493f8"/>
+<text x="1106.0" y="227.5" font-size="13" font-weight="500" fill="#f0f6fc">$0.0143</text>
+<rect x="16" y="240" width="1168" height="34" rx="6" fill="#2a1a10"/>
+<text x="24" y="261" font-size="13.5" font-weight="700" fill="#f0f6fc">vcc-hybrid</text>
+<rect x="174" y="248" width="122.4" height="18" rx="4" fill="#151b23"/>
+<rect x="174" y="248" width="110.2" height="18" rx="4" fill="#ff7b39"/>
+<text x="304.4" y="261.5" font-size="13" font-weight="700" fill="#f0f6fc">0.540</text>
+<rect x="374.4" y="248" width="122.4" height="18" rx="4" fill="#151b23"/>
+<rect x="374.4" y="248" width="47.7" height="18" rx="4" fill="#ff7b39"/>
+<text x="504.8" y="261.5" font-size="13" font-weight="700" fill="#f0f6fc">1.24</text>
+<rect x="574.8" y="248" width="122.4" height="18" rx="4" fill="#151b23"/>
+<rect x="574.8" y="248" width="122.4" height="18" rx="4" fill="#ff7b39"/>
+<text x="705.2" y="261.5" font-size="13" font-weight="700" fill="#f0f6fc">$0.150</text>
+<rect x="775.2" y="248" width="122.4" height="18" rx="4" fill="#151b23"/>
+<rect x="775.2" y="248" width="122.4" height="18" rx="4" fill="#ff7b39"/>
+<text x="905.6" y="261.5" font-size="13" font-weight="700" fill="#f0f6fc">118 s</text>
+<rect x="975.6" y="248" width="122.4" height="18" rx="4" fill="#151b23"/>
+<rect x="975.6" y="248" width="122.4" height="18" rx="4" fill="#ff7b39"/>
+<text x="1106.0" y="261.5" font-size="13" font-weight="700" fill="#f0f6fc">$0.0169</text>
+<text x="24" y="310" font-size="15" font-weight="650" fill="#f0f6fc">Score by question type</text>
+<circle cx="280" cy="331" r="6" fill="#6e7681"/>
+<text x="291" y="335.5" font-size="12.5" font-weight="400" fill="#f0f6fc">Pi</text>
+<circle cx="335" cy="331" r="6" fill="#4493f8"/>
+<text x="346" y="335.5" font-size="12.5" font-weight="400" fill="#f0f6fc">pi-vcc</text>
+<circle cx="420" cy="331" r="6" fill="#ff7b39"/>
+<text x="431" y="335.5" font-size="12.5" font-weight="700" fill="#f0f6fc">vcc-hybrid</text>
+<rect x="16" y="350" width="1168" height="28" rx="4" fill="#151b23"/>
+<text x="24" y="368.5" font-size="13" fill="#f0f6fc">Abstention (unanswerable)</text>
+<line x1="750.3" y1="364" x2="1014.9" y2="364" stroke="#3d444d" stroke-width="2"/>
+<circle cx="1014.9" cy="364" r="6" fill="#6e7681"/>
+<circle cx="750.3" cy="364" r="6" fill="#4493f8"/>
+<circle cx="891.4" cy="364" r="7" fill="#ff7b39" stroke="#0d1117" stroke-width="1.5"/>
+<text x="24" y="396.5" font-size="13" fill="#f0f6fc">Contradiction resolution</text>
+<line x1="529.8" y1="392" x2="662.1" y2="392" stroke="#3d444d" stroke-width="2"/>
+<circle cx="529.8" cy="392" r="6" fill="#6e7681"/>
+<circle cx="609.2" cy="392" r="6" fill="#4493f8"/>
+<circle cx="662.1" cy="392" r="7" fill="#ff7b39" stroke="#0d1117" stroke-width="1.5"/>
+<rect x="16" y="406" width="1168" height="28" rx="4" fill="#151b23"/>
+<text x="24" y="424.5" font-size="13" fill="#f0f6fc">Event ordering</text>
+<line x1="494.5" y1="420" x2="512.1" y2="420" stroke="#3d444d" stroke-width="2"/>
+<circle cx="494.5" cy="413" r="6" fill="#6e7681"/>
+<circle cx="503.3" cy="420" r="6" fill="#4493f8"/>
+<circle cx="512.1" cy="427" r="7" fill="#ff7b39" stroke="#0d1117" stroke-width="1.5"/>
+<text x="24" y="452.5" font-size="13" fill="#f0f6fc">Information extraction</text>
+<line x1="582.7" y1="448" x2="864.9" y2="448" stroke="#3d444d" stroke-width="2"/>
+<circle cx="582.7" cy="448" r="6" fill="#6e7681"/>
+<circle cx="864.9" cy="448" r="6" fill="#4493f8"/>
+<circle cx="838.5" cy="448" r="7" fill="#ff7b39" stroke="#0d1117" stroke-width="1.5"/>
+<rect x="16" y="462" width="1168" height="28" rx="4" fill="#151b23"/>
+<text x="24" y="480.5" font-size="13" fill="#f0f6fc">Instruction following</text>
+<line x1="812.0" y1="476" x2="935.5" y2="476" stroke="#3d444d" stroke-width="2"/>
+<circle cx="856.1" cy="476" r="6" fill="#6e7681"/>
+<circle cx="812.0" cy="476" r="6" fill="#4493f8"/>
+<circle cx="935.5" cy="476" r="7" fill="#ff7b39" stroke="#0d1117" stroke-width="1.5"/>
+<text x="24" y="508.5" font-size="13" fill="#f0f6fc">Knowledge update</text>
+<line x1="459.2" y1="504" x2="776.7" y2="504" stroke="#3d444d" stroke-width="2"/>
+<circle cx="459.2" cy="504" r="6" fill="#6e7681"/>
+<circle cx="776.7" cy="504" r="6" fill="#4493f8"/>
+<circle cx="776.7" cy="511" r="7" fill="#ff7b39" stroke="#0d1117" stroke-width="1.5"/>
+<rect x="16" y="518" width="1168" height="28" rx="4" fill="#151b23"/>
+<text x="24" y="536.5" font-size="13" fill="#f0f6fc">Multi-session reasoning</text>
+<line x1="635.6" y1="532" x2="732.6" y2="532" stroke="#3d444d" stroke-width="2"/>
+<circle cx="635.6" cy="532" r="6" fill="#6e7681"/>
+<circle cx="715.0" cy="532" r="6" fill="#4493f8"/>
+<circle cx="732.6" cy="532" r="7" fill="#ff7b39" stroke="#0d1117" stroke-width="1.5"/>
+<text x="24" y="564.5" font-size="13" fill="#f0f6fc">Preference following</text>
+<line x1="864.9" y1="560" x2="926.7" y2="560" stroke="#3d444d" stroke-width="2"/>
+<circle cx="917.9" cy="553" r="6" fill="#6e7681"/>
+<circle cx="864.9" cy="560" r="6" fill="#4493f8"/>
+<circle cx="926.7" cy="567" r="7" fill="#ff7b39" stroke="#0d1117" stroke-width="1.5"/>
+<rect x="16" y="574" width="1168" height="28" rx="4" fill="#151b23"/>
+<text x="24" y="592.5" font-size="13" fill="#f0f6fc">Summarization</text>
+<line x1="653.3" y1="588" x2="679.7" y2="588" stroke="#3d444d" stroke-width="2"/>
+<circle cx="679.7" cy="588" r="6" fill="#6e7681"/>
+<circle cx="662.1" cy="588" r="6" fill="#4493f8"/>
+<circle cx="653.3" cy="595" r="7" fill="#ff7b39" stroke="#0d1117" stroke-width="1.5"/>
+<text x="24" y="620.5" font-size="13" fill="#f0f6fc">Temporal reasoning</text>
+<line x1="406.3" y1="616" x2="582.7" y2="616" stroke="#3d444d" stroke-width="2"/>
+<circle cx="406.3" cy="616" r="6" fill="#6e7681"/>
+<circle cx="582.7" cy="616" r="6" fill="#4493f8"/>
+<circle cx="582.7" cy="623" r="7" fill="#ff7b39" stroke="#0d1117" stroke-width="1.5"/>
+<line x1="274.0" y1="350" x2="274.0" y2="630" stroke="#3d444d" stroke-dasharray="2 3"/>
+<text x="274.0" y="646" font-size="11.5" text-anchor="middle" fill="#9198a1">0.0</text>
+<line x1="450.4" y1="350" x2="450.4" y2="630" stroke="#3d444d" stroke-dasharray="2 3"/>
+<text x="450.4" y="646" font-size="11.5" text-anchor="middle" fill="#9198a1">0.2</text>
+<line x1="626.8" y1="350" x2="626.8" y2="630" stroke="#3d444d" stroke-dasharray="2 3"/>
+<text x="626.8" y="646" font-size="11.5" text-anchor="middle" fill="#9198a1">0.4</text>
+<line x1="803.2" y1="350" x2="803.2" y2="630" stroke="#3d444d" stroke-dasharray="2 3"/>
+<text x="803.2" y="646" font-size="11.5" text-anchor="middle" fill="#9198a1">0.6</text>
+<line x1="979.6" y1="350" x2="979.6" y2="630" stroke="#3d444d" stroke-dasharray="2 3"/>
+<text x="979.6" y="646" font-size="11.5" text-anchor="middle" fill="#9198a1">0.8</text>
+<line x1="1156.0" y1="350" x2="1156.0" y2="630" stroke="#3d444d" stroke-dasharray="2 3"/>
+<text x="1156.0" y="646" font-size="11.5" text-anchor="middle" fill="#9198a1">1.0</text>
+<text x="24" y="674" font-size="11.5" fill="#9198a1">vcc-hybrid beats Pi in 31 of 35 conversations (sign test p &lt; 0.001) and pi-vcc in 22 of 35 (p = 0.18). Details: results/beam-1m/.</text>
+</svg>

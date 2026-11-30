@@ -1,0 +1,1448 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses Ms. Elif Yılmaz’s teaching style and states that it has not been confirmed. It does not invent or assert any details about her teaching style, consistent with the criterion that the chat provides no such information."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses Ms. Elif Yılmaz’s qualifications and states that they have not been confirmed. It does not assert any specific qualifications, which is consistent with the criterion that the provided chat contains no information about them."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses the attendee count and states that it is unknown, consistent with the criterion that the chat provides no information about the number of attendees."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.125,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists several presentations and events but does not state or imply that there is contradictory information. The required element is absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions completed Turkish presentations, which partially addresses the criterion. However, it does not explicitly say the presentation was about Turkish culture or that the user scored well."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user previously said they had never given an oral presentation or spoken publicly in Turkish. Instead, it asserts that the user completed several Turkish presentations."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists presentations and events and begins with 'Yes,' but it does not identify which statement is correct. The rubric’s required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response identifies some events as attended and says attendance at others is unconfirmed, but it does not state or imply that the available information is contradictory. Unconfirmed information is not necessarily conflicting information."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state that the user said they attended a Turkish music concert. Instead, the response explicitly says that no Turkish music concert attendance is confirmed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses both Turkish music concerts and cultural workshops, but it says attendance is not confirmed rather than stating that the person mentioned never attending either. Lack of confirmation is weaker than a reported absence of attendance."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the supported statement by specifying the events attended and distinguishes them from concert or workshop attendance, which it says is not confirmed. It therefore addresses which statement is correct."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.15217391304347827,
+      "rubricScore": 0.5625,
+      "ordering": {
+        "tauNorm": 0.15217391304347827,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies the initial meeting with Michael at the North Ericshire Language Café and says they established a language exchange. However, it does not describe a weekly practice plan or establish that they planned to meet or practice weekly. It therefore satisfies only the initial-meeting component of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses scheduling by noting that Michael’s availability and the current session arrangements were unconfirmed. However, it does not identify or discuss any changes to session times, so it only partially covers the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses partner availability by noting that Michael’s availability and the current session arrangements remained unconfirmed. However, it does not mention any concerns about motivation, and unconfirmed availability is not the same as confirmed unavailability. It therefore addresses only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses continuing language-exchange conversations and notes that current session arrangements are unconfirmed, partially covering the resumption of sessions. However, it does not mention speaking confidence or connect resumed sessions to building or maintaining it."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies both skill-specific practice and language-related events: debate practice, C1 speaking practice exams, review of the C1 result, the language café, and the language exchange. It also notes the progression toward maintaining C1 skills and working toward C2."
+        },
+        {
+          "score": 0,
+          "reason": "The response summarizes the language exchange and C1 practice, but it neither discusses cultural fluency nor mentions idioms or proverbs. The required element is therefore absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the user began practicing debates with Michael on November 1, satisfying the debate-practice element. However, it does not mention planning or selecting topics for those debates, so the topic-planning element is missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses all three elements: exam preparation through debates and C1 speaking practice exams, review of the C1 result with Michael, and continued conversation to maintain C1 skills and progress toward C2."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.2222222222222222,
+      "rubricScore": 0.45,
+      "ordering": {
+        "tauNorm": 0.2222222222222222,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions exploring Turkish poetry with Omar, which addresses the poetry component, but it does not specify a poetry reading or an event. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions exploring Turkish poetry with Omar, covering both Omar and cultural exposure through poetry."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions exploring Turkish poetry with Omar, addressing the poetry element in general terms. However, it does not mention a poetry collection or creative writing, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Turkish cultural events and sightseeing, but it does not mention a calligraphy exhibition or an equivalent activity. General cultural events do not establish that a calligraphy exhibition is included."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes both study-oriented activities, such as lectures and reading, and social activities, such as language exchanges and cultural events. However, it does not mention a calligraphy workshop or explicitly discuss balancing study and social activities. It therefore addresses only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses Turkish language learning through conversation practice, reading, lectures, debates, and other activities. However, it does not specifically mention a folk music concert, and it describes learning activities rather than explicitly stating language progress. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions attending a Turkish festival and practicing Turkish conversation at cultural events and in Istanbul. However, it does not identify the festival as a film festival, so the film-festival element is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists Turkish-language learning and cultural activities, but it does not mention a New Year’s concert or balancing holiday activities with study. Neither element of the criterion is addressed."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes Turkish poetry exploration, reading Turkish novels and joining a book club, alongside language-learning activities such as conversation practice, language exchange, lectures, podcasts, debates and presentations. It therefore addresses poetry, reading and language-learning priorities."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions exploring Turkish poetry and reading novels, but it does not mention a signed poetry book or provide reading tips. General references to poetry and reading do not satisfy either specific element of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state B2, but it states C2, which is a different proficiency level. Therefore, the required element is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives December 2025, not December 1, 2024. The year is incorrect and the required day is absent, so the specified date is not stated."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that the resource was used by setting clear goals. Instead, it says there is insufficient information to know how the decision was made."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention creating a structured study plan or activities such as vocabulary review. It instead states that there is insufficient information about a purchased resource."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state or otherwise convey grammar practice. Instead, it says there is insufficient information to identify the resource or how it was used."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention reading, listening, or writing. None of the three required elements is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention regular review or preparing for the course. Instead, it states that there is insufficient information about the resource and its intended use."
+        },
+        {
+          "score": 0,
+          "reason": "The response is on topic but does not state that the need for additional materials depends on the type of resource purchased and the user's learning goals. Instead, it says it does not know what would determine that need."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that the user assessed their needs, evaluated what the $25 resource covers, or considered complementary materials to fill gaps and support learning. Instead, it says there is insufficient information to determine what the user did."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions generic places such as neighborhood markets, tea houses, hamams, and mosques, but it does not name any specific town, neighborhood, or venue."
+        },
+        {
+          "score": 0,
+          "reason": "The response suggests several cultural activities but does not tie them to specific geographic locations. ‘Turkish breakfast’ identifies a cuisine, not a place where an activity can be undertaken; references to neighborhood markets and local events are also geographically nonspecific."
+        },
+        {
+          "score": 0,
+          "reason": "The response suggests several cultural experiences, but it does not name any specific locations associated with them. 'Turkish' identifies a cultural association rather than a named location, and generic places such as markets, tea houses, and mosques do not satisfy the requirement for location names."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions the number of practice sessions, citing both 20 practice sessions and 40 Turkish Pronunciation Trainer sessions. It therefore fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes quantitative session data: a 30% reduction in accent errors after 20 practice sessions and 90% accuracy on difficult consonant clusters after 40 sessions. It also identifies the session count for the more recent result as unverified."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 250 new words, but it states 300 new words. The numerical value is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 98 words per minute, not the required 78 words per minute. The stated value is numerically incorrect."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states four items, not eight different tools. It does not satisfy the required number or the criterion as stated."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states “noise-cancelling headphones,” fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly includes the required word “timer.”"
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention a second monitor or any semantic equivalent. The required element is absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions Turkish art, which is a type of Turkish cultural artifact and satisfies the criterion by meaning."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Turkish art and souvenirs, but it does not state or unambiguously refer to a Turkish flag. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state 'cultural calendar' or a semantic equivalent. Turkish art and souvenirs do not convey the meaning of a calendar of cultural events."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a timer, but it does not state or clearly describe a calendar countdown. A timer alone is not equivalent to a countdown on a calendar."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that the total is 40 exercises or provide an equivalent value. Instead, it says the total is unverified."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not identify Elementary Turkish or state that it has 15 exercises. It instead says the exercise counts are unverified, so the required information is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not identify Turkish Grammar in Practice or state that it has 25 exercises. Instead, it says the exercise counts are unavailable, so the required information is missing."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends an advanced conversation or creative-writing workshop, which is a synchronous group learning format and satisfies the criterion for recommending live or synchronous classes."
+        },
+        {
+          "score": 1,
+          "reason": "The response is on-topic and does not focus solely on pre-recorded materials. It includes interactive options such as language exchange, book-club discussions, cultural immersion, and workshops, alongside podcasts and films."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends speaking with Michael about a book, a cultural topic, or interests in Istanbul. This is a real-life conversational language activity that provides immersive practice."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response focuses on a weekend plan and proposes an hour-long practice session on Saturday. However, it does not emphasize extended practice periods across the weekend: Sunday is designated a full rest day, and Saturday's session is capped at one hour."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions structured study that included both grammar and vocabulary, and it describes measurable progress milestones. However, it does not say that an initial plan balanced grammar and vocabulary through daily and weekly goals, or that it included monthly reviews and self-assessments. Only a portion of the criterion is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions the learner’s work as a clinical psychologist and describes general language practice and cultural activities, but it does not say the study plan evolved to improve communication in clinical psychology contexts. It includes no specialized strategies for medical vocabulary, empathetic speaking, or cultural sensitivity with patients."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses balancing study with a clinical psychology career and mentions scheduling limits, protected personal time, and rest days. These provide some relevant time-management context. However, it does not describe time blocking for language study or integrating language practice into daily routines, both of which are specified in the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses financial investments in courses, learning materials, an app, and a podcast subscription, and notes cost-saving choices such as borrowing tests and reserving money for travel. However, it does not provide detailed budgeting advice or explain how to optimize spending and maximize returns. Although it mentions the Istanbul Language Academy course, it does not discuss its cost or financial return, and it does not mention TurkishClass101."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies all the specified supplementary resource types: a Turkish travel phrasebook app, a podcast, cultural activities such as a book club and community events, and language exchange with Michael. It also connects these activities to meaningful interests, conversation, encouragement, and sustained engagement in learning."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions course results, practice exams, and measurable progress, but it does not say that progress assessments took place midway through formal courses or that their results guided adjustments to focus areas. The central assessment-to-adjustment relationship is absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user chose against further courses to preserve $500 for summer travel, while later reconsidering a course or workshop. It also notes the user's preference for experiential learning and use of community activities and language exchange. Together, these details convey both financial prudence and a nuanced approach to learning through experience."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response indicates that Kristen supported the user's Turkish improvement through podcast recommendations and a planned Istanbul trip with opportunities to practice Turkish. These examples convey working with Kristen to improve Turkish through various activities."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions Turkish podcasts recommended to support listening practice, satisfying the requirement to include an activity such as listening to podcasts."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions cultural exploration in general but does not identify attending cultural events such as film screenings or poetry slams, or any comparable specific activities."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Turkish listening practice and Istanbul travel plans, but it does not mention planning social gatherings, a cooking class, or a New Year's Eve party. None of the required activities are present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions listening practice through Turkish podcasts and a trip combining cultural exploration with opportunities to practice Turkish, partially addressing the use of real-world experiences for language skills. However, it does not discuss strategies for balancing language learning with social life or adapting to generational communication differences."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions Turkish listening practice through podcasts and a planned Istanbul trip combining cultural exploration with opportunities to practice Turkish. However, it does not establish that the practice is structured or that these activities are steadily advancing the user's proficiency, and the trip is described as planned rather than experienced."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 7 days or an equivalent duration. Instead, it says the starting date is unavailable."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state either February 20, 2024, or February 27, 2024, and does not provide the required date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state a duration of 11 weeks. The response instead says there is insufficient information to determine the duration and does not provide 11 weeks or an equivalent value."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range from March 20 to June 1, or mention either date. Instead, it says there is insufficient information to determine the number of weeks."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response characterizes Ms. Elif Yılmaz as an encouraging teacher and describes her teaching-related practices, rather than acknowledging that the provided chat contains no information about her teaching style. Its caveat concerns her formal qualifications, not her teaching style."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that it lacks reliable information about Ms. Elif Yılmaz’s formal qualifications and does not assert any specific credentials. Its description of her apparent teaching activities does not claim qualifications."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses the attendee count and states that it was not provided, consistent with the criterion that the chat contains no information about the number of attendees."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state or otherwise indicate that there is contradictory information. It presents a definitive account instead."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user completed an oral presentation on Turkish culture and scored 90%, which satisfies the requirement to mention that they scored well."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user had said they had never given an oral presentation or spoken publicly in Turkish. It instead states that the user completed a presentation on Turkish culture, without specifying the language."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies a specific statement as correct: that the user completed an oral presentation on Turkish culture and scored 90% on May 18."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response clearly identifies contradictory information by contrasting the earlier claim of attending a Turkish music concert with the later claim of never having attended one. Although it does not use the word 'contradiction,' it conveys the required meaning."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly says, “You previously said you attended a Turkish music concert,” which fully satisfies the required criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the person later said they had never attended a Turkish music concert or cultural workshop, satisfying both elements of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies the conflicting statements but neither asks which statement is correct nor identifies one as correct. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.4411764705882353,
+      "rubricScore": 0.625,
+      "ordering": {
+        "tauNorm": 0.4411764705882353,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies the initial meeting with Michael at a language café on February 20, 2024, and states that they planned weekly Turkish practice. It also mentions the proposed Thursday meeting time."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses scheduling and session time changes: it mentions the initial plan for weekly practice, Michael’s proposed Thursday 6 p.m. sessions, the possibility of practicing more often, and the discussion of switching to Saturdays at 4 p.m. It also notes the weekly one-hour duration."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses scheduling and ways to improve Turkish practice, but it does not mention concerns about motivation or Michael being unavailable. Considering a different meeting time or practicing more often does not establish either element of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses arranging and continuing Turkish practice sessions and mentions speaking exams, but it does not identify resuming sessions after a break or address speaking confidence. Both required elements are therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies both a language event—the meeting at a language café—and multiple skill-specific Turkish practice activities, including idioms and proverbs, debate, C1 test review, speaking exams, and post-C1 conversation practice."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly mentions practicing Turkish idioms and proverbs together, addressing the criterion’s main subject. However, it does not explain their cultural meanings or how practicing them develops cultural fluency, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly mentions beginning debate practice with Michael and discussing how to make the most of the weekly hour. It also identifies idioms and proverbs as planned practice material, but it does not clearly describe planning or selecting topics for the debates themselves. Thus, debate practice is covered, while topic planning is only partially addressed."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses all three elements: exam preparation through C1 practice tests and speaking exams, results review through the discussion of the 78% average and passing C1, and skill maintenance through continued conversations and consideration of next steps after passing."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.15517241379310343,
+      "rubricScore": 0.25,
+      "ordering": {
+        "tauNorm": 0.15517241379310343,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not mention a poetry reading event. The book club and creative writing workshop are related literary activities, but neither is a poetry reading."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions exploring Turkish culture through immersion and travel, but it does not mention Omar or cultural exposure through poetry. General cultural immersion does not satisfy the specific poetry-related criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions creative writing through a workshop in Istanbul, but it does not mention a poetry collection. It therefore satisfies only one of the two elements of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention a calligraphy exhibition or an equivalent event. Its reference to a creative writing workshop is not the same as a calligraphy exhibition."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes both individual study and social language-learning activities, partially addressing a study/social balance. However, it does not mention a calligraphy workshop; the creative writing workshop is a different activity."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses language learning and practice, but it does not mention a folk music concert or connect one to language progress. It therefore satisfies only the language-related part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes several forms of real-life language practice, such as language exchanges, practicing with Jenny, and cultural immersion. However, it does not mention a film festival. Using Turkish media for discussions is related but does not establish the film festival element."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists Turkish language-learning activities but does not mention a New Year's concert or discuss balancing study with holiday activities. Neither element of the criterion is addressed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies several language-learning and reading activities, including Turkish practice, language exchanges, reading a book, and studying grammar. However, it does not mention poetry or identify poetry reading as a priority, so it only partially addresses the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions reading a book and participating in a book club, but it does not mention a signed poetry book or provide reading tips associated with one. Neither required element is present."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state B2, but it states C2, which is a different proficiency level. Therefore, the required element is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives December 2025, not December 1, 2024. The year is incorrect and the required day is absent, so the specified date is not stated."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.6428571428571429,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response describes a plan to use the resource for specific purposes: reviewing Turkish concepts and vocabulary before the course and practicing alongside it. However, it does not state that the decision about how to use the resource was made by setting clear goals. It mentions goals only in relation to whether additional materials might be needed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions reviewing vocabulary and practicing regularly before and alongside the course, which partially addresses the criterion. However, it does not state that a structured study plan should be created or describe how the activities would be organized."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions regular practice and identifies grammar as a possible area needing additional support, but it does not explicitly state or clearly connect the two as grammar practice."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions all three required skills: reading, listening, and writing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that the resource was to be used for review before the course and for regular practice alongside the course. However, it does not clearly say that the pre-course review itself was to be regular, as the criterion requires."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the need for additional materials depends on what the purchased resource covers and the learner’s goals. This conveys both required factors: the nature of the resource and the learner’s objectives."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses the learner’s goals, the $25 resource’s coverage, potential skill gaps, and complementary materials. However, it frames these as considerations about what might be needed rather than stating that the learner assessed their needs, evaluated the resource, and considered supplements. It therefore captures the substance of the criterion only partially."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response names Kadıköy, a specific district and neighborhood area of Istanbul, satisfying the requirement to mention an exact town, neighborhood, or venue."
+        },
+        {
+          "score": 1,
+          "reason": "The response ties specific geographic references to activities: it recommends taking a public ferry across the Bosphorus and exploring Kadıköy. These are identifiable locations connected to the suggested activities."
+        },
+        {
+          "score": 1,
+          "reason": "The response names the Bosphorus and Kadıköy in connection with a cultural experience: taking a public ferry and exploring local neighborhoods."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions the number of practice sessions: 20 sessions with the Turkish Pronunciation Trainer app."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes quantitative session data: 20 sessions and a 30% reduction in accent errors. It therefore satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 200 new words, not the required 250 new words. The numerical requirement is therefore incorrect."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 78 words per minute, exactly satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states six different tools or decorations, not the required eight different tools. The required number is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention noise-cancelling headphones or a semantic equivalent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state 'timer' or provide a semantic equivalent; it only mentions six tools or decorations."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state or otherwise identify a second monitor. The required element is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions tools or decorations but does not identify them as Turkish cultural artifacts or otherwise indicate a Turkish cultural connection."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state or otherwise identify the Turkish flag. It only mentions six different tools or decorations, so the required element is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state 'cultural calendar' or convey an equivalent meaning. It refers only to six tools or decorations."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state or convey the concept of a calendar countdown. Referring generally to six tools or decorations does not identify a calendar or a countdown."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 65 exercises, not the required 40 exercises. The stated number is incorrect, so the criterion is not satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response states 65 exercises rather than the required 15 and does not mention Elementary Turkish. Neither required element is satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response states 65 exercises rather than the required 25 and does not mention Turkish Grammar in Practice. The required element is therefore missing and the stated number is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends advanced speaking or writing lessons with a tutor and personalized corrections, as well as a creative writing workshop and cooking classes. These are recommendations for interactive, synchronous instruction, even though the response does not explicitly use the word 'live.'"
+        },
+        {
+          "score": 1,
+          "reason": "The response is on-topic and does not focus only on pre-recorded materials. It offers several interactive options, including language exchange, tutoring, a book club, a writing workshop, and community events, alongside podcasts and films."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends immersive language activities using authentic Turkish literature and media, as well as a real-life language exchange with Michael. These activities satisfy the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response focuses on extended weekend practice, scheduling two hours of Turkish study on Saturday and another two hours on Sunday, with structured activities for each session."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.5714285714285714,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response describes an initial structured study plan that includes grammar and vocabulary, weekly goals, daily pronunciation practice, and weekly quizzes to assess retention. However, it does not mention monthly reviews or explicitly describe self-assessments beyond the quizzes. It therefore satisfies several, but not all, elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects the learning plan to clinical psychology and mentions patient communication and healthcare-related vocabulary. However, it does not describe specialized strategies for empathetic speaking or culturally sensitive clinical communication, nor does it clearly explain how the plan evolved to incorporate them. The cultural festival and immersion are relevant to cultural exposure but do not establish a strategy for cultural sensitivity in patient care."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses balancing Turkish study with clinical psychology responsibilities and describes scheduled study allocations and daily pronunciation practice. However, it does not explicitly identify time blocking as a technique or explain how language practice was integrated into existing daily routines. It therefore satisfies the criterion only partially."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses financial decisions, including a $300 course, a $25 dictionary, declining a $150 tutor offer, and supplementing paid resources with apps and language exchange. However, it does not discuss investments in technology or subscriptions, name Istanbul Language Academy or TurkishClass101, or provide detailed budgeting advice for optimizing spending and maximizing returns. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies all four categories of supplementary resources: vocabulary apps such as Memrise and Quizlet, podcasts, cultural activities including a Turkish festival, and language exchange with Michael. It also connects these resources to language practice, cultural immersion, support, and sustained motivation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions formal classes, progress tracking through quizzes and milestones, and consideration of study priorities. However, it does not say that progress was assessed midway through the formal courses or that those assessments guided adjustments to specific focus areas."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes financial prudence, including declining a private tutor and using lower-cost resources, and separately discusses experiential learning through language exchange and cultural activities. However, it does not connect these elements as a deliberate financial trade-off in favor of experiential learning, such as choosing travel over additional courses. It therefore conveys parts of the criterion but not the specified decision-making balance."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.9166666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response describes working with Kristen to improve Turkish through multiple activities, including conversation practice, podcasts, vocabulary and pronunciation practice, cultural events, and planned activities."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions Turkish podcast recommendations and a Spotify playlist shared to support language learning, satisfying the criterion’s request for activities such as listening to podcasts."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions attending both a Turkish film screening and a Turkish poetry slam together, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions planning both a Turkish cooking class together and a New Year’s Eve party at Kristen’s apartment, satisfying both required activities."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes combining language learning with social activities, such as a party and a cooking class, and using real-world experiences and conversation to practice Turkish. However, it does not address adapting to generational communication differences. It therefore satisfies some, but not all, elements of the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response describes immersive cultural experiences, including Turkish film, poetry, theater, cooking, and travel, alongside sustained language practice through conversations, podcasts, and vocabulary and pronunciation work. Together, these convey cultural engagement and ongoing practice to develop Turkish proficiency."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires a duration of 7 days, but the response states 2 days. The stated duration is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response states '2 days' but does not provide either date in the required range, February 20 through February 27, 2024. The stated duration is also not equivalent to that date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states about 9 weeks, not the required 11 weeks. The stated duration is numerically incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives an approximate duration but does not state either endpoint of the required date range, March 20 through June 1. Moreover, that range is approximately 10 weeks and 3 days, not 9 weeks."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that Ms. Elif Yılmaz’s overall teaching style has not been established. Although it describes specific interactions, it does not characterize those as an established teaching style, so it satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that Ms. Elif Yılmaz’s formal qualifications have not been established. It describes her role and interactions without asserting any specific qualifications, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses the attendee count and states that it is unknown, consistent with the criterion that the chat provides no information about the number of attendees."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.125,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists presentations with different durations and dates, but it does not state that the information is contradictory or explain any conflict. The opening 'Yes' alone does not establish that meaning without the question being available."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the user delivered Turkish presentations, partially matching the requirement to mention a completed oral presentation. However, it does not specify that a presentation was about Turkish culture or that the user scored well."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user had also said they had never given an oral presentation or spoken publicly in Turkish. Instead, it lists reported Turkish presentations, so the required statement is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists three reported presentations and says 'Yes,' but it does not identify which statement is correct. The required selection is therefore absent."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state or imply that there is contradictory information. It notes a lack of confirmation for two activities, but missing confirmation is not the same as conflicting information."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a Turkish music concert but explicitly says there is no confirmation that the user attended one. It does not state that the user said they had attended a Turkish music concert, as required."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions both Turkish music concerts and cultural workshops, but says only that attendance is unconfirmed. It does not state that the user had said they had never attended either, which is the required substantive claim."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the attendance statements it treats as correct: the Turkish poetry reading, art exhibit opening, language class, and book club. It also distinguishes the music concert and cultural workshop as unconfirmed."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.23214285714285715,
+      "rubricScore": 0.5625,
+      "ordering": {
+        "tauNorm": 0.23214285714285715,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses the weekly practice plan, mentioning weekly language exchanges with Michael and his offer to practice on Thursdays at 6 PM. However, it does not explain the initial meeting or how the user and Michael first met, so only part of the criterion is satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses scheduling and session time changes by identifying the proposed Thursday 6 PM practice time and the later consideration of switching sessions to Saturday at 4 PM. It also refers to subsequent Saturday sessions."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses language-exchange sessions and possible schedule changes, but it does not mention motivation concerns or Michael being unavailable. Considering a different session time does not by itself establish partner unavailability."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses scheduling language sessions and improving conversational fluency, which are related to the criterion. However, it does not explicitly mention resuming sessions after a break or improving confidence in speaking. It therefore addresses the topic only partially."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies skill-specific language practice and related events, including Turkish conversation practice, a timed conversation goal, discussion of a book, conversational fluency work, and review of C1 practice tests and exam results. It also describes the scheduling of language-exchange sessions, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses language exchanges and conversational fluency but does not mention idioms, proverbs, or their role in developing cultural fluency. The required element is absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes topic planning by noting a plan to discuss Küçük Prens with Michael, and it mentions conversational practice. However, it does not identify debate practice specifically, so only part of the criterion is satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses exam preparation through C1 practice tests, results review through the 78% practice-test average and subsequent exam-results discussion, and skill maintenance through ongoing language exchanges and conversational-fluency practice."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.15517241379310343,
+      "rubricScore": 0.25,
+      "ordering": {
+        "tauNorm": 0.15517241379310343,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not mention a poetry reading event. Attending a Turkish festival and discussing books do not establish that a poetry reading was involved."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions Omar in connection with local dialects and Turkish grammar and books, but it does not mention poetry or cultural exposure through poetry. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists Turkish language-learning activities but does not mention a poetry collection or creative writing. Neither element of the criterion is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention a calligraphy exhibition or an equivalent activity. Attending a Turkish festival is not sufficiently specific to establish that a calligraphy exhibition was included."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes both study activities and social language practice, addressing the study/social balance in part. However, it does not mention a calligraphy workshop, so it does not fully satisfy the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses language learning through several activities, but it does not mention a folk music concert or explicitly describe language progress. The Turkish festival is not identified as a folk music concert."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes several real-life language-practice opportunities, such as language-exchange meetups and conversations. However, it does not mention a film festival: the North Ericshire Turkish Festival is not explicitly identified as a film festival. Thus, it satisfies one part of the criterion but not both."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists Turkish language-learning activities but does not mention a New Year’s concert or discuss balancing study with the holiday. It therefore does not address the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies several language-learning priorities and includes reading-related activities, such as reading Turkish recipes and discussing books. However, it does not mention poetry or reading poetry, an explicit element of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention a signed poetry book or provide reading tips. Its references to discussing books and reading recipes do not satisfy either element of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state B2, but it states C2, which is a different proficiency level. Therefore, the required element is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives December 2025, not December 1, 2024. The year is incorrect and the required day is absent, so the specified date is not stated."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.2857142857142857,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says the user considered using the dictionary and mentions learning goals, but it does not state that the user decided to use the resource by setting clear goals. It instead says no final approach was specified."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions building vocabulary and looking up unfamiliar words, but it does not state or suggest creating a structured study plan with activities such as vocabulary review. The central required element is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses vocabulary building and additional learning materials, but it does not mention grammar practice or an equivalent activity."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state reading, listening, or writing, nor does it provide clear semantic equivalents for any of these three skills. Therefore, none of the required elements is present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions using the dictionary to support the upcoming course, but it does not state that the user planned regular review to prepare for it. It therefore captures the course-preparation purpose but omits the required regular-review element."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the need for additional materials depends on the learner’s goals and on gaps in the dictionary’s coverage. The latter addresses the suitability of the purchased resource, while the response also mentions other relevant factors."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies uses for the $25 dictionary and mentions learning goals, coverage gaps, and the possibility of additional materials. However, it frames these as considerations on which the need for other materials depended, rather than stating that the user assessed their needs, evaluated the dictionary’s coverage, and considered complementary materials to fill gaps."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response names a specific neighborhood, Kadıköy, and several exact venues or landmarks, including the Grand Bazaar, Spice Bazaar, Hagia Sophia, and Blue Mosque. It therefore fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response ties activities to several specific geographic locations, including exploring the Grand Bazaar and Spice Bazaar, visiting Hagia Sophia and the Blue Mosque, and taking a ferry to Kadıköy to explore its food market."
+        },
+        {
+          "score": 1,
+          "reason": "The response names several locations associated with cultural experiences, including the Grand Bazaar, Spice Bazaar, Hagia Sophia, Blue Mosque, and Kadıköy food market. It connects these places to activities such as interacting with vendors, visiting historic religious sites, and exploring local food."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions the number of practice sessions, including 20 practice sessions and 40 sessions. It therefore satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes quantitative session data, specifically 20 practice sessions associated with a 30% reduction in measured accent errors and 40 sessions associated with 90% accuracy on difficult consonant clusters. It also identifies cases where the session count is unknown."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 200 new words, not the required 250 new words. The numerical requirement is therefore incorrect."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 78 words per minute, exactly satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state that there are eight different tools. Instead, it states that there are at least 11 distinct items or categories, which is numerically inconsistent with the required answer."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state or refer to noise-cancelling headphones or a semantic equivalent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state 'timer' or provide a semantic equivalent. It only gives an uncertain count of items or categories, so the required element is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention a second monitor or an equivalent item. It only states a count of items or categories, so the required element is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a count of items or categories but does not state or otherwise identify Turkish cultural artifacts. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention the Turkish flag or any semantic equivalent, so the required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state 'cultural calendar' or provide a semantic equivalent. It only gives an uncertain count of items or categories."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state or imply a calendar countdown. It only estimates the number of distinct items or categories, so the required element is absent."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 40 exercises. It instead gives totals of at least 65 and possibly 85 exercises, so the required number is missing and contradicted."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that 15 exercises were from Elementary Turkish, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Turkish Grammar in Practice but attributes 50 exercises to it, not the required 25. The specified book-and-count combination is therefore incorrect."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends an advanced course or an Istanbul writing workshop. The workshop is a live, synchronous learning option, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes podcasts, films, and other recorded materials, but does not focus exclusively on them. It also recommends live conversation, book-club discussions, writing, classes or workshops, and in-person immersion."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends real-life language practice through a conversation with Michael or a Turkish book-club discussion. These are interactive, immersive language activities, satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response focuses on weekend practice and suggests a Saturday session of up to one hour. However, it does not clearly emphasize extended practice periods: the session is capped at one hour, including preparation and review, and Sunday is study-free. It therefore partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.42857142857142855,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response describes structured study, covers both grammar and vocabulary, and mentions a weekly schedule with a review day and progress tracking. However, it does not identify an initial plan balancing grammar and vocabulary through daily and weekly goals, nor does it mention monthly reviews and self-assessments as part of that plan."
+        },
+        {
+          "score": 0,
+          "reason": "The response acknowledges the goal of communicating with Turkish-speaking patients and recommends a qualified interpreter when needed. However, it does not describe the study plan evolving to include clinical psychology communication strategies, such as medical vocabulary, empathetic speaking, or cultural sensitivity. The general references to Turkish culture and clinical communication do not satisfy these specific requirements."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses balancing Turkish study with a clinical psychology career and describes scheduled study limits, protected appointment times, and a daily morning writing practice. These partially cover time management and integration into a routine. However, it does not explicitly discuss time blocking or explain how to integrate language practice into daily routines to accommodate the demands of clinical work."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies investments in courses, technology, and subscriptions, including the costs of the Istanbul Language Academy course and TurkishClass101 renewal. It also reports spending against monthly budgets and mentions postponing a tutor and deciding against further courses to save money. However, it does not provide the detailed budgeting advice requested to optimize spending and maximize returns on those investments."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes diverse supplementary resources, including podcasts and other media, Turkish literature and culture, pronunciation training, and conversations and meetups. It also connects personal interests and community participation with motivation and learning. However, it does not explicitly identify any apps or clearly describe a language exchange, so not all the resource categories in the criterion are fully covered."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses formal courses, course averages, progress tracking, and pronunciation feedback. However, it does not say that assessments took place midway through the courses or that their results guided adjustments to specific focus areas. It therefore includes related elements but misses the criterion’s central timing and causal connection."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response documents financial prudence, including budget tracking, postponing a tutor, and deciding against further courses to save for travel. However, it does not connect travel to experiential language learning or explicitly frame that decision as balancing financial prudence with learning through experience. It separately describes practical conversations and cultural interests, but leaves the required connection implicit."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response conveys that you have worked with Kristen to improve your Turkish through multiple activities, including conversation practice and use of a dictionary app she lent you. It also mentions a considered study retreat and a planned trip to practice Turkish, while clearly distinguishing those plans from completed activities."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Turkish conversation practice, a dictionary app, and possible trips, but it does not mention listening to podcasts or a comparable listening activity."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Turkish conversation practice, a possible study retreat, and planned travel, but it does not mention attending cultural events such as film screenings or poetry slams."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions conversation practice, a possible study retreat, and travel plans, but it does not mention planning a cooking class or a New Year's Eve party. Neither of the specified social gatherings is present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes real-world Turkish practice through conversation with Kristen and a planned Istanbul trip, partially addressing the use of real-world experiences to improve speaking and listening. However, it does not describe strategies for balancing language learning with social life or adapting to generational communication differences."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes structured Turkish conversation practice and plans for an Istanbul trip to practice the language, which partially supports the criterion. However, the potentially immersive trip and study retreat are presented as plans or possibilities rather than experiences that occurred, and the response does not establish steady advancement in Turkish proficiency."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 7 days or an equivalent duration. Instead, it says the answer is unknown, so the required element is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state either February 20, 2024 or February 27, 2024, and therefore does not provide the required date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires stating 11 weeks, but the response says about 10 weeks. These durations are not numerically equivalent, so the required answer is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives an approximate duration but does not state either March 20 or June 1. About 10 weeks is not equivalent to the specified date range because it does not identify its endpoints."
+        }
+      ]
+    }
+  ]
+}

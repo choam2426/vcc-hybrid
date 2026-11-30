@@ -1,0 +1,33 @@
+{
+  "iid": "sympy__sympy-13091",
+  "arm": "pi",
+  "repeat": 1,
+  "checkpointPass": false,
+  "historyTokens": 6858,
+  "compaction": {
+    "contextTokens": 656,
+    "summaryChars": 2622
+  },
+  "toolCalls": {
+    "bash": 1,
+    "read": 7
+  },
+  "recallCalls": 0,
+  "endReason": "work-limit",
+  "responses": {
+    "work": 8,
+    "recallOnly": 0,
+    "total": 8
+  },
+  "cost": {
+    "compact": 0.009985,
+    "resume": 0.011148400000000001
+  },
+  "tokens": {
+    "compact": 7485,
+    "resume": 35958
+  },
+  "pass": false,
+  "testError": "3, and in 3.10 it will stop working\n    from collections import Callable\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n                                DO *NOT* COMMIT!                                \n=========================== short test summary info ============================\nFAILED sympy/core/tests/test_basic.py::test_equality - assert Basic() == <sym...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 3 warnings in 0.08s\n",
+  "elapsedMs": 45814.66440500005
+}

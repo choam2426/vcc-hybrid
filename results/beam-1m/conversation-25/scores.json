@@ -1,0 +1,1400 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses the weekly Zoom meetings and states that there is no verified record of their agenda. It does not invent or assert any agenda items, consistent with the criterion that the provided chat contains no agenda information."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly addresses the weekly Zoom meetings and states that there is no verified record of their outcomes. It does not claim or invent any meeting outcomes."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that it lacks the business plan draft’s content and structure, and it asks the user to share the draft or notes. It does not invent any specific details about the plan."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states that the reported completion status is conflicting, which conveys that there is contradictory information."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response refers to the user’s reported completion status for Startup Basics and mentions completed modules, but it does not explicitly state that the user said they had completed some modules. Instead, it says the reports conflict and that completion cannot be confirmed."
+        },
+        {
+          "score": 0,
+          "reason": "The response notes conflicting completion information but does not mention that the user also said they had never completed any modules. Saying that completion cannot be confirmed is not equivalent to reporting that specific prior statement."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies a conflict in the reported completion status but does not ask which statement is correct or otherwise identify the correct statement. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists two reported events but does not state or indicate that the information is contradictory. Events on different dates are not inherently contradictory."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user said they had never attended any launch events for the app. Instead, it states that the user reported attending two launch events, directly contradicting the required statement."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a soft-launch event and says the user attended it, but it does not mention media coverage. It therefore satisfies part, but not all, of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it affirms as correct: that the user reported attending both the June 2, 2024 soft-launch event and the January 9, 2025 EU launch event at North Hub."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.1607142857142857,
+      "rubricScore": 0.5,
+      "ordering": {
+        "tauNorm": 0.1607142857142857,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions developing clinic partnerships, launching patient pilots, and a CityCare partnership, which addresses collaboration and some testing. However, it does not explicitly describe introducing a business partner or testing a collaboration with that partner, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists app-development and business-growth milestones but does not address an age difference or interpersonal communication dynamics. It therefore does not satisfy either element of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response follows up on multiple business ideas with concrete development and growth activities, including clinic pilots, corporate wellness partnerships, coaching services, referral and influencer marketing, EU expansion, and localization."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions refining usability and onboarding based on beta-user and clinic feedback, which partially addresses UI improvements. However, it does not identify the feedback as coming from mentors or specifically discuss app engagement improvements."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists product development, partnerships, marketing, and expansion activities, but it does not identify investment decisions or describe negotiation strategies. General plans to explore partnerships and conduct market research do not establish either required element."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies improving usability and onboarding based on user feedback, which can support customer retention. However, it does not explicitly discuss retention strategies or describe a loyalty program; referrals and upsells are mentioned primarily as growth tactics. It therefore addresses the criterion only partially."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies influencer marketing as a channel for growth, so it addresses the criterion in part. However, it does not describe a specific influencer partnership or explain its impact on growth, such as changes in users, engagement, or referrals."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions adding coaching services and potential upsells. This captures the criterion of upselling coaching services as a revenue opportunity, even though revenue is not stated explicitly."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.15217391304347827,
+      "rubricScore": 0.4375,
+      "ordering": {
+        "tauNorm": 0.15217391304347827,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists marketing activities and collaboration plans but does not address trust or any initial concerns about capability. Neither element of the criterion is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists marketing and launch activities but does not discuss anyone's experience or a trial project. Neither element of the criterion is addressed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses engagement strategies through influencer partnerships, promotions, and awareness campaigns. However, it refers only generally to social media content and does not identify specific content types or formats, leaving that part of the criterion incomplete."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion: it proposes tracking follower growth and campaign effectiveness, and it gives Sylvia more creative input through monthly brainstorming."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses measurement by proposing tracking follower growth and campaign effectiveness. It also mentions social media content and EU-focused campaigns, but it does not identify multiple platforms or explain how the campaign would expand across them. Thus, measurement is present, while cross-platform expansion is not clearly addressed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses growth-related activities, including influencer partnerships, campaign effectiveness, follower growth, and EU awareness. However, it does not clearly explain how that growth will be leveraged to achieve specific business goals, such as generating sales, acquiring customers, or supporting market expansion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response partially addresses sustainability and engagement maintenance through consistent branding, campaign tracking, recurring brainstorming, and ongoing influencer partnerships. However, it does not explicitly explain how audience engagement will be maintained over time or how the marketing effort will remain sustainable beyond the launch campaigns."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses growth-related planning through follower and campaign tracking, influencer partnerships, and monthly brainstorming. It also mentions preparing content for launch phases, but it does not establish a content calendar or describe an ongoing posting schedule or concrete growth-maintenance plan. It therefore satisfies the criterion only partially."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state April 8, 2024, or an equivalent date. Instead, it says the date cannot be verified, so the required element is missing."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.5714285714285714,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends clear onboarding instructions and localized support materials, which partially addresses an onboarding process with guides. However, it does not explicitly mention tutorials or establish a comprehensive onboarding process."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests ongoing communication through check-ins, a dedicated feedback channel, and telling participants what changed. However, it does not specifically mention using email or direct messaging, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends a dedicated feedback channel, surveys and check-ins, trained support agents, and regular review and follow-up on feedback. Together, these constitute robust feedback and support mechanisms. Although it does not specifically say the surveys should be in-app, that is an example rather than an explicit requirement."
+        },
+        {
+          "score": 1,
+          "reason": "The response calls for monitoring participation, activation, retention, and support requests by language. These are user interaction and engagement metrics, so monitoring them is a semantic equivalent of using analytics to monitor user interactions."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends providing clear onboarding instructions and localized support materials. These are educational resources that help participants understand how to use the service, satisfying the criterion by meaning."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses onboarding, support, feedback, and participation monitoring, but it does not suggest offering incentives or rewards for participation. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends support agents, feedback channels, surveys, and participation monitoring, but it does not propose fostering a user community or encouraging users to support and engage with one another. A feedback channel alone does not establish peer support or community-building."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not include an engagement rate percentage. It mentions marketing spending and the absence of verified campaign results or open rates, but provides no engagement rate."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a numerical marketing spend and a date, but neither is engagement data. It explicitly states that no verified campaign results or open rates are available, so the required numeric engagement data is absent."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions how many users are involved: approximately 250 users in the Istanbul pilot and 120 employees enrolled in the corporate wellness pilot. It also distinguishes reported enrollment from confirmed active participation."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides participation-related statistics: approximately 250 users in the Istanbul pilot against a target of 300, and 120 employees enrolled in the corporate wellness pilot. It appropriately notes that the exact count and active participation remain unconfirmed."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 48 users, but it states 75 users. The required number is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the reported coaching upsell conversion rate is 14%, satisfying the criterion. The additional qualification does not negate the stated value."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 25,000 followers. The qualifier 'combined' does not change the stated number."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends using Omar’s mentorship to review growth priorities and separately suggests tracking retention. However, it does not explicitly connect Omar’s mentorship to setting clear goals for both growth and retention."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response prioritizes customer retention through improved onboarding, feedback, and retention tracking, but it does not mention loyalty rewards as a means of maintaining a stable user base. It therefore satisfies the retention objective but omits the specified approach."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends testing coaching conversion and contribution margins before scaling, and it considers external funding only if a gap remains. This partially addresses scalable coaching revenue and funding needs. However, it does not explicitly recommend upselling coaching services to offset expenses and reduce funding risks."
+        },
+        {
+          "score": 1,
+          "reason": "The response aligns mentorship guidance with financial planning by recommending that Omar review pricing, funding options, and growth priorities weekly. It also connects expansion and scaling decisions to budget, cash flow, and coaching economics."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends retention measures and small referral tests, but it does not propose implementing a loyalty program, cost-effective or otherwise. Referral tests are not necessarily loyalty programs, and the response does not connect them to retention."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses coaching conversion and recommends small coaching tests, which partially addresses coaching upsells. However, it does not suggest targeting engaged users for those upsells; its references to activation and retention are not connected to an upsell audience."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response describes adjustable contract terms through written change requests and mutually approved change orders, including adjustments to fees, deadlines, staffing, and dependencies. This satisfies the criterion without using the exact words 'flexible' or 'adjustable.'"
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends contract provisions, including rates and change orders, but does not suggest freelance work or a non-fixed work arrangement. Flexible pricing provisions alone do not amount to proposing such an arrangement."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends contract features that facilitate modifications, including a defined change-request process, named approval authorities, written change orders, and predetermined pricing methods for additional work. Together, these provisions provide a structured way to propose, assess, approve, and implement changes without renegotiating the entire agreement."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends a controlled EU pilot with a limited cohort before gradually expanding to more users, languages, or markets. This fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends structuring the rollout in phases, including a controlled pilot and gradual expansion after readiness reviews. This fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response focuses on managing release scope and exposure through a phased rollout, a limited EU pilot cohort, go/no-go reviews before expansion, and gradual addition of users, languages, and markets only after readiness checks and pilot issues are addressed."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.42857142857142855,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response notes that you met Denise at university and later collaborated, but it does not say that you considered the pros and cons of partnering with her. It does not weigh trust or a shared vision against potential conflicts or boundary issues."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses roles by describing each person’s focus and identifying clarification of responsibilities as a current priority. It also mentions formalizing an agreement, although this appears to refer to the CityCare partnership rather than the collaboration with Denise. It does not mention an agreed trial period to test compatibility or clearly state that both parties agreed on these arrangements."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response assigns the user clinical and telehealth logistics responsibilities and Denise marketing, and it mentions a recurring meeting. However, it does not mention a planned three-month trial or connect the roles and communication routine to such a trial."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that Denise proposed collaborating on a mental-health and wellness app, partially reflecting her proposed involvement in wellness app development. However, it does not mention expanding into app development, starting with mood tracking and sleep aid features, the user's support, or plans to validate the idea through market research."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a clinic partnership, regular communication, and clarifying responsibilities. However, it identifies the clinic as CityCare rather than Healing Minds and says Denise secured the partnership rather than the user. It also does not mention pilot testing, feedback mechanisms, or ensuring Denise’s comfort."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses influencer partnerships Denise developed and the CityCare partnership she secured, including potential joint marketing and plans to formalize the agreement. However, it does not discuss contract negotiation strategies, so it satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a marketing assistant and a possible promotion to expand marketing capacity, partially addressing the staffing aspect. However, it says Denise already hired the assistant rather than that you planned to hire one, and it does not discuss the timing of the hire relative to other operational priorities."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.4375,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response discusses business partnerships, reports small pilots, and recommends confirming terms and reviewing agreements. However, it does not explicitly emphasize thorough vetting and clear communication when evaluating potential partners, or explain that small projects should be used to test alignment and compatibility before deeper collaboration."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses partnerships, team roles, and meeting practices, but it does not address age differences or their potential impact on partnership dynamics. It also provides no strategies for open dialogue and role clarity in relation to age differences. The criterion’s central required element is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response provides several expense figures, including development, marketing, support, and staff costs, and notes a revision to total monthly expenses and the need to reconcile the January forecast. However, it does not provide a detailed monthly breakdown across development, marketing, operations, legal compliance, and miscellaneous costs, nor does it describe iterative category-level adjustments to optimize spending."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses marketing budgets, financial shortfalls, cost-controlled user growth, and the need to track acquisition and costs. However, it does not state that budgets were carefully balanced to maximize acquisition without jeopardizing financial health, nor that data-driven tracking and optimization supported such balancing. Instead, it identifies budget inconsistencies and proposes future tracking."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response notes that acquisition offers were rejected and recommends elements of risk management, including controlled growth, cash-flow forecasting, verification of commitments, and financial monitoring. However, it does not explicitly connect risk mitigation to declining a significant acquisition offer, nor does it recommend mentorship or clearly call for diversified funding and comprehensive business planning. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses engagement and retention through onboarding, cohort retention tracking, feature adoption, and evaluation of loyalty and referral programs. It also mentions user research and satisfaction surveys, though it does not describe an actionable feedback loop that uses user input to improve the app. It does not propose simplifying the UI to reduce confusion or specify cost-effective loyalty rewards. Some relevant engagement elements are present, but the requested strategies are substantially incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a personalized-coaching add-on priced at 99 TRY per month and discusses coaching scheduling, so it partially addresses paid coaching services. However, it does not identify coaching upselling as a key revenue driver or describe tiered pricing, targeted marketing, free trials, or seamless integration as components of the upselling strategy."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies corporate wellness as a growth avenue and describes a corporate wellness pilot, with recommendations to review agreements, participation, and service capacity. However, it does not explicitly recommend stakeholder engagement or aligning corporate partnership pilots with app launch plans to balance resources. It therefore addresses some, but not all, elements of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires stating 30 days, but the response states 44 days. These durations are not numerically equivalent."
+        },
+        {
+          "score": 0,
+          "reason": "The response states only '44 days' and does not identify the required period from June 1, 2024, to July 1, 2024. The stated duration is also not equivalent to that date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that 11 months passed or provide an equivalent duration. Instead, it says the dates needed to determine the duration are unavailable."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state either endpoint of the required period, February 2022 through January 12, 2023. Instead, it says the dates are unavailable."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the agendas for the weekly Zoom meetings were not provided in the available conversation. It is responsive and does not invent any agenda details."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the meeting outcomes were not provided in the available conversation. It is responsive and does not invent any outcomes; the scheduling details do not constitute meeting outcomes."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response acknowledges that the actual draft text is unavailable, but it then asserts a specific proposed structure and business concept. This contradicts the criterion that the provided chat contains no information about the draft’s specific content and structure."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies conflicting information and explains the contradiction between completing three modules and completing none."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that the user previously said they completed 3 of 6 modules, satisfying the core claim that they completed some modules. However, it does not identify the course as 'Startup Basics,' so the criterion is only partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the person later said they had not completed any modules, which conveys the required point that they also mentioned never completing any modules."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies the conflicting statements but does not ask which statement is correct or otherwise determine which is accurate. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response expresses uncertainty about whether the user attended the event, but it does not state or imply that the available information is contradictory. Uncertainty alone is not equivalent to a conflict between pieces of information."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that the user had never attended an app launch event before the planned June 2, 2024 event, but it does not affirm that they have never attended one overall. It explicitly leaves open whether they attended that event, so it only partially conveys the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a planned app launch event, but it does not identify it as a soft launch or mention attendees or media coverage. The required elements are absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response offers a relevant statement: the user had not attended an app launch event before the one planned at North Hub. However, it does not explicitly identify which statement is correct and says it cannot confirm attendance at the planned event. It therefore only partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.18452380952380953,
+      "rubricScore": 0.4375,
+      "ordering": {
+        "tauNorm": 0.18452380952380953,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses partnerships with clinics and mentions planned pilot launches, which suggests testing a collaboration. However, it does not explicitly mention an introduction to a business partner or clearly describe testing a collaboration with that partner. It therefore covers only part of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses app development, clinic partnerships, marketing, and expansion, but does not address an age difference or associated communication dynamics. Neither element of the criterion is present."
+        },
+        {
+          "score": 1,
+          "reason": "The response follows up on business ideas by identifying several relevant directions, including clinic partnerships, marketing, corporate wellness, pilot launches, EU expansion, and localization. These points directly address the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions improving the app using user feedback and engagement data, which addresses app engagement in general. However, it does not identify the feedback as coming from a mentor or explicitly mention UI improvements. It therefore only partially satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses an investment-related decision by proposing to evaluate an early clinic offer against the app’s independence and accessibility. However, it does not describe a negotiation strategy or specific terms to negotiate. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions improving the app using user feedback and engagement data, which can indirectly support customer retention. However, it does not identify a specific retention strategy or propose a loyalty program, so it addresses the criterion only partially."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies influencer partnerships as a way to grow awareness, addressing the partnership and growth aspects. However, it does not describe their actual impact or provide any specific growth outcomes."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions expanding into corporate wellness and related features, but it does not discuss upselling coaching services or using coaching upsells to generate revenue. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.15217391304347827,
+      "rubricScore": 0.5625,
+      "ordering": {
+        "tauNorm": 0.15217391304347827,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses trust by proposing that real user experiences be shared to build it. However, it does not identify or discuss any initial concerns about capability. It therefore covers only one part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions sharing real user experiences, addressing the experience component. However, it does not mention or discuss a trial project, so it satisfies only part of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies multiple content types, including launch teasers, promotional content, Instagram content, and real user experiences. It also covers engagement strategies through influencer partnerships, referrals, targeted advertising, and local collaborations. These satisfy the criterion concerning content types and engagement strategies."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses effectiveness evaluation by proposing campaign performance tracking with analytics and UTM links. However, it does not mention creative freedom or autonomy, so only one part of the compound criterion is satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses measurement by recommending analytics and UTM links, and it mentions selecting social platforms. However, it does not clearly describe expanding across multiple platforms; its explicit expansion is geographic, into EU-focused campaigns. It therefore satisfies the measurement component but only partially addresses cross-platform expansion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies growth-oriented tactics, including targeted advertising, referrals, influencer partnerships, analytics, and expansion into EU markets. However, it does not explicitly explain how growth will be leveraged to achieve specific business goals, such as revenue, customer acquisition, or retention."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes measures that could support ongoing engagement, such as sharing user experiences, developing influencer partnerships, promoting referrals, and tracking campaign performance. However, it does not explicitly address how engagement will be maintained over time or how the social media effort will remain sustainable, such as through a consistent content schedule, community management, or resource planning."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses content planning through launch teasers, promotional content, and Instagram organization, and it includes growth activities such as analytics, influencer partnerships, referrals, and expansion campaigns. However, it does not provide an actual content calendar, posting cadence, or clear plan for maintaining growth over time. It therefore partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state the required date, April 8, 2024. It instead says the exact date is not established and gives April 25, 2024, as a decision deadline."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.5714285714285714,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response outlines a comprehensive onboarding approach, including tutorials, FAQs, user guides, webinars, demonstrations, support channels, and ongoing assistance. Although it does not explicitly use the phrase 'onboarding process,' the proposed activities satisfy the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends regular communication and identifies email and chat as support channels. However, it does not explicitly recommend using both emails and direct messaging for regular proactive communication; it presents them as alternative support channels instead."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends setting up channels to collect user feedback and providing support through email, chat, or a dedicated support page. However, it does not mention in-app surveys or a comparable specific mechanism for proactively soliciting feedback, so it only partially addresses the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends monitoring user engagement and app performance, which partially covers monitoring user interactions. However, it does not specify using analytics or analytics tools to do so."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends providing tutorials, FAQs, and user guides, as well as webinars and demonstrations. These are forms of educational content that prepare users to use the app."
+        },
+        {
+          "score": 0,
+          "reason": "The response suggests ways to encourage engagement, such as webinars and demonstrations, but it does not propose offering incentives or rewards for participation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests webinars, live Q&A sessions, and demonstrations to encourage engagement, which partially addresses the criterion. However, it does not explicitly propose fostering a user community or encouraging users to support one another; its support and feedback channels are described primarily as interactions between users and the team."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not include an engagement rate percentage. It states that campaign performance results and the open rate are unavailable, but neither supplies the required engagement rate."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions an engagement metric, the open rate, but says it is unavailable and provides no numeric engagement data. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions that the Istanbul pilot had 85 sign-ups, providing a count of users involved. It also distinguishes sign-ups from the participation rate, which it says is unavailable."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides a participation-related statistic: 85 sign-ups for the Istanbul pilot by August 14, 2024. It also notes that the participation rate is unavailable, but the sign-up count satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “48 users,” exactly satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state the required 14%. It instead says the current upsell rate is unknown and mentions a 12% increase."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 25,000 followers, but it states 40,000 followers. The required number is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.4166666666666667,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends using Omar’s mentorship for expansion milestones, which addresses growth, and separately discusses protecting and tracking retention. However, it does not connect Omar’s mentorship to setting clear retention goals, nor does it explicitly call for clear growth and retention targets."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response prioritizes retention by recommending improvements to onboarding, addressing churn, and tracking retention and active users. However, it does not mention loyalty rewards or an equivalent rewards-based mechanism for maintaining a stable user base."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends upselling optional coaching and scaling it if conversion, delivery costs, and satisfaction support doing so. It also prioritizes revenue and monitors runway and coaching margins. However, it does not explicitly connect coaching revenue to offsetting expenses or reducing funding risks, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses both mentorship guidance and financial planning, linking each to expansion milestones. However, it does not explicitly recommend aligning the mentor’s guidance with the financial plan or explain how the guidance should inform funding, budgeting, or runway decisions."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends several ways to protect retention, including improving onboarding and addressing churn, but it does not suggest implementing a loyalty program or an equivalent rewards-based initiative. General retention measures do not satisfy the specific requirement for a cost-effective loyalty program."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends offering coaching as an optional upsell and testing it in a pilot, but it does not specify targeting engaged users. It addresses the coaching upsell component while omitting the intended audience."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response describes adjustable contract terms through separate statements of work for each project or phase and a written change procedure for revising scope, cost, schedule, and deliverables. These provisions satisfy the criterion by meaningfully addressing contract flexibility."
+        },
+        {
+          "score": 1,
+          "reason": "The response suggests a project-based master services agreement with separate statements of work and an hourly-rate pricing option. These constitute non-fixed work and payment arrangements, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends contract features that facilitate modifications, including a master services agreement with separate project or phase-specific statements of work, a written change-request procedure, designated approval authorities, and a process for urgent changes. These provisions provide a practical structure for adjusting scope and related terms."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends running a limited beta with a small user group before expanding gradually. This satisfies the criterion of releasing to a limited or controlled group first."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly proposes a staged release, starting with a pilot market and limited beta, followed by gradual expansion and review before each new market or language. This fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response focuses on managing release scope and exposure through a staged EU rollout: it recommends selecting a pilot market and language, running a limited beta with a small user group, expanding gradually, and reviewing results before entering each additional market or language."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies the university connection and positive considerations, including rapport, reliability, and shared business goals. However, it does not state that potential conflicts or boundary issues were considered, so it does not fully describe weighing the pros and cons."
+        },
+        {
+          "score": 1,
+          "reason": "The response describes a planned formal agreement, clearly assigned roles for each partner, and a three-month trial during which the partnership would be evaluated. Together, these convey the agreed approach to formalization, role clarity, and testing compatibility, without claiming that an agreement was signed."
+        },
+        {
+          "score": 1,
+          "reason": "The response describes a three-month trial, assigns therapy services and telehealth logistics to the user and marketing to Denise, and specifies weekly check-ins as a regular communication routine. It satisfies all elements of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention Denise proposing wellness app development, mood tracking or sleep aid features, the user's support, or plans to validate the idea through market research. None of the criterion's required elements is present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a clinic partnership, a pilot, defined roles, and weekly check-ins, partially addressing the communication and feedback aspects. However, it identifies the clinic as CityCare rather than Healing Minds, does not connect the clinic partnership to pilot testing, and does not state that these measures were intended to ensure Denise's comfort."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses business growth, a clinic partnership Denise secured, and an EU marketing plan involving influencer partnerships. It also mentions discussing a formal agreement, roles, and financial contributions, but does not discuss contract negotiation strategies. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses Denise’s marketing role, but it does not mention a plan to hire a marketing assistant or consideration of the hiring timeline relative to other operational priorities."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.4375,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response discusses potential business partnerships, including provider vetting, clarifying corporate offers and pricing, and testing collaborations. However, it does not emphasize clear communication between prospective partners or specify testing collaboration through small projects to assess alignment and compatibility. It therefore captures some, but not all, of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response offers some relevant role-clarity measures, including a shared task board, one accountable owner per deliverable, explicit handoffs, and regular reviews. However, it does not address age differences or their impact on partnership dynamics, nor does it explicitly recommend open dialogue about those differences. The role-clarity component is present only in a general team-coordination context."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a total monthly expense figure and general cost-management recommendations, but it does not provide a detailed breakdown of monthly expenses across app development, marketing, operations, legal compliance, and miscellaneous costs. It also does not describe iterative adjustments to spending in those categories."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses user acquisition, cash-flow management, and tracking engagement metrics, but it does not state that marketing budgets were carefully balanced to maximize acquisition while protecting financial health. Nor does it connect data-driven tracking and optimization to marketing budget decisions."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses some related risk-mitigation measures, including cash-flow forecasting, monitoring financial performance, diversifying revenue and customers, and weighing funding options. However, it does not mention the declined significant acquisition offer or connect risk mitigation to that decision. It also does not recommend mentorship or clearly describe comprehensive business planning and robust financial controls as such. These omissions make the coverage partial."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses user engagement and includes feedback-related measures, such as gathering soft-launch feedback, tracking user feedback, and testing onboarding changes. However, it does not propose simplifying the app’s UI to reduce confusion or implementing cost-effective loyalty rewards to improve retention. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies personalized coaching as a potential premium offering and coaching add-ons as a possible revenue source. However, it does not identify upselling coaching as a key revenue driver or discuss the associated tiered pricing, targeted marketing, free trials, and seamless integration."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies corporate wellness partnerships as a potential growth and revenue avenue. It discusses assessing employer needs and clarifying the offer, which addresses stakeholder engagement; testing potential collaborations, which conveys piloting; and balancing partnership development with existing app launch commitments, which addresses alignment and resource allocation."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “30 days,” exactly satisfying the rubric criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives the duration as 30 days but does not state either June 1, 2024 or July 1, 2024. The duration alone does not identify the required date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 11 months or an equivalent duration. Instead, it says the number of months cannot be determined, so the required answer is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required period from February 2022 to January 12, 2023, or provide either of those dates. Instead, it says the number of months cannot be determined."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses the weekly Zoom meetings and explicitly states that their agendas were not provided. It does not invent any agenda items."
+        },
+        {
+          "score": 1,
+          "reason": "The response is on topic and explicitly states that the outcomes of the weekly Zoom meetings were not provided. It does not claim any meeting outcomes."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion calls for recognizing that the provided chat contains no information about the draft’s specific content or structure. Although the response says the exact text was not supplied, it presents a detailed structure as proposed for the draft, rather than acknowledging that its structure is unknown. This directly conflicts with the criterion."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the reports conflict and identifies the contradictory claims about module completion. This fully satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the user previously said they completed 3 of 6 modules, satisfying the completion-related part of the criterion. However, it does not identify the course as 'Startup Basics,' so the required context is incomplete."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user later said they had never completed any modules, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies the conflicting statements and says the completion status is unconfirmed, but it does not ask which statement is correct or otherwise determine which one is correct. The specific required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.125,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions two launch events on different dates, but it does not state or imply that the information is contradictory. The statement that attendance is unconfirmed expresses uncertainty, not a contradiction."
+        },
+        {
+          "score": 0,
+          "reason": "The response says the user's attendance at two launch events is not confirmed, but it does not state that the user said they had never attended any launch events for the app. Unconfirmed attendance is not equivalent to never having attended."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions launch events, but it does not identify a soft launch or mention attendees and media coverage. A general reference to launch events does not satisfy the specified criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response provides information relevant to assessing the statements and distinguishes reported events from unconfirmed personal attendance. However, it does not explicitly identify which statement is correct, so it only partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.15217391304347827,
+      "rubricScore": 0.3125,
+      "ordering": {
+        "tauNorm": 0.15217391304347827,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response discusses potential business partners and collaboration, including investors William and Roger, clinic relationships, corporate wellness partnerships, and pilots. However, it does not explicitly describe a business partner being introduced or a test of collaboration with that partner. It therefore addresses the general theme but only partially satisfies the combined criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response summarizes the app’s development and expansion but does not discuss an age difference or its effect on communication dynamics. Neither element of the criterion is addressed."
+        },
+        {
+          "score": 1,
+          "reason": "The response follows up on the business ideas by tracing the mental-health app from its prototype and soft launch through funding, feature development, partnerships, Istanbul growth, and EU launch readiness. It also distinguishes planned multilingual development from a confirmed completed version."
+        },
+        {
+          "score": 0,
+          "reason": "The response summarizes app development, partnerships, and expansion, but it does not mention mentor feedback on engagement or UI improvements. References to app features and a possible dashboard do not establish that a mentor provided such feedback."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses investment-related activity by noting that funding and partnerships were explored with investors, including William and Roger. However, it does not identify specific investment decisions or describe negotiation strategies, such as proposed terms, priorities, or tactics. It therefore covers only part of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions customer support, personalized coaching, and referrals, but it does not identify customer retention strategies or describe a loyalty program. These items are presented as features, support, or growth activities rather than as measures to retain or reward existing customers."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses partnerships, referrals, marketing, and geographic growth, but it does not identify an influencer partnership or explain its impact on growth. General references to networks and partnerships do not satisfy this specific criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions coaching features and personalized coaching, but it does not say that coaching services were upsold or linked to generating revenue. It therefore addresses the coaching element without capturing the commercial upselling aspect."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.23026315789473684,
+      "rubricScore": 0.5625,
+      "ordering": {
+        "tauNorm": 0.23026315789473684,
+        "tauUndefined": false,
+        "matched": 2
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses social media promotion and audience growth but does not mention trust concerns or concerns about initial capabilities. The required criterion is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists social media and campaign topics but does not discuss anyone’s experience or a trial project. Neither element of the criterion is addressed."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies multiple content types, including local community posts, reels, and live Q&As, alongside engagement strategies such as audience growth, referral promotion, influencer partnerships, and campaign measurement. It therefore addresses both content types and engagement strategies."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses effectiveness evaluation by proposing campaign performance and engagement tracking and reviewing the role of posts and reels in audience growth. However, it does not address creative freedom, such as the creator’s autonomy to choose or experiment with content. It therefore satisfies only one part of the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion: it proposes expanding to multiple platforms for an EU-focused campaign and tracking campaign performance and engagement. The measurement discussion is focused on Instagram rather than explicitly covering every platform, but the criterion does not specify that cross-platform measurement is required."
+        },
+        {
+          "score": 1,
+          "reason": "The response connects audience growth to business goals by using Instagram followers to promote the app, encouraging referral-program participation, and expanding awareness for the EU launch. It also includes campaign measurement and influencer partnerships to support those goals."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses engagement maintenance through relatable local content, live Q&As, varied formats, and campaign tracking. However, it does not explicitly address sustainability, such as a sustainable posting cadence, ongoing resource commitments, or a plan for maintaining engagement over time."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies content ideas and growth activities, including local-event posts, reels, live Q&As, referrals, influencer partnerships, and campaign measurement. However, it does not provide a content calendar, posting cadence, or a concrete plan for maintaining growth over time."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state April 8, 2024, or an equivalent date. Instead, it says that no date is recorded for the decision."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.5714285714285714,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response describes a comprehensive onboarding approach: it prepares beta participants with tutorials, FAQs, and user guides, and supplements those materials with launch communications, support channels, and ongoing assistance."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response calls for regular updates and identifies email and chat as support channels. However, it does not explicitly connect regular communication with both email and direct messaging; the channels are presented as alternatives for support rather than means of ongoing outreach."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends clear support channels and dedicated feedback channels, with prompt issue responses and iterative improvements. However, it does not mention in-app surveys or an equivalent structured survey mechanism, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends monitoring engagement and app performance, which addresses monitoring user activity. However, it does not specify using analytics to monitor user interactions, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends providing tutorials, FAQs, and user guides to prepare the beta group. These are educational resources, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends inviting participants and maintaining their engagement, but it does not mention offering incentives or rewards for participation. The required element is therefore absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests interactive Q&A sessions and dedicated channels for sharing feedback, which could contribute to user engagement. However, it does not explicitly propose fostering a user community or encouraging users to support one another."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions the engagement rate but states that it is unavailable. It does not include an engagement rate percentage, which is the required element."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides numeric follower, content, and marketing-spend figures, but none measures engagement, such as likes, comments, shares, or an engagement rate. It explicitly states that the engagement rate is unavailable."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the Istanbul pilot has 250 users, satisfying the requirement to mention how many users are involved. It also distinguishes that figure from the 300-user target."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides participation-related statistics: 250 users against a target of 300, representing 83.3% of the target, with 50 users remaining. It also appropriately notes that an active participation rate cannot be determined from the available information."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “48 users,” exactly satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the coaching upsell rate was 14%, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the three new influencer partners have 25,000 followers combined, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends using Omar’s mentorship to review the growth plan and separately recommends tracking growth and retention metrics. However, it does not explicitly connect his mentorship to setting clear growth and retention goals."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response prioritizes customer retention by recommending better onboarding, reliability, support, feedback collection, and tracking retention. However, it does not mention loyalty rewards, which are the specific retention mechanism required by the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends upselling coaching, testing it before expansion, and tracking revenue and delivery costs. This partially addresses coaching as a potentially scalable revenue stream. However, it does not explicitly connect coaching upsell revenue to offsetting expenses or reducing funding risks."
+        },
+        {
+          "score": 1,
+          "reason": "The response connects mentorship to financial planning by recommending that Omar review the growth plan, while advising a cash-flow forecast, cautious growth spending, and assessment of funding terms. It also recommends qualified financial advisers for investment decisions, aligning mentorship with the financial aspects of the plan."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends improving onboarding, reliability, and support to protect retention, but it does not suggest implementing a loyalty program or an equivalent rewards-based initiative. Its general retention advice does not satisfy the specific criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends offering coaching as an upsell and testing it on a small scale, but it does not suggest targeting engaged users. It therefore addresses coaching upsells without including the required audience."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response describes adjustable contract terms through a change-control clause, including written change requests and mutually approved revisions to scope, fees, milestones, and acceptance criteria. This satisfies the criterion by meaning, even though it does not use the words 'flexible' or 'adjustable.'"
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends a change-control clause but does not suggest freelance work or a non-fixed work arrangement. Allowing contractual changes through approved change orders is not itself a suggestion of such an arrangement."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends a change-control clause with written change requests, designated approval authorities, change orders, and a process for authorizing urgent changes. These contract features provide a defined mechanism for making modifications, including urgent ones."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends running a limited pilot before resolving issues and expanding, satisfying the requirement to release to a limited or controlled group first."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly presents a five-phase approach, beginning with assessment and preparation, followed by a limited pilot, improvements, and gradual scaling. It also states that expansion in Germany should occur gradually."
+        },
+        {
+          "score": 1,
+          "reason": "The response manages release scope through a limited pilot, readiness criteria before expansion, and gradual scaling in Germany before considering France. These measures directly address managing exposure during release."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.35714285714285715,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies Denise as someone known since university and mentions benefits of partnering with her, including reliability, good communication, and shared goals. It also mentions planning discussions about roles and finances. However, it does not explicitly identify or weigh potential conflicts and personal-professional boundary issues against those benefits. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions discussing roles and trying a pilot project, which partially conveys the need for clear roles and a compatibility trial. It also notes that formal partnership terms remain unestablished. However, it does not state that you agreed on the importance of a formal agreement, clear roles, and a trial period to test compatibility."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a planned pilot project, Denise’s involvement in marketing, and regular check-ins, including a proposed weekly meeting. However, it does not specify that the trial would last three months, describe it as a detailed plan, or assign therapy and logistics to the user. It also says Denise’s agreement to the weekly meeting remains unconfirmed, rather than establishing that the communication routine was in place."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention Denise proposing wellness app development, mood tracking or sleep aid features, your support for the idea, or plans to validate it through market research. None of the criterion’s required elements are present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a planned pilot project, discussion of roles, good communication, and regular check-ins, partially addressing the coordination elements. However, it identifies CityCare rather than Healing Minds, attributes securing the partnership to Denise, and does not say the clinic partnership was for pilot testing or that the measures were intended to ensure Denise’s comfort."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses Denise’s marketing and business development work, the CityCare clinic partnership, and influencer partnerships for EU expansion. However, it does not discuss contract negotiation strategies; it only notes that partnership terms and influencer contracts remain unconfirmed. The criterion is therefore partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses marketing and partnership activities, but it does not mention a plan to hire a marketing assistant or consideration of hiring timing relative to other operational priorities."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.3125,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response discusses business partnerships and recommends verifying agreements, terms, qualifications, and conflicts, which partially reflects vetting. It also mentions an existing corporate wellness pilot. However, it does not frame the focus as evaluating potential partners, emphasize clear communication, or recommend testing collaboration through small projects to assess alignment and compatibility."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions that Sylvia is 17 and recommends adult supervision and age-appropriate working arrangements, but it does not address age differences between partners, their impact on partnership dynamics, or strategies for open dialogue and role clarity."
+        },
+        {
+          "score": 0,
+          "reason": "The response reports aggregate expenses and revenue for November and January and identifies a January marketing allocation, but it does not provide a detailed monthly expense breakdown across app development, marketing, operations, legal compliance, and miscellaneous costs. It also does not describe iterative adjustments to optimize spending across those categories."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses marketing allocations, financial affordability, and the need to establish metrics and review results before scaling. However, it does not state that marketing budgets were carefully balanced to maximize user acquisition without jeopardizing financial health, or that data-driven tracking and optimization supported that balance. Instead, it says affordability and tracking implementation remain unconfirmed. These related elements warrant partial credit."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes related elements: it identifies Omar as a strategic mentor, discusses alternative funding and reserves, and recommends reconciling cash timing, commitments, receipts, and campaign costs. However, it does not mention declining a significant acquisition offer or connect that decision to the importance of risk mitigation. It also does not explicitly recommend comprehensive business planning, diversified funding, mentorship, and robust financial controls as a coordinated risk-mitigation strategy."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response partially addresses feedback loops by recommending that the app track engagement and retention metrics and review results before scaling. However, it does not recommend simplifying the UI to reduce confusion or implementing cost-effective loyalty rewards to improve retention. Its discussion of an existing referral program does not propose a loyalty rewards strategy."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions coaching scheduling and calendar integration, but it does not identify upselling coaching services as a key revenue driver or discuss tiered pricing, targeted marketing, or free trials. The scheduling integration is not presented as part of a coaching upsell strategy."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses a corporate wellness pilot with Global Health Corp and notes a corporate dashboard prototype, partially addressing corporate partnerships and pilot programs. However, it does not recommend stakeholder engagement or explicitly connect corporate wellness partnerships to app launch plans and resource allocation. The broader advice to rebuild the EU pilot timeline around readiness and budget does not make that partnership-specific connection."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “30 days,” exactly satisfying the rubric criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives the duration as 30 days but does not state either June 1, 2024 or July 1, 2024. The duration alone does not identify the required date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 11 months or an equivalent duration. Instead, it says the number of months is unknown, so the required answer is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required period from February 2022 through January 12, 2023. Instead, it says the relevant date and number of months are unknown."
+        }
+      ]
+    }
+  ]
+}

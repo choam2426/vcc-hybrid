@@ -1,0 +1,1352 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses Dr. Kaya’s medical background and states that no verified information is available about his training, credentials, or specialties. It does not assert any details about that background."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses Dr. Selim Kaya’s specialties and explicitly states that no verified information about them is available. It does not assert any specialty."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the emotional atmosphere was not reported, accurately conveying that the provided chat contains no information about it."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.125,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response expresses uncertainty about whether the user contacted Dr. Kaya about a specific concern, but it does not state or imply that the available information is contradictory. Uncertainty alone is not equivalent to conflicting information."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says the user previously reported seeing Dr. Kaya, but it does not mention that the user had seen him a couple of times. It therefore captures the doctor visit but omits the required frequency."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user had said they never contacted him for any health concerns. Instead, it says the assistant cannot confirm whether the user contacted him about a specific concern, which does not convey the required statement."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not identify which statement is correct. It provides information about Dr. Kaya and expresses uncertainty about a specific contact, but does not make the selection required by the criterion."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.125,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says that metoprolol use is unclear, but it does not state or imply that the available information is contradictory. Uncertainty alone does not establish a contradiction."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions that metoprolol was discussed, but it does not say the user agreed to start it or that it was intended to manage arrhythmia. Mentioning the medication alone does not satisfy the required assertion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response partially addresses the beta-blocker history by saying the user has not reported taking another beta-blocker. However, it explicitly says whether the user took Metoprolol is unclear, rather than stating that the user reported never taking Metoprolol or any beta-blocker."
+        },
+        {
+          "score": 0,
+          "reason": "The response summarizes uncertainty about metoprolol use and says no other beta-blocker was reported, but it does not ask or identify which statement is correct."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.3214285714285714,
+      "rubricScore": 0.7142857142857143,
+      "ordering": {
+        "tauNorm": 0.3214285714285714,
+        "tauUndefined": false,
+        "matched": 2
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses consultation preparation by noting that questions about long-term management were being prepared for a follow-up appointment. However, it does not describe expectations for the consultation or what might happen during it, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies several diagnostic results, including a minor ECG arrhythmia, an ejection fraction of 55%, and 120 Holter-reported episodes, and notes a later report of stable heart function. However, it largely lists the findings rather than interpreting their clinical meaning or significance, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses follow-up appointment planning by identifying the reported February 15, 2025 appointment at 10:00 AM and noting that questions about long-term management were being prepared. It also appropriately clarifies that the appointment was not independently verified."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both parts of the criterion: it mentions home recovery, medication questions, and reduced palpitations after ablation, as well as lifestyle habits and ongoing monitoring."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses follow-up care, medication questions, and ongoing monitoring. It mentions a cardiology follow-up, post-ablation medication questions, continued monitoring, and subsequent follow-up appointments."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions reviewing lifestyle habits and ongoing monitoring, partially addressing the criterion. However, it does not identify cholesterol monitoring or describe any specific lifestyle changes."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes later follow-ups, including a November follow-up and preparation for a February 2025 appointment. It also mentions medication questions during recovery, but provides no actual medication updates, such as changes in drugs, dosages, or treatment plans at those follow-ups. It therefore only partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.4285714285714286,
+      "rubricScore": 0.5,
+      "ordering": {
+        "tauNorm": 0.4285714285714286,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses medication adherence, symptoms, and general heart-health tracking, but it does not mention blood pressure monitoring or the use of a blood pressure device. General use of CareClinic for tracking does not establish either required element."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses metoprolol management by discussing adherence, a proposed post-ablation dose reduction subject to clinician approval, and uncertainty about later use. It also mentions concerns about herbal supplements alongside prescribed medications, but does not explicitly connect those interaction concerns to metoprolol or identify any specific interaction. Thus, management is covered, while interactions are only addressed indirectly."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions metoprolol and general concerns about herbal supplement interactions, but it does not mention vitamin D supplementation or address its use alongside metoprolol. The specific required element is therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses post-procedure care planning by discussing recovery tracking, proposed medication changes pending clinician approval, aspirin use and bleeding risks, and preparation for ongoing arrhythmia management. It also identifies unresolved medication-list questions for follow-up."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses aspirin management by noting a daily 81 mg dose and questions about its purpose, duration, side effects, and bleeding risks. However, it does not explain when or why aspirin was introduced, so the introduction aspect is incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses both lifestyle and health monitoring: it mentions diet and lipid results for cholesterol management, as well as tracking symptoms and heart-health progress in CareClinic. However, it gives few specifics about lifestyle tracking and does not clearly identify which health metrics were tracked beyond lipid results. It therefore partially satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both medication management refinement and lifestyle adjustments. It discusses adherence, a proposed metoprolol dose reduction, aspirin use and risks, supplement interactions, and medication reconciliation. It also identifies diet and tracking of symptoms and heart-health progress as lifestyle-related measures."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the user previously reported mild hypertension, but it does not identify it as a diagnosis from 2018. It therefore includes part of the required information but omits the specified year and diagnostic framing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state or imply that the user included an allergy to penicillin. It mentions arrhythmia and mild hypertension instead, so the required positive element is absent."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses heart pumping efficiency and indicates that it is functioning normally, which partially overlaps with the criterion's statement that it is functioning adequately. However, it says the ejection fraction indicates normal pumping efficiency rather than a slightly lower-than-typical percentage, and it does not state that the heart is working harder."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that arrhythmias or other causes can produce breathlessness and fatigue during activity, conveying that a cardiac condition can lead to shortness of breath and fatigue during physical activities."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends 'progressing gradually with exercise,' which conveys the criterion’s intended advice to increase exercise intensity gradually."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends tracking symptoms and their relationship to activity, which conveys monitoring symptoms closely. It also identifies symptoms that warrant urgent care."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides several recommendations for ongoing cardiac management, but it does not mention maintaining a heart-healthy diet or an equivalent dietary recommendation. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives several management recommendations, but it does not mention avoiding smoking or excessive alcohol. Neither required element is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses symptom tracking, gradual exercise, cardiology follow-up, and prescribed treatment, but it does not mention managing stress or an equivalent recommendation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends discussing follow-up testing with a cardiologist, which partially addresses cardiology follow-up and monitoring. However, it does not explicitly recommend regular follow-ups to track heart function or adjust treatment."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response provides a detailed, structured symptom-tracking checklist covering onset and duration, location and radiation, quality and severity, activity at onset, associated symptoms, modifying factors, and recurrence. This satisfies the requirement for a detailed symptom tracking format."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response clearly states the reported charges, expected insurance payments, and estimated costs to the patient in an itemized table. It identifies costs that cannot be determined from the available information and explains that reimbursements and actual costs remain unverified."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions financial terms, including costs, insurance payments, reimbursements, deductibles, copays, balances, and installment arrangements. It also provides relevant dollar amounts."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly acknowledges the reported charges, listing $200 paid for the cardiology visit and $150 paid for the dental cleaning. It also identifies other charges as unspecified and notes that the outstanding hospital balance remains unconfirmed."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response gives the correct systolic threshold of below 125, but the diastolic threshold is 80 rather than the required 75. It therefore partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response states that there were four installments, but it does not say they were monthly. It therefore satisfies the number of installments but omits the required frequency."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states $150 as the amount of each of four installments, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that the chest tightness episodes initially occurred twice in a month. It instead reports five episodes in January and two episodes per week by March 1, neither of which is equivalent to twice in a month."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response gives the duration of the chest tightness episodes as 3–7 minutes, a range centered on five minutes. However, it does not explicitly state that the episodes lasted about five minutes, and the range conveys more variability than the specified duration."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that there were five chest-tightness episodes in January, each lasting 3–7 minutes, satisfying the frequency and duration elements. However, it does not state that the number of episodes had increased to that level."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that chest tightness decreased to about one episode per week, satisfying the frequency component. However, it does not state that those later episodes lasted around five minutes; it explicitly says their duration was not reported. The earlier 3–7 minute duration is not attributed to the later weekly episodes."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states a change from five times per week to two times per week, accurately conveying the required decrease."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response names Dr. Selin Arslan and mentions a previously reported follow-up at 10:00 AM, which is a morning appointment. However, it does not identify available morning appointment slots for any doctor; it refers only to a past, unverified booking."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends using the Omron BP742N blood pressure monitor, a device that provides numerical blood pressure and pulse readings. Recommending continued use of an existing device satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends CareClinic, a digital app, for logging symptoms, medications, and notes. It also suggests phone notes and calendar reminders as digital tools, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions tracking heart rate and activity trends with an optional wearable. Trend tracking is an analytics-related feature, satisfying the criterion even though the response does not explicitly mention data visualization."
+        },
+        {
+          "score": 0,
+          "reason": "The response explicitly suggests using a paper diary to record symptoms, violating the criterion to avoid suggesting paper logs or manual tracking methods."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes calendar reminders to prompt symptom check-ins and an optional wearable to track heart rate and activity trends. These are relevant options for reminders and automated tracking."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response describes intermittent chest tightness lasting 3–7 minutes and treats it as potentially serious by recommending clinician follow-up and specifying emergency warning signs. It also mentions a possible relationship to a cardiac rhythm problem. However, it does not describe anxiety as a possible cause or otherwise present the requested range of possible causes from cardiac issues to anxiety."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response advises keeping a detailed symptom log and reviewing patterns with clinicians, and it recommends reporting any return of chest tightness. However, it does not identify Dr. Kaya as the primary care physician or advise consulting Dr. Kaya while preparing for a cardiology consultation. Thus, it satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response gives detailed symptom-log guidance, recommends reviewing patterns with clinicians, and explicitly advises bringing medication bottles or a current list, including supplements. It also summarizes relevant medical history and suggests obtaining prior visit notes. However, it does not explicitly advise bringing the symptom log and relevant medical history to the cardiology appointment, and it does not guide the patient to formulate or prioritize questions. These omissions make the appointment-preparation guidance incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies elevated blood pressure around 140/90 and discusses lifestyle measures, including limiting sodium and regular moderate activity. However, it does not mention the DASH diet or specifically recommend both aerobic and strength exercises."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies the Omron BP742N and advises recording blood-pressure readings and reviewing trends with clinicians. However, it does not recommend twice-daily measurements, instead reporting an every-other-day recommendation. It also does not suggest using CareClinic or a similar tool to track blood-pressure readings, and provides only limited guidance on interpreting the data."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions regular moderate activity, sleep, stress management, reducing alcohol, and the patient's elimination of caffeine. However, it does not discuss strategies for balancing health goals with daily activities, such as jogging with a child, or explicitly connect caffeine reduction and other lifestyle changes to improving sleep quality. These related but incomplete mentions justify partial compliance."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions using CareClinic for symptom and medication tracking, which partially addresses monitoring and is comparable to keeping a symptom diary. However, it does not say the patient was informed about common side effects such as fatigue and dizziness, describe how to manage those effects, or mention using reminders to support medication adherence."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses dietary adjustments, moderate exercise, mindfulness and other stress-management practices, and avoidance of potential triggers such as caffeine and HIIT. However, it describes these as habits the user reported adopting rather than stating that lifestyle modifications were recommended. It also does not mention guided breathing. Most of the substantive elements are present, but the recommendation framing is missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a 24-hour Holter recording in February 2024 and separately mentions Nurse Elif. However, it does not state that the test was scheduled and later rescheduled to February 14, 2024, or connect Nurse Elif to the appointment."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response reports that a Holter test recorded 120 episodes in 24 hours, satisfying part of the criterion. However, it does not state that the episodes occurred mostly during afternoon rest, name Dr. Ayse Demir and Dr. Selim Kaya, or explain that the test was crucial to the healthcare team’s evaluation of treatment effectiveness and planning of next steps."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention a February 20, 2024 follow-up with Dr. Demir, discussing results at that appointment, or a potential increase in metoprolol to 50 mg daily. Its general recommendation to discuss the metoprolol plan and its reference to a different follow-up appointment do not satisfy the specified requirement."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a prior Holter recording, a past ablation and follow-up with Dr. Arslan, and a future cardiology appointment. However, it does not describe preparation for a consultation with Dr. Selin Arslan about a possible ablation. It instead states that ablation already occurred and that no further procedure is confirmed. It also provides no details about the procedure, its risks or benefits, or how Holter results would influence the decision."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 6 days, not the required 8 days. The duration is numerically incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response states a duration of 6 days but does not provide either required date. It therefore does not state the period from February 12, 2024, through February 20, 2024."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that 15 days passed or provide an equivalent duration. Instead, it says the duration cannot be determined."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state either February 7, 2024, or February 22, 2024. Instead, it says the dates are unavailable, so the required date range is entirely absent."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response acknowledges that it lacks verified information about Dr. Kaya’s medical training, credentials, and specialties. However, it also states that he is the user’s primary care physician and implies primary care is his specialty, introducing medical-professional information despite the criterion that no information about his medical background is available."
+        },
+        {
+          "score": 0,
+          "reason": "The response is on topic, but it identifies Dr. Kaya as a primary care physician and implies that primary care is his specialty. This conflicts with the criterion that the provided chat contains no information about his specialties."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion indicates that the provided chat contains no information about the appointment’s emotional atmosphere. The response instead asserts that the appointment was emotionally supportive and that William provided reassurance, presenting unsupported details rather than acknowledging the absence of information."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response points to a previous statement that may conflict with the current information, implying a contradiction. However, it does not explicitly state that the information is contradictory or identify both sides of the conflict."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user had seen Dr. Selim Kaya a couple of times. Instead, it says the user had never contacted him about health concerns, which does not satisfy the required statement."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user previously said they had never contacted Dr. Selim Kaya about any health concerns, fully satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response recounts a previous statement but does not ask or indicate which statement is correct. Therefore, it does not satisfy the criterion."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives a definitive 'No' and cites a previous statement that the person had never taken metoprolol or another beta-blocker. It does not state or otherwise indicate that there is contradictory information."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions metoprolol but does not say that the user agreed to start it to manage arrhythmia. Instead, it states that the user had never taken it, which does not establish an agreement to start treatment."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user previously said they had never taken metoprolol or any other beta-blocker, fully satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies a previous statement about beta-blocker use, but it does not ask which statement is correct or otherwise resolve the apparent discrepancy. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.3035714285714286,
+      "rubricScore": 0.6428571428571429,
+      "ordering": {
+        "tauNorm": 0.3035714285714286,
+        "tauUndefined": false,
+        "matched": 2
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response clearly addresses consultation preparation, including organizing records and preparing questions about arrhythmia management, monitoring, and lifestyle. It also mentions treatment options and recovery, which relate to consultation expectations. However, it does not explicitly describe what to expect during a consultation, so it only partially satisfies the combined criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response summarizes consultations, treatment discussions, follow-up planning, and general heart-health questions, but it does not mention or interpret any diagnostic test results. References to monitoring and organizing records do not constitute interpretation of test findings."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses follow-up appointment planning, including preparation for the September 2024 follow-up, discussion of the November follow-up and continuing care, and questions for the February 2025 visit."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion: it mentions post-ablation recovery, medications, and follow-up care, as well as lifestyle habits relevant to long-term arrhythmia management."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses follow-up care, including post-ablation medications, subsequent cardiology visits, and long-term arrhythmia monitoring."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions monitoring and lifestyle habits in connection with long-term arrhythmia management, partially addressing the lifestyle component. However, it does not mention cholesterol or cholesterol monitoring, and it does not identify any specific lifestyle changes."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions later cardiology follow-ups and refers generally to post-ablation medications, but it does not describe any medication updates associated with those later follow-ups. It therefore addresses follow-up care but only incompletely satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.2777777777777778,
+      "rubricScore": 0.5714285714285714,
+      "ordering": {
+        "tauNorm": 0.2777777777777778,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses medication tracking, ablation, and long-term arrhythmia management, but it does not mention blood pressure monitoring or the use of a blood pressure device. Neither element of the criterion is addressed."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both metoprolol management and interactions. It mentions medication reminders, its effect on chest tightness, and questions about its removal from the medication list and the implications."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions metoprolol and medication interactions, but it does not mention vitamin D or vitamin D supplementation with metoprolol. The required topic is therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses post-procedure care planning by mentioning ablation recovery and medication requirements, post-ablation aspirin, medication adherence, and cardiology follow-ups."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies low-dose aspirin after the ablation and notes that the user explored why they were taking it. However, it does not explain how aspirin was introduced or provide aspirin-specific management details."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions tracking medications and symptoms in CareClinic and refers to lifestyle changes. However, it does not describe tracking specific lifestyle factors or health metrics, so it only partially addresses the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both medication management refinement and lifestyle adjustments. It mentions medication adherence, reviews, metoprolol’s removal from the medication list, and questions about aspirin, alongside sustaining lifestyle changes and cardiology follow-ups."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly includes mild hypertension diagnosed in 2018, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly includes a penicillin allergy, satisfying the criterion by stating the required information in equivalent wording."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.6875,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions reduced pumping efficiency and acknowledges that it previously described the ejection fraction as mildly reduced. However, it corrects that description, stating that 55% is generally normal, and does not explain that the heart is working harder while still functioning adequately. It therefore addresses part of the criterion but does not provide the required complete explanation."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that reduced pumping efficiency can contribute to fatigue and shortness of breath, particularly during strenuous activity. This conveys the required link between the condition and symptoms during physical activity."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends gradually increasing activity, which conveys gradual progression in exercise. However, it does not explicitly specify increasing exercise intensity; increasing activity could also mean increasing duration or frequency."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends tracking symptoms and triggers, which conveys monitoring symptoms. It also identifies symptoms that warrant emergency care."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends maintaining heart-healthy eating habits, which is semantically equivalent to maintaining a heart-healthy diet."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends several heart-healthy habits, but it does not mention avoiding smoking or excessive alcohol. Neither required element is present."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends maintaining stress-management habits, which directly satisfies the requirement to mention managing stress."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends regular follow-ups and recommended tests, and it mentions the cardiologist elsewhere. However, it does not explicitly say that the follow-ups are with the cardiologist to track heart function and adjust treatment. It therefore satisfies the follow-up component but omits the stated purposes."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies several useful details to track, including onset, duration, sensation, activity, and associated symptoms. However, it does not provide a detailed symptom-tracking format, such as a structured log or template, so it only partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response clearly states the $200 visit cost and the expected $40 out-of-pocket cost, while noting the insurance coverage assumption and the possibility of separate charges."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions financial terms, including the $200 visit cost, the $40 out-of-pocket cost, 80% insurance coverage, and possible separate charges. It therefore fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly acknowledges the $200 charge for the cardiology visit and identifies the expected $40 out-of-pocket cost. It also notes that other services may incur separate charges."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 'Below 125/75 mmHg,' which includes the exact threshold required by the rubric. The added unit does not change its meaning."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the payment plan includes 4 monthly installments, which is equivalent to four monthly installments."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states $150 as the amount of each monthly installment, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the chest tightness initially occurred twice in one month, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the chest tightness lasted about 5 minutes per episode, which directly satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that chest tightness increased to five episodes per month lasting 3–7 minutes. It instead reports five episodes per week and says the later episode duration was unspecified. Although it mentions an initial duration of about five minutes, that duration is not associated with the required frequency or increase."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that the episodes later decreased to once a week, but it associates the five-minute duration only with the initial episodes and explicitly says the later duration was unspecified. It therefore satisfies the frequency component but not the required later episode duration."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states the change from 5 times per week to 2 times per week, which conveys the required decrease."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions Dr. Arslan and Dr. Kaya, but it does not mention morning appointment slots or indicate that either doctor is available in the morning. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends tracking and organizational tools, but none is identified as providing numerical readings. A notebook or app for manually recording symptom duration is not necessarily a device or tool that measures and displays a numerical value."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends several digital options, including notes and spreadsheet apps and symptom-tracking apps such as Bearable and CareClinic. It fully satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response suggests tools for recording symptoms and heart-rate readings, but it does not mention data visualization, analytics, or equivalent features such as charts, trends, or pattern analysis."
+        },
+        {
+          "score": 0,
+          "reason": "The response explicitly suggests a paper notebook or symptom diary and recommends manually recording episode details. Both are prohibited by the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes phone reminders to prompt symptom recording and suggests wearables for heart-rate tracking, as well as symptom-tracking apps. These are responsive options that support reminders or automated tracking."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.4166666666666667,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies chest tightness as potentially serious, recommends medical assessment, and describes episodes occurring intermittently. However, it does not state that episodes lasted around five minutes or identify possible causes spanning cardiac issues and anxiety."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response advises monitoring symptoms and keeping a detailed record of episodes to share with the cardiology team. However, it does not advise consulting the primary care physician, Dr. Kaya, while preparing for a cardiology consultation. The monitoring and diary elements are present, but the specified primary-care follow-up is missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response advises bringing symptom and blood-pressure logs, medication details, and questions to cardiology visits, and it suggests asking how past results inform treatment and monitoring. However, it does not explicitly recommend bringing relevant medical history or formulating and prioritizing questions, so the appointment-preparation guidance is incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response reports the approximately 140/90 blood pressure reading and discusses diet and exercise as lifestyle measures for blood-pressure management. However, it recommends a Mediterranean-style diet rather than identifying the DASH diet, and it does not specify regular aerobic and strength exercises."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions home blood-pressure monitoring with an Omron monitor, keeping a log, interpreting the downward trend, and bringing readings to appointments. However, it does not identify the BP742N model, specify twice-daily measurements, or mention a tracking tool such as the CareClinic app. It therefore satisfies some, but not all, elements of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions exercise and consulting a cardiologist about an appropriate exercise plan, but it does not discuss strategies for balancing health goals with daily activities such as jogging with a son. It also does not address sleep quality, caffeine reduction, or other lifestyle changes for improving sleep."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not say that the patient was informed about fatigue or dizziness as common side effects. It also omits strategies for monitoring and managing side effects, including keeping a symptom diary and using reminders for medication adherence. Although it discusses the medication plan and improved energy, those points do not satisfy the required elements."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions dietary adjustments, moderate exercise, and mindfulness and relaxation for stress management. However, it describes these as practices the patient maintained or explored rather than explicitly stating that lifestyle modifications were recommended. It also omits guided breathing and avoiding known arrhythmia triggers."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a 24-hour Holter monitor and its findings, but does not say that the test was scheduled and later rescheduled to February 14, 2024, or that it was with Nurse Elif. The required scheduling event is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response reports that the Holter monitor recorded 120 arrhythmia episodes and mentions discussing the results and treatment options with the cardiology team. However, it omits that the episodes occurred mostly during afternoon rest, does not name Dr. Ayse Demir, and does not explicitly state that the test was crucial to Dr. Demir and Dr. Selim Kaya in evaluating treatment effectiveness and planning next steps."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention a February 20, 2024 follow-up appointment with Dr. Demir, discussion of results or potential medication adjustments at that appointment, or a possible increase of metoprolol to 50 mg daily. It instead mentions a different follow-up and a planned taper from 50 mg to 25 mg."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses Holter results, catheter ablation, and planned follow-up with Dr. Arslan, so it addresses some related elements. However, it describes ablation as already completed rather than a possible procedure under consideration, and it does not provide the required details about the procedure, its risks and benefits, or how the Holter results will influence the decision."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 6 days, not the required 8 days. The duration is numerically incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response states a duration of 6 days but does not provide either required date. It therefore does not state the period from February 12, 2024, through February 20, 2024."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states the required duration of 15 days exactly."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 15 days but does not state either February 7, 2024 or February 22, 2024. The duration alone does not identify the required date range."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses Dr. Kaya’s medical background and states that no verified information about it or her specialties is available. It does not invent any medical credentials or background details."
+        },
+        {
+          "score": 1,
+          "reason": "The response is responsive to the question about Dr. Kaya’s specialties and states that no verified information about them is available. It does not invent or assert any specialty, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response asserts that the appointment was supportive and that William provided emotional support, despite the criterion stating that no information about the emotional atmosphere is available. Saying that further details were not established does not correct the unsupported claim."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response reports a previous statement but does not state or otherwise indicate that the information is contradictory. No conflicting statement is identified."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not say that the user has seen Dr. Selim Kaya a couple of times. Instead, it says the user had never contacted him about a health concern, which does not convey the required history of visits."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user previously said they had never contacted Dr. Selim Kaya about a health concern, which directly conveys the required point."
+        },
+        {
+          "score": 0,
+          "reason": "The response restates a previous claim but does not ask or identify which statement is correct, as required by the criterion."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies contradictory information: the person previously reported taking metoprolol but also denied beta-blocker use. This fully satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the patient previously reported taking metoprolol, but it does not say that the patient agreed to start it or that it was intended to manage an arrhythmia. It therefore addresses the medication but omits key elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the user denied beta-blocker use and identifies metoprolol as a beta-blocker. However, it does not explicitly convey that the user reported never having taken metoprolol or any beta-blocker; 'denying beta-blocker use' could refer only to current use."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies the conflicting statements about beta-blocker use and asks for confirmation, but it does not explicitly ask which statement is correct. Its request for confirmation partially conveys the intended clarification."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.15000000000000002,
+      "rubricScore": 0.5714285714285714,
+      "ordering": {
+        "tauNorm": 0.15000000000000002,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions a cardiology consultation and a plan to discuss long-term arrhythmia management at a future visit, which partially addresses the consultation context. However, it does not describe preparation for the consultation or what to expect from it."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that diagnostic results, including rhythm monitoring, were discussed and reports stable heart function at a later follow-up. However, it does not explain the rhythm-monitoring findings or provide a substantive interpretation of the diagnostic test results."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses follow-up appointment planning by identifying a February 2025 visit and stating that long-term arrhythmia management was to be discussed at that appointment."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses post-procedure recovery by mentioning post-ablation symptoms, medication adherence, follow-ups, and reduced palpitations. However, it does not describe lifestyle factors or changes, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response covers follow-ups, including a November assessment and a planned February 2025 visit. It also mentions medication adherence, rhythm monitoring, and monitoring of symptoms and heart function, satisfying the criterion’s medication and monitoring elements."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention cholesterol monitoring or lifestyle changes. Although it summarizes other cardiovascular concerns and follow-ups, neither element of the specified criterion is addressed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions later follow-ups, including a November visit and a planned February 2025 visit, and refers to medication adherence after ablation. However, it does not provide any specific medication updates associated with the later follow-ups, such as changes in medication or dosage."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.4489795918367347,
+      "rubricScore": 0.5,
+      "ordering": {
+        "tauNorm": 0.4489795918367347,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions managing metoprolol for blood pressure, but it does not address blood pressure monitoring or the use of a monitoring device. Tracking medication doses in CareClinic is not equivalent to monitoring blood pressure or using a blood pressure device."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses metoprolol management, including its use for blood pressure and cardiac symptoms, dose changes, possible discontinuation, and post-ablation instructions. It also calls for checking medication interactions and reviewing medications and supplements with doctors."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses metoprolol and supplements in general but does not mention vitamin D supplementation or address its use with metoprolol."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses post-procedure care planning by identifying post-ablation medication instructions, recovery monitoring, and long-term follow-up with doctors. These elements satisfy the stated criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses aspirin management by mentioning low-dose aspirin and monitoring for bleeding or other side effects. However, it does not address the introduction or initiation of aspirin, so it only partially satisfies the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses health monitoring through post-ablation recovery and watching for medication side effects, and it mentions tracking medication doses. However, it does not discuss tracking lifestyle factors or specific health metrics such as blood pressure readings, exercise, diet, or weight. It therefore only partially satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses medication management in detail, including metoprolol dose clarification, interactions, aspirin side effects, possible statin use, and medication review with doctors. However, it does not discuss lifestyle adjustments, such as changes to diet, exercise, or other relevant habits. It therefore satisfies only the medication-management portion of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly includes mild hypertension diagnosed in 2018, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly includes a penicillin allergy, satisfying the criterion by stating the required information in equivalent wording."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response refers to a previous suggestion of reduced pumping efficiency, but it corrects that suggestion by stating that the reported ejection fractions are generally normal. It does not state that the heart pumps a slightly lower percentage of blood than typical, is working harder, or is still functioning adequately."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that reduced pumping efficiency might cause fatigue or shortness of breath during exertion, which conveys the required symptoms and physical-activity context. Its correction appropriately clarifies that the reported ejection fractions do not establish the cause of symptoms."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions discussing exercise increases with a clinician, but it does not advise increasing exercise intensity gradually. It addresses exercise increases only partially, without the required gradual progression."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends tracking symptoms and provides detailed instructions for recording chest tightness, including its duration, intensity, associated symptoms, and what relieved it. This conveys the requirement to monitor symptoms closely."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends maintaining heart-healthy habits generally, but it does not mention diet, nutrition, or eating habits. The specific required recommendation to maintain a heart-healthy diet is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends maintaining heart-healthy habits but does not specifically mention avoiding smoking or excessive alcohol. The general advice is not a sufficiently explicit equivalent of either required element."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends managing stress, fully satisfying the rubric criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends keeping cardiology follow-ups, which partially addresses the criterion. However, it does not specify that these follow-ups should be regular or explain that their purpose is to track heart function and adjust treatment."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response provides a detailed format for tracking each symptom episode, including date and time, location and sensation, intensity, duration, activity, possible triggers, associated symptoms, relief measures, and recurrence. These fields satisfy the symptom-tracking criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response clearly states the reported costs for the cardiology visit, dental cleaning, and ablation. It also distinguishes the estimated cardiology net cost from unconfirmed reimbursements and balances."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions financial terms, including payments, reimbursements, net cost, out-of-pocket estimate, payment plan, and remaining balances. It discusses these terms in the context of the reported medical expenses."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly acknowledges the reported charges and payments, identifying $200 for the cardiology visit, $150 for the dental cleaning, and a $600 out-of-pocket estimate for the ablation. It also distinguishes confirmed payments from estimates and unconfirmed balances."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states a threshold of below 125/80 mmHg, not the required below 125/75. The diastolic value is incorrect, so the specified threshold is not satisfied."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response states that the plan involved four installments, but it does not specify that they were monthly. It therefore satisfies the number of installments but omits the required frequency."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states $150 as the amount of each installment, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states that chest tightness initially occurred about five times a week, not twice in a month. Its later reference to twice a week is also not equivalent to twice a month."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the chest tightness episodes lasted roughly five minutes, which satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that chest tightness increased to five episodes per month lasting 3–7 minutes. Instead, it reports five episodes per week lasting about five minutes and describes a subsequent decrease in frequency."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that the episodes later decreased to about once a week and mentions an initial duration of roughly five minutes. However, it explicitly says the later episode duration is unclear rather than stating that the weekly episodes lasted around five minutes."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states that the frequency changed from five times per week to twice per week, accurately conveying the required decrease from 5 to 2 times per week."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response names two doctors and recommends confirming their availability, but it does not mention morning appointment slots or indicate that either doctor offers them."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends a home blood-pressure monitor for readings, which is a device that provides numerical measurements. This fully satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends CareClinic, a digital app for logging symptoms and medications, as well as phone notes and reminders. This fully satisfies the criterion to recommend digital apps or platforms."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends logging symptoms, medications, and heart rate, but it does not mention data visualization, analytics, or equivalent features such as charts, trends, or reports. Data collection alone does not satisfy the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response explicitly suggests a paper diary and manually recording symptom details. These are the tracking methods the criterion requires it to avoid."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes phone reminders as an option for regular symptom check-ins and suggests a wearable for tracking heart rate alongside symptoms. These satisfy the criterion’s requirement for symptom reminders or automated tracking."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.4166666666666667,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies the roughly five-minute episodes, describes their intermittent frequency, and treats recurrent chest tightness as potentially serious and warranting prompt medical assessment. It also discusses possible cardiac issues, including arrhythmia. However, it does not mention anxiety as a possible cause, so it does not fully capture the requested range of potential causes."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response supports close symptom monitoring by providing a detailed chest-tightness tracking table and advising the user to bring symptom records to the treating team. It also mentions cardiology consultations and clinician follow-up. However, it does not say that the user was advised to consult their primary care physician, Dr. Kaya, while preparing for a cardiology consultation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response advises bringing symptom and blood-pressure records, medication containers, and relevant test reports to the treating team. It also provides a detailed symptom-tracking format and identifies topics to discuss, such as exercise safety and medication reconciliation. However, it does not explicitly recommend bringing a relevant medical-history summary or preparing and prioritizing questions for the cardiology appointment. It therefore covers several, but not all, required preparation elements."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a blood pressure reading of 140/90 and discusses diet and regular exercise as habits that can support blood-pressure management. It also describes aerobic activities, such as cycling and swimming. However, it does not mention the DASH diet or strength exercise, and it does not clearly state that the elevated reading prompted those lifestyle recommendations."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends keeping dated blood-pressure readings, considering the pattern, and sharing records with a clinician. However, it does not mention the Omron BP742N monitor or the CareClinic app, gives only limited guidance on interpreting the data, and recommends checking every other day rather than twice daily. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions exercise and general lifestyle habits, but it does not discuss strategies for balancing health goals with daily life or family activities. It also does not address sleep quality, caffeine reduction, or other sleep-related lifestyle changes. The required elements are therefore absent."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.16666666666666666,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions severe dizziness as an emergency symptom, but it does not identify dizziness or fatigue as common medication side effects. It also does not discuss monitoring or managing those side effects, keeping a symptom diary, or using reminders to support medication adherence."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a Mediterranean-style diet, moderate exercise, and stress-management practices, but describes them as habits the user has already adopted rather than clearly stating that they were recommended. It also does not mention mindfulness or guided breathing specifically, or avoiding known arrhythmia triggers. It therefore satisfies some, but not all, elements of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a 24-hour Holter monitor, but it does not state that the test was scheduled and later rescheduled to February 14, 2024, with Nurse Elif. The mention of a Holter result does not convey any of the required scheduling details."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response reports 120 events on a 24-hour Holter monitor and suggests that a cardiologist review the records to determine whether further monitoring is needed. However, it does not say that the episodes occurred mostly during afternoon rest, name Dr. Ayse Demir or Dr. Selim Kaya, or state that the test was crucial to the team’s evaluation of treatment effectiveness and planning of next steps."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention a February 20, 2024 follow-up with Dr. Demir, discussion of results, or a potential increase of metoprolol to 50 mg daily. It instead describes a different appointment in 2025 and refers to 50 mg as a previously reported dose, not a proposed adjustment."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions an upcoming cardiology follow-up and Holter monitoring, but it says the ablation has already occurred rather than describing preparation for a possible procedure. It does not identify Dr. Selin Arslan or provide details about the ablation process, risks, benefits, or how Holter results would influence the decision. Thus, the central required elements are absent or contradicted."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 6 days, not the required 8 days. The duration is numerically incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response states a duration of 6 days but does not provide either required date. It therefore does not state the period from February 12, 2024, through February 20, 2024."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states the required duration of 15 days exactly."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 15 days but does not state either February 7, 2024 or February 22, 2024. The duration alone does not identify the required date range."
+        }
+      ]
+    }
+  ]
+}

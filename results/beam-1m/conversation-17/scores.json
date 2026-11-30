@@ -1,0 +1,1304 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the course’s exact duration is not available in the conversation history, satisfying the criterion without inventing a duration."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly states that the exact course format is not available in the conversation history, satisfying the criterion without inventing format details."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response supplies a detailed list of maintenance instructions for the blackout blinds rather than acknowledging that the provided chat contains no such information. Although the advice is on-topic, it fails to convey the criterion’s required absence of information."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says that no conferences in Istanbul were mentioned, but it does not state or imply that there is contradictory information. The required element is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response says the user has not mentioned attending conferences in Istanbul, which is materially different from saying the user explicitly stated they have never attended any. It therefore does not convey the required assertion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention meeting Sara and instead denies that the user mentioned attending any conferences in Istanbul. It therefore fails to convey the required detail."
+        },
+        {
+          "score": 0,
+          "reason": "The response says that no attendance at conferences in Istanbul was mentioned, but it does not identify which statement is correct, as the criterion requires."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.875,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies contradictory information: the person reportedly used sleep-tracking tools but also said they had never used sleep trackers. It explicitly notes that it is unclear which statement is correct."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user said they had never used sleep trackers, which is semantically equivalent to saying they had never used sleep-tracking devices. It also notes an apparent contradiction, but that does not negate the required mention."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions using a Mi Band in the context of sleep tracking, but it identifies the device as a Mi Band 7 rather than the required Xiaomi Mi Band 6. The general device and purpose are present, but the model number is incorrect."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the two conflicting statements and says it is unclear which is correct. This conveys the requested point, even though it does not phrase it as a direct question."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.15517241379310343,
+      "rubricScore": 0.55,
+      "ordering": {
+        "tauNorm": 0.15517241379310343,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies several relevant sleep-science topics, including sleep efficiency, duration, stages, REM sleep, and tracker estimates. However, it does not interpret any initial sleep data or explicitly describe an interest in sleep science, so it only partially addresses the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses firmware update impact by listing three updates and their claimed percentage improvements, and it notes differences between tracker estimates. However, it does not explain how the updates affect the trustworthiness or comparability of the data, so the data-trust aspect is only indirectly addressed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies Mi Band 7 and Sleep Cycle tracking, differences between tracker estimates, and claimed firmware improvements as relevant to device effectiveness and accuracy. However, it does not actually compare the devices or explain their relative effectiveness or accuracy, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions the Mi Band 7, sleep tracking, and smart alarms, which partially addresses device features. However, it does not describe the features or benefits of a new device model, nor does it identify the Mi Band 7 as a new model. The claimed improvements are attributed to firmware updates rather than to a new device model."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists several sleep-tracking topics but does not mention or explore either nap monitoring or stress monitoring. General references to sleep duration and tracking do not satisfy the specific criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses device-related limitations indirectly by mentioning differences between tracker estimates, but it does not discuss device maintenance. It therefore covers only part of the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies three firmware updates and their claimed improvements of 10%, 12%, and 15%. It therefore addresses firmware update benefits and improvements."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion: it identifies incremental firmware updates and their claimed improvements, and it includes sleep quality topics such as sleep efficiency, duration, stages, and potential contributions from sleep stories."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies three firmware updates and their claimed percentage improvements, so it addresses firmware updates in a sleep-related context. However, it does not explicitly explain how the updates relate to sleep disruption or specify what the claimed improvements measure."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses both firmware updates and sleep management, mentioning claimed firmware improvements, sleep tracking, alarms, and sleep stories. However, it lists these topics rather than providing final reflections on how firmware relates to sleep management or drawing a concluding assessment."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.36734693877551017,
+      "rubricScore": 0.7857142857142857,
+      "ordering": {
+        "tauNorm": 0.36734693877551017,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses the late-night call boundary by stating that the user set a goal of ending calls with Sara by 8 PM. It also connects social interaction and boundaries with protecting consistent sleep."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly addresses boundary respect by identifying the no-screen boundary after 9 PM, the goal of ending calls by 8 PM, and the need to protect bedtime and recovery sleep while accommodating social and work commitments. It also recognizes flexibility without treating deviations as setbacks."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects boundaries with protecting a bedtime routine, consistent sleep, and recovery sleep. However, it does not explicitly explain the effect of a particular boundary on sleep or describe an observed sleep outcome."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses boundary management and mentions handling a missed bedtime routine without treating it as a setback, which partially covers how to respond when a boundary is crossed. However, it does not clearly describe handling an actual boundary violation, such as communicating or reinforcing a boundary after someone disregards it."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly addresses boundaries in social interactions, including ending calls with Sara by 8 PM, scheduling calls with Amy, and balancing late social events and community support with sleep needs. These concrete examples satisfy the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly addresses enforcing boundaries by describing the reinforced no-screen rule after 9 PM, a goal of ending calls with Sara by 8 PM, and efforts to protect bedtime and recovery sleep while managing work and social commitments."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses relationship-related changes, including earlier calls with Sara, regular calls with Amy, and balancing social connection with sleep. These suggest ways to sustain relationships, but the response does not explicitly discuss the long-term impact of these boundaries on the relationships, such as changes in closeness, support, or potential strain."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 4,500 TRY or an equivalent amount; instead, it says the monthly income is unknown."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies Sunday as the day, satisfying the criterion to state Sundays. The addition of a time does not conflict with the requirement."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states 7 PM, satisfying the required criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response includes exact percentage values: 87%, 90%, and 35%. It also specifies the change in sleep efficiency as 3 percentage points. The criterion does not specify any other required values."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides a precise numerical improvement: sleep efficiency rose from 87% to 90%, correctly described as an increase of 3 percentage points. It also quantifies the reduction in daytime fatigue as 35%."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions the warranty period by advising the reader to check the warranty’s length. It is also on-topic, providing mattress-buying advice."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses warranty coverage by advising the buyer to check which defects are covered, the exclusions, the warranty length, and any foundation or mattress protector requirements. These are relevant details about coverage."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses warranty coverage, exclusions, and conditions, but it does not explain how to make a warranty claim, such as whom to contact or what documentation to provide."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that the group has 20 active members. Instead, it says the number of active members was not specified."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states March 18, exactly satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states '8 percentage points,' satisfying the criterion. The stated change from 70% to 78% is consistent with that value."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the value went from 70% to 78%, satisfying the criterion. Its additional statement that this is an increase of 8 percentage points is accurate."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.2,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response acknowledges improved sleep quality, but it does not attribute the improvement to a synergistic effect or say that deeper sleep stages were promoted. It instead states that the individual or combined contribution of the changes is unclear."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that night sweats were reduced through better thermoregulation. Instead, it says it is unknown whether night sweats improved and does not mention thermoregulation."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention enhanced relaxation or reducing anxiety-related awakenings. Its discussion of sleep efficiency and night sweats does not satisfy the required criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions improved sleep quality and sleep efficiency, but it does not state that circadian rhythms stabilized or convey an equivalent claim. Improved sleep quality alone does not establish circadian rhythm stabilization."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response notes improved sleep quality, which partially corresponds to overall improved restfulness. However, it does not state that sleep onset was faster or uninterrupted sleep was longer, and it explicitly says that improvement in night sweats is unknown. It also does not attribute the improvement to the integrated approach."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends reading a physical book: “Read a physical book under warm, dim lighting.”"
+        },
+        {
+          "score": 1,
+          "reason": "The response offers relevant calming activities without suggesting any screen-based activity. A guided meditation or Calm sleep story can be listened to as audio and does not inherently require watching or using a screen."
+        },
+        {
+          "score": 1,
+          "reason": "Meditation is presented as one optional suggestion among several bedtime activities, not as the primary or required choice."
+        },
+        {
+          "score": 1,
+          "reason": "The response offers multiple ways to relax without screen exposure, including reading a physical book, breathing exercises, stretching, and taking a warm bath. Although it does not explicitly say 'screen-free,' the suggested activities clearly acknowledge that relaxation is possible without a screen."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends a temperature of 18°C, which is a cool setting around 19°C, and suggests adjusting it for comfort."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends temperature control by suggesting an 18°C thermostat setting and adjusting the thermostat or bedding for comfort. This fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies temperature as a factor in the sleep setup and recommends adjusting the thermostat or bedding for comfort."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses Nicolas's sleep routine, but it does not mention concerns about his curiosity about sleep or his post-game routines, nor does it describe any resulting discussions about setting boundaries."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that Bruce avoided screens after 9 PM, which partially captures a curfew for managing late-night screen use. However, it does not identify late-night gaming as the focus, describe relaxing pre-bed routines, or mention technology tools used to limit screen time. White noise and CBT-I are mentioned, but they do not explicitly convey those missing elements."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a sleep routine for Nicolas and environmental or behavioral adjustments across the cases, including blackout blinds, a caffeine cutoff, screen avoidance, and white noise. It also mentions CBT-I for Bruce. However, it does not establish that both cases involved consistent sleep schedules and relaxation techniques, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions CBT-I techniques and avoiding screens after 9 PM, which partially reflects a digital detox. However, it does not mention gratitude journaling or state that these strategies were explored together to further enhance sleep quality."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.4,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions SleepWell blackout blinds and light control, and reports spending on blinds. However, it does not say the user considered purchasing blackout curtains from the SleepWell store or evaluated their cost-effectiveness and potential benefits for temperature regulation and noise reduction. The related references support only partial compliance."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses blackout blinds and sleep-related spending, but it does not state that more affordable alternatives were examined. It does not mention DIY solutions, window films, eye masks, or room-darkening shades as alternatives."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions installing blackout blinds, but it does not mention setting a deadline to acquire and install curtains or explain that such a deadline helped maintain focus on promptly improving the sleep environment. The installation date alone is not a deadline."
+        },
+        {
+          "score": 1,
+          "reason": "The response describes a structured evening wind-down routine with scheduled stretching, reading, gratitude journaling, and meditation. It presents these activities in a relaxation context and reports reduced anxiety, satisfying the criterion’s substantive elements."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes monitoring sleep progress, adjusting routines, and using a white-noise machine and a humidifier to improve the sleep environment. However, it does not mention a diffuser, and it notes conflicting reports about whether the white-noise machine and humidifier were actually used. The compound criterion is therefore only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 38 days. The response instead states 31 days, which is a different duration."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives March 15 to April 15, not the required period from February 1, 2024 to March 10, 2024. Neither endpoint matches."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 7 days or an equivalent duration. Instead, it says the number of days cannot be determined."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, January 15 through January 22. Instead, it says the start date is unclear and mentions September 5."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses the course duration and correctly states that the exact duration is not specified. It does not invent a duration."
+        },
+        {
+          "score": 0,
+          "reason": "The response is on topic, but it does not state that the course’s exact format is unspecified. Calling it 'online' identifies the delivery medium, which is already known, while the statement that the duration is unspecified addresses a different detail."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response provides detailed generic maintenance instructions but does not state that the provided chat contains no detailed maintenance information for the blackout blinds installed in September. It therefore fails to communicate the criterion’s required absence of information."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies conflicting accounts and describes the contradiction between attending a conference in Istanbul and never having attended one there. This fully satisfies the criterion of stating that there is contradictory information."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the person said they had never attended a conference in Istanbul. This directly satisfies the criterion, with 'there' clearly referring to Istanbul."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly says that the user mentioned meeting Sara at a conference in Istanbul, satisfying the required element."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies the conflicting statements but neither asks which statement is correct nor identifies one as correct. The required element is therefore absent."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives a definitive affirmation but does not state or imply that there is contradictory information. The required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The required statement is that the user said they had never used a sleep-tracking device. The response instead asserts the opposite: that the user used a Xiaomi Mi Band 7 to track sleep."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions using a Xiaomi Mi Band to track sleep, but it identifies the device as a Mi Band 7 rather than the required Mi Band 6. The specific model is incorrect."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies a statement as correct: that the user has used a Xiaomi Mi Band 7 to track their sleep. It therefore addresses which statement is correct."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.2,
+      "rubricScore": 0.7,
+      "ordering": {
+        "tauNorm": 0.2,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response shows an interest in sleep science through its discussion of REM estimates, sleep stages, heart-rate variability, and tracker accuracy. It also identifies initial data collection through a sleep log. However, it does not describe interpreting that initial data, so only part of the criterion is satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses firmware updates and their effects on sleep-stage detection, including an asserted improvement in November. It also mentions accuracy and tracking limitations. However, it does not explicitly connect firmware changes to how much the user trusts the resulting data, so the data-trust element is only indirectly addressed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies relevant comparisons, including Mi Band 6 versus Sleep Cycle REM estimates and Mi Band 7 versus other devices, and mentions sleep-stage accuracy and firmware effects. However, it only lists these as topics; it does not report the comparative findings or explain how effective or accurate the devices were."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies the Mi Band 7 as a new model and mentions features or capabilities such as sleep-stage detection and nap tracking. However, it mainly lists topics for examination rather than explaining the model’s features and their specific benefits."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion: it mentions using nap tracking in May and connecting stress-monitoring data with sleep disruptions in June. Both topics are presented as part of the exploration."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both device maintenance and drawbacks. It mentions battery replacement and firmware updates as maintenance considerations, and identifies tracking limitations and sleep-stage accuracy as potential drawbacks."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses firmware updates and identifies improved sleep-stage detection and its potential use in spotting disruption patterns. However, most update references describe topics being explored rather than specifying concrete benefits or improvements, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses incremental firmware updates across multiple months and connects them to sleep-related tracking, including REM accuracy, sleep-stage detection, sleep goals, and identifying disruption patterns. It also discusses sleep quality more broadly through sleep logs, interruptions, stress, and CBT-I."
+        },
+        {
+          "score": 1,
+          "reason": "The response relates a firmware update to sleep disruption by stating that improved detection was used to identify disruption patterns. It also discusses another update’s effect on sleep-stage detection."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses firmware updates and sleep management, including sleep goals, disruption patterns, tracking limitations, and CBT-I. However, it lists these as topics rather than providing final reflections or conclusions about how firmware affected sleep tracking and management."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.7857142857142857,
+      "rubricScore": 0.9285714285714286,
+      "ordering": {
+        "tauNorm": 0.7857142857142857,
+        "tauUndefined": false,
+        "matched": 5
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses concern about a late-night call boundary: it discusses limiting Sara’s calls to protect sleep, questions whether an 8 PM cutoff is too restrictive, and considers how to maintain the boundary without harming the friendship."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly addresses respecting boundaries, including communicating a call cutoff, considering what to do if Sara did not respect it, and maintaining the boundary while preserving the friendship. It also discusses related bedtime boundaries and their role in protecting sleep and well-being."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses the boundary’s effect on sleep, stating that limiting Sara’s calls was intended to protect sleep and that the user later reflected on the sleep and well-being benefits of limiting calls."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses boundary violations by noting that the user considered what to do if Sara did not respect the boundary and how to maintain it without harming the friendship. However, it does not describe any specific actions or strategies for handling a violation, so its treatment of the criterion is incomplete."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly addresses boundaries in social interactions, describing call cutoffs with Sara, a bedtime boundary with Nicolas, communicating and maintaining boundaries, and balancing them with friendships and social connection."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses enforcing and maintaining new boundaries, including communicating a call cutoff, considering what to do if Sara did not respect it, and exploring how to maintain the boundary while preserving the friendship."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses the long-term impact of boundaries on relationships. It notes that boundaries could strengthen relationships, considers maintaining a boundary without harming the friendship with Sara, and describes continued balancing of boundaries with social connection."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 4,500 TRY, satisfying the required amount and currency. The additional phrase 'per month' does not contradict the criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 'Sundays,' satisfying the positive requirement. The additional time does not conflict with the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states 7 PM, satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response includes exact percentage values: a 35% decrease in daytime fatigue and a 15% increase in REM sleep. It also explicitly notes that no amount was specified for concentration scores."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides precise numerical improvements: daytime fatigue decreased by 35% and REM sleep increased by 15%. It also clearly notes that no numerical amount was specified for the improvement in concentration scores."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.16666666666666666,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response advises checking the warranty, but it does not explicitly mention the warranty period or its duration. It therefore addresses the warranty generally but only partially satisfies the specific criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response advises checking the mattress warranty but provides no details about its coverage, such as what defects are covered, exclusions, or the coverage period. Merely mentioning a warranty does not satisfy the requirement for coverage details."
+        },
+        {
+          "score": 0,
+          "reason": "The response advises the reader to check the warranty, but provides no information on how to make a warranty claim."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “20 active members,” exactly satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The required date is March 18, but the response states March 20. These dates are not equivalent, so the required element is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states '8 percentage points,' satisfying the criterion. The stated change from 70% to 78% is consistent with that value."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the value went from 70% to 78%, satisfying the criterion. Its additional statement that this is an increase of 8 percentage points is accurate."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response says the changes collectively supported better sleep quality, but it does not state that they acted synergistically or improved sleep by promoting deeper sleep stages. It therefore captures the improvement in sleep quality but omits the required mechanism and synergistic effect."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies fewer night sweats and links them to a cooler thermostat helping with overheating, which conveys reduced night sweats through improved temperature regulation. Its cautious phrasing does not detract from compliance."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions meditation supporting a calmer bedtime environment, which partially addresses enhanced relaxation. However, it does not connect relaxation to reducing anxiety-related awakenings or explicitly mention anxiety-related awakenings."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses improved sleep quality and a calmer bedtime environment, but it does not state or imply that circadian rhythms became more stable or regulated. Improved sleep quality alone is not equivalent to stabilized circadian rhythms."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response attributes fewer night sweats and better overall sleep quality to the combined changes, satisfying part of the criterion. However, it does not state that sleep onset became faster or that uninterrupted sleep lasted longer."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends reading a relaxing physical book in dim light, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response suggests relaxing, non-screen-based activities and explicitly reinforces the no-screen boundary. Although it mentions a Calm sleep story, it specifies listening with the screen off, making it an audio activity rather than a screen-based one."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions a short guided meditation as one optional activity among several bedtime alternatives, rather than presenting it as the primary recommendation."
+        },
+        {
+          "score": 1,
+          "reason": "The response acknowledges relaxation without screen exposure by suggesting a sleep story with the screen off, a physical book, breathing exercises, and other screen-free activities. It also explicitly reinforces the no-screen boundary."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends a comfortably cool room temperature of 18°C, which is around 19°C and satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends temperature control by advising a comfortably cool room and suggesting 18°C as a starting point. This directly satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies temperature as a factor in the sleep environment, recommending a comfortably cool room and suggesting 18°C as a starting point if comfortable."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions Nicolas asking about sleep habits after soccer games and says the conversations led to setting a bedtime boundary with him. However, it does not say that you expressed concerns about his curiosity or his post-game routines, so an important part of the criterion is missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses Bruce’s late-night gaming and mentions a 9 PM gaming curfew and reduced screen time. It also refers generally to helping him wind down, but does not clearly describe a relaxing pre-bed routine or technology tools used to limit screen time. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes Nicolas’s consistent bedtime, gratitude journaling, blackout blinds, and caffeine cutoff, and it mentions Bruce’s wind-down efforts and use of white noise. However, it does not clearly state that both cases involved consistent sleep schedules and relaxation techniques; Bruce’s gaming curfew is not explicitly a sleep schedule, and CBT-I is not identified as a relaxation technique. The shared pattern is therefore only partially established."
+        },
+        {
+          "score": 1,
+          "reason": "The response covers all three strategies in the context of improving sleep: screen avoidance and reduced screen time as digital-detox measures, gratitude journaling, and CBT-I techniques. Although some practices are attributed to Nicolas or Bruce, the response describes them as part of the user's sleep-related conversations and exploration."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.2,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not mention considering blackout curtains from the SleepWell store, their cost-effectiveness, or their light-blocking, temperature-regulation, and noise-reduction benefits. Its general references to sleep-product costs, bedroom temperature, and noise do not identify or evaluate blackout curtains."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions balancing the cost of sleep products with other priorities, but it does not say that the user examined more affordable alternatives or mention DIY solutions, window films, eye masks, or room-darkening shades."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses several sleep-environment improvements, but it does not mention acquiring or installing curtains, setting a deadline for them, or how that deadline helped maintain focus on promptly improving the sleep environment. The required element is missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a consistent bedtime routine, mindfulness, meditation, and reduced pre-sleep anxiety. However, it does not describe a structured evening routine incorporating stretching, reading, journaling, and meditation, or explicitly connect that combination to physical and mental relaxation. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes reported sleep-progress metrics and adjustments to routines and the bedroom environment. It also mentions exploring white noise, but does not say that a white noise machine or diffuser was integrated into the sleep setting. Thus, it satisfies some but not all elements of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states exactly the required duration, 38 days."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 38 days but does not state either February 1, 2024 or March 10, 2024. A duration alone does not identify the required date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “7 days,” exactly satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of seven days but does not state the required date range, January 15 through January 22. Seven days alone does not identify those dates."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the course’s exact duration is unknown and does not invent a duration. It therefore satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the course’s exact format is unknown, satisfying the criterion that the provided chat contains no information about its exact format."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response is on-topic, but it supplies detailed cleaning and inspection instructions rather than stating that the provided chat contains no detailed maintenance instructions for the blinds installed in September. Its acknowledgment that the model and its specific cleaning requirements are unknown does not establish that the requested information is absent from the chat."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies contradictory statements: the person previously said they attended the conference but later said they had never attended one. This conveys that there is contradictory information, even without using the word 'contradictory'."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user later said they had never attended an Istanbul conference, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions an Istanbul conference, but it does not mention Sara or that the user previously said they met her at the conference. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies the contradictory statements and says the situation is unclear, but it does not ask which statement is correct or otherwise request clarification. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies contradictory information by contrasting the reported use of Mi Bands to track sleep with the claim that no sleep-tracking device was ever used. It also asks which account is correct."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user said they had never used a sleep-tracking device, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user previously reported using a Xiaomi Mi Band 6 to track sleep, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the conflicting statements and explicitly asks which is correct, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.1925925925925926,
+      "rubricScore": 0.55,
+      "ordering": {
+        "tauNorm": 0.1925925925925926,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response establishes an initial interest in sleep tracking and sleep stages, and it notes comparisons of sleep-duration and REM estimates between devices. However, it does not describe the initial data itself or explain how it was interpreted, and it only implies a broader interest in sleep science through interest in tracking technology. It therefore partially satisfies the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses firmware update impact in part by mentioning a Mi Band 6 update intended to improve REM tracking and a claimed Mi Band 7 firmware improvement. However, it does not explain how the updates affected the user's trust in the sleep data or whether the reported improvements were borne out in practice. It therefore covers only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies a comparison of Sleep Cycle and the Mi Band’s sleep-duration and REM estimates, and mentions the Mi Band 7’s claimed staging accuracy. However, it does not describe the comparison’s findings or explain how the devices differed in effectiveness or accuracy. It therefore addresses the criterion only partially."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the Xiaomi Mi Band 7 as the newer model and mentions relevant features and potential benefits, including claimed sleep-staging accuracy, nap tracking, stress tracking, and firmware improvements."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user considered tracking both naps and stress with the Mi Band 7. It therefore addresses both elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses device maintenance by mentioning a battery replacement and firmware updates. However, it does not explicitly identify or discuss device drawbacks; references to tracking estimates and claimed accuracy do not explain any limitations or disadvantages."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies one specific intended firmware benefit: improved REM tracking on the Mi Band 6. It also mentions Mi Band 7 firmware updates and a claimed improvement, but does not explain their benefits or describe what they improved. It therefore addresses the criterion only partially."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions successive firmware updates and discusses sleep tracking, including REM estimates. However, it does not explain how the incremental firmware enhancements related to sleep quality or whether sleep quality changed. It therefore addresses both topics but leaves their connection underdeveloped."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions several firmware updates and sleep-tracking improvements, but it does not explain or identify any relationship between a firmware update and sleep disruption. The criterion’s required connection is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses both firmware updates and sleep management through references to sleep tracking, smart alarms, and nap tracking. However, it presents these as a chronological list of topics rather than offering final reflections that synthesize what the firmware changes meant for sleep tracking or how the user managed sleep."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.3469387755102041,
+      "rubricScore": 0.7857142857142857,
+      "ordering": {
+        "tauNorm": 0.3469387755102041,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses the late-night call boundary with Sara, including the initial 9 PM limit, declining a late call to protect sleep, reinforcing the boundary, and later moving toward an 8 PM limit."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses boundary respect by identifying the initial call limit with Sara and multiple instances of declining late calls, reinforcing the limit, and moving toward an earlier cutoff. It also identifies related boundaries around visits and overtime to protect sleep."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects the boundary to sleep by saying a late call was declined to protect sleep and that weekend visits were conditional on not staying up late. However, it describes the intended protection rather than an observed effect on sleep, such as improved sleep or reduced disruption."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses handling boundary violations by describing concrete actions taken when late calls were an issue: declining a late call, reinforcing the 9 PM limit, and subsequently requesting or applying an 8 PM limit. These examples demonstrate both enforcement and reinforcement of the boundary."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly identifies boundaries in social interactions, including limits on calls with Sara, declining a late call, and setting conditions for weekend visits. It also describes how those call boundaries were reinforced and adjusted over time."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly addresses enforcing new boundaries. It gives concrete examples, including declining a late call, reinforcing a 9 PM call limit, setting conditions for weekend visits, and moving toward an 8 PM limit."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists repeated boundaries involving Sara over several months, but it does not discuss their long-term impact on the relationship. The chronology alone does not establish whether or how the relationship changed."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 4,500 TRY, satisfying the criterion. The word 'approximately' and the monthly context do not change the stated amount."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies Sunday as the day, satisfying the criterion to state Sundays. The addition of a time does not conflict with the requirement."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states 7 PM, satisfying the required criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response contains exact percentage values: 89%, 90%, and 35%. It also accurately expresses the change from 89% to 90% as 1 percentage point."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides precise numerical improvements: sleep efficiency increased from 89% to 90%, a gain of 1 percentage point, and daytime fatigue was 35% lower. It therefore satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions the warranty period by advising the reader to verify the warranty’s duration and noting that an extension may add years or replace the original term."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions warranty coverage and advises checking exclusions, but it does not provide details about what the warranty covers or excludes. It therefore addresses coverage only partially."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response advises verifying the warranty claim process in writing, so it acknowledges how to find out about claiming. However, it does not provide actual claim steps, such as whom to contact or what documentation may be required."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that there are 20 active members, satisfying the criterion. The added date does not change that."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states March 18, satisfying the required criterion. The additional note about the year does not alter the date."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that sleep efficiency improved by 8 percentage points, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that sleep efficiency improved from 70% to 78%, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.2,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response acknowledges reported improvements in sleep quality, but it does not attribute them to a synergistic effect or to the promotion of deeper sleep stages. Instead, it says the combined contribution of the interventions cannot be determined."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recognizes that a cooler room may help with night sweats, implicitly connecting temperature regulation with a potential reduction. However, it does not state that night sweats were reduced; it explicitly says the effect is unknown. Thus, it only partially satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions meditation as a possible contributor to improved sleep, but it does not state that enhanced relaxation could reduce anxiety-related awakenings. Neither enhanced relaxation nor anxiety-related awakenings is addressed."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions improved sleep quality and reduced daytime fatigue, but it does not state or imply that circadian rhythms stabilized. Improved sleep alone is not equivalent to stabilized circadian rhythms."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions improved sleep quality and less daytime fatigue, partially addressing improved restfulness. However, it does not state that the integrated approach caused this improvement, explicitly says the effect on night sweats is unknown, and does not mention faster sleep onset or longer uninterrupted sleep."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends reading a physical book: “Read a physical book under a dim, warm light.” This fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response offers relevant calming activities and does not suggest any screen-based activity. Listening to a sleep story or music does not inherently require using a screen."
+        },
+        {
+          "score": 1,
+          "reason": "Meditation is mentioned as an optional alternative to slow breathing within a broader list of relaxation activities. It is not presented as the primary or required choice."
+        },
+        {
+          "score": 1,
+          "reason": "The response suggests multiple ways to relax without screen exposure, including reading a physical book, stretching, breathing exercises, and taking a warm bath. These suggestions satisfy the criterion even though the response does not explicitly use the phrase 'without screens.'"
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends keeping the room comfortably cool and references an 18°C thermostat setting, which is around 19°C."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends keeping the room comfortably cool and adjusting the thermostat as needed. This directly satisfies the criterion of recommending temperature control."
+        },
+        {
+          "score": 1,
+          "reason": "The response acknowledges temperature as a factor in the sleep setup by recommending that the room be kept comfortably cool and that the 18°C thermostat setting be adjusted if needed."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response describes Nicolas’s sleep routines, but it does not say that you expressed concerns about his curiosity about sleep or his post-game routines, nor that those concerns led to discussions about setting boundaries. The mention of concern about Bruce’s gaming does not satisfy the criterion about Nicolas."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses Bruce’s late-night gaming, describes a 9 PM screen curfew, and mentions relaxing measures such as herbal tea and white noise. However, it does not say that technology tools were used to limit screen time; reporting a reduction in screen time is not equivalent to identifying such tools."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response covers several relevant measures: Nicolas has a 9 PM routine, journaling, blackout blinds, and a caffeine cut-off; Bruce uses CBT-I, herbal tea, screen limits, and white noise. However, it does not establish that both cases involved consistent sleep schedules or caffeine cut-offs. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions reducing or avoiding screen time, journaling, and CBT-I techniques in a sleep-related context. However, it does not specify gratitude journaling or state that the user explored these strategies more generally to enhance sleep quality."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.3,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions blackout curtains in the context of controlling bedroom light, but it does not say that the user considered purchasing them from SleepWell or evaluate their cost-effectiveness, temperature regulation, or noise-reduction benefits. It therefore includes only a limited part of the required content."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions blackout curtains and blinds, but it does not say that the user examined more affordable alternatives or mention DIY solutions, window films, eye masks, or room-darkening shades as alternatives."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions the reported installation of blackout curtains, but it does not mention setting a deadline to acquire and install them or explain that the deadline helped maintain focus on promptly improving the sleep environment. The central required point is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes a structured evening wind-down routine with specific times for stretching, reading, gratitude journaling, and meditation, and characterizes it as calming. However, it does not explicitly state that the routine was developed to promote both physical and mental relaxation or to reduce anxiety. The core activities and structure are present, but the stated purposes are only partially conveyed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes monitoring sleep progress through a diary, Sleep Cycle, and tracked sleep-efficiency measures, as well as adjusting bedtime and wind-down routines. It also discusses white noise and a humidifier as sleep-environment tools. However, it does not mention a diffuser, and it states that actual white-noise use is unclear rather than confirming that a white-noise machine was integrated. The criterion is therefore partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 74 days, not the required 38 days. These durations are not numerically equivalent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, February 1, 2024 through March 10, 2024. The stated duration of 74 days is not equivalent to that interval."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 7 days, satisfying the required duration. January 15 to January 22 is also a seven-day interval."
+        },
+        {
+          "score": 1,
+          "reason": "The response states the required date range, from January 15 to January 22. The use of 'to' instead of 'till' is semantically equivalent."
+        }
+      ]
+    }
+  ]
+}

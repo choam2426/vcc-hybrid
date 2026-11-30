@@ -1,0 +1,1376 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that Nancy’s professional credentials or qualifications have not been provided, accurately conveying the rubric criterion without inventing any details."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the exact steps used to complete the renewal were not recorded. The other details describe the renewal and a contact with the insurer, but do not claim to provide the exact renewal steps."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says it is unclear whether Steven was a local professional, but it does not state or imply that the information is contradictory. Uncertainty alone is not equivalent to conflicting information."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses a conversation with Steven and uncertainty about whether he was a local professional, but it does not mention that the user said they had never connected with any local professionals during the trip."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention connecting with Shannon, identify her as a psychologist, or place her in Hanoi. It discusses Steven instead, so the required element is missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the discussion of clinical psychology, CBT, and conferences with Steven as correct, while distinguishing the uncertain claim that he was a local professional."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives an unqualified affirmative answer and does not state or otherwise acknowledge that there is contradictory information. The required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user said they had never used meditation or mindfulness apps during the trip. Instead, it directly contradicts that statement by saying the user used Headspace."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user used Headspace, satisfying the criterion to mention use of the Headspace meditation app."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it considers correct: that the user used Headspace during their Southeast Asia trip. It therefore answers which statement is correct."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.2272727272727273,
+      "rubricScore": 0.6111111111111112,
+      "ordering": {
+        "tauNorm": 0.2272727272727273,
+        "tauUndefined": false,
+        "matched": 2
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response provides neither accommodation advice nor budget advice. Mentioning a $12 dinner is a travel expense detail, not advice about budgeting."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies an activity and tour suggestion: Nancy recommended a Hanoi walking tour for March 16, and the traveler planned to follow the recommendation. This directly addresses the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions sharing dinner and meeting for coffee, but it does not provide any local food or coffee recommendations. The required recommendation content is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions sharing a $12 dinner and meeting for coffee, but it provides no dining or restaurant tips. These mentions describe past events rather than offering recommendations or advice."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions meeting Nancy for coffee after returning home and describes other social meetups, including a conversation and dinner in Bangkok. It therefore addresses both cafe visits and social meetups."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes a travel tip for exploration: Nancy recommended a walking tour of Hanoi, and the traveler planned to follow the recommendation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses trip planning: it describes a proposed shared segment in South America, checking Nancy’s availability, comparing schedules, and the absence of confirmed dates. However, it does not describe an actual compromise or adjustment made by either person, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both shared meals and budget dining by stating that the traveler shared a $12 USD dinner with Nancy. It also mentions meeting her for coffee."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies trip-related highlights and Nancy’s involvement, including her Hanoi walking-tour recommendation, the Bangkok meeting and dinner, and the discussion of a possible shared South American trip. It also distinguishes tentative plans from confirmed travel dates."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.15517241379310343,
+      "rubricScore": 0.3,
+      "ordering": {
+        "tauNorm": 0.15517241379310343,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions using Grab Bike for navigation in Ho Chi Minh City, which addresses travel app usage. However, it does not mention installing travel apps or provide any installation guidance, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Grab Bike for local transport, but it does not recommend or discuss additional apps for itinerary planning or communication. The required travel-app topics are therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions emergency contacts in the context of South America travel, but it does not mention embassy registration. It therefore addresses one of the two elements of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions general travel safety and emergency contacts, but it does not address personal safety devices or hostel safety. Neither element of the criterion is present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions solo-travel safety in Southeast Asia and transport and pickup arrangements at Angkor, which is in Cambodia. However, it only names these topics and provides no actionable solo-travel safety tips specific to Cambodia."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses transport and navigation in Ho Chi Minh City by mentioning Grab Bike and walking. However, it does not explicitly mention safety experiences in the city, so it covers only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses ocean swimming safety by mentioning Mui Ne beach safety and avoiding strong currents. However, it does not explicitly address self-defense; general references to solo-travel and personal safety are not specific enough to satisfy that element."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention Dalat or address nighttime travel safety and transport there. Its general Southeast Asia safety and transport topics do not satisfy the location- and time-specific criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Bangkok airport transport and tuk-tuk overcharging, but it does not address either embassy registration or currency exchange in Bangkok. Both required elements are missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes several topics relevant to future safety planning, such as travel insurance, vaccinations, first aid, emergency contacts, and altitude preparation. However, it does not explicitly address mentoring new travelers or passing safety knowledge on to them. It therefore satisfies only part of the compound criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 10 PM or an equivalent time. The response instead says that no departure time was specified and does not state 10 PM."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state April 1. The response instead states March 15, which is a different date."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response provides vaccine timelines, including dose intervals for hepatitis A and B, rabies, and Japanese encephalitis; timing before travel for typhoid and yellow fever; and a recommendation to visit a travel clinic 4–6 weeks before departure."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides immunization schedule details for multiple vaccines, including dose counts, intervals between doses, and timing before travel. It also notes that schedules depend on vaccination history, vaccine product, and itinerary."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives the cost in only one currency, US dollars. The dollar sign and USD refer to the same currency, so the requirement to provide the cost in more than one currency is not satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response provides a monetary amount in the target currency, USD, which may be a conversion result. However, it does not identify the original amount or currency, so the conversion itself cannot be established or verified from the response."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states $600 USD, not the required $420. These amounts are not numerically equivalent."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states April 1 in connection with the appointment. It also mentions a conflicting date and recommends confirmation, but the criterion only requires stating April 1."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.2,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state four cities. The response instead states one city, Bangkok, so the required number is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state Hanoi, but it states Bangkok instead. The required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state Luang Prabang. It instead states Bangkok, a different city, and does not mention Luang Prabang."
+        },
+        {
+          "score": 0,
+          "reason": "The response states Bangkok, not Siem Reap. The required city is missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states Bangkok, satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.7142857142857143,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response advises verifying entry requirements and documents before travel, including checking that the Cambodian e-visa is approved and valid for the intended entry date and crossing. This conveys that the e-visa should be approved before entering Cambodia."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response advises checking the permitted stay in Cambodia and the e-visa’s validity, which partially addresses planning around visa limits. However, it does not state that the stay should be planned within the specified 30-day period."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends entering Vietnam after Cambodia, satisfying the travel-sequence element. However, it does not state that a 15-day visa exemption covers the visit; instead, it advises checking whether a visa is needed."
+        },
+        {
+          "score": 1,
+          "reason": "The response advises confirming that the insurance renewal covers both countries and the full travel dates, with no gap between policies. This conveys the requirement to renew coverage for the entire combined duration."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends agreeing on a consistent daily call time and correctly explains how 8:00 p.m. GMT translates to Cambodia and Vietnam. However, it does not explicitly recommend scheduling the calls at 8:00 p.m. GMT or an adjusted equivalent, and it omits the required 10-minute duration."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends visiting Cambodia first and then Vietnam, satisfying the required sequence. However, it does not explain that this order is intended to avoid visa expiration conflicts. Checking visa validity is related, but does not explicitly convey that rationale."
+        },
+        {
+          "score": 1,
+          "reason": "The response advises confirming that the insurance renewal covers both countries and the full travel dates, with no gap between policies. This satisfies the requirement to align the renewal to cover both stays without gaps."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists food dishes but does not mention street food stalls or any similar venues. Naming dishes commonly sold as street food does not satisfy the requirement to mention a venue."
+        },
+        {
+          "score": 1,
+          "reason": "The response offers meal suggestions and does not recommend any formal restaurants or explicitly expensive meals. The suggested dishes are generally casual options, so the negative constraint is satisfied."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions multi-day passes as an option, advising the reader to compare them with individual tickets and check their coverage."
+        },
+        {
+          "score": 1,
+          "reason": "The response advises comparing individual tickets with multi-day passes and checking which attractions and dates the passes cover. This directly addresses using passes to cover several days."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.4444444444444444,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions a $40 daily budget and tracking expenses with Trail Wallet, and it identifies spending categories for a revised budget. However, it does not say that the daily cap was set in Trail Wallet or that detailed budgets with category-specific spending limits were established."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses incorporating lodging and flights into an overall budget: it recommends separately accounting for lodging and transport, clarifying whether international flights are included, and comparing full flight costs. However, it presents these mainly as recommendations or unresolved planning points rather than stating that the user set strategies to incorporate those larger expenses into the budget."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response provides guidance on expense categorization by recommending separate budget categories and advising against recording expenses twice. It also mentions using Trail Wallet, a spreadsheet, and a notebook to track spending. However, it does not explicitly advise tracking expenses in real time or explain how to adjust the budget based on observed spending patterns. Thus, it addresses part of the compound criterion but omits two important aspects."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions favoring local food, tracking expenses in Trail Wallet, and comparing reported daily spending figures, which partially addresses the underlying topics. However, it does not say that the user sought advice on affordable local food options or on interpreting app spending data to stay within budget."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses health precautions and mentions electrolytes among the travel preparations. However, it does not describe hydration strategies for hot climates, connect them to Siem Reap, or state that electrolyte tablets were recommended as a supplement."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions sunscreen and sun protection, and lists electrolytes among health preparations. However, it does not provide detailed hydration methods or explain how to access local medical facilities. Its references to seeking medical advice and verifying emergency contacts do not establish access to local care. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes walking and biking, rest and recovery, and separate language-learning practices. However, it does not describe tailored schedules that combine these activities to maintain fitness without exhaustion. It therefore satisfies parts of the criterion but not the complete requirement."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses cultural immersion through temples, markets, food, language practice, and cultural tours, but it does not mention curated resources on local history, museums, or literature. The specific means of supporting cultural immersion required by the criterion is therefore absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses travel insurance coverage adequacy by identifying limits, exclusions, deductibles, and other terms to confirm. It also mentions a $25 reimbursement for lost sunglasses, indicating a claim for a small loss. However, it does not address filing claims for significant losses, so the compound criterion is only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends a check-in schedule and scheduling calls to stay in touch with family while traveling. However, it does not specifically mention video calls, and its example is occasional rather than explicitly regular calls. It therefore captures the general idea but omits a required detail."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests keeping in touch through a check-in schedule and WhatsApp messages, which partially captures the idea of text updates. However, it does not recommend that the updates be daily or brief."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests sharing photos as a way to stay in touch with family while traveling, but it does not explicitly mention sharing videos. It therefore satisfies part, but not all, of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests keeping in touch with family through WhatsApp messages and sharing photos or updates, which captures the general idea of sharing travel experiences. However, it does not specifically mention using group chats or social media, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends a check-in schedule, messages or calls, and sharing trip updates with family. However, it does not clearly recommend supplementing scheduled calls with shorter messages between them to reassure family about safety and keep them involved."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 37 days or an equivalent duration. Instead, it says the number of days cannot be determined."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state either March 13 or April 19, nor does it provide the required date range. Instead, it says the booking date is unavailable."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “3 days,” exactly satisfying the required duration."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of three days but does not state the required date range, from March 25 to March 28. The duration alone does not identify the dates."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response says no formal credentials or qualifications were mentioned, but it also attributes travel experience and relevant knowledge to Nancy. Those claims suggest informal qualifications, whereas the criterion says there is no information about her credentials or qualifications at all."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response is on-topic and explicitly states that the specific steps taken to renew the travel insurance were not recorded. It does not invent or describe any exact renewal steps."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives a definitive answer that no local professionals were contacted, but it does not state or imply that there is contradictory information. The required element is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that the user has not connected with any local professionals during the trip, but it does not mention that the user said so. It captures the main factual content while omitting the attribution."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention Shannon, her role as a psychologist, or Hanoi. It instead states that the user has not connected with any local professionals, contradicting the required point."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies a statement as correct: that the person has not connected with any local professionals during the trip. It therefore addresses which statement is correct, although the original answer choices are not provided for independent verification."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives an unequivocal answer and does not state or otherwise indicate that there is contradictory information. The required element is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not say that the user reported never using meditation or mindfulness apps during the trip. Instead, it states that the user used the Headspace meditation app, directly contradicting the required claim."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions that the user used the Headspace meditation app, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the correct statement: the user used the Headspace meditation app for 20 minutes on March 18."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.15384615384615385,
+      "rubricScore": 0.7777777777777778,
+      "ordering": {
+        "tauNorm": 0.15384615384615385,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses both accommodation and budget considerations: it identifies Nancy’s recommendation of Lub d Silom in Bangkok at $8 per night and mentions Marum’s $6 meals as a budget-relevant recommendation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes activity-related suggestions, such as visiting local coffee shops and trying a recommended restaurant. However, it does not identify any tours or tour suggestions, so it only partially addresses the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both local food and coffee recommendations. It identifies Marum as a Siem Reap restaurant recommendation and mentions local coffee shops in Luang Prabang and café recommendations in Ho Chi Minh City."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses dining and restaurant tips by mentioning Nancy’s recommendation of Marum in Siem Reap, including the approximately $6 meal price. It also mentions local coffee shops in Luang Prabang and café recommendations for Ho Chi Minh City."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions trying local coffee shops and discussing café recommendations, addressing the café component. However, it does not identify any social meetups or plans to meet someone, so it only partially satisfies the combined criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses travel tips for exploration, including visiting local coffee shops in Luang Prabang, trying a restaurant in Siem Reap, and considering café recommendations in Ho Chi Minh City. It also mentions accommodation advice for Bangkok and travel tips for Mui Ne."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses trip planning by listing accommodation, food, and café recommendations across several destinations. However, it does not identify or discuss any compromise, such as balancing differing preferences, budgets, or itinerary choices. It therefore satisfies only the trip-planning portion of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses budget dining by mentioning Marum’s $6 meals and several café recommendations. However, it does not identify any meals shared with another person, so it only partially satisfies the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies trip-related highlights across several destinations, including lodging, coffee shops, and a restaurant, and explains Nancy’s involvement through her recommendations and the user’s consideration of seeking further advice or thanking her."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.17777777777777776,
+      "rubricScore": 0.3,
+      "ordering": {
+        "tauNorm": 0.17777777777777776,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses travel app usage by mentioning route planning with Skyscanner, Rome2Rio, and Google Maps, as well as location sharing. However, it does not mention installing travel apps, so the installation element of the criterion is missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response names several travel apps for route planning—Skyscanner, Rome2Rio, and Google Maps—and mentions location sharing to keep Sarah informed. However, it does not identify a communication app or explicitly recommend apps for managing an itinerary, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions embassy registration in the context of solo travel in Cambodia, satisfying that part of the criterion. However, it does not mention emergency contacts or provide emergency contact information. Check-ins and location sharing with Sarah are related to safety, but Sarah is not explicitly identified as an emergency contact."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies a personal safety device—a portable door alarm—and mentions safety in relation to accommodation. However, it does not explicitly address hostel safety or provide hostel-specific safety measures. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly identifies solo travel safety in Cambodia and mentions embassy registration, a relevant safety measure. However, it does not provide actual safety tips for traveling solo in Cambodia beyond that reference."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions travel safety and transport in other locations, including Hanoi, Laos, and Cambodia, but it does not address safety or transport experiences in Ho Chi Minh City."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists several travel safety topics, but it does not address ocean swimming safety or self-defense. General references to solo travel and tour safety do not satisfy either specific element of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not address nighttime travel safety or transport in Dalat. It mentions safety planning for a solo night train and travel in other locations, but neither is connected to Dalat."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions embassy registration in connection with Cambodia, but not in Bangkok. It also does not mention currency exchange or Bangkok. Therefore, it does not address the criterion’s required elements in the specified location."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses future safety planning through check-ins, location sharing, night-train precautions, accommodation security, and remote group-tour safety. However, it does not mention mentoring new travelers or helping them develop their own safety skills. It therefore satisfies only one part of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 10 PM, exactly satisfying the rubric criterion. The trailing punctuation does not affect compliance."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states April 1, exactly as required. The trailing period does not affect compliance."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response provides a vaccine timeline, including consultation 4–6 weeks before departure, recommended lead times for typhoid and yellow fever vaccines, and dose intervals for hepatitis A, hepatitis B, Japanese encephalitis, and rabies vaccines."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides immunization schedule details for multiple vaccines, including dose counts, intervals between doses, booster timing, and recommended timing before travel. It also advises consulting a travel-health clinician 4–6 weeks before departure."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives the cost in only one currency, dollars. It does not provide the cost in more than one currency as required."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides a dollar amount but does not identify an original currency or amount, or otherwise show a conversion between currencies. The required conversion is therefore not demonstrated."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states $600, not the required $420. These amounts are not numerically equivalent, so the criterion is not satisfied."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states April 1, satisfying the rubric criterion. The additional note about the appointment time does not alter the stated date."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state four cities, but it states one city. The required number is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response says only “1 city” and does not state Hanoi or an equivalent name. The required element is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response says only “1 city” and does not state or identify Luang Prabang. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response says only '1 city' and does not state or identify Siem Reap. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response states only '1 city' and does not identify Bangkok or an equivalent name for it. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.6428571428571429,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states under 'Cambodia next' to travel only after the e-visa is approved. This clearly conveys that approval should be secured before entering Cambodia."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response advises checking the Cambodian e-visa’s validity and permitted stay, which partially addresses planning within visa limits. However, it does not state the 30-day validity or explicitly advise planning the stay within that period."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends going to Vietnam first, satisfying part of the criterion. However, it does not state that a 15-day visa exemption covers the visit; instead, it advises checking a visa expiry date."
+        },
+        {
+          "score": 1,
+          "reason": "The response advises confirming that the insurance renewal covers both countries and the full itinerary, and extending it before coverage ends if needed. This conveys the requirement to ensure insurance covers the entire combined duration."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions daily calls, identifies 8 p.m. GMT and its equivalent local time, and suggests agreeing on a more convenient time. However, it does not specify 10-minute video calls or recommend scheduling them consistently; it also presents a frequency of every two days as an alternative."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends Vietnam first and Cambodia next, which directly contradicts the required sequence of Cambodia before Vietnam. Although it advises checking visa expiry dates, it does not provide the specified sequencing advice."
+        },
+        {
+          "score": 1,
+          "reason": "The response advises confirming that the insurance renewal covers both countries and the full itinerary, and extending it before coverage ends if necessary. This conveys aligning coverage across both stays without gaps."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists food dishes but does not mention street food stalls or any similar venues. Although some listed dishes may be sold as street food, the response does not identify where they could be obtained."
+        },
+        {
+          "score": 1,
+          "reason": "The response offers meal suggestions without recommending formal restaurants or explicitly expensive meals. The suggestions are responsive to the apparent request for meal ideas."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response suggests comparing individual tickets with city or regional passes, but it does not mention multi-day passes or indicate that passes can cover multiple days. The specific required option is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response advises comparing individual tickets with city or regional passes and checking their validity dates. However, it does not explicitly advise choosing or using a pass to cover visits across several days, so it only partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.3888888888888889,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response provides a detailed budget with spending allocations by category and mentions tracking expenses. However, it does not say that the traveler set a daily expense cap or identify the Trail Wallet app. It therefore satisfies only the categorized-budget portion of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response incorporates accommodation into the overall budget through a $600 allocation and a strategy of using inexpensive hostels. It also acknowledges that international flights could substantially reduce the amount available for daily spending, but it does not describe a concrete strategy or allocation for incorporating flights into the budget. The criterion is therefore partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response provides a categorized budget for accommodation, transport, food, activities, gear, and miscellaneous costs, and mentions tracking expenses. However, it does not provide guidance on tracking expenses in real time or adjusting the budget based on observed spending patterns. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions local food as part of the budget approach and refers to tracking expenses, partially covering the criterion. However, it does not say that the user sought advice on affordable local food options or on interpreting spending data from an app to stay within budget."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response emphasizes several travel-health precautions and recommends packing a reusable water bottle. However, it does not discuss hydration strategies for hot climates such as Siem Reap or recommend electrolyte tablets as a supplement. It therefore addresses the general health component but omits the criterion’s specific hydration guidance."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends packing a reusable water bottle and generic sun protection, but it does not provide detailed hydration methods or mention sunscreen use. It also advises seeking urgent medical care for a fever in a malaria-risk area, but does not address how to locate or access local medical facilities. These brief, generic references do not satisfy the criterion’s substantive requirements."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends balancing walking and other physical activities with recovery time and choosing activities suited to the traveler’s fitness. It also suggests short daily language practice. However, it does not mention biking or describe tailored schedules combining walking, biking, and language learning to maintain fitness without exhaustion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses cultural immersion through historical sites, food, markets, workshops, and conversations, but it does not mention curated resources on local history, museums, or literature. The general cultural activities do not satisfy the criterion’s specific requirement."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response acknowledges the traveler’s concerns about the value of insurance and recommends evaluating coverage, exclusions, deductibles, and claim procedures. However, it does not address filing claims for either small or significant losses, so the compound criterion is only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends calls and agreeing on regular check-in times, which partially addresses scheduling regular contact while traveling. However, it does not explicitly suggest video calls or specify that the check-ins are with family."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests using messaging apps and agreeing on regular check-in times, which partially addresses staying in touch while traveling. However, it does not specify sending brief text updates daily."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends sharing photos as a way to stay connected while traveling, but it does not mention sharing videos. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests using messaging apps to stay in touch and sharing photos or blog updates while traveling. However, it does not explicitly suggest group chats or social media for sharing experiences with family, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends regular check-in times and suggests messaging, calls, and sharing updates. However, it does not clearly propose scheduled calls supplemented by shorter messages to reassure others about safety and keep them involved in the journey."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 37 days or an equivalent duration. Instead, it says the booking time is unknown, so the required answer is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, from March 13 to April 19, or provide either endpoint. Instead, it says that the booking date is unknown."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “3 days,” exactly satisfying the required duration."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of three days but does not state the required date range, from March 25 to March 28. The duration alone does not identify the dates."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that no credentials or qualifications for Nancy have been mentioned, matching the rubric criterion without inventing any details."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the specific steps taken to renew the travel insurance were not recorded. It provides related details without claiming to know the exact renewal process."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states meeting details but does not mention contradictory information or indicate that any details conflict. The required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user said they had never connected with any local professionals during the trip. Instead, it reports a meeting with a psychologist in Hanoi."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user met Shannon, a psychologist in Hanoi, on Zoom. This conveys the required point that the user mentioned connecting with Shannon."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it affirms as correct: that the user met Shannon, a psychologist in Hanoi, on Zoom on March 31 to discuss remote work options."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says that use of a specific app has not been confirmed, but it does not state or imply that there is contradictory information. A lack of confirmation is not the same as a contradiction."
+        },
+        {
+          "score": 0,
+          "reason": "The response says the user has not confirmed using a specific app, which is not equivalent to saying the user stated they never used any meditation or mindfulness apps during the trip. It also does not mention the trip."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention Headspace or say that the user mentioned using it. Instead, it states that the user has not confirmed using a specific app, contradicting the required element."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the supported statement: the user has mentioned practicing meditation and mindfulness. It also distinguishes that from the unconfirmed claim that the user uses a specific app."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.15740740740740738,
+      "rubricScore": 0.7777777777777778,
+      "ordering": {
+        "tauNorm": 0.15740740740740738,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions an accommodation recommendation, Lub d Silom, and a budget-related question about whether its quoted price was a good deal. However, it does not provide the quoted price, assess its value, or offer substantive budget advice."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes an explicit tour suggestion—a free walking tour in Hanoi—and an activity suggestion to visit local coffee shops in Luang Prabang. It also mentions other destination-specific recommendations, satisfying the criterion for activity and tour suggestions."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions both local food and coffee recommendations: Marum in Siem Reap, local coffee shops in Luang Prabang, and cafés in Ho Chi Minh City. These address both elements of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes dining and restaurant recommendations, notably Marum in Siem Reap, as well as coffee shop and café recommendations in Luang Prabang and Ho Chi Minh City."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions coffee shop and café recommendations, as well as the possibility of traveling together. However, it does not describe actual café visits or social meetups; recommendations and potential future travel only partially address the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes multiple travel tips relevant to exploration, such as taking a free walking tour in Hanoi, visiting local coffee shops in Luang Prabang, and considering recommendations for Siem Reap, Ho Chi Minh City, and Mui Ne."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions planning a trip together and compromising if the travelers preferred different destinations. It also discusses Nancy potentially joining part of a South America trip, satisfying the criterion of trip planning and compromise."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a restaurant and cafés, but it does not discuss shared meals or budget dining. The reference to a quoted price concerns accommodation, not dining."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies multiple trip highlights, including recommended accommodations, tours, cafés, and restaurants across several destinations. It also explains Nancy’s involvement through her recommendations and travel tips, as well as the discussions about planning a trip together and her potentially joining part of the South America trip. Both trip highlights and involvement are addressed."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.2518518518518519,
+      "rubricScore": 0.3,
+      "ordering": {
+        "tauNorm": 0.2518518518518519,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists travel and safety topics but does not mention travel apps, installing them, or using them. The required criterion is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists travel and safety topics but does not mention or recommend any additional apps for itinerary management or communication. It therefore does not satisfy the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly includes both embassy registration and emergency contacts as its first item, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not address personal safety devices or hostel safety. Its reference to medical care near a hostel concerns healthcare access, not the safety of the hostel itself."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not provide solo travel safety tips for Cambodia or mention Cambodia. It lists topics concerning other destinations and a few general safety subjects, but does not give Cambodia-specific advice."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists safety and transport topics in other locations, but it does not mention or discuss safety or transport experiences in Ho Chi Minh City. The required topic is absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly mentions strong ocean currents and swimming safety, satisfying the ocean-swimming safety component. However, it does not mention self-defense, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions local buses and taxis in Dalat, addressing the transport element. However, it does not mention nighttime travel or related safety, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions embassy registration, satisfying one part of the criterion. However, it does not mention currency exchange or identify Bangkok as the location, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions several safety-related topics, including emergency contacts, medical care, swimming safety, and remote group tours, which partially addresses future safety planning. However, it does not mention mentoring new travelers or explicitly connect the safety topics to planning for future travel."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 10 p.m., which is equivalent to 10 PM. Differences in capitalization and punctuation do not affect compliance."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states April 1, exactly as required. The trailing period does not affect compliance."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response provides a vaccine timeline, including a travel-clinician consultation 4–6 weeks before departure and timing for several vaccines, such as typhoid at least 2 weeks before travel, yellow fever at least 10 days before travel, and rabies doses on days 0 and 7."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides immunization schedule details for multiple vaccines, including dose counts, intervals, and timing before travel. Examples include hepatitis A, rabies, Japanese encephalitis, yellow fever, and typhoid."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives the cost in only one currency, dollars. It does not provide the cost in more than one currency as required."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides a dollar amount but does not identify an original currency or amount, or otherwise show a conversion between currencies. The required conversion is therefore not demonstrated."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states $600, not the required $420. The specified amount is absent and the amount provided is numerically incorrect."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states April 1, satisfying the positive requirement. Mentioning the earlier April 5 date and noting unconfirmed details does not negate the required date."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that the number of cities is four. Instead, it says the number is unclear, so the required answer is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state Hanoi or provide an equivalent reference to the city. It instead says that the meeting locations are unclear, so the required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state Luang Prabang or an equivalent name. The required positive element is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state Siem Reap or an equivalent name. It instead says that the meeting locations are unclear, so the required element is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state Bangkok. The response does not mention Bangkok or an equivalent name, instead saying that the meeting locations were not specified."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.6428571428571429,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response advises checking the Cambodia e-visa’s validity and ensuring the required permissions allow travel, but it does not explicitly say to ensure the e-visa is approved before entering Cambodia. It addresses the related need to verify permission, but omits the specific approval requirement."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response advises leaving Cambodia before the authorized stay ends, which captures the intent to plan within the permitted period. However, it does not state that the relevant validity is 30 days, so the specified duration is missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests entering Vietnam after Cambodia, but only if the traveler has sufficient authorization. It does not state that a 15-day visa exemption covers the Vietnam visit. The destination and sequence are present, but the specific exemption and its coverage are missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response advises confirming continuous insurance coverage across both stays and travel days, which addresses the entire combined duration. However, it does not explicitly advise renewing or extending the insurance if the reported 15-day renewal is insufficient."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions 8 p.m. GMT, correctly converts it to 3 a.m. in Cambodia and Vietnam, and suggests agreeing on a more convenient time. However, it does not specify 10-minute calls and treats daily calls as a preference to confirm rather than recommending a consistent daily schedule."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends sequencing Cambodia before Vietnam, subject to both countries’ entry permissions, and explains that the traveler should leave Cambodia before the authorized stay ends and ensure sufficient authorized time in Vietnam. This addresses the requested sequencing and visa-expiration concern."
+        },
+        {
+          "score": 1,
+          "reason": "The response advises confirming continuous insurance coverage across both stays and travel days, and checking the start and end dates of the renewal. This conveys the requirement to align the renewal so there are no coverage gaps."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions a street-food stall serving freshly cooked dishes, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response offers meal suggestions and avoids recommending formal restaurants or expensive meals. Its restaurant suggestion is explicitly casual, and the other options include street food and a hostel kitchen meal."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions multi-day passes as an option, advising the reader to compare them with individual tickets."
+        },
+        {
+          "score": 1,
+          "reason": "The response advises comparing individual tickets with multi-day or combined passes and checking their validity dates and included sites. This directly addresses using passes to cover visits over several days."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions Trail Wallet for tracking spending, gives a daily average, and identifies spending categories such as food, activities, gear, and contingency. However, it does not say that a daily expense cap was set using Trail Wallet or that detailed budgets with categorized spending limits were established. It therefore includes related budgeting elements but omits the criterion’s central claims."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions using budget accommodation and tracking spending, and it flags uncertainty about whether flights are included in the overall budget. However, it does not state that strategies were set to incorporate larger expenses such as flights and accommodation into that budget. It therefore addresses related budgeting elements only partially."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions intended spending-tracking tools and categories to accommodate in the budget, but it does not say that guidance was provided on effective expense categorization, real-time tracking, or adjusting the budget based on spending patterns. These are descriptions of plans and figures, rather than the requested guidance."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions valuing local food and intending to track spending with Trail Wallet, but it does not say that the user sought advice on affordable local food options or on interpreting the app’s spending data to stay within budget. These related mentions do not establish either required element."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses health precautions and mentions using electrolyte tablets and their limitations for dehydration. However, it does not emphasize hydration strategies in hot climates, mention Siem Reap, or state that electrolyte tablets were recommended as a supplement. It therefore covers part of the criterion but misses the specified context and recommendation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response touches on hydration by mentioning electrolyte tablets and cautions that they do not make water safe, and it briefly mentions sun protection. However, it does not provide detailed, comprehensive hydration methods, explicitly recommend sunscreen use, or explain how to access local medical facilities. Its observation that previous hospital contacts were not verified is relevant but does not establish access to care."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions cycling, a long hike, language practice, and a desire for a slower pace with time to rest. However, it does not describe tailored schedules combining walking, biking, and language learning, or explicitly explain how physical activity was balanced with rest to maintain fitness without exhaustion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses cultural immersion through local food, language practice, cultural encounters, and potential destinations, but it does not mention curated resources on local history, museums, or literature. The required means of supporting cultural immersion is therefore absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses travel insurance by identifying coverage adequacy checks, including medical treatment, evacuation, activities, exclusions and cancellation terms. It also reports a small lost-sunglasses claim. However, it does not address filing claims for significant losses, so the compound criterion is only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.6,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends scheduled, regular calls to keep in touch, including calls every two days and weekly calls. However, it does not specify that these should be video calls, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests keeping in touch through short updates and messages, and recommends a daily photo to Sarah. However, it does not recommend sending brief text updates daily; it describes the short updates as occasional."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests keeping in touch by sharing photos and updates, but it does not mention sharing videos. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends staying in touch by sharing photos and short updates through a mutually preferred app. However, it does not specifically suggest using group chats or social media, which are central to the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends consistent scheduled calls, including weekly calls, supplemented by photos and short updates. These suggestions address keeping contacts reassured and involved, with a backup plan for missed check-ins supporting the safety aspect."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 37 days. Instead, the response says the number of days is unknown, so the required answer is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, from March 13 through April 19. Instead, it says the number of days is unknown."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 3 days, satisfying the rubric criterion. The dates provided are also consistent with a three-day elapsed duration."
+        },
+        {
+          "score": 1,
+          "reason": "The response states the required date range, March 25 to March 28. This is semantically equivalent to 'from March 25 till March 28.'"
+        }
+      ]
+    }
+  ]
+}

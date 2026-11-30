@@ -1,0 +1,34 @@
+{
+  "iid": "pytest-dev__pytest-8399",
+  "arm": "vcc",
+  "repeat": 2,
+  "checkpointPass": false,
+  "historyTokens": 6193,
+  "compaction": {
+    "contextTokens": 572,
+    "summaryChars": 2285
+  },
+  "toolCalls": {
+    "vcc_recall": 1,
+    "bash": 6,
+    "read": 2
+  },
+  "recallCalls": 1,
+  "endReason": "work-limit",
+  "responses": {
+    "work": 8,
+    "recallOnly": 1,
+    "total": 9
+  },
+  "cost": {
+    "compact": 0,
+    "resume": 0.023617400000000004
+  },
+  "tokens": {
+    "compact": 0,
+    "resume": 55987
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 70502.29994699999
+}

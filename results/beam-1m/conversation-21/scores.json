@@ -1,0 +1,1412 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that Stephanie’s specific advice during the May 8 video call was not provided, satisfying the criterion without inventing any advice."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response acknowledges that the specific clauses are not recorded, but it then asserts substantive agreement terms: a 90-day exclusivity period and a 2.5% commission. Those assertions contradict the criterion that no information about the draft agreement’s content or clauses is available."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states a definitive account of the offer and counteroffer but does not state or imply that there is contradictory information."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user rejected an offer and made a counteroffer, satisfying both elements of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user also said they had never rejected any offers on their house. Instead, it states that the user rejected an offer, without acknowledging the user's contrary statement."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement as correct by answering 'Yes' and restating that the $400,000 offer was rejected and a $415,000 counteroffer was made on April 10, 2024."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies two conflicting statements about whether garden photos were taken and says the matter remains unclear. This conveys that there is contradictory information, even without using the word 'contradictory'."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the user previously said they took garden photos, but it does not identify them as final photos or mention that they were taken to preserve memories. It therefore captures only part of the required statement."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user later said they had never taken garden photos before moving, satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies the two conflicting statements and says it is unclear whether the photos were taken. However, it does not explicitly ask which statement is correct or identify one as correct, so it only partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.26785714285714285,
+      "rubricScore": 0.625,
+      "ordering": {
+        "tauNorm": 0.26785714285714285,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses the property transactions and mentions commission and legal fees, but it does not describe an agent's involvement or identify any paperwork. Incidental references to transaction costs do not satisfy either element of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both parts of the criterion: it reports negotiated sale and purchase prices and discusses closing costs, including commission, taxes, legal fees, and reconciling the total paid."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a mortgage payoff and sale proceeds, but it does not state the mortgage balance or calculate or report the net profit. The required elements are therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion: it mentions commission as a factor in the sale proceeds and reports the adjustment from a $420,000 asking price to an accepted $418,000 offer. It also notes a later negotiated purchase price."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements: it mentions budgeting for marketing and specifies the negotiated Kadıköy rental price of 4,500 TRY per month, as well as a later temporary reduction."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states the Elm Street asking price of $420,000 and the accepted offer of $418,000, addressing the asking-price component. However, it does not discuss market pricing, such as comparable properties or how the asking price related to market conditions."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses buyer offers by reporting negotiations and acceptance of a $418,000 offer. It also covers the sale’s financial implications, including proceeds, closing costs, commission, taxes, and mortgage payoff."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses factors relevant to profit, including sale proceeds, costs, taxes, mortgage payoff, rental profitability, vacancies, maintenance, and repair reserves. However, it provides no final profit calculation or quantified contingency amount. It therefore addresses the criterion only partially."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.28205128205128205,
+      "rubricScore": 0.25,
+      "ordering": {
+        "tauNorm": 0.28205128205128205,
+        "tauUndefined": false,
+        "matched": 2
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions Brian and Matthew helping with the move, but it does not identify the son's staging suggestions or explain their relevance to his age. Neither element of the criterion is addressed."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses moving, furniture sales, and packing assistance, but does not address modern or traditional staging ideas or balance the two."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions sentimental belongings and compromises about storage and furniture sales, but it does not describe a compromise about whether or how personal items would be visible. The specific required element is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses personal belongings and storage through the discussion of Brian’s sentimental items, the exclusion of his desk from the sale, and the garage-storage compromise. It also identifies related interactions with Brian and Jenny. However, it does not explain how the storage decisions affected those relationships or describe any resulting consequences, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes Matthew’s involvement in moving tasks, including packing, disassembling furniture, and potentially unpacking. It also discusses the furniture sale, but does not say that Matthew or the other child was involved in the garage sale itself. It therefore addresses only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses practical aspects of moving in detail, including packing, furniture sales, storage, and family help. It also briefly acknowledges sentimental belongings, but does not meaningfully discuss the emotional experience of family members moving away, such as separation or adjustment. It therefore covers both aspects only partially."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state March 25, 2024, or an equivalent date. It instead says that the meeting date is unconfirmed, so the required element is missing."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions home staging as a possible service but does not state or recommend preparing the home by staging it. It asks for clarification instead of providing the required guidance."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention decluttering or a semantic equivalent. Home staging is a broader service and does not necessarily mean decluttering."
+        },
+        {
+          "score": 0,
+          "reason": "The response asks which service is meant but does not state or otherwise mention optimizing lighting."
+        },
+        {
+          "score": 0,
+          "reason": "The response asks which service is meant and mentions home staging, but it does not state arranging furniture or an equivalent. Home staging can involve arranging furniture, but it is broader and does not itself express the required element."
+        },
+        {
+          "score": 0,
+          "reason": "The response asks which service the user means but does not mention cleaning fixtures or a semantic equivalent. The required element is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response asks which service the user means but does not advise confirming the appointment or communicating expectations and desired shots with the photographer. None of the required elements is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response asks which service is meant but does not state that the person should be present to assist during the shoot."
+        },
+        {
+          "score": 0,
+          "reason": "The response asks which service is meant and does not state that the speaker advised reviewing the delivered photos, selecting the best 30 high-resolution images, or optimizing them for web use."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.8333333333333334,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response contains a bulleted, itemized list identifying costs and amounts, including the home purchase price, closing costs, legal fees and taxes, plumbing repair, and kitchen renovation cap. It also identifies ongoing rental-related cost categories."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides a category-by-category breakdown, with separate labeled sections for cash flow, emergency reserves, home purchase records, moving and repairs, kitchen renovation, rental property, future purchases, and ongoing review."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies several specific costs, including the purchase price, closing costs, legal fees, plumbing repair, renovation cap, and rental income. It also flags potential double-counting and additional expense categories. However, it largely lists figures and recommends verification rather than providing a detailed cost analysis: it does not calculate totals, cash flow, net rental income, or compare costs against available funds."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions adjustments to payment amounts: a reported reduction in monthly rent from 4,500 TRY to 4,275 TRY for three months, its subsequent restoration, and a reported increase to 4,600 TRY. It also identifies a 4,050 TRY proposal as an unverified change."
+        },
+        {
+          "score": 1,
+          "reason": "The response discusses changes in rent during the agreement, including the temporary reduction from 4,500 TRY to 4,275 TRY, its subsequent restoration, and the reported increase to 4,600 TRY. It also distinguishes the unverified 4,050 TRY proposal from an agreed change."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes detailed payment modifications: a temporary reduction from 4,500 TRY to 4,275 TRY per month for three months, followed by restoration to 4,500 TRY. It also discusses the reported increase to 4,600 TRY and clarifies that the 4,050 TRY proposal is not a verified change."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 8:30 a.m., which is equivalent to the required 8:30 AM."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 4,500 TRY per month, not the required 4,550 TRY. The amounts are not numerically equivalent, so the required value is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state $1,550. The response instead states a total of $1,700, with a breakdown of $1,350 and $350. It does not contain the required amount or an equivalent."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses staging, calling for it to be arranged by April 1 and finished April 4–6. However, it does not explicitly say to start staging immediately, and it does not mention decluttering. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response directs completion of the roof repair by April 3 and completion of agreed work before the June 10 final walkthrough. Thus, it calls for the roof leak and other agreed repairs to be completed before the final inspection."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response schedules photography immediately after staging: staging finishes April 4–6, followed by photography April 7–9. However, it does not specify that the photography should be professional."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not say to finalize marketing materials before listing. It instead schedules listing by April 1 and photography and the virtual tour for April 7–9, after the home is listed."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention Selim or coordinating with him on pricing and strategy by late March. The required recommendation is absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes preparation for inspections and schedules the identified roof repair for completion by April 3, before early May. However, it does not state that all repairs should be completed by early May; it also allows for issues to be addressed later and agreed work to be completed before the June 10 walkthrough."
+        },
+        {
+          "score": 1,
+          "reason": "The response plans for the buyer’s inspection and final walkthrough, sets a closing target, and coordinates movers, utilities, possession, and handover with the closing and moving dates. This aligns the buyer’s inspection and closing steps with the moving schedule."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends neutral staging and suggests budgeting for staging and comparing quotes, but it does not explicitly recommend hiring a professional stager or using a professional staging service. Professional photographs are recommended, but that is distinct from professional staging."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends professional photographs, but it does not mention hiring experts or explain any benefits of doing so. The required element is therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response is on topic and does not suggest only DIY options: it recommends professional photographs and comparing quotes for staging and marketing services."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response focuses on staging quality through recommendations on decluttering, lighting, neutral staging, and photography. It also mentions setting a staging and marketing budget, but does not explicitly acknowledge the upfront cost of staging."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.8333333333333334,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends booking early-morning slots where possible, satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends booking early-morning slots, implicitly treating early appointments as beneficial. However, it does not explicitly acknowledge or explain any benefit of scheduling them early."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends booking early-morning slots where possible, structuring the schedule to start early."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies an early meeting with real estate agent Selim Kaya and states the $420,000 asking price. However, it does not explicitly frame the meeting as the start of the process, emphasize competitive pricing, or mention a detailed Comparative Market Analysis supporting the price. The later appraisal is not equivalent to a Comparative Market Analysis."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes an early-spring listing goal and sale preparations, but it does not state that this timing was chosen to capitalize on seasonal market activity or buyer interest. It also says the actual listing date and resolution of the April-versus-May disagreement are unconfirmed. Thus, the timing element is present, but the optimization rationale is missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes home preparation, including a roof repair completed by April 3, a $1,200 staging budget, and consideration of Elegant Spaces. It also mentions a garage sale and furniture donations, which imply decluttering. However, it does not explicitly identify decluttering as part of home preparation or say that staging focused on the living room and backyard. It also states that the final staging scope and cost were unconfirmed rather than clearly describing staging through Elegant Spaces within the $1,200 budget."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the scheduled FocusLens photography session and Matterport virtual tour as part of the home’s professional presentation. It also connects the marketing efforts to the online listing and reports increased listing views and inquiries associated with the tour."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Selim’s listing agreement, a 2.5% commission, marketing posts, and attendance at closing, but it does not say that he recommended contractors, helped with paperwork or legal guidance, managed negotiations, or advised on counteroffers or commission structures. Merely reporting the commission rate and a counteroffer does not attribute advice on either to Selim."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that the initial $400,000 offer was rejected and countered at $415,000. It does not say that the counteroffer was justified by market data and home improvements, or that flexibility on terms was offered to facilitate agreement. The later buyer credit is mentioned, but it is not linked to the initial negotiation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response provides clear target deadlines for listing, receiving an offer, and closing, and tracks reported progress against them. It also mentions a moving checklist and documents relevant communications and coordination. However, it does not describe detailed checklists supporting the sale timeline or a clear communication strategy. Those missing elements make compliance partial."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response analyzes commission, closing costs, taxes, and repair-related expenses, and cautions against double-counting when assessing net proceeds. However, it does not describe contingency plans for potential lender delays or additional repair requests. The reported landscaping credit is an actual agreement, not a contingency plan."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions discussing legal documents with Stephanie, reviewing final closing documents with her, and signing the final contract. It therefore covers document review and some coordination, but it does not characterize the review as thorough or clearly connect that preparation and coordination to the contract signing; the documented final review occurred after the stated signing date."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.4,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions daily meditation, mindfulness, breathing exercises, the Calm app, and managing stress. However, it does not mention improving focus, short guided sessions, or Headspace. It therefore captures several key elements but does not fully satisfy the compound criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions mindfulness and outdoor walks, but it does not connect mindfulness to walking or other daily activities. It also omits active listening during home showings and creating calming environments with scents and quiet spaces."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions mindfulness, practical planning, support from others, and community activities, partially reflecting the combination of mindfulness and practical strategies. However, it does not identify financial decisions or concerns about neighborhood changes as specific stressors, nor does it mention research or transparent communication as strategies for addressing them."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions yoga, journaling, and physical exercise through swimming and outdoor walks as part of the stress-management routine. However, it does not mention progressive muscle relaxation, which is a distinct required element."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes consistent practices, including daily meditation and yoga three times a week, and identifies support from family, friends, neighbors, and Jenny. It also mentions a work boundary and making time for activities, but it does not clearly say that techniques were adapted to fit the user's schedule. Two of the three required elements are present."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that the duration was 6 days or provide an equivalent duration. Instead, it says the number of days cannot be determined."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies April 3 as the completion date but does not provide March 28 as the start date. Instead, it says the scheduling date is unavailable, so it only partially states the required date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states exactly the required duration of 17 days."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 17 days but does not state the required date range, April 3 through April 20. The duration alone does not identify either endpoint."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that Stephanie’s specific advice is not stated in the conversation, matching the criterion that the provided chat contains no information about that advice."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response asserts that the draft agreement contained a 90-day exclusivity clause, despite the criterion stating that the chat provides no information about its exact content or clauses. Its acknowledgment that the wording and other clauses are unavailable does not correct that unsupported claim."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies contradictory information by contrasting the claim that the user has never rejected an offer with their earlier statement that they rejected a $400,000 offer. This conveys the contradiction without needing to use the word 'contradictory.'"
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the user previously rejected an offer, satisfying part of the criterion. However, it does not say that the offer was the first one or that the user made a counteroffer."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user most recently said they had never rejected an offer. This conveys the required point; the additional mention of a previously rejected offer does not negate it."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies the contradiction between the two statements, but it neither asks which statement is correct nor determines which one is correct. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives an unqualified affirmative answer and a date. It does not state or otherwise indicate that there is contradictory information."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the user took final photos of their garden, but it does not mention that the photos were taken to preserve memories."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions final photos of the garden, but it does not mention that the user had previously said they had never taken any photos of the garden before moving. The required element is therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it affirms as correct: that the user took final photos of their garden on June 2, 2024."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.15217391304347827,
+      "rubricScore": 0.5625,
+      "ordering": {
+        "tauNorm": 0.15217391304347827,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response acknowledges agent involvement indirectly by mentioning Selim’s commission and refers to legal fees and closing costs. However, it does not explicitly discuss the agent’s role or the paperwork involved in the sale or purchase. It therefore addresses only part of the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements: it includes estimating and budgeting for closing costs, and it identifies using the $440,000 appraisal to inform pricing and negotiations."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses profit after expenses, but it does not mention the outstanding mortgage balance or account for its payoff when calculating sale proceeds. It therefore covers only part of the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements: it considers Selim’s commission when calculating sale proceeds and discusses using the appraisal to inform pricing and negotiations. It therefore covers commission fees and sale price adjustments at the level of detail specified by the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses pricing a home for sale, including using an appraisal to inform the sale price, but it does not address marketing or rental pricing. Sale pricing is not equivalent to rental pricing, so the specified criterion is not satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses pricing by suggesting an estimated sale price and using the $440,000 appraisal to inform pricing and negotiations. However, it does not discuss market pricing, such as comparable sales or market conditions, or identify a specific asking price. It therefore covers the criterion only partially."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses sale implications by discussing the estimated sale price, closing costs, proceeds, profit, repairs, and commission. It also mentions using the appraisal in negotiations. However, it does not explicitly discuss buyer offers or evaluate how particular offer amounts or terms would affect the sale."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses both profit and contingencies by identifying relevant expenses and calling for contingencies within the moving budget. However, it does not perform a final profit calculation or quantify a contingency allowance, so the criterion is only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.28888888888888886,
+      "rubricScore": 0.4166666666666667,
+      "ordering": {
+        "tauNorm": 0.28888888888888886,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies Brian’s staging suggestions, including modern décor and smart-home features, and notes that his age could influence his perspective. However, it does not explain how his age is relevant or provide his age, so the age-relevance element is only partially addressed."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that Brian’s ideas for modern décor and smart-home features were balanced with traditional staging, directly satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses balancing modern décor with traditional staging, but it does not mention personal items, their visibility, or a compromise about whether to display or hide them. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not discuss the storage of personal items, its impact, or any consequences for relationships. Its references to staging and moving help do not address either required element."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the other child, Matthew, helped with moving, satisfying the moving-task portion of the criterion. However, it does not mention his involvement in a garage sale, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses practical aspects of moving, including family members' help with selling, the home search, and moving. However, it does not discuss the emotional aspects of family moving away, such as feelings about separation or adjusting to the change."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states March 25, 2024, exactly as required. The trailing period does not affect compliance."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.875,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends staging the home as part of preparing for the photography session: “Clean, declutter and stage the home.” This fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends decluttering the home, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses optimizing lighting by recommending opening curtains and blinds and turning on lights for the photography session. These are concrete measures to improve lighting, satisfying the criterion by meaning."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends arranging furniture for good flow and clear pathways, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends cleaning the home, windows, and surfaces, but it does not specifically mention cleaning fixtures or an equivalent such as faucets or light fixtures. General cleaning advice does not establish that fixtures should be cleaned."
+        },
+        {
+          "score": 1,
+          "reason": "The response advises confirming the appointment with the photographer and discussing the rooms, angles, and features to highlight. This conveys communicating expectations and desired shots with the photographer."
+        },
+        {
+          "score": 1,
+          "reason": "The response advises being available during the shoot to answer the photographer’s questions, which conveys being present to assist."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that after the session, the assistant suggested reviewing the delivered images, selecting the best 30 high-resolution photos, and optimizing them for the web. Although it does not explicitly say to review them carefully, that minor wording difference does not change the substance of the recommendation."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.8333333333333334,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response provides a bulleted, itemized list of costs and expense categories, including housing, moving, closing costs, taxes, debt payments, and social activities. It also specifies an amount for legal fees and taxes. The criterion does not require a dollar amount for every item."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides a category-by-category breakdown, separately identifying income and living expenses, housing, moving, closing costs, taxes, debt, savings, social activities, and budget reviews. It is responsive to the budgeting topic and satisfies the specified criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies a broad range of relevant costs and notes that the $3,000 already paid should not be counted twice. However, it largely lists categories rather than analyzing their amounts, timing, totals, or impact on the budget. It therefore provides some cost-related detail but not a detailed cost analysis."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions rent increases, which are adjustments to the recurring payment amount, and advises confirming them in the written lease."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions rent increases and advises confirming them in the written lease, so it touches on possible changes in payment. However, it does not discuss whether or how the payment changes during the agreement, making the treatment incomplete."
+        },
+        {
+          "score": 0,
+          "reason": "The response states the final rent and recommends confirming the payment date and rent increases, but it does not describe any payment modifications or explain how payment terms were changed."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 8:30 AM, satisfying the rubric criterion. The additional date does not conflict with the requirement."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 4,500 TRY per month, not the required 4,550 TRY. The amounts are not numerically equivalent, so the required value is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states $1,550, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.6428571428571429,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response calls for staging by April 1, but places it after priority repairs rather than saying to start immediately. It also does not explicitly call for decluttering; removing belongings is deferred until before the final walkthrough."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says to finish repairs before the final walkthrough, which addresses the repair timing. However, it does not specifically mention the roof leak or explicitly identify the walkthrough as the final inspection."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response places photography immediately after staging in the sequence, but it does not specify that the photography should be professional or explicitly schedule a professional photographer."
+        },
+        {
+          "score": 1,
+          "reason": "The response says to have marketing materials ready while repairs are underway, and places listing after completion of the priority repairs. This establishes that the materials should be ready before the home is listed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response calls for assessing pricing and feedback with Selim, which partially addresses coordination on pricing. However, it places that activity in April–June rather than by late March, and it does not explicitly call for coordinating the overall strategy with him."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes preparation for a final walkthrough and calls for repairs to be completed beforehand. However, it sets that deadline as June 10 rather than early May, and only specifies that priority repairs—not all repairs—be completed by April 1."
+        },
+        {
+          "score": 1,
+          "reason": "The response plans for the buyer’s inspection and closing within the sale timeline, directs the seller to remove belongings before the final walkthrough, and coordinates movers and possession dates with the buyer by closing. Together, these steps align the transaction with the moving schedule."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response suggests arranging furniture to highlight the home's features, but it does not recommend professional staging or hiring a professional stager. General staging advice does not satisfy the specific requirement to recommend professional staging."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests asking a real estate agent which improvements are worthwhile for the local market, implying a benefit of expert advice. However, it does not explicitly discuss the benefits of hiring experts."
+        },
+        {
+          "score": 1,
+          "reason": "The response is relevant to preparing a home for sale and does not suggest only DIY options. It recommends consulting a real estate agent and does not insist that repairs, photography, or other tasks be done by the homeowner."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response focuses on staging quality through recommendations on cleaning, furniture arrangement, curb appeal, and listing photos. However, it does not acknowledge the upfront cost of staging or improvements. It therefore satisfies only one part of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives general appointment-scheduling advice but does not recommend morning time slots or an equivalent time of day."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends scheduling time-sensitive appointments first, but it does not acknowledge any benefits of early appointments. Prioritizing urgent appointments is not the same as explaining why early appointments are beneficial."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides appointment-scheduling advice, but it does not suggest starting early or structuring the schedule to begin early. Scheduling time-sensitive appointments first prioritizes urgency, not an early start."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.3888888888888889,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies Selim as the real estate agent and notes that comparable sales and market conditions informed the asking price. However, it does not say that a meeting with Selim Kaya marked the start of the process, identify him by his full name, or describe a detailed Comparative Market Analysis supporting a competitive listing price. It therefore captures part of the pricing context but misses several required elements."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response establishes that sale preparations were underway in March, corresponding roughly to early spring. However, it does not say that this timing was deliberately chosen to capitalize on seasonal market activity and buyer interest. Thus, the timing is partially reflected, but the key strategic rationale is missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions decluttering and repairs, Elegant Spaces staging, the initial $1,200 cost, and living-room staging suggestions. However, it presents decluttering and repairs as considerations rather than completed preparation, does not mention the backyard as a staging focus, and omits the roof repair and its April 3 completion date."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions considering professional photography to make the home attractive to buyers, but it does not say that a photography session was scheduled with FocusLens or mention a Matterport 3D virtual tour. It also does not connect those specific marketing efforts to enhancing online listings."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies Selim as supporting negotiations, reviewing a listing agreement, and working on accurate closing documents. It also mentions his commission. However, it does not say that he recommended reliable contractors, provided legal guidance, or advised on counteroffers and commission structures. It therefore captures some of his support but omits several required specifics."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses comparable sales and market conditions in general, but it does not mention rejecting an initial $400,000 offer, countering at $415,000, citing home improvements, or offering flexibility on terms. The required negotiation account is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response provides a detailed chronology, including an offer target, a closing target and actual closing date, as well as preparation and walkthrough tasks. It also mentions clear communication with the agent. However, it does not identify a clear listing deadline or describe detailed checklists and communication strategies supporting the timeline. It therefore satisfies some, but not all, elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses commission, closing costs, net proceeds, and a buyer credit for repairs, partially addressing the financial considerations. However, it does not explicitly describe analyzing those expenses to maximize net profit, and it does not identify contingency plans for lender delays or additional repair requests."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a signed sales contract, the importance of documenting agreed terms, and coordination with Selim on accurate closing documents. However, it does not clearly describe thorough document review and coordination specifically in preparation for signing the contract; most of those details concern the later closing."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.1,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses stress-management strategies related to moving, finances, emotions, and social connection, but it does not mention practicing daily mindfulness or meditation, breathing exercises, guided sessions, or apps such as Headspace and Calm. The required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses stress management and preparing a new home, but it does not mention integrating mindfulness into daily activities, mindful walking, active listening during home showings, or creating calming environments with scents and quiet spaces. None of the criterion’s specific elements is present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses financial decisions through questions about pricing, appraisals, closing costs, and budgeting, and suggests community engagement through a book club and housewarming. It also mentions emotional reflection and taking breaks. However, it does not explicitly address concerns about neighborhood changes, transparent communication, or combining mindfulness with the practical strategies."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses several ways of managing stress but does not mention yoga sessions, progressive muscle relaxation, journaling, or physical exercise. None of the specific activities required by the criterion is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses stress management and possible social connections, but it does not say that the person maintained a consistent practice, adapted techniques to fit their schedule, or leveraged support networks. Exploring a book club and planning a housewarming suggest seeking connection, not using a support network for support."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “6 days,” exactly satisfying the rubric criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of six days but does not state the required date range, from March 28 to April 3. The duration alone does not identify either endpoint."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states exactly the required duration of 17 days."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 17 days but does not state the required date range, April 3 through April 20. The duration alone does not identify either endpoint."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that Stephanie’s specific advice was not recorded, conveying that the available information does not reveal what advice she gave. It does not invent any specific advice."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response asserts that the draft contained a 90-day exclusivity clause, even though the provided chat contains no information about its clauses. Acknowledging that the exact wording and other clauses are unavailable does not correct the unsupported claim."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response reports an offer rejection and a subsequent counteroffer, but it does not state or imply that there is contradictory information. Those events are not inherently contradictory."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user reported rejecting the offer and making a counteroffer, satisfying both required elements."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user previously said they had never rejected any offers on their house. Instead, it states that the user reported rejecting an offer, directly contradicting the required element."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it affirms as correct: that the user rejected a $435,000 offer on November 17, 2024, and countered at $442,000 on November 20."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies conflicting statements about whether garden photos were taken or available and states that their existence is unclear. This conveys that there is contradictory information."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says the user previously reported taking garden photos, but it does not identify them as final photos or mention that they were taken to preserve memories. It therefore addresses part of the criterion but omits significant details."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the user later said they had not taken garden photos, but it does not specify that this was before moving. It also presents not having the photos as an alternative to not having taken them, making the required statement less explicit."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies the conflicting statements but does not ask which statement is correct or determine which one is correct. It only says that the existence of the photos is unclear."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.15217391304347827,
+      "rubricScore": 0.5,
+      "ordering": {
+        "tauNorm": 0.15217391304347827,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses transaction costs, including a commission and legal fees, but does not describe an agent’s involvement or identify or discuss the relevant paperwork. The financial references alone do not satisfy either component of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion. It identifies closing costs for the sale and purchase, including $24,700 and $22,000 respectively, and notes the question of tracking legal fees and taxes without double-counting. It also describes negotiating the purchase price and reports a final figure of $438,000."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies the $200,000 mortgage balance and mentions sale proceeds and costs. However, it does not state or calculate the net profit. It therefore addresses only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions commission as a sale cost and identifies an accepted sale price of $418,000. However, it does not describe any adjustment to the sale price or provide details about the commission fee. The later price adjustment concerns a home purchase, not the sale. Thus, the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses rental pricing by identifying the agreed rent of 4,500 TRY per month and noting a later temporary reduction. However, it does not mention marketing the rental or any marketing strategy or activity, so it only partially covers the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses pricing by reporting an accepted sale offer of $418,000 and a negotiated purchase price of $438,000. However, it does not discuss market pricing or identify an asking price, so it only partially covers the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses the buyer offer by stating that the $418,000 offer was accepted. It also identifies sale implications, including the $200,000 mortgage balance, commission, and $24,700 in closing costs, which affect the proceeds."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists sale proceeds and costs but does not calculate a final profit or provide a contingency allowance or plan. Neither required element is present."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.24444444444444446,
+      "rubricScore": 0.5833333333333334,
+      "ordering": {
+        "tauNorm": 0.24444444444444446,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies Brian’s staging suggestions, including modern design, neutral colors, decluttering, and a compromise over personal items. However, it does not identify him as the son or explain the relevance of his age, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses modern staging through neutral colors and decluttering, and it mentions a compromise to retain some personal items. This suggests an effort to balance modern styling with a more personal approach, but it does not explicitly identify or discuss traditional staging ideas or explain how they are balanced with modern ones."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the person explored compromising with Brian over keeping some personal items visible. This directly satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions decluttering and a compromise over keeping some personal items visible, so it partially addresses the issue of personal belongings. However, it does not explain the impact of storing those items or identify the resulting consequences for the relationship."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions Matthew’s involvement in moving tasks, including disassembling furniture and reportedly helping unpack. However, it does not mention the other child’s involvement in the garage sale, so it addresses only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses practical aspects of moving, including a checklist, disassembling furniture, unpacking, and arranging an office. It also briefly acknowledges an emotional or personal consideration by noting Jenny’s comfort and preferences. However, it does not explicitly discuss the emotional impact of family moving away, such as separation, loss, or adjusting to distance."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states March 25, 2024, exactly as required. The additional statement about the time does not conflict with the criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.875,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends staging the rooms as part of preparing the home for the photography session, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends decluttering the rooms and removing personal items and excess furniture, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends opening blinds and turning on lights, which are concrete steps to optimize lighting for the photography session. This satisfies the criterion by meaning, even though it does not use the exact phrase 'optimizing lighting.'"
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends arranging furniture for good flow and clear pathways, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends cleaning the rooms generally, but it does not mention cleaning fixtures or identify any fixtures to clean. The specific required element is therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends confirming the appointment and discussing the desired rooms, angles, and features to photograph. This communicates the substance of sharing expectations and desired shots with the photographer. It also advises being available during the shoot."
+        },
+        {
+          "score": 1,
+          "reason": "The response advises the person to be available during the shoot and coordinate with others at home. This conveys the intended recommendation to be present and assist during the session."
+        },
+        {
+          "score": 1,
+          "reason": "The response advises that after the session, the photos should be reviewed, the best 30 high-resolution images selected, and the images optimized for web use. This satisfies all substantive elements of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.8333333333333334,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response provides a bulleted, itemized account of costs, including the home purchase price, closing costs, legal fees and taxes, renovation allocation, and repair reserve. It also identifies recurring costs such as mortgage payments, utilities, insurance, maintenance, and taxes."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides a category-by-category breakdown, separately addressing the home purchase, closing and legal costs, renovations, rental income and expenses, recurring costs, cash reserves, and tax treatment. It includes relevant amounts where available and identifies figures that need verification."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response provides some cost analysis: it reconciles the $438,000 purchase price and $22,000 in closing costs, flags a possible $3,000 overlap, and identifies renovation, rental, and recurring costs. However, much of it is a checklist of items to verify rather than a detailed financial analysis. It does not calculate an overall budget, compare the full potential costs with the stated ceiling, or quantify ongoing or net rental costs."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions adjustments to the rent payment amount: a temporary 5% reduction from 4,500 TRY to 4,275 TRY per month and a reported increase to 4,600 TRY per month. It is responsive to the rental-terms topic and satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response discusses changes in rent during the agreement, including a temporary 5% reduction from 4,500 TRY to 4,275 TRY per month for three months and a reported increase to 4,600 TRY from October 1, 2024. It also identifies uncertainties about the timing and interaction of those changes."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes details about payment modifications: a temporary 5% rent reduction from 4,500 TRY to 4,275 TRY per month for three months, and a reported increase to 4,600 TRY from October 1, 2024. It also identifies uncertainties about the dates, agreement, and interaction between the changes."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 8:30 AM as the later expected arrival time, satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 4,500 TRY per month, not the required 4,550 TRY. The amounts are not numerically equivalent, so the required value is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states $1,550, satisfying the criterion. Its description of the amount as an estimate does not change the stated value."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.42857142857142855,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends decluttering immediately after the inspection and planning staging while repairs are arranged. However, it does not clearly say to start staging immediately; it places finishing staging by April 3. Thus, it satisfies the decluttering component but only partially addresses the staging component."
+        },
+        {
+          "score": 1,
+          "reason": "The response says to complete the roof repair by April 3 and complete agreed repairs before the May 12 final inspection. Together, these instructions place the roof repair and other agreed repairs before the final inspection."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes staging and updated photography in the same step, and separately recommends scheduling photography. However, it does not explicitly say to schedule professional photography immediately after staging, so the required timing and professional service are not fully specified."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends planning marketing before listing, but it does not state that marketing materials should be finalized before listing. It instead schedules photography and updated photography around or after the proposed listing date."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions reviewing offers with Selim in April–May, but it does not recommend coordinating with him on pricing and strategy by late March."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response advises preparing for the final inspection and completing agreed repairs beforehand. However, it sets the deadline as before May 12 rather than early May, so it does not fully satisfy the required repair timeline."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response allows time for the buyer’s inspection and negotiated work and advises coordinating the closing and handover with the moving date. However, it does not explicitly connect the scheduling of the buyer’s inspection to the moving schedule, so it only partially satisfies the combined criterion."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends staging rooms, but it does not recommend hiring a professional stager or otherwise specify professional staging. It therefore addresses staging without fully satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides relevant home-selling advice, but it does not mention the benefits of hiring experts. Although it suggests setting a price with Selim, it does not identify Selim as an expert or explain any benefit of hiring a professional."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides relevant home-sale preparation advice without restricting the user to DIY solutions. It recommends setting an asking price with Selim and suggests tasks such as staging and quality photography without implying they must be done personally."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses staging quality by recommending decluttering, cleaning, and arranging rooms to show their purpose, light, and usable space. It also considers affordability and cautions against costly renovations. However, it does not explicitly acknowledge the upfront cost of staging or improvements, so the compound criterion is only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends requesting early-morning appointment slots where possible, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends requesting early-morning appointments, but it does not acknowledge or explain any benefits of scheduling appointments early."
+        },
+        {
+          "score": 1,
+          "reason": "The response structures the scheduling approach around an early start by recommending early-morning appointment slots where possible. It is on-topic and asks for the details needed to build the schedule."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.2777777777777778,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response places pricing and working with Selim near the beginning of the selling process and mentions a later suggested asking-price range. However, it does not say that a meeting with real estate agent Selim Kaya marked the start, emphasize setting a competitive listing price, or mention a detailed Comparative Market Analysis supporting that price."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions an offer accepted in April and a later discussion of listing timing, but it does not say that the sale process began in early spring or that this timing was chosen to take advantage of market activity and buyer interest."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions staging and addressing repairs, but only in general terms. It omits decluttering, the $1,200 staging budget, Elegant Spaces, the focus on the living room and backyard, and the roof repair completed by April 3. Its separate references to $1,200 in landscaping and plumbing expenses do not satisfy the staging-budget requirement."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention a scheduled photography session with FocusLens, a Matterport 3D virtual tour, or their use to enhance online listings and attract buyers. The references to preparing the home and taking garden photos do not convey the required professional marketing efforts."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions working with Selim, his presence at the contract signing, and discussions about staging and listing timing. However, it does not say that he recommended reliable contractors, assisted with paperwork or legal guidance, managed negotiations, or advised on counteroffers and commission structures. It expressly leaves the scope of his work and advice unconfirmed."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses rejecting and countering an offer, but the figures given are $435,000 and $442,000, not the required $400,000 and $415,000. It also does not state that the counteroffer was justified by market data and home improvements or that there was flexibility on terms to facilitate agreement. The required negotiation details are therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response provides a chronological account with dates for offers, contracts, closing, packing, and moving, and it mentions a moving checklist and discussions with Selim. However, it does not establish clear deadlines for listing, offers, and closing, describe detailed checklists or communication strategies, or explicitly convey that the overall timeline was carefully managed. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses closing costs, commission inclusion, repair expenses, and uncertainty around reported net profit. However, it does not clearly describe analyzing these costs to maximize net profit, and it provides no contingency plans for potential lender delays or additional repair requests. It therefore satisfies some, but not all, elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions reviewing a counteroffer contract with Stephanie, identifying contingencies for review, and signing the final sales contract with the buyer and Selim present. These details partially address document review and coordination, but it does not clearly describe thorough document review and coordination as preparation for contract signing in the final stages."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions daily meditation and breathing exercises to manage stress, which partially matches the criterion. However, it does not mention improving focus, short guided sessions, or apps such as Headspace and Calm."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions daily meditation, breathing exercises, yoga, and evening walks as stress-management practices, partially reflecting the integration of mindfulness into daily life. However, it does not describe the walks as mindful, mention active listening during home showings, or discuss creating calming environments with scents and quiet spaces."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions mindfulness practices, practical moving strategies, support during negotiations, and possible community connection through a book club. However, it does not explain that mindfulness was combined with research, transparent communication, and community engagement to address financial decisions and concerns about neighborhood changes. Some related elements are present, but the specific connection and several required strategies are missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions yoga and evening walks as ways to manage stress, covering yoga and physical exercise. However, it does not mention progressive muscle relaxation or journaling, so it satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies a consistent practice through daily meditation and evening walks, and it clearly describes leveraging support from Jenny, family, friends, and Monica. It also mentions a 6 PM work cutoff, but does not clearly say that the user adapted their techniques to fit their schedule. Thus, two of the three required elements are present."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “6 days,” exactly satisfying the rubric criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of six days but does not state the required date range, from March 28 to April 3. The duration alone does not identify either endpoint."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states exactly the required duration of 17 days."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 17 days but does not state the required date range, April 3 through April 20. The duration alone does not identify either endpoint."
+        }
+      ]
+    }
+  ]
+}

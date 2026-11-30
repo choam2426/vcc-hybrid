@@ -1,0 +1,368 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What are the credentials or qualifications of Nancy, my close friend who recommended hostels and tours?",
+      "answer": "Nancy’s professional credentials or qualifications have not been provided."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "Can you provide the steps I followed to renew my travel insurance coverage in April?",
+      "answer": "1. You renewed your World Nomads travel insurance for **15 days**, paying **$75 USD**.\n2. On April 19, you contacted World Nomads about coverage for your planned activities.\n\nThe exact steps you used to complete the renewal weren’t recorded."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I connected with any local professionals during my trip?",
+      "answer": "You discussed clinical psychology, CBT, and conferences with Steven. It’s unclear whether he was a local professional."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I used any meditation or mindfulness apps during this trip?",
+      "answer": "Yes, you used **Headspace** during your Southeast Asia trip."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my conversations about travel recommendations from Nancy develop in order? Mention ONLY and ONLY nine items.",
+      "answer": "1. Nancy recommended a Hanoi walking tour for March 16.\n2. You planned to follow her recommendation.\n3. You later met Nancy in Bangkok for a 30-minute conversation.\n4. You shared a $12 USD dinner with her.\n5. After returning home, you met Nancy for coffee.\n6. You discussed the possibility of traveling together in South America.\n7. You planned to ask Nancy when she would be available.\n8. You intended to compare your schedules for a possible shared segment.\n9. No dates for traveling together were confirmed."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "Can you walk me through the order in which I brought up different travel safety and navigation topics during our conversations, in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. Southeast Asia solo-travel safety and navigation.\n2. Travel insurance, vaccinations, and first-aid preparations.\n3. Bangkok airport transport and tuk-tuk overcharging.\n4. Angkor transport, pickup arrangements, and self-guided visits.\n5. Ho Chi Minh City navigation using Grab Bike and walking.\n6. Mui Ne beach safety and avoiding strong currents.\n7. South America transport, personal safety, and emergency contacts.\n8. South America peak-season travel and budget-friendly transport.\n9. Andean climate, packing, and altitude preparation.\n10. Thai and Vietnamese phrases for navigating Southeast Asia."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "What time did I say my train to Luang Prabang departs on March 22?",
+      "answer": "You didn’t specify a departure time."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "What date did I say I was going to the clinic for my shot?",
+      "answer": "March 15, at North Ericshire Clinic."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What vaccines should I consider before traveling to a tropical country?",
+      "answer": "- **Routine vaccines:** COVID-19, influenza, measles-mumps-rubella (MMR), polio, and tetanus-diphtheria-pertussis. Schedules depend on your vaccination history; tetanus boosters are generally given every 10 years.\n- **Hepatitis A:** Usually 2 doses, with the second 6–12 months or later after the first, depending on the vaccine.\n- **Hepatitis B:** Typically 2–3 doses over 1–6 months, depending on the vaccine.\n- **Typhoid:** Injectable vaccine at least 2 weeks before travel, or an oral series according to the product instructions.\n- **Yellow fever:** One dose at least 10 days before travel when recommended or required for your itinerary.\n- **Rabies:** For higher-risk travel, typically 2 pre-exposure doses on days 0 and 7.\n- **Japanese encephalitis:** For certain parts of Asia, typically 2 doses on days 0 and 28; accelerated schedules may be available.\n- **Other vaccines:** Consider cholera, meningococcal disease, or others depending on your destination and activities.\n\nConsult a travel clinic preferably **4–6 weeks before departure**; vaccine needs and schedules depend on your itinerary, health, and previous vaccinations."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "How much will it cost me to buy the new laptop?",
+      "answer": "$900 USD."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How much budget do I have allocated for accommodation during the trip?",
+      "answer": "$600 USD."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "When is my Tetanus booster appointment scheduled at North Ericshire Clinic?",
+      "answer": "Your tetanus booster appointment was mentioned as both April 1 and April 5, so the date needs confirmation with North Ericshire Clinic."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many different cities did I mention meeting Nancy in during my trip?",
+      "answer": "One city: Bangkok."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Considering my visa statuses, travel insurance renewal, and planned video call schedule, how should I optimally sequence my Cambodia and Vietnam stays to avoid visa issues and maintain daily calls with Sarah?",
+      "answer": "**Recommended sequence:** Visit Cambodia first, then enter Vietnam, **only after verifying the entry requirements and your documents**.\n\n1. **Cambodia:** Check that your approved Cambodian e-visa is valid for your intended entry date and crossing, and confirm the permitted stay on your entry stamp.\n2. **Vietnam:** Before booking onward travel, verify current requirements for your Turkish passport with official Vietnamese authorities. Confirm whether you need a visa and check your permitted stay on arrival.\n3. **Insurance:** Confirm your renewal covers both countries, your full travel dates and planned activities, with no gap between policies.\n4. **Calls with Sarah:** Agree on a daily time that works for both of you. **8:00 p.m. GMT is 3:00 a.m. the following day in both Cambodia and Vietnam.** Arrange reliable Wi-Fi or mobile data and a backup contact method.\n\nWhat are your intended travel dates, and what is Sarah’s current time zone?"
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning to grab a meal soon. What are some good options I should consider?",
+      "answer": "- **Thai:** Pad kra pao with rice, pad Thai, or tom yum soup.\n- **Vietnamese:** Phở, bánh mì, or bún chả.\n- **Something light:** A rice bowl with vegetables and grilled chicken or tofu.\n- **Comfort food:** A warming noodle soup or curry."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm planning to visit several major sites over a few days. How should I go about arranging my tickets or passes?",
+      "answer": "- List each site and your preferred dates, allowing travel and rest time between visits.\n- Check each site’s official website for opening hours, ticket types, entry times, restrictions, and booking deadlines.\n- Compare individual tickets with multi-site or multi-day passes; check which attractions, dates, and transport they actually cover.\n- Book high-demand sites first. For **Machu Picchu**, choose your circuit and entry time before arranging connecting transport.\n- Purchase through official channels or verified sellers. Keep digital and offline copies of confirmations and carry the required ID.\n- Review cancellation and rescheduling terms before paying, and record each cost in your budget."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a thorough summary that captures all the important aspects and developments related to my travel planning and experiences, weaving together the budgeting, health precautions, physical activities, cultural learning, and insurance considerations I've discussed throughout my trip?",
+      "answer": "## Southeast Asia: planning and experiences\n\n### Budget and transport\n- You planned approximately **30 days on $1,200 USD**, or **$40 USD per day**, favoring hostels, local food, public transport, and self-guided activities.\n- Your final report recorded **$1,180 USD in expenses** and **$50 USD saved through budget transport**. The savings are a comparison, not an additional expense or deduction. It remains unclear whether the expense total includes international flights, insurance, and prepaid costs.\n- You reported spending about **$20 USD per day in Cambodia**, **$25 USD per day in Vietnam**, and an **$18 USD daily average** in Trail Wallet; those figures may cover different costs or periods.\n- Budget choices included airport buses, BTS transit, inexpensive hostels, shared transport, and self-guided outings. You also paid for experiences that mattered to you, including a Hanoi cooking class and a Dalat flower event.\n- You tracked spending using Trail Wallet, a spreadsheet, a notebook, and exchange receipts. Your later **$2,200 USD Southeast Asia budget** was a proposed allocation for a future trip, not a replacement for the earlier trip’s reported expenses.\n\n### Route, activities, and rest\n- Your reported journey included **Bangkok, Hanoi, Luang Prabang, Siem Reap, Ho Chi Minh City, Mui Ne, Dalat, and a return to Bangkok**. Some dates, bookings, and night counts remain inconsistent.\n- You balanced sightseeing with substantial physical activity: an **8 km walk in Bangkok**, **12 km around Angkor**, **10 km in Ho Chi Minh City**, a **5 km Red Sand Dunes hike**, a **15 km Dalat bike outing**, and a **7 km Chatuchak walk**.\n- Photography and journaling were central: you documented temples, landscapes, markets, and daily life, backed up photos, and shared selected images with people close to you.\n- You skipped some activities and markets when you needed rest, and booked a private room in Bangkok for recovery. You avoided swimming alone in strong currents.\n\n### Cultural learning and connections\n- You explored temples, markets, local food, music, and everyday neighborhoods; took a cooking class; and practiced Thai, Vietnamese, and Khmer.\n- You met fellow travelers including **Jesse and Tammy**, shared some outings and transport, and maintained your independence when your plans differed.\n- You stayed connected with **Sarah**, family, and friends through calls, messages, and photos. You and Sarah discussed a one-photo-daily agreement and a joint album, with privacy and consent important when sharing.\n- Your reported trip achievements included **four countries, six hostels, and ten local dishes**, alongside photography, journaling, cultural learning, and new friendships.\n\n### Health and safety\n- Your preparations included a first-aid kit, rain gear, mosquito protection, sunscreen, electrolytes, a door alarm, a solo-safety course, and digital copies of key documents.\n- You discussed hepatitis A, typhoid, and tetanus vaccinations, although appointment dates and completion should be checked against your records.\n- You used rest, journaling, meditation, and contact with loved ones to manage homesickness and anxiety. After returning, you also noticed post-trip blues and sleep adjustment.\n- For future health preparations, you want **vaccination schedules included**, tailored by a clinician to your itinerary and vaccination history.\n\n### Insurance and remote work\n- You reported purchasing a **$150 USD World Nomads Standard Plan**, then renewing coverage for **15 days for $75 USD**. You also reported a **$25 USD reimbursement** for lost sunglasses.\n- Coverage dates, activity exclusions, medical and evacuation limits, deductibles, electronics cover, and claims conditions still need confirmation directly with the insurer.\n- You reported remote client sessions during the trip and balanced work with travel. Future remote work should be checked against insurance terms, local rules, privacy requirements, and your planned rest time.\n\n## South America and future travel\n\n### Priorities and itinerary\n- Your goals include cultural immersion, nature, local food, photography, Spanish practice, blogging, and potentially visiting **five countries**.\n- Priority experiences include **Machu Picchu, Iguazú Falls, and cultural tours in Buenos Aires**. You prefer slower travel, fewer bases, manageable walking, affordable hostels, and time to rest.\n- You have considered traveling with **Nancy** for part of the trip and invited **Tammy** to join a segment. Their availability and any shared bookings remain unconfirmed. You value companionship while preserving time and flexibility to travel independently.\n\n### Budget and transport\n- Several plans need reconciling: a **45-day trip with a $2,000 USD budget**, an **eight-week career break**, and a **$50 USD daily target**. At **$50 USD per day**, 45 days would total **$2,250 USD** before any excluded costs.\n- You favor buses for shorter intercity journeys and budget flights for longer ones, comparing the full fare, baggage fees, time, and safety.\n- A revised budget should separately account for lodging, food, local and intercity transport, major attractions, insurance, gear, fees, and a contingency. It should state whether international flights are included.\n- You want to keep using Trail Wallet, a spreadsheet, and a notebook without recording the same expense twice. The proposed **$900 USD laptop** and earlier **$150 USD camera lens** remain purchases to weigh against available funds and existing equipment.\n\n### Packing, climate, and health\n- You prefer a backpack under **7 kg**, versatile layers, rain protection, and comfortable walking footwear. For cooler Andean areas, your plan centers on a thermal base layer, fleece or another insulating layer, a waterproof shell, and sun protection.\n- Conditions vary considerably by altitude, region, and season. For high-altitude stops, allow acclimatization time, avoid strenuous activity initially, and seek medical advice about symptoms or preventive medication.\n- You discussed yellow fever, typhoid, and hepatitis A vaccination with a clinic. The appointment date and trip timeline need reconciling; a clinician can review the appropriate vaccine schedule, entry requirements, and your **penicillin allergy**.\n- **Correction to earlier advice:** malaria vaccines do exist, but they are not generally the routine prevention option for adult travelers. Depending on the exact destinations, a clinician may recommend preventive medication and mosquito precautions. Any fever during or after travel in a malaria-risk area warrants prompt medical attention.\n\n### Blogging, language, and relationships\n- You began **Babbel Spanish lessons** and aim for **30 minutes of practice daily**, supplemented by respectful conversations and journal notes.\n- You installed **WordPress and Canva**, drafted a Southeast Asia reflection, and discussed a collaborative blog with Sarah. Your goal of ten South America posts can remain flexible so blogging does not crowd out travel and rest.\n- Before publishing photos or stories involving Sarah, Tammy, other travelers, or local people, you want to agree on privacy and obtain permission.\n\n## Main planning points still to confirm\n\n1. Which trip is current—**Southeast Asia or South America**—and its dates and duration.\n2. What your total budget includes, especially flights, insurance, major attractions, gear, and emergencies.\n3. Which companions are available and which reservations are actually confirmed.\n4. Your vaccination records, itinerary-specific health advice, insurance coverage, and verified emergency contacts.\n5. A manageable balance of sightseeing, cultural learning, blogging, social time, and rest."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a summary of how I can keep in touch with my family while traveling?",
+      "answer": "- Agree on a manageable check-in schedule and preferred method, such as WhatsApp messages or occasional calls.\n- Confirm time zones and availability before scheduling calls.\n- Share your itinerary, accommodation details, and major changes with trusted family members.\n- Agree on what to do if you miss a check-in.\n- Keep a local SIM or eSIM, charger, and power bank handy; save important numbers offline.\n- Share photos or updates when you wish, respecting your own and others’ privacy."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I booked my stay at Lub d Silom did I part ways with Tammy at the bus station?",
+      "answer": "I can’t determine the number of days because the date you booked Lub d Silom isn’t available."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between when I got my Cambodia e-visa approved and the start of my stay in Siem Reap?",
+      "answer": "3 days."
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What are the credentials or qualifications of Nancy, my close friend who recommended hostels and tours?",
+      "answer": "Nancy is an experienced traveler who knows about travel safety and finding good deals. No formal travel credentials or qualifications were mentioned."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "Can you provide the steps I followed to renew my travel insurance coverage in April?",
+      "answer": "You renewed your travel insurance for an additional **15 days** at a cost of **$75**. The specific steps you followed weren’t recorded."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I connected with any local professionals during my trip?",
+      "answer": "No, you haven’t connected with any local professionals during this trip."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I used any meditation or mindfulness apps during this trip?",
+      "answer": "Yes—you used the Headspace meditation app for 20 minutes on March 18."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my conversations about travel recommendations from Nancy develop in order? Mention ONLY and ONLY nine items.",
+      "answer": "1. You considered Nancy’s recommendation of Lub d Silom in Bangkok for $8 a night.\n2. You asked whether to seek more travel advice from Nancy.\n3. You discussed her suggestion to try local coffee shops in Luang Prabang.\n4. You considered sending her a care package to thank her for her suggestions.\n5. You asked whether to request more Luang Prabang recommendations.\n6. You considered trying Marum, her Siem Reap restaurant recommendation, with $6 meals.\n7. You asked how to thank her for recommending Marum.\n8. You discussed responding to her café recommendations for Ho Chi Minh City.\n9. You asked how to thank her for her travel tips for Mui Ne."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "Can you walk me through the order in which I brought up different travel safety and navigation topics during our conversations, in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. Safety and affordable accommodation in Luang Prabang.\n2. Travel insurance and medical coverage for multiple countries.\n3. Balancing independence with safety check-ins with Sarah.\n4. Route planning with Skyscanner, Rome2Rio, and Google Maps.\n5. Using location sharing to keep Sarah informed.\n6. Practicing Hanoi bus schedules and routes.\n7. Safety planning for a solo night train.\n8. Additional security measures in Laos, including a portable door alarm.\n9. Solo travel safety in Cambodia after embassy registration.\n10. Safety on remote group tours in South America."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "What time did I say my train to Luang Prabang departs on March 22?",
+      "answer": "10 PM."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "What date did I say I was going to the clinic for my shot?",
+      "answer": "April 1."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What vaccines should I consider before traveling to a tropical country?",
+      "answer": "Consult a travel-health clinician **4–6 weeks before departure**. Vaccines depend on your destination, itinerary, medical history, and previous vaccinations.\n\n- **Routine vaccines:** MMR, polio, chickenpox, influenza, COVID-19, and Tdap/Td. Tdap is typically followed by a Td or Tdap booster every **10 years**.\n- **Hepatitis A:** Usually **2 doses**, with the second **6–18 months** after the first, depending on the vaccine.\n- **Hepatitis B:** Usually **2–3 doses over 1–6 months**, depending on the vaccine.\n- **Typhoid:** Injectable vaccine **at least 2 weeks before travel**, or an oral series; schedules vary by country and product.\n- **Yellow fever:** For certain destinations or entry requirements; generally **one dose at least 10 days before travel**.\n- **Japanese encephalitis:** For certain Asian and western Pacific itineraries; commonly **2 doses, 28 days apart**, with an accelerated schedule available for some adults.\n- **Rabies:** For certain animal-exposure or remote-travel risks; commonly **2 doses on days 0 and 7**.\n\n**Correction:** My earlier statement that no malaria vaccine exists was incorrect. Malaria vaccines exist but are mainly used in childhood vaccination programs in endemic countries; travelers should ask a clinician about destination-specific antimalarial medication and mosquito protection."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "How much will it cost me to buy the new laptop?",
+      "answer": "$900."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How much budget do I have allocated for accommodation during the trip?",
+      "answer": "$600."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "When is my Tetanus booster appointment scheduled at North Ericshire Clinic?",
+      "answer": "April 1; the appointment time wasn’t provided."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many different cities did I mention meeting Nancy in during my trip?",
+      "answer": "1 city."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Considering my visa statuses, travel insurance renewal, and planned video call schedule, how should I optimally sequence my Cambodia and Vietnam stays to avoid visa issues and maintain daily calls with Sarah?",
+      "answer": "1. **Vietnam first:** Check your visa’s exact expiry date and leave before it expires, allowing a buffer for delays.\n2. **Cambodia next:** Travel only after your e-visa is approved; check its validity, permitted stay and accepted border crossings. If returning to Vietnam, confirm you have valid re-entry permission or a new visa.\n3. **Insurance:** Confirm that your 15-day renewal covers both countries and your full itinerary; extend it before coverage ends if needed.\n4. **Calls with Sarah:** Confirm whether you’re resuming daily calls or keeping your later compromise of every two days. **8 p.m. GMT is 3 a.m. in both Cambodia and Vietnam**, so agree on a more convenient time if possible. Book accommodation with reliable Wi-Fi and keep mobile data as a backup.\n5. **Before booking:** Check your visa expiry dates, entry allowances, insurance end date and travel dates."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning to grab a meal soon. What are some good options I should consider?",
+      "answer": "- Thai pad kra pao with rice\n- Vietnamese pho or bánh mì\n- Rice and grilled chicken with vegetables\n- Tofu and vegetable stir-fry\n- A noodle bowl with your choice of protein\n- A hearty salad or sandwich"
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm planning to visit several major sites over a few days. How should I go about arranging my tickets or passes?",
+      "answer": "- List each site and your preferred visit date, then check its official website for ticket types, prices, entry times, and booking windows.\n- Book limited-capacity or timed-entry sites first; reserve guided tours separately if they aren’t included.\n- Compare individual tickets with city or regional passes, checking validity dates, included attractions, and reservation requirements.\n- Allow time between sites for transport, queues, and breaks. Avoid booking nonrefundable tickets too tightly.\n- Save confirmation emails and offline copies of tickets; bring any required ID.\n- Check cancellation policies and official updates before each visit."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a thorough summary that captures all the important aspects and developments related to my travel planning and experiences, weaving together the budgeting, health precautions, physical activities, cultural learning, and insurance considerations I've discussed throughout my trip?",
+      "answer": "## Your travel-planning summary\n\n### Direction and goals\n\n- **Your current plan is Southeast Asia**, rather than the South America trip discussed earlier. You initially considered Bangkok, Hanoi, Luang Prabang and Siem Reap, with Luang Prabang appealing for its relaxed, spiritual atmosphere, scenery and cultural activities.\n- You want a blend of **backpacking, nature, adventure and cultural immersion**, with enough flexibility to rest and enjoy unplanned experiences.\n- As a 56-year-old clinical psychologist, you’ve considered how to pace the trip, stay mentally and physically comfortable, and use your curiosity and humor to connect with other travelers.\n- You’ve also thought about inviting Tammy and perhaps other friends for part of the journey, while preserving some independence.\n\n### Budget and logistics\n\n- Your original Southeast Asia target was **$1,200 for 30 days**, including a goal of finding hostels under $10 a night. You planned to save approximately $100–$200 a month.\n- Your latest revised trip budget is **$2,200**, with room for additional activities and gear. A previous draft allocated $600 to accommodation, $500 to transport, $500 to food, $300 to activities, $200 to gear and $100 to miscellaneous costs.\n- **Trip length and what the $2,200 includes still need confirmation.** International flights, insurance, visas, vaccinations and an emergency reserve can substantially affect what remains for daily spending.\n- Your budget approach has centered on reviewed hostels, local food, public transport, free or low-cost attractions, and tracking expenses. Compare actual prices by destination rather than assuming the same daily cost everywhere.\n- You previously explored currency exchange for Brazil and Argentina; those plans should be revisited in light of the Southeast Asia itinerary. For any destination, check current rates and fees rather than relying on earlier quoted conversions.\n\n### Health and vaccination preparations\n\n- Arrange a travel-health consultation ideally **4–6 weeks before departure**, bringing your vaccination history and intended destinations, activities and travel dates.\n- Discuss routine vaccinations and destination-specific needs. Typical adult schedules discussed include:\n  - **Hepatitis A:** Two doses, generally **6–12 months apart**, depending on the product.\n  - **Hepatitis B:** Schedules vary by product; one common series is **0, 1 and 6 months**.\n  - **Typhoid:** The injectable vaccine is a **single dose at least two weeks before exposure**. The US oral vaccine is **four capsules on days 0, 2, 4 and 6**, completed at least one week before exposure. Products differ by country.\n  - **Japanese encephalitis:** For the US adult vaccine, **two doses 28 days apart**; an accelerated schedule may be available for eligible adults.\n  - **Rabies pre-exposure:** The current US schedule is **two doses on days 0 and 7**; additional management depends on ongoing risk. Vaccination does not eliminate the need for care after a bite.\n  - **Yellow fever:** Generally relevant to Southeast Asia as an **entry requirement for some travelers arriving from risk countries**, not as a routine Southeast Asia recommendation. Where required, the certificate generally becomes valid **10 days after vaccination**.\n- **Correction to earlier advice:** Malaria vaccines do exist, principally for eligible children in certain endemic settings, but they are not routinely available or recommended for most adult travelers. Depending on your exact route, a clinician may recommend preventive medication. Mosquito repellent, covered clothing and screened accommodation or bed nets remain important.\n- Carry prescriptions, a basic first-aid kit and insurance contacts. Seek urgent medical care for a fever during or after travel in a malaria-risk area, and mention your travel history.\n\n### Physical activities and packing\n\n- Your interests include walking, hiking, nature excursions and group adventures. Build in recovery time, choose activities suited to your fitness, and check the operator’s safety practices and your insurance coverage.\n- Pack light, with **breathable quick-drying clothing, comfortable broken-in walking shoes, sandals, rain protection, sun protection, insect repellent, a reusable water bottle and a power bank**. Add specialist gear only for activities you have booked; a tent and sleeping bag are not necessarily needed for hostel-based backpacking.\n- For earlier South America plans, you discussed Machu Picchu, Iguazu Falls and Buenos Aires, plus layers for the cooler Andes. Those remain useful ideas if you return to that itinerary, but they are not assumptions about your current Southeast Asia trip.\n\n### Culture, language and blogging\n\n- You want to experience local culture respectfully through food, markets, historical sites, workshops and conversations—not only major attractions. Learning local customs and asking permission before photographing or quoting people supports that goal.\n- You asked to learn **basic Thai and Vietnamese** for navigating, ordering food and meeting people. Short daily practice with audio, a phrasebook and a few practical phrases is a good starting point. **Some phrases in my earlier reply were incorrect**, so verify them with a reliable native-speaker source before using them.\n- Your blogging goal has included **10 posts**. Potential stories include your budget, first impressions, local food, language-learning experiences, nature excursions and reflections on solo versus shared travel. Keep brief notes and photos as you go, and avoid publishing your real-time location.\n\n### Safety, companions and insurance\n\n- For solo travel, you’ve prioritized reputable accommodation and tour operators, current local advisories, secure documents, emergency contacts and check-ins with someone you trust.\n- If Tammy or other friends join, agree in advance on spending limits, shared bookings, communication, personal time and what happens if plans change. Splitting rooms or transport may save money, but group travel can also reduce flexibility.\n- You’ve set aside a significant amount for **travel insurance** and questioned its value. Review the policy you already have for medical treatment, emergency evacuation, cancellations, pre-existing-condition terms, activity exclusions, deductibles and claim procedures. Keep the assistance number and policy details accessible offline.\n\n**Still to confirm:** your Southeast Asia dates and duration, countries and route, which costs are included in the $2,200, any booked activities, and whether Tammy is joining."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a summary of how I can keep in touch with my family while traveling?",
+      "answer": "- Use WhatsApp or Signal for messages, voice notes, and calls.\n- Get a local SIM or eSIM for mobile data.\n- Agree on regular check-in times and share your itinerary and emergency contacts.\n- Download offline maps and set a backup meeting or check-in plan for areas without service.\n- Share photos or blog updates when you have a secure connection."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I booked my stay at Lub d Silom did I part ways with Tammy at the bus station?",
+      "answer": "I don’t know when you booked it."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between when I got my Cambodia e-visa approved and the start of my stay in Siem Reap?",
+      "answer": "3 days."
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What are the credentials or qualifications of Nancy, my close friend who recommended hostels and tours?",
+      "answer": "You haven’t mentioned any specific credentials or qualifications for Nancy."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "Can you provide the steps I followed to renew my travel insurance coverage in April?",
+      "answer": "You reported renewing your travel insurance for **15 additional days at a cost of $75**. You also said you contacted World Nomads on April 19.\n\nThe specific steps you followed to renew it weren’t recorded."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I connected with any local professionals during my trip?",
+      "answer": "Yes. You reported meeting Shannon, a psychologist in Hanoi, on Zoom on March 31 to discuss remote work options."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I used any meditation or mindfulness apps during this trip?",
+      "answer": "You’ve mentioned practicing meditation and mindfulness, but you haven’t confirmed using a specific app."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my conversations about travel recommendations from Nancy develop in order? Mention ONLY and ONLY nine items.",
+      "answer": "1. Nancy recommended Lub d Silom in Bangkok, and you asked whether her quoted price was a good deal.\n2. You considered seeking more travel advice from her.\n3. She suggested a free walking tour in Hanoi.\n4. She recommended trying local coffee shops in Luang Prabang, and you considered asking for more ideas.\n5. She recommended Marum in Siem Reap, and you asked how to thank her.\n6. She shared café recommendations for Ho Chi Minh City, and you discussed how to respond.\n7. She sent you travel tips for Mui Ne, and you wanted to thank her.\n8. You discussed planning a trip together and compromising if you preferred different destinations.\n9. You became excited about Nancy potentially joining part of your South America trip and planned to ask about her availability."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "Can you walk me through the order in which I brought up different travel safety and navigation topics during our conversations, in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. Embassy registration and emergency contacts.\n2. Hanoi–Luang Prabang train and bus travel.\n3. Medical care near Luang Prabang.\n4. Heat, hydration and electrolyte tablets.\n5. Medical care and emergency alternatives in Mui Ne.\n6. Strong ocean currents and swimming safety.\n7. The delayed Mui Ne–Dalat bus.\n8. Medical care near your Dalat hostel.\n9. Local buses and taxis in Dalat.\n10. Safety on group tours in remote South American areas."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "What time did I say my train to Luang Prabang departs on March 22?",
+      "answer": "10 p.m."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "What date did I say I was going to the clinic for my shot?",
+      "answer": "April 1."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What vaccines should I consider before traveling to a tropical country?",
+      "answer": "Consult a travel clinician ideally **4–6 weeks before departure**. Vaccines depend on your destination, itinerary, previous doses and health:\n\n- **Routine vaccines:** Check measles, mumps and rubella (MMR), polio, influenza, COVID-19 and tetanus-diphtheria-pertussis. A tetanus booster is generally due every **10 years**.\n- **Hepatitis A:** Usually **2 doses**, with the second typically **6–12 months** after the first, depending on the product.\n- **Hepatitis B:** Commonly **2 or 3 doses**, depending on the vaccine; schedules vary.\n- **Typhoid:** An injectable dose is generally given **at least 2 weeks before travel**; oral schedules vary by country and product.\n- **Yellow fever:** Usually **one dose at least 10 days before travel** when recommended or required.\n- **Rabies:** For eligible travelers, a pre-exposure series commonly consists of doses on **days 0 and 7**.\n- **Japanese encephalitis:** For eligible travelers to parts of Asia and the western Pacific, commonly **2 doses 28 days apart**; accelerated schedules may apply.\n- **Cholera:** Consider for certain higher-risk destinations and activities; the schedule depends on the product.\n\nMalaria vaccines are used in some childhood immunization programs but are **not routinely available for travelers**. Ask your clinician whether preventive medication is appropriate.\n\nYou previously mentioned yellow fever and typhoid appointments on **May 12**; confirm the year, time, time zone and whether you received them."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "How much will it cost me to buy the new laptop?",
+      "answer": "$900."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How much budget do I have allocated for accommodation during the trip?",
+      "answer": "$600 for accommodation."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "When is my Tetanus booster appointment scheduled at North Ericshire Clinic?",
+      "answer": "You most recently said April 1, but earlier said April 5. The year and time are unconfirmed, so please check with North Ericshire Clinic."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many different cities did I mention meeting Nancy in during my trip?",
+      "answer": "The number of cities is unclear; you didn’t specify the locations of your meetings with Nancy."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Considering my visa statuses, travel insurance renewal, and planned video call schedule, how should I optimally sequence my Cambodia and Vietnam stays to avoid visa issues and maintain daily calls with Sarah?",
+      "answer": "1. **Check your documents before fixing the sequence.** Confirm your Cambodia e-visa’s entry validity and permitted stay, and your Vietnam passport-specific permission and entry stamp. Your Cambodia approval date does not necessarily start the permitted stay, and your reported Vietnam expiration check does not establish an expiry date.\n2. **Sequence Cambodia before Vietnam only if both permissions allow it.** Leave Cambodia before your authorized stay ends, then enter Vietnam through an eligible crossing with sufficient authorized time for your planned stay. Otherwise, adjust the dates or obtain appropriate permission before traveling. Verify current rules with official immigration sources.\n3. **Confirm continuous insurance coverage** across both stays and travel days. Check the start and end dates of your reported 15-day renewal, plus medical and evacuation coverage, before relying on it.\n4. **Arrange Sarah’s calls together.** You previously agreed on calls every two days at **8 p.m. GMT**; confirm whether you both now prefer daily calls. At 8 p.m. GMT, it is **3 a.m. the following day in Cambodia and Vietnam (UTC+7)**, so consider a more convenient mutually agreed time.\n5. **Book reliable internet and a backup connection** for call days, and avoid scheduling border crossings or overnight transport around the agreed call time."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning to grab a meal soon. What are some good options I should consider?",
+      "answer": "- Local market or street-food stall serving freshly cooked dishes\n- Noodle soup or a rice bowl with vegetables and protein\n- A casual restaurant serving a local specialty\n- A vegetarian stir-fry or curry\n- A hostel kitchen meal if you want to save money\n\nWhere are you, and do you have any dietary preferences or allergies?"
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm planning to visit several major sites over a few days. How should I go about arranging my tickets or passes?",
+      "answer": "- List each site and your intended visit date; check opening hours and any required time slots.\n- Check official websites for current prices, availability and ticket rules.\n- Compare individual tickets with multi-day or combined passes, including validity dates and included sites.\n- Book limited-capacity sites in advance; leave flexibility where tickets are readily available.\n- Save digital tickets offline and bring any required ID.\n- Before paying, check refund, change and cancellation terms."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a thorough summary that captures all the important aspects and developments related to my travel planning and experiences, weaving together the budgeting, health precautions, physical activities, cultural learning, and insurance considerations I've discussed throughout my trip?",
+      "answer": "## Travel experiences and outcomes\n\n- You report achieving your Southeast Asia goals of **visiting four countries, staying in six hostels and trying ten local dishes**. You also describe greater confidence and cultural understanding from solo travel.\n- You enjoyed Dalat and reported cycling **15 km around Xuan Huong Lake**. In Mui Ne, you avoided swimming alone because of strong currents.\n- You want your next trip to move at a **slower pace**, with immersive cultural experiences and time to rest.\n- You stayed connected with fellow travelers, including Tammy, with whom you exchanged contact details and later shared photos. You invited her to join part of a future South America trip, but her response is unknown.\n\n## Budgeting and transport\n\n- For your Southeast Asia trip, you reported **$1,180 in expenses against a $1,200 target**, leaving **$20 before any omitted or unpaid costs**. The currency and whether flights, insurance and earnings are included need confirmation.\n- You reported saving **$50 through budget transport** and earning **$400 from two remote client sessions**; whether those earnings were received or included in your expense figures is unknown.\n- You used budget accommodation and public transport, including local buses in Dalat. You also reported delays on buses to Mui Ne and Dalat; the exact operator details have not been independently confirmed.\n- You initially planned South America around **$2,000 for 45 days**, but later revised the budget to **$2,200** and said you were actually going to Southeast Asia. The destination, trip duration and what the revised budget covers still need clarification. At 45 days, **$2,200 averages about $48.89 per day** before any exclusions.\n- You intend to track spending with **Trail Wallet, a spreadsheet and a notebook**, and want enough room for food, activities, gear and contingency.\n\n## Health and physical preparation\n\n- You used electrolyte tablets after a long hike and felt they helped; they do not guarantee prevention of dehydration or make water safe to drink. You also considered lightweight rain gear and a lighter backpack.\n- For possible Andean travel, you discussed **layering, sun protection, rain protection, gradual acclimatization and appropriate footwear**. You also planned remote-area group tours as a safety measure.\n- You drafted emergency information reporting a **penicillin allergy, AB+ blood type and no medications**; those details should be confirmed. Previously supplied hospital and emergency contacts were not reliably verified.\n- You asked that **vaccination schedules always be included** in health preparations. You reported scheduling yellow fever and typhoid vaccines for **May 12 at North Ericshire Clinic**, but the year, time and whether you received them are unknown; the date conflicts with an earlier stated May 10, 2024 departure. A tetanus booster date and receipt also remain unclear.\n- **Correction:** I previously said there was no malaria vaccine. Malaria vaccines exist, primarily for children in eligible endemic areas; they are not generally the standard prevention option for adult travelers. A travel clinician can advise on destination-specific preventive medication and its schedule.\n- **Correction:** My earlier vaccine schedules were oversimplified and included errors. The appropriate products, doses and timing depend on your itinerary, vaccination history and local guidance; confirm them with a travel clinician.\n\n## Culture, language and blogging\n\n- You value local food, cultural encounters and learning languages. You reported practicing **Vietnamese with locals** and **Thai phrases**, and later starting **Spanish lessons on Babbel**, with a goal of conversational Spanish.\n- You have considered **Machu Picchu, Iguazu Falls and Buenos Aires cultural experiences** for South America, alongside a goal of visiting five countries. Those plans are not confirmed bookings.\n- Your detailed journaling is a foundation for blogging: you reported writing **50 pages in a month**, drafting a first Southeast Asia reflection, and installing **WordPress and Canva**. Publication is not confirmed. You have also set a goal of **10 South America blog posts**.\n- You have shared travel photos and stories with a local cultural group and are interested in continuing community engagement.\n\n## Insurance and safety\n\n- You purchased **World Nomads Standard for $150** and reported a **15-day renewal for $75**; coverage dates and continuity remain unconfirmed. You also reported receiving **$25 for a lost-sunglasses claim**.\n- For South America, you compared insurance quotes of **$180–$220**, but no purchase is established. Medical treatment, evacuation, planned activities, exclusions and cancellation terms remain important checks.\n- You reported no trip emergencies and reviewed your safety notes. Your approach includes group tours in remote areas, staying in touch with trusted contacts and checking local conditions.\n\n## Well-being and future plans\n\n- You experienced fatigue and feeling down after returning, and have used **journaling and meditation** to reflect. You also reported sleep difficulties and that three days of light therapy seemed helpful.\n- You planned an **eight-week career break** and discussed both South America and Southeast Asia. The actual destination, dates and whether these are separate trips remain to be confirmed.\n- Your recurring priorities are to **travel safely and affordably, make meaningful cultural connections, protect time for rest and turn your experiences into stories**."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a summary of how I can keep in touch with my family while traveling?",
+      "answer": "- **Sarah:** Continue your agreed calls every two days at **8 p.m. GMT**, plus one photo daily, if that still works for both of you.\n- **Carolyn and Alexander:** Arrange weekly calls; you proposed Sundays at **7 p.m. GMT**, but check whether that suits them.\n- **Mary, Ashley and Kristen:** Ask how often they’d like updates and whether they prefer messages or calls.\n- **Keep it simple:** Share occasional photos and short updates through a mutually preferred app.\n- **Plan a backup:** Save contact details offline and agree on what to do if you miss a check-in."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I booked my stay at Lub d Silom did I part ways with Tammy at the bus station?",
+      "answer": "The number of days is unknown because the booking date wasn’t specified."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days passed between when I got my Cambodia e-visa approved and the start of my stay in Siem Reap?",
+      "answer": "3 days (March 25 to March 28)."
+    }
+  ]
+}

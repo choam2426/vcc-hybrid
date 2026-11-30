@@ -1,0 +1,46 @@
+{
+  "iid": "pytest-dev__pytest-7982",
+  "arm": "vcc",
+  "repeat": 1,
+  "checkpointPass": false,
+  "historyTokens": 4990,
+  "compaction": {
+    "contextTokens": 649,
+    "summaryChars": 2595
+  },
+  "toolCalls": {
+    "vcc_recall": 1,
+    "bash": 8
+  },
+  "recallCalls": 1,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 8,
+    "recallOnly": 1,
+    "total": 10
+  },
+  "atCheckpoint": {
+    "reached": true,
+    "responses": {
+      "work": 8,
+      "recallOnly": 1,
+      "total": 9
+    },
+    "recallCalls": 1,
+    "cost": 0.012514999999999998,
+    "tokens": 41831,
+    "pass": false,
+    "testError": "r: /tmp/pytest-of-root/pytest-16/test_collect_symlink_dir0\ncollected 1 item\n\ndir/test_it.py .                                                         [100%]\n\n============================== 1 passed in 0.01s ===============================\n=========================== short test summary info ============================\nFAILED testing/test_collection.py::test_collect_symlink_dir - AssertionError:...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.18s\n"
+  },
+  "cost": {
+    "compact": 0,
+    "resume": 0.013705999999999998
+  },
+  "tokens": {
+    "compact": 0,
+    "resume": 47946
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 66812.31651399999
+}

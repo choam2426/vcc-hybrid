@@ -1,0 +1,47 @@
+{
+  "iid": "psf__requests-6028",
+  "arm": "vcc",
+  "repeat": 2,
+  "checkpointPass": false,
+  "historyTokens": 8770,
+  "compaction": {
+    "contextTokens": 462,
+    "summaryChars": 1847
+  },
+  "toolCalls": {
+    "vcc_recall": 3,
+    "bash": 6,
+    "read": 5
+  },
+  "recallCalls": 3,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 11,
+    "recallOnly": 3,
+    "total": 15
+  },
+  "atCheckpoint": {
+    "reached": true,
+    "responses": {
+      "work": 8,
+      "recallOnly": 3,
+      "total": 11
+    },
+    "recallCalls": 3,
+    "cost": 0.026426199999999997,
+    "tokens": 70975,
+    "pass": true,
+    "testError": ""
+  },
+  "cost": {
+    "compact": 0,
+    "resume": 0.037528599999999995
+  },
+  "tokens": {
+    "compact": 0,
+    "resume": 118659
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 81006.22546400002
+}

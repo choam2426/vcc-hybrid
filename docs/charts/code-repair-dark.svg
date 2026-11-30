@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="359" viewBox="0 0 1200 359" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">Compact-Bench code repair</title>
+<desc id="desc">Pass rate within eight work responses and cost per resume for full history, Pi summary, pi-vcc and vcc-hybrid.</desc>
+<rect width="1200" height="359" rx="12" fill="#0d1117"/>
+<text x="24" y="40" font-size="21" font-weight="700" fill="#f0f6fc">Compact-Bench code repair</text>
+<text x="24" y="66" font-size="15" fill="#f0f6fc">If a bug fix is compacted halfway through, can the agent pick it up and finish it?</text>
+<text x="24" y="90" font-size="12.5" fill="#9198a1">A half-finished repair is compacted in full, recent turns included, then the agent resumes; the task's tests decide pass or fail.</text>
+<text x="24" y="108" font-size="12.5" fill="#9198a1">22 tasks × 9 resumes per task per arm; each metric uses 6 per task (132 resumes). GPT-6.1 Terra medium. "Full history" is the uncompacted baseline.</text>
+<text x="174" y="150" font-size="12.5" font-weight="600" fill="#f0f6fc">Passed within 8 work responses</text>
+<text x="174" y="166" font-size="11.5" fill="#9198a1">the benchmark's work-response limit; higher is better</text>
+<text x="675" y="150" font-size="12.5" font-weight="600" fill="#f0f6fc">Cost per resume</text>
+<text x="675" y="166" font-size="11.5" fill="#9198a1">estimated</text>
+<text x="24" y="193" font-size="13.5" font-weight="400" fill="#f0f6fc">Full history</text>
+<rect x="174" y="180" width="423" height="18" rx="4" fill="#151b23"/>
+<rect x="174" y="180" width="378.2" height="18" rx="4" fill="#59636e"/>
+<text x="605.0" y="193.5" font-size="13" font-weight="500" fill="#f0f6fc">89%</text>
+<rect x="675" y="180" width="423" height="18" rx="4" fill="#151b23"/>
+<rect x="675" y="180" width="343.7" height="18" rx="4" fill="#59636e"/>
+<text x="1106.0" y="193.5" font-size="13" font-weight="500" fill="#f0f6fc">$0.026</text>
+<text x="24" y="227" font-size="13.5" font-weight="400" fill="#f0f6fc">Pi summary</text>
+<rect x="174" y="214" width="423" height="18" rx="4" fill="#151b23"/>
+<rect x="174" y="214" width="320.6" height="18" rx="4" fill="#6e7681"/>
+<text x="605.0" y="227.5" font-size="13" font-weight="500" fill="#f0f6fc">76%</text>
+<rect x="675" y="214" width="423" height="18" rx="4" fill="#151b23"/>
+<rect x="675" y="214" width="409.8" height="18" rx="4" fill="#6e7681"/>
+<text x="1106.0" y="227.5" font-size="13" font-weight="500" fill="#f0f6fc">$0.031</text>
+<text x="24" y="261" font-size="13.5" font-weight="400" fill="#f0f6fc">pi-vcc</text>
+<rect x="174" y="248" width="423" height="18" rx="4" fill="#151b23"/>
+<rect x="174" y="248" width="333.3" height="18" rx="4" fill="#4493f8"/>
+<text x="605.0" y="261.5" font-size="13" font-weight="500" fill="#f0f6fc">79%</text>
+<rect x="675" y="248" width="423" height="18" rx="4" fill="#151b23"/>
+<rect x="675" y="248" width="356.9" height="18" rx="4" fill="#4493f8"/>
+<text x="1106.0" y="261.5" font-size="13" font-weight="500" fill="#f0f6fc">$0.027</text>
+<rect x="16" y="274" width="1168" height="34" rx="6" fill="#2a1a10"/>
+<text x="24" y="295" font-size="13.5" font-weight="700" fill="#f0f6fc">vcc-hybrid</text>
+<rect x="174" y="282" width="423" height="18" rx="4" fill="#151b23"/>
+<rect x="174" y="282" width="358.7" height="18" rx="4" fill="#ff7b39"/>
+<text x="605.0" y="295.5" font-size="13" font-weight="700" fill="#f0f6fc">85%</text>
+<rect x="675" y="282" width="423" height="18" rx="4" fill="#151b23"/>
+<rect x="675" y="282" width="423.0" height="18" rx="4" fill="#ff7b39"/>
+<text x="1106.0" y="295.5" font-size="13" font-weight="700" fill="#f0f6fc">$0.032</text>
+<text x="24" y="332" font-size="11.5" fill="#9198a1">Pass-rate differences between vcc-hybrid and either Pi summary or pi-vcc were not significant after correction. Cost is an estimate for comparison only. Details: results/code-repair-resume/.</text>
+</svg>

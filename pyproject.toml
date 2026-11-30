@@ -1,0 +1,7 @@
+[project]
+name = "vcc-hybrid-pilot"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "compactbench @ git+https://github.com/compactbench/compactbench.git@6ab2d5e818ab60863d53676f159491edee03687e",
+]

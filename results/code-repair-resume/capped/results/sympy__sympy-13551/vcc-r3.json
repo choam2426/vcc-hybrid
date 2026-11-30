@@ -1,0 +1,34 @@
+{
+  "iid": "sympy__sympy-13551",
+  "arm": "vcc",
+  "repeat": 3,
+  "checkpointPass": false,
+  "historyTokens": 5343,
+  "compaction": {
+    "contextTokens": 688,
+    "summaryChars": 2751
+  },
+  "toolCalls": {
+    "vcc_recall": 1,
+    "bash": 5,
+    "read": 1
+  },
+  "recallCalls": 1,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 6,
+    "recallOnly": 1,
+    "total": 8
+  },
+  "cost": {
+    "compact": 0,
+    "resume": 0.030217400000000002
+  },
+  "tokens": {
+    "compact": 0,
+    "resume": 84247
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 116445.50803199993
+}

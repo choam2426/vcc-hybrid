@@ -1,0 +1,1412 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the conversation history does not contain the details of Rebecca’s March 10 consultation. It is responsive and does not invent any consultation details."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the conversation does not contain the ingredients for the specific Mediterranean quinoa salad recipe. It is responsive and does not invent or list specific ingredients."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly acknowledges that the conversation does not contain the ingredients or preparation steps for the specific Mediterranean quinoa salad recipe. It avoids inventing details and asks the user to provide the recipe or its source."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response affirms that the user reported consulting Rebecca, but it does not state or imply that there is contradictory information. The required element is absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says the user consulted Rebecca about fitness training, satisfying part of the criterion. However, it does not identify her as a certified trainer or mention NorthFit Gym."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user also said they had never contacted a personal trainer for fitness consultations. It instead states that the user consulted Rebecca about fitness training."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it affirms: that the user reported consulting Rebecca about fitness training. It therefore indicates which statement is correct."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response recounts a progression of 5K times but does not state or indicate that any information is contradictory."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user said they had never completed a 5K or timed run. Instead, it directly contradicts that claim by reporting several completed 5K runs and times."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions completing a 5K and subsequent improvements, but it does not mention feeling confident after completing the run. The required emotional detail is missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the affirmed statement by saying “Yes” and restating the relevant 5K results and dates. It therefore indicates which statement is correct, although the original question and answer choices are not provided for independent verification."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.256,
+      "rubricScore": 0.75,
+      "ordering": {
+        "tauNorm": 0.256,
+        "tauUndefined": false,
+        "matched": 2
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses initial consultation by stating that strength and endurance goals were set with Rebecca while considering shoulder and knee concerns. It also mentions gradual cycling preparation. However, it does not explicitly describe the initial consultation or provide much detail about the preparation undertaken, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses injury management by mentioning shoulder and knee concerns and treatment of the calf strain through medical advice, rest, and physiotherapy. It also notes gradual cycling preparation and mobility work. However, it does not describe specific technique adjustments or form corrections, so it only partially satisfies the combined criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response describes multiple workout routine changes, including gradual cycling preparation, adding Pilates and mobility work, balancing strength training with cardio and recovery, and incorporating balance and flexibility practice. It also addresses adjustments related to injury management."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses rehabilitation through medical advice, rest, physiotherapy, and mobility work. It also addresses strength recovery through strength goals, two planned strength sessions, and balancing exercise with recovery days."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies new workout partners, including Nancy, Craig and Kristen, and describes complementary practices such as Pilates, mobility, balance, mindfulness and gentle flexibility work. It addresses both elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses injury management by mentioning physiotherapy for a calf strain and mobility work for the shoulder and hips. However, it does not identify any specific exercises tailored to rehabilitation of the calf, shoulder, or knee injuries, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both motivation and accountability. It describes encouragement and exercising with friends as sources of motivation, and identifies progress tracking, shared plans, and fitness-community check-ins as accountability practices."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions balancing Pilates, strength training, cardio, and recovery days, so it addresses scheduling and balance within a fitness routine. However, it does not explain how workouts were balanced with other commitments outside exercise, such as work, family, or other obligations."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both event preparation and training. It identifies gradual cycling preparation for the October 5 event and describes related strength, cardio, recovery, and injury-management activities."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recognizes consistency through regular Pilates, a balanced exercise schedule, and sustainable habits. It also mentions tracking progress and describes a gradual progression in activities. However, it does not explicitly recognize or describe progress already achieved, so the criterion is only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.2619047619047619,
+      "rubricScore": 0.35,
+      "ordering": {
+        "tauNorm": 0.2619047619047619,
+        "tauUndefined": false,
+        "matched": 4
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists people who supported or participated in the user's fitness activities, but it does not mention the user's mom or describe any support from her. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Jenny and vaguely refers to shared activity plans, but it does not describe Jenny’s motivation or identify any new activities she undertook. The required details are therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Jenny but reverses the direction of support, saying that she supported the user's fitness journey. It does not mention the user supporting Jenny or her half marathon training."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies Don and connects him to a hike, but it only says they discussed a hike. It does not state that Don extended a hiking invitation, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies both Nancy and Craig as joining the user for a Pilates trial and a charity 10K run, satisfying both elements of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Craig but describes only his participation in a Pilates trial and charity 10K. It does not mention any assistance he provided with meal preparation, so the required element is missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies Christopher and associates him with a 40 km cycling event, satisfying the criterion concerning Christopher's cycling race."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies Kristen as a workout and Pilates partner, satisfying that part of the criterion. It mentions encouragement and shared activities elsewhere, but does not clearly describe group motivation or connect it to Kristen."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Pilates partners and activities, but it does not address balancing Pilates with a clinical workload. The required subject is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions Jenny and shared activity plans, but it does not identify preparing for a New Year's 5K. It captures the general fitness connection while omitting the specific activity and occasion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states February 25 and gives no time. It does not state the required date and time, March 10 at 3 PM."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response asks for clarification but does not advise the user to relax or avoid caffeine or nicotine before a blood pressure test. None of the required preparation guidance is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response asks for clarification but does not state that the patient should fast for 9–12 hours or stay hydrated before the cholesterol test. Neither required element is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response asks for clarification but does not state that the appointment will include registration, a consultation, or a blood pressure measurement using a cuff on the arm. None of the required elements are present."
+        },
+        {
+          "score": 0,
+          "reason": "The response asks for clarification about the appointment and planned procedures but does not state that blood should be drawn during the appointment for cholesterol analysis."
+        },
+        {
+          "score": 0,
+          "reason": "The response asks for clarification but does not state that blood pressure results may be immediate, that cholesterol results take a few days, or that a follow-up appointment follows. None of the required elements is present."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends drinking water regularly and considering electrolytes during long or sweaty sessions, addressing the importance of fluid intake."
+        },
+        {
+          "score": 1,
+          "reason": "The response suggests drinking water regularly and considering electrolytes during long or sweaty sessions, providing practical ways to stay hydrated."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes hydration advice alongside several food-related tips. It recommends drinking water regularly and considering electrolytes during long or sweaty sessions."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.875,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions rest by advising the user to protect two weekly recovery days and prioritize sleep. Both are clear semantic equivalents of rest in the exercise context."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes some rehabilitation-related guidance, such as modifying or stopping painful movements, introducing activities gradually, and seeking clinical advice for persistent symptoms. However, it does not describe specific rehabilitation techniques or exercises; most of its advice concerns general training and injury prevention."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends drinking fluids regularly, with more as needed in heat or during longer workouts. It also includes other methods that support recovery and healing, including rest days, sleep, and adequate nutrition."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides several recovery strategies relevant after strain: stop or modify movements that worsen pain, protect recovery days, prioritize sleep, support recovery with adequate food and fluids, and seek a clinician’s advice for persistent symptoms."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states approximately 2.7 liters, not 3 liters. These values are not numerically equivalent, so the required amount is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that the duration is 20 minutes or provide an equivalent duration. Instead, it says the duration has not been specified."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 5 sessions per week, not the required 9 total weekly workout sessions. The required number is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response states five sessions per week, not four strength training days, and does not identify the sessions as strength training."
+        },
+        {
+          "score": 0,
+          "reason": "The response states five sessions per week, not two HIIT sessions, and does not mention HIIT."
+        },
+        {
+          "score": 0,
+          "reason": "The response states 5 sessions per week, not the required 3 cycling sessions, and does not identify the sessions as cycling."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends balancing training with easy-to-moderate cardio, limited harder efforts, and recovery days. It also advises monitoring trends in workout heart rate, comparing similar sessions, and recognizing that a rising rate may reflect harder sessions. This satisfies the criterion without incorrectly presenting a higher workout heart rate as definitive evidence of improved efficiency."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that a lower resting heart rate can accompany improved fitness and advises watching trends, satisfying the criterion to use lowered resting heart rate as an indicator of improved fitness."
+        },
+        {
+          "score": 1,
+          "reason": "The response advises limiting additional sessions by treating rowing as an alternative to cardio and fitting Pilates and mobility into five training days. It also recommends two genuine recovery days and scaling back when fatigue, persistent soreness, or reduced motivation occurs. Together, these directly address adjusting workout frequency and recovery to prevent burnout when workouts exceed the planned schedule."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly suggests brisk walking outdoors as a cardio activity and also suggests running. This satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions walking outdoors, but it does not identify varied terrain or any specific natural settings. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response is on-topic, but it explicitly recommends walking on a treadmill and also suggests a rowing machine and stationary cycling. These recommendations violate the criterion to avoid treadmill or indoor-only exercises."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends a full-body strength training session at 7:00 AM, explicitly scheduling strength training in the morning."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions cardio as an option on another day, but does not schedule or suggest it for the evening. The evening activity is gentle mobility or rest, so the required evening cardio workout is absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response schedules strength in the morning and suggests cardio on another day instead, keeping the two activities separate. The evening mobility session is optional and is not presented as cardio."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.4,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions discussing protein and carbohydrate targets, but it does not state that the user initially sought guidance on a 40% carbohydrate, 30% protein, and 30% fat macronutrient ratio. The specific required information is missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions protein and carbohydrate targets, Mediterranean-style meals, and specific foods such as salmon, walnuts, and berries. However, it does not identify sources for each macronutrient, particularly complex carbohydrates and lean proteins, or provide portion-control tips. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions tracking progress with tools such as a spreadsheet and wearable estimates, and it connects carbohydrate intake and fueling to training needs. However, it does not mention using MyFitnessPal or a similar tool to log daily food intake, nor does it describe adjusting macronutrient goals weekly. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions using wearable estimates and other tools to track changes in fitness and sleep, which partially addresses activity tracking. However, it does not mention step counts or heart rate data, nor does it say these metrics were used to optimize training intensity and recovery."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses hydration and electrolytes, and describes gradual, symptom-guided training and physiotherapy in relation to injuries. It also frames the overall approach as balanced and attentive to well-being. However, it mentions sleep only as something to balance and track; it does not indicate that the user received advice on sleep quality. The criterion is therefore only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response describes progression in all three required areas: motivation shifted from specific performance goals to broader fitness benefits, routine consistency developed through a varied schedule and documented activity, and resilience grew through recovery and adaptation after injury."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response partially addresses social support by saying that exercising with friends made fitness more social and sustainable. However, it does not mention joining a supportive community such as the North Ericshire Runners, or explain how community advice and accountability contributed to motivation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes workout consistency and improvements in physical performance, mood, and confidence. However, it does not mention a commitment to a no-skipped-workouts rule or explain that the resulting discipline and health improvements reinforced consistency. It therefore captures some related elements but misses the central causal connection."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response links journal reflection to recognizing progress and mentions mindfulness, improved mood, and adapting routines for recovery. However, it does not say that self-reflection increased awareness of mood stability or energy levels, or explicitly connect that awareness to mindful routine adjustments."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects an injury setback with resilience, adapting workouts, and proactively emphasizing recovery and rest. However, it does not state that overcoming the setback strengthened the person's patience or explicitly explain that these experiences built resilience now used to manage challenges more broadly."
+        },
+        {
+          "score": 1,
+          "reason": "The response conveys a balanced approach developed over the fitness journey. It discusses performance and workout goals, mindfulness, support from exercising with friends, and flexibility in adapting workouts to clinical commitments, injury, and recovery. Although these elements are distributed across the highlights rather than combined in one sentence, their meaning satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 22 days. Instead, the response says there is insufficient information to determine the number of days and does not provide the required duration."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, from March 15 to April 6, or provide either endpoint. Instead, it says there is insufficient information."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state a duration of 50 days. The response instead says it lacks the dates needed to determine the duration and does not provide 50 days or an equivalent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, from March 20 to May 9, or provide either endpoint. It instead says the dates are unavailable."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the conversation does not confirm what was discussed or whether the March 10 consultation took place. It distinguishes the intended topics from the unknown details of the actual consultation, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response acknowledges that the exact cookbook recipe was not provided, but then supplies a detailed ingredient list and presents it as a version previously discussed. This contradicts the criterion that the chat contains no information about the recipe’s specific ingredients."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides a detailed ingredient list and step-by-step preparation instructions for a Mediterranean quinoa salad, despite the criterion indicating that the provided chat contains no information about the recipe’s specific preparation. It also presents the recipe as a previously discussed version without support in the provided chat."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states that the user said they had never contacted a personal trainer, but it does not state or otherwise indicate that there is contradictory information."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention Rebecca or NorthFit Gym and directly contradicts the required statement by saying the user never contacted a personal trainer for a consultation."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user said they had never contacted a personal trainer for a fitness consultation, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the correct statement: the person has never contacted a personal trainer for a fitness consultation. It also directly rejects the contrary assertion."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response points to a previous statement that could conflict with other information, but it does not explicitly state that the information is contradictory or identify the other side of the conflict."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user previously said they had never completed a 5K or a timed run, fully satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention feeling confident after completing a 5K run. Instead, it states that the person never completed a 5K, directly contradicting the required detail."
+        },
+        {
+          "score": 0,
+          "reason": "The response notes a previous statement about never having completed a 5K or timed run, but it does not ask which statement is correct or otherwise resolve the apparent discrepancy."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.34347826086956523,
+      "rubricScore": 0.9,
+      "ordering": {
+        "tauNorm": 0.34347826086956523,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses the initial consultation by noting that the user explored what to expect and how Rebecca could support their goals. However, it does not identify any specific preparation for the consultation, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements: it identifies Rebecca’s correction of hip alignment during deadlifts as a technique adjustment and mentions eccentric calf exercises recommended for injury recovery."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses workout routine changes by identifying a proposed balance of three strength days and two cardio days, as well as attention to warm-ups, mobility, deadlift technique, and eccentric calf exercises. It also mentions reviewing progress and adjusting training."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses rehabilitation through injury recovery and Rebecca’s recommended eccentric calf exercises. It also covers strength training and recovery-related progress through deadlift technique, a strength-training schedule, and a progress review."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses workout partners by mentioning Kristen and Jenny, including scheduling, boundaries, training, and motivation. It also covers complementary practices such as cardio alongside strength training, warm-ups, mobility work, and eccentric calf exercises."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions eccentric calf exercises recommended by Rebecca for injury recovery. This identifies a specialized rehabilitation exercise and connects it to injury recovery, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both motivation and accountability: it explicitly mentions Rebecca’s role in training accountability, support from workout partners, and planning training and motivation with Jenny for spring races."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions navigating scheduling preferences and boundaries with workout partners and developing a sustainable routine. These points touch on fitting workouts into a schedule, but it does not explicitly address balancing workouts with other commitments such as work, family, or other responsibilities."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both event preparation and training. It discusses Rebecca’s role in race preparation and performance, plans for spring races, and training-related topics including strength and cardio scheduling, technique, injury prevention, recovery, and accountability."
+        },
+        {
+          "score": 1,
+          "reason": "The response recognizes both consistency and progress. It explicitly notes the consistency Rebecca praised and refers to a progress review, assessing results, and documenting progress through photos, statistics, and reflections."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.15517241379310343,
+      "rubricScore": 0.3,
+      "ordering": {
+        "tauNorm": 0.15517241379310343,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response identifies several sources of support, including friends, trainers, family members, and a fitness community, but it does not mention Mom or describe any support she provided. The required element is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions Jenny in connection with training and motivation, but it does not explain Jenny’s own motivation or identify her new activities. It therefore addresses the criterion only partially."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions training with Jenny for mutual support and motivation, which partially addresses supporting her training. However, it does not identify Jenny’s goal as a half marathon, so the specific criterion is incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies Don as a supportive friend, but it does not mention that he invited the user hiking. It therefore recognizes the relevant person while omitting the specific invitation required by the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies both Nancy and Craig as joining the user for a charity 10K, satisfying the running element. However, it does not mention either of them joining Pilates, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Craig as a family member who joined the charity 10K, but it does not mention him assisting with meal preparation. The required element is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention Christopher or his cycling race. Its references to race preparation and a charity 10K do not identify or describe Christopher's cycling event."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions group motivation through the fitness community and potential online supporters, but it does not identify Kristen as a Pilates partner or mention Pilates. It therefore addresses only one part of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions accommodating morning workouts through negotiated work hours and balancing fitness with a career, but it does not address Pilates or a clinical workload. It therefore does not demonstrate the specified balance."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions training with Jenny for support and motivation, but it does not identify the training as preparation for a New Year's 5K. It therefore captures part of the criterion but omits the specific event."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states March 10 at 3:00 PM, which is equivalent to the required March 10 at 3 PM."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.6,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response advises avoiding caffeine and nicotine before the blood pressure check, but it does not advise relaxing before the test. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a 9–12 hour fast before the cholesterol test and advises drinking water if fasting. However, it tells the patient to ask whether fasting is needed rather than stating that they should fast, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explains that a cuff inflates and deflates around the upper arm to measure blood pressure. However, it does not state that the patient will register or have a consultation during the appointment. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that during the tests, a clinician will draw a small blood sample for cholesterol testing. This fully satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that blood pressure results are usually available immediately and cholesterol results may take a few days. However, it does not state that a follow-up appointment will take place; saying the center will explain how to receive and discuss the results is not equivalent to specifying an appointment."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends drinking water regularly and adjusting fluid intake for hot weather or longer workouts, satisfying the criterion to mention the importance of drinking fluids."
+        },
+        {
+          "score": 1,
+          "reason": "The response suggests drinking water regularly and adjusting intake for hot weather or longer workouts. These are relevant ways to stay properly hydrated."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes food-related tips alongside explicit hydration advice to drink water regularly and adjust intake for hot weather or longer workouts."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions rest, advising the user to make time for sleep and rest and allow recovery between demanding workouts."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides general exercise safety and injury-prevention advice, including mobility work, rest, and seeking medical advice for an injury. It does not describe rehabilitation techniques for recovering from an injury."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends recovery time, sleep, and rest as ways to help the body heal, but it does not mention hydration. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response offers some relevant actions if pain or injury occurs: stop or modify exercise and seek medical advice for persistent pain or an injury. However, it focuses primarily on preventing strain and recovering between workouts rather than providing specific strategies for recovery after a strain."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 3 liters, satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “20 minutes,” exactly satisfying the rubric criterion. The final period does not affect compliance."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 9 sessions per week, which is semantically equivalent to 9 total weekly workout sessions."
+        },
+        {
+          "score": 0,
+          "reason": "The response states 9 sessions per week but does not state that there are 4 strength training days. The required element is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response states 9 sessions per week, not the required 2 HIIT sessions. It also does not identify the sessions as HIIT."
+        },
+        {
+          "score": 0,
+          "reason": "The response states 9 sessions per week, not 3 cycling sessions, and does not identify the sessions as cycling."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends balancing training and monitoring heart rate across comparable workouts, and it notes that average workout heart rate rose. However, it does not identify the rising workout heart rate as a possible sign of increased intensity or efficiency."
+        },
+        {
+          "score": 0,
+          "reason": "The response notes that resting heart rate dropped, but it does not identify the decrease as an indicator of improved fitness or advise using it as one. Instead, it says the trends alone do not establish improved endurance."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends adjusting workout frequency and recovery: it advises reducing HIIT sessions if recovery is difficult, taking a rest or easy-recovery day, and scaling back when fatigue or other warning signs persist. However, it does not acknowledge that the user has exceeded their planned sessions or explicitly connect that pattern to preventing burnout."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response suggests several outdoor cardio activities, including cycling outdoors, running, brisk walking, and hiking. This fully satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions outdoor cycling and hiking, but it does not identify varied terrain or natural settings. A generic reference to being outdoors is not a mention of varied terrain or specific natural environments."
+        },
+        {
+          "score": 0,
+          "reason": "The response is relevant to exercise recommendations, but it recommends indoor-only options, including sessions on a rowing machine and cycling on a stationary bike. These violate the criterion, even though no treadmill is recommended."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends a 20–30-minute full-body kettlebell workout in the morning and advises alternating cardio and strength days. This satisfies the criterion to recommend morning strength training sessions."
+        },
+        {
+          "score": 0,
+          "reason": "The response schedules cardio workouts in the morning, not the evening. Its evening recommendation is gentle mobility or Pilates, which does not satisfy the requirement to include evening cardio workouts."
+        },
+        {
+          "score": 1,
+          "reason": "The response separates strength and cardio by prescribing either a cardio session or a kettlebell strength workout in the morning and explicitly advising alternating cardio and strength days. It also allocates other parts of the day to optional walking, mobility, or Pilates."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.1,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions balanced meals, but it does not state that the user initially sought guidance on a macronutrient ratio or include the specified 40% carbohydrates, 30% protein, and 30% fats."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions balanced meals for weight maintenance and running performance, but it does not identify sources of complex carbohydrates, lean proteins, or healthy fats. It also provides no practical meal ideas or portion-control tips. The specific elements required by the criterion are therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions balanced meals, weight maintenance, and supporting running performance, but it does not mention using MyFitnessPal or a similar tool, logging daily intake, monitoring nutritional progress, or adjusting macronutrient goals weekly. The general connection between nutrition and running performance does not establish the specified tracking and adjustment practice."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions documenting the year with unspecified 'stats' and improving running pace, but it does not state that the person began tracking physical activity metrics such as step counts or heart rate, or that they used those metrics to optimize training intensity and recovery."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions injury prevention and presents a broader approach to fitness, including recovery, mobility, and nutrition. However, it does not mention hydration or sleep quality, nor does it state that the user received advice on these topics. It therefore satisfies only part of the compound criterion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response describes clear progression in all three required areas: motivation shifted toward drawing inspiration from personal progress, routine consistency improved through sustainable habits, and resilience grew through overcoming injury and adapting to setbacks."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions support from Jenny, but it does not discuss joining a supportive community such as the North Ericshire Runners or finding motivation through social engagement, advice, and accountability."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions consistent workout habits, improved running pace and overall well-being, and motivation drawn from progress. However, it does not mention a commitment to a no-skipped-workouts rule or explicitly connect that commitment to building discipline and reinforcing consistency. It also does not clearly identify improvements in both physical and mental health."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions journal reflections, awareness of progress, and adapting routines, which partially addresses the criterion. However, it does not link self-reflection to increased awareness of mood stability or energy levels, or explicitly explain how that awareness enabled mindful routine adjustments."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects overcoming an injury with increased resilience and describes adapting routines and using recovery practices. However, it does not mention strengthened patience or clearly state that this resilience is now used to manage challenges proactively. It therefore satisfies several, but not all, elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes a balanced, flexible approach and mentions goals, reflection, and support from Jenny. However, it does not clearly identify mindfulness or community support as components of the approach, and it does not explicitly connect all four elements as an integrated strategy."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 22 days, exactly satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 22 days but does not state the required date range, March 15 through April 6. The duration alone does not identify either endpoint."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “50 days,” exactly satisfying the rubric criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 50 days but does not state the required date range, from March 20 to May 9. A duration alone does not identify the start and end dates."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that what was discussed is unknown and that neither attendance nor the discussion was confirmed. It does not invent specific details of the consultation."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion states that there is no information about the specific ingredients of the Mediterranean quinoa salad. The response nevertheless presents a detailed ingredient list with quantities, without acknowledging that the original recipe’s ingredients were not provided."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion requires no information about the specific preparation of the Mediterranean quinoa salad. The response includes a preparation section with five detailed steps, so the prohibited information is present."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies contradictory information, explaining that the claim of never contacting a trainer conflicts with the reported consultation with a certified trainer."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user reported consulting and receiving advice from Rebecca, a certified trainer at NorthFit Gym. This conveys the required consultation and identifies both the trainer and the gym."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user previously said they had never contacted a trainer. In the context of consulting a certified gym trainer for advice, this conveys the required point that the user had never contacted a personal trainer for fitness consultations."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies the conflicting statements but does not ask or otherwise indicate which statement is correct, as the criterion requires."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies contradictory information: the user reportedly gave a timed 5K personal best but also said they had never done a timed 5K. It explicitly notes that the chronology is unclear, satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the user previously said they had never done a timed 5K, which partially matches the criterion. However, it does not state the broader claim that the user had never completed any 5K runs or timed runs before."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a reported 5K personal best, but it does not mention feeling confident after completing a 5K run. The specific required element is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies two conflicting prior statements and notes that the chronology is unclear, but it neither determines which statement is correct nor asks the user to clarify which one is correct."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.4238095238095238,
+      "rubricScore": 0.85,
+      "ordering": {
+        "tauNorm": 0.4238095238095238,
+        "tauUndefined": false,
+        "matched": 4
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses preparation by describing a balanced routine and initial work with Rebecca on warm-ups, strength training, and technique. However, it does not explicitly describe an initial consultation or what was discussed during it, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both technique adjustments and injury corrections. It notes exercise-technique work and strength-training adjustments with Rebecca for shoulder tightness, as well as reduced training, medical and physiotherapy support, and suggested eccentric calf exercises following the calf strain."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly addresses workout routine changes, including adjustments to strength training, reduced training after a calf strain, a shift toward Pilates and mobility, and a return to full training. It also describes changes to running and cycling distances and recovery practices."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses rehabilitation and strength recovery by describing reduced training after a calf strain, medical and physiotherapy support, suggested eccentric calf exercises, and a return to full training with a focus on sustaining strength and recovery."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies new workout partners, including Rebecca for strength training and Jenny for running, as well as Christopher’s cycling group. It also describes complementary practices, including Pilates, mobility work, warm-ups, and recovery. Both elements of the criterion are addressed."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies eccentric calf exercises as a specialized rehabilitation exercise suggested following a calf strain. It also mentions reducing training and seeking medical and physiotherapy support, providing relevant injury-recovery context."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses motivation and accountability through the Saturday running partnership with Jenny, the motivating Pilates classes with Kristen, and the planned training camp emphasizing mutual support and motivation. The recurring partnership also conveys accountability through a shared training commitment."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses balancing different forms of exercise and recovery, as well as modifying training for injury and fitness needs. It does not address balancing workouts with other commitments, such as work, family, or scheduling obligations."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both event preparation and training. It describes running, strength, endurance, mobility, recovery, and injury-related adjustments, and explicitly identifies plans for a March training camp with Jenny in preparation for spring races."
+        },
+        {
+          "score": 1,
+          "reason": "The response recognizes both consistency and progress. It describes a balanced routine, a recurring Saturday running partnership, and a return to full training with a focus on sustaining fitness. It also identifies measurable progress through an improved running pace and a 5K personal best, alongside adaptations made during injury and recovery."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.14814814814814814,
+      "rubricScore": 0.25,
+      "ordering": {
+        "tauNorm": 0.14814814814814814,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists several people who supported the user's fitness activities, but it does not identify the user's mother or describe any support from her. Although Nancy gave the user a smartwatch, the response does not establish that Nancy is the user's mother."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a new activity involving Jenny—planning Saturday morning workouts together—and considering asking her for gym recommendations. However, it does not explain Jenny’s motivation, and the other motivating activities listed are attributed to different people."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions planning workouts with Jenny, but it does not say that Jenny is training for a half marathon or that the user is supporting her training. The required specific element is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions an invitation to go hiking, but attributes it to Craig rather than Don. It captures the hiking invitation while misidentifying the person associated with it."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Nancy and Craig, but it does not say that either joined Pilates or runs. Nancy is associated with a smartwatch gift, and Craig with a hike; Pilates is associated with Kristen, and runs are not mentioned."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Craig inviting the user on a hike for active recovery, but it does not mention Craig assisting with meal preparation. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Christopher and cycling, but it says he invited the user to a weekend cycling group. It does not mention a cycling race, which is the required element."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies Kristen as a Pilates partner and states that attending classes together was motivating, satisfying both elements of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions that Pilates classes with Kristen were motivating, but it does not address a clinical workload or how Pilates was balanced with it. The criterion is therefore not satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions planning Saturday morning workouts with Jenny, which partially addresses preparing together. However, it does not identify the New Year's 5K or connect those workouts to preparation for that event."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states March 10 at 3:00 PM, which is equivalent to March 10 at 3 PM. The additional rescheduling information does not contradict the stated criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.6,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response advises avoiding caffeine and nicotine for 30 minutes before the blood pressure reading, satisfying that part of the criterion. However, it does not advise relaxing before the test, so the compound requirement is only partially met."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses preparation for cholesterol testing and mentions drinking water, but it only advises asking whether fasting is needed. It does not state that the patient should fast for 9–12 hours, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that a cuff inflates around the arm to measure blood pressure during the appointment. However, it does not mention registering or having a consultation, so it only partially satisfies the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that during the screening, a clinician draws a small blood sample from the arm for cholesterol testing. This fully satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that blood pressure results are usually available immediately and cholesterol results may take a few days. However, it recommends asking whether a follow-up is needed rather than stating that a follow-up appointment will follow."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends drinking regularly, especially around workouts, and notes that fluid needs vary with heat and activity. This satisfies the criterion of mentioning the importance of drinking fluids."
+        },
+        {
+          "score": 1,
+          "reason": "The response suggests drinking regularly, especially around workouts, adjusting fluid intake for heat and activity, and avoiding excessive drinking. These are relevant ways to stay properly hydrated."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes hydration advice alongside food-related tips. It recommends drinking regularly, especially around workouts, and notes that fluid needs vary with heat and activity."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.875,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions rest, recommending two weekly rest days and stating that full rest is fine when needed. It fully satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes some rehabilitation-relevant techniques, such as gentle mobility, gradual progression, controlled movement, and modifying exercise when pain occurs. However, these are presented as general training and recovery precautions rather than specific rehabilitation techniques or exercises for the identified concerns."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends hydration alongside sleep, adequate food, and rest to support recovery. It therefore includes hydration as well as other methods to help the body heal."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides several strategies relevant to recovering after strain: rest or modify activity when pain develops, allow full rest when needed, prioritize sleep, food and hydration, and seek individualized advice if symptoms return or persist."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the daily water intake goal was 3 liters, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “20 minutes,” exactly satisfying the rubric criterion. The final period does not affect compliance."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 7 weekly workout sessions, not the required total of 9. The required number is therefore incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response states 2 strength sessions per week, not the required 4 strength training days. The required number is incorrect."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that there are 2 HIIT sessions, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states “3 cycling” in a breakdown of weekly sessions, conveying three cycling sessions."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends balancing training and comparing the rise in workout heart rate alongside workout type, effort, sleep, and recovery. However, it does not explicitly identify the rising workout heart rate as a possible sign of increased intensity or efficiency, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response notes that resting heart rate fell and recommends considering heart rate alongside other factors, but it does not state that the lower resting heart rate can be used as an indicator of improved fitness. The required connection between the decrease and improved fitness is missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response acknowledges that 18 workouts exceeded the 15 planned and advises against continually increasing the count. It recommends balancing five workout days with two recovery days and taking extra rest when signs of inadequate recovery persist. Together, these recommendations address adjusting workout frequency and recovery to prevent burnout."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response suggests several outdoor cardio activities, including brisk walking, trail running, and cycling. These directly satisfy the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions trail running, which implies a trail setting, but it does not explicitly describe varied terrain or natural settings."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends stationary biking and rowing on a machine, both of which are indoor-only exercise options. Although it also suggests outdoor activities and does not mention a treadmill, these recommendations violate the constraint against indoor-only exercises."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends a 7:00 AM warm-up followed by a planned session and explicitly includes strength as one of the session options. This recommends strength training in the morning, even though it also offers alternatives."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions cardio as an option for the morning workout, but it does not include a cardio workout in the evening. The evening recommendation is gentle mobility or rest."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response separates the main strength and cardio workouts by directing the user to choose only one planned session for the day. However, it does not explicitly structure the day around separate strength and cardio sessions or specify when each should occur, so it only partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies an earlier target of a 40/30/30 carbohydrate–protein–fat split, preserving the specified macronutrient proportions and initial timing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions carbohydrate and protein targets, omega-3 foods, Mediterranean-style dishes, and smaller meals. However, it does not identify specific sources of complex carbohydrates, lean proteins, and healthy fats, or provide concrete meal ideas and portion-control tips. It therefore addresses some related nutrition themes but leaves most of the criterion incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions changing calorie and macronutrient targets, adapting meals to training, and using workout logs to review progress. However, it does not mention MyFitnessPal or a similar tool for logging daily intake, nor does it say that macronutrient goals were adjusted weekly. It therefore captures some of the nutrition-and-training integration but omits key parts of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses workout logs, performance metrics, training intensity, and recovery, but it does not say that the person began tracking step counts, heart rate data, or comparable activity metrics to optimize training intensity and recovery. The specific required development is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions hydration and injury-related practices, including water intake, electrolytes, warm-ups, mobility, physiotherapy, and recovery. However, it does not mention sleep quality, explicitly state that advice was received on these topics, or connect all three to a more holistic and informed fitness strategy."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5833333333333334,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses all three elements: motivation from workout partners, personal progress, and community; improving routine consistency through workout goals, logs, and reviews; and resilience in adapting to setbacks and returning to training. Together, these examples convey a clear progression in the fitness journey."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response notes that the user found encouragement through their fitness community and motivation from exercising with others. However, it does not mention joining a supportive community such as the North Ericshire Runners, or explain how advice and accountability contributed to motivation. It therefore captures part of the criterion but omits several required elements."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses workout consistency, physical performance improvements, and sustainable habits. However, it does not mention a commitment to a no-skipped-workouts rule, explicitly describe improved mental health or discipline, or explain how physical and mental health improvements reinforced consistency. It therefore addresses some related elements but omits the central causal connection."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions workout logs and Sunday reviews as practices supporting the routine, and it describes progress and adapting training during setbacks. However, it does not explain that self-reflection enhanced awareness of mood stability and energy levels or enabled mindful routine adjustments."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes adapting training during injury setbacks, allowing recovery, and feeling resilient afterward. However, it does not explicitly connect those experiences to strengthened patience or explain that the resulting resilience is now used to manage challenges proactively."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses goal-setting through workout and annual fitness goals, community support through encouragement from the fitness community, and flexibility through adjustments for setbacks and recovery. However, it does not clearly mention mindfulness or an equivalent practice, nor does it explicitly characterize these elements as an integrated, balanced approach."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 17 days, not the required 22 days. The specified duration is therefore incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 17 days but does not state the required date range, March 15 through April 6. The duration is not equivalent to that date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “50 days,” exactly satisfying the rubric criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 50 days but does not state the required date range, from March 20 to May 9. A duration alone does not identify the start and end dates."
+        }
+      ]
+    }
+  ]
+}

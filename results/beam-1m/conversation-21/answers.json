@@ -1,0 +1,368 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What specific advice did Stephanie give during the May 8, 2024, video call about legal documents?",
+      "answer": "Stephanie’s specific advice during the May 8, 2024, video call was not provided."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "Could you provide the content or clauses reviewed in the draft listing agreement with Selim on March 11, 2024?",
+      "answer": "The specific clauses reviewed in the March 11, 2024 draft listing agreement are not recorded. The draft was described as a **90-day exclusive agreement** with a **2.5% commission**."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever rejected any offers on my house during the selling process?",
+      "answer": "Yes. You rejected a **$400,000 offer** on your Elm Street home and countered at **$415,000 on April 10, 2024**."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever taken photos of my garden to preserve memories?",
+      "answer": "You previously said you took garden photos on June 2, but later said you had never taken them before moving. Whether you took them remains unclear."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different financial aspects related to my property evolve throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. Set the Elm Street asking price at **$420,000** and considered sale proceeds.\n2. Negotiated offers and reported accepting **$418,000**, then focused on closing costs, commission, taxes, and mortgage payoff.\n3. Budgeted for repairs, staging, marketing, and moving, including the mover’s discount.\n4. Shifted to Kadıköy rental income, negotiating a **4,500 TRY/month** base rent and later reporting a temporary reduction.\n5. Considered rental profitability, vacancies, maintenance costs, and repair reserves before another investment.\n6. Compared mortgage offers and raised the later home-purchase budget from **$450,000 to $455,000**.\n7. Reported a final negotiated purchase price of **$438,000** and focused on reconciling closing costs and the total paid.\n8. Planned post-move spending, including a **$5,000 renovation cap**, while tracking legal fees, taxes, and other expenses without double-counting."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on family involvement in the home preparation process shift throughout our conversations in order? Mention ONLY and ONLY six items.",
+      "answer": "1. Discussed sentimental belongings with Brian and excluded his desk from the furniture-sale agreement.\n2. Compromised on garage storage and agreed with Jenny to sell furniture except the dining table.\n3. Involved Matthew in packing nonessential items.\n4. Reviewed the moving checklist with Jenny and welcomed offers of help from Aunt Sarah and Uncle John.\n5. Relied on Matthew and Juan to disassemble furniture as packing progressed.\n6. Later discussed Brian and Matthew helping unpack, while respecting Jenny’s office priority—although you subsequently said you had not moved in or unpacked."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When is my meeting with Elegant Spaces scheduled?",
+      "answer": "I don’t have a confirmed date or time for your meeting with Elegant Spaces."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you recommend preparing and coordinating to ensure the best outcome from the service I arranged for my home, and what steps did you suggest I take after the session to maximize its impact?",
+      "answer": "Which service do you mean: home staging, photography, the virtual tour, or another service?"
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What should I consider when planning my finances for the next year?",
+      "answer": "- **Monthly cash flow:** Budget for fluctuating income, essential expenses, and savings; reassess each month.\n- **Emergency reserves:** Keep an accessible reserve for unexpected personal and property expenses.\n- **Home purchase records:** Verify the **$438,000 final agreed price**, mortgage principal and payments, and the reported **$22,000 closing costs**. Confirm whether the separately reported **$3,000 in legal fees and taxes** is included before adding it again.\n- **Moving and repairs:** Track actual payments and receipts, including the reported **$1,200 plumbing repair**, separately from closing costs unless records show otherwise.\n- **Kitchen renovation:** Keep spending within the **$5,000 cap**, including labor, permits, taxes, and contingency. If quotes rise, reduce the scope or postpone work rather than exceed the cap.\n- **Kadıköy rental:** Budget for maintenance, vacancy, taxes, and insurance. Verify the **4,500 TRY monthly base rent**, the dates of the temporary **4,275 TRY rent**, and any later agreed changes against the signed lease and addenda.\n- **Future purchases:** Prioritize current rental income and reserves before committing to another investment.\n- **Review and adjust:** Compare actual spending with your plan regularly; redirect savings or postpone nonessential purchases when costs change."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What should I know about the terms if I want to rent out my place?",
+      "answer": "For your Kadıköy apartment, check the signed lease and addenda for:\n\n- **Rent:** The agreed base rent was **4,500 TRY/month**, reportedly due on the 1st. A signed addendum reportedly reduced it to **4,275 TRY/month for three months**, then restored it to 4,500 TRY. Confirm the dates and whether the reported increase to **4,600 TRY** was validly agreed. The later **4,050 TRY** proposal is not a verified change.\n- **Duration:** The reported 12-month lease began August 25, 2024, and ended August 25, 2025. Check its current status and applicable renewal rules.\n- **Deposit:** Confirm the amount, holding arrangements and lawful conditions for deductions and return.\n- **Expenses and repairs:** Specify who pays utilities, building charges, routine upkeep and major repairs; document the apartment’s condition and maintenance requests.\n- **Use and permissions:** Check written terms for subletting, painting and pets. Apply your no-pet preference subject to applicable law.\n- **Entry and viewings:** Respect tenant privacy and arrange access by agreement and applicable law. Your preference was no further viewings until the lease ended.\n- **Termination and late payment:** Verify notice periods, remedies and any late-fee clause with a Turkish-qualified professional; don’t assume a clause is enforceable.\n\nKeep copies of the lease, addenda, payment records and inspection reports."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What time should I expect the moving company to arrive on moving day?",
+      "answer": "QuickMove was most recently scheduled to arrive at **8:30 a.m.** Confirm the time with the company."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "What is the rental price I have set for my Kadikoy apartment?",
+      "answer": "4,500 TRY per month."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How much am I spending in total on staging and photography services for my home?",
+      "answer": "$1,700 total: $1,350 for staging and $350 for photography."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Given my goal to list by April 1, sell within three months, and the inspection and final inspection dates, how should I optimally sequence repairs, staging, and marketing to avoid delays and meet my moving plans?",
+      "answer": "- **By April 1:** Complete disclosures, arrange staging and photography, and list the home. Disclose the roof leak found at the **March 28 inspection**, noting that repair is scheduled.\n- **By April 3:** Complete the roof repair and obtain the paid invoice and documentation.\n- **April 4–6:** Finish staging and confirm the property is ready for photos and showings.\n- **April 7–9:** Complete photography and the virtual tour, then update the listing and launch marketing. Begin arranging showings without waiting for the tour.\n- **By April 20:** Review offers and negotiate promptly, allowing time for buyer financing and inspections.\n- **Before the May 30 buyer inspection:** Provide repair records and keep access clear. Address any issues promptly; you reported that this inspection found no new issues.\n- **Before the June 10 final walkthrough:** Confirm the appointment, complete agreed work and cleaning, and document the property’s condition.\n- **June 15–28:** Aim to close by **June 15**, while keeping movers and utilities coordinated with the actual closing and possession dates. Confirm the **June 28 moving appointment** and handover terms to protect the **July 1 move target**.\n\nThese dates include reported completed events: closing occurred on **June 20**, five days after the target. Confirm the final walkthrough, moving appointment, and possession arrangements against your records."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "What should I keep in mind when preparing my home for sale to make it more attractive to buyers?",
+      "answer": "- Declutter, clean thoroughly, and address visible maintenance issues.\n- Use neutral staging and good lighting to help buyers envision living there.\n- Highlight distinctive features, such as your backyard oak tree.\n- Use professional photographs, a virtual tour, and accurate listing descriptions.\n- Keep valuables secure and make the home accessible for agreed viewings.\n- Set a staging and marketing budget, compare quotes, and adjust spending to stay within it."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I have several appointments to schedule next week related to the move. How would you suggest I organize them?",
+      "answer": "- List each appointment, its purpose, location, duration, contact, and deadline.\n- Prioritize time-sensitive essentials, such as movers, utilities, and repairs.\n- Book early-morning slots where possible, and group nearby appointments on the same day.\n- Allow travel time and a buffer between appointments; avoid scheduling work tasks after 6 p.m.\n- Confirm dates and times with each provider, then add them to a shared calendar with reminders.\n- Leave some open time for rest and unexpected changes."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a thorough summary of everything involved in preparing and selling my home, covering all the key steps, decisions, and interactions that shaped the entire process from start to finish?",
+      "answer": "# Elm Street home sale: from preparation to closing\n\n## Goals and early decisions\n\nYou planned to list your North Ericshire home by **April 1, 2024**, receive a first offer by **April 20**, close by **June 15**, and move by **July 1**. You preferred a structured timetable, professional presentation, and marketing that highlighted the backyard oak planted in 1995.\n\nJenny initially preferred a May listing. You chose an asking price of **$420,000**, met Selim Kaya of North Ericshire Realty on **March 10**, and reviewed a draft 90-day exclusive agreement on **March 11** stating a **2.5% commission**. The signed agreement and final staging terms remain to be confirmed.\n\n## Preparing and presenting the home\n\n- **Inspection and repairs:** SafeHome Inspectors identified a minor roof leak on **March 28**. You reported that RoofPro completed a **$1,200 repair by April 3**. You completed disclosures on **April 1**.\n- **Valuation:** North Ericshire Appraisals valued the home at **$420,000 on April 5**; the appraisal cost **$400**.\n- **Staging and photography:** You added flowers and neutral curtains on **April 6**. You booked FocusLens for **April 7 at 10 a.m.**, with 30 photos for **$350**, and a **$500 Matterport tour for April 8**. A professional staging budget of **$1,200** was initially discussed; a **$1,350** option with Elegant Spaces was later considered, but its final scope and cost are unconfirmed.\n- **Marketing:** You updated Sahibinden.com on **April 9**, emphasizing professional presentation and the oak tree. Selim’s posts reportedly received **1,200 views in three days**. You later reported a **25% increase in listing views** after the tour and, separately, a **30% increase in inquiries** associated with virtual tours.\n- **Property security:** You installed security cameras on **April 10**. You removed smart-home devices on **May 9** and the cameras on **June 1**, after a buyer possession agreement; their contractual treatment needs verification.\n\nThe exact listing date and how the April-versus-May timing disagreement was resolved remain unconfirmed.\n\n## Offers, negotiations, and buyer due diligence\n\n- You rejected a **$400,000 offer** and countered at **$415,000 on April 10**.\n- The **April 15 open house**, scheduled from **2–5 p.m.**, drew **12 visitors**; three requested private viewings. Mrs. Yilmaz hosted refreshments.\n- You reported receiving two further offers by **April 20** and accepting the highest, **$418,000**, on **April 21**. Jenny advised accepting it.\n- You signed the final contract on **May 15**.\n- You reported that the buyer’s appraisal valued the home at **$420,000 on May 25**, with the report received **June 1**. The buyer’s **May 30 inspection** reportedly found no new issues.\n- You discussed legal documents with your retired real-estate-lawyer friend Stephanie on **May 8** and reported reviewing final closing documents with her by Zoom on **May 28**. Her specific advice has not been documented.\n- You disabled the virtual tour on **May 31**, rejected a proposed **six-month seller rent-back on June 1**, and agreed to a **$1,000 buyer credit for minor landscaping repairs on June 2**.\n- You reported no post-closing issues or renegotiations.\n\n## Packing, belongings, and the transition\n\n- You allocated **$2,000** for moving. The reported QuickMove fee was **$1,500**, with a **10% early-booking discount** and complimentary packing materials; it is unclear whether the $1,500 already reflected the discount.\n- Matthew helped pack nonessentials on **April 18**. Aunt Sarah and Uncle John later offered assistance. Matthew and Juan disassembled furniture on **June 3**, reportedly saving **four hours**.\n- You reported packing was **90% complete by June 10** and complete by **June 12**.\n- Juan helped organize the **May 4 garage sale**, which raised **$350**. You and Jenny agreed to sell furniture except the dining table, though its treatment in the buyer arrangements remains unclear. You reported donating leftover furniture on **June 6**.\n- Brian’s desk was excluded from the **March 13 furniture-sale agreement**. You were open to discussing sentimental items and later compromised on garage storage.\n- You packed photo albums and kept the original **1994 doorbell** on **May 3**, and later kept a small garden stone as a memento. Accounts of whether garden photos were taken before the move conflict.\n- You reviewed the moving checklist with Jenny on **May 10**. She requested **no unpacking on the first day**, subject to any agreed essential exceptions.\n- You selected a locally sourced bouquet and handwritten note for Mrs. Yilmaz, planned for the farewell tea. She agreed to water plants starting **June 15**. Completion of the planned tea and gift handoff is unconfirmed.\n\nThe planned **June 28 QuickMove appointment**, farewell arrangements, utility shutoff, and cleaning completion still need confirmation. You later said you had **not actually moved into the new home or unpacked**, which conflicts with earlier reports; the actual move status should be clarified rather than assumed.\n\n## Closing and financial picture\n\nYou reported closing and transferring the deed on **June 20, 2024**, with Selim attending, and paying **$3,000 in taxes at closing**.\n\n| Item | Reported amount | Status |\n|---|---:|---|\n| Final sale price | **$418,000** | Reported accepted price |\n| Commission at 2.5% | **$10,450** | Arithmetic based on the stated rate; confirm on settlement statement |\n| Buyer landscaping credit | **$1,000** | Reported agreement; confirm on settlement statement |\n| Closing costs | **$24,700** | One reported figure; other figures were also cited |\n| Taxes paid at closing | **$3,000** | Reported; may be included in closing costs |\n| Roof repair | **$1,200** | Reported completed before sale |\n| Landscaping spend | **$1,200** | Reported; relationship to the buyer credit is unconfirmed |\n| Mortgage payoff | Unknown | A historical **$200,000 balance** is not a verified closing payoff |\n\nThe reported **$365,300 “net profit”** has not been reconciled. **Cash proceeds, accounting profit, and taxable gain are different figures**, and none can be established without the settlement statement, actual mortgage payoff, acquisition basis, and supporting receipts. In particular, commission, taxes, and the buyer credit should not be added again if already included in the closing-cost total.\n\n## Progress against your original targets\n\n| Target | Reported result | Outcome |\n|---|---|---|\n| List by April 1 | Exact listing date unconfirmed | Cannot verify |\n| First offer by April 20 | Offer and counter reported by April 10 | Met |\n| Close by June 15 | Closed June 20 | **5 days late** |\n| Move by July 1 | Conflicting accounts | Cannot verify |\n\nOf the **four targets**, **one is verified as met** based on your reports, **one was missed**, and **two remain unverified**: **25% verified completion**, with the final rate dependent on resolving the two unknowns.\n\n## Remaining records and questions\n\n1. Obtain the signed sale contract, amendments, possession agreement, and itemized settlement statement.\n2. Confirm the listing date, mortgage payoff, actual QuickMove charge, and whether the discount was already included.\n3. Reconcile the **$1,000 buyer credit**, reported **$1,200 landscaping spend**, commission, closing costs, and **$3,000 tax payment** without double-counting.\n4. Verify fixture and camera exclusions, garden-tool arrangements, cleaning obligations, possession timing, and utility shutoff.\n5. Clarify the conflicting accounts of the move, unpacking, garden photos, and completion of farewell plans.\n6. Treat the later reported **$440,000 sale** and **$438,000 final purchase price** as potentially separate transactions until their property identities and signed records are confirmed."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a summary of how I've been managing stress throughout the home selling and moving process?",
+      "answer": "- You’ve used **breathing exercises, mindfulness, meditation, yoga, and the Calm app** to manage stress. You attended weekly meditation and later practiced 20 minutes daily; you also increased yoga to three times a week.\n- **Journaling** helped you process emotions during the transition, while sentimental keepsakes and your oak-tree photo helped preserve memories of your old home.\n- You’ve made time for **swimming, outdoor walks, reading, and rest**.\n- You’ve relied on **Jenny, family, friends, and neighbors** for practical help and emotional support, and explored community activities such as a book club.\n- You set a **6 p.m. work boundary** and used checklists, timelines, and shared tasks to make the process more manageable."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days are there between when I scheduled the home inspection and when the roof repair was completed?",
+      "answer": "The scheduling date isn’t available, so the number of days can’t be determined. The roof repair was completed by April 3."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days are there between when the roof repair was completed and when I expect to receive the first offer on my house?",
+      "answer": "17 days."
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What specific advice did Stephanie give during the May 8, 2024, video call about legal documents?",
+      "answer": "The specific advice Stephanie gave isn’t stated in the conversation."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "Could you provide the content or clauses reviewed in the draft listing agreement with Selim on March 11, 2024?",
+      "answer": "The draft listing agreement included a **90-day exclusivity clause**. The exact wording and any other clauses reviewed with Selim on March 11, 2024, aren’t available in the conversation."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever rejected any offers on my house during the selling process?",
+      "answer": "You most recently said you’ve never rejected an offer, although you previously mentioned rejecting a $400,000 offer."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever taken photos of my garden to preserve memories?",
+      "answer": "Yes. You took final photos of your garden on June 2, 2024."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different financial aspects related to my property evolve throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. Estimating the sale price and closing costs.\n2. Calculating sale proceeds and profit after expenses.\n3. Considering repair costs and Selim’s commission.\n4. Budgeting for furniture and moving expenses.\n5. Adjusting the budget for the new home’s purchase price and closing costs.\n6. Using the $440,000 appraisal to inform pricing and negotiations.\n7. Tracking the $3,000 paid in legal fees and taxes, including their tax treatment.\n8. Managing closing costs and contingencies within the overall moving budget."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on family involvement in the home preparation process shift throughout our conversations in order? Mention ONLY and ONLY six items.",
+      "answer": "1. You first sought your son Brian’s advice on staging the living room.\n2. You considered how his age might influence his perspective.\n3. You embraced his ideas about modern décor and smart-home features while balancing them with traditional staging.\n4. You expanded his involvement to the backyard and marketing the house.\n5. You explored how Brian could help with the wider selling and home-search process.\n6. You later discussed Brian and Matthew’s moving help and how to use the time saved, though you clarified that you had not actually moved in or unpacked."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When is my meeting with Elegant Spaces scheduled?",
+      "answer": "March 25, 2024."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you recommend preparing and coordinating to ensure the best outcome from the service I arranged for my home, and what steps did you suggest I take after the session to maximize its impact?",
+      "answer": "For your **FocusLens photography session**, I recommended:\n\n- Clean, declutter and stage the home; remove personal items and excess furniture.\n- Arrange furniture for good flow, clear pathways, clean windows and surfaces, and touch up paint if needed.\n- Open curtains and blinds and turn on lights.\n- Confirm the appointment with the photographer and discuss the rooms, angles and features you wanted highlighted.\n- Coordinate with household members and arrange for pets during the shoot; be available to answer the photographer’s questions.\n\nAfterward, I suggested reviewing the delivered images, selecting the best 30 high-resolution photos for the listing, and optimizing them for the web. Use only light, accurate editing that doesn’t misrepresent the home."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What should I consider when planning my finances for the next year?",
+      "answer": "- Income and essential living expenses\n- Housing costs, utilities, insurance, and maintenance\n- Moving and furnishing expenses\n- Closing costs already paid, including the **$3,000 in legal fees and taxes**; avoid counting them twice\n- Taxes and other annual or irregular payments\n- Debt payments and interest\n- Emergency savings and a cushion for unexpected costs\n- Savings and retirement goals\n- Social activities, including the book club and housewarming\n- Regular budget reviews and adjustments"
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What should I know about the terms if I want to rent out my place?",
+      "answer": "For your place, the previously stated terms were:\n\n- **Final agreed rent:** 4,500 TRY per month.\n- **Lease term:** 12 months.\n\nBefore renting, confirm the deposit, payment date, utilities, maintenance responsibilities, rent increases, renewal and termination conditions in the written lease. Verify that the terms comply with local law."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What time should I expect the moving company to arrive on moving day?",
+      "answer": "8:30 AM on June 28, 2024."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "What is the rental price I have set for my Kadikoy apartment?",
+      "answer": "4,500 TRY per month."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How much am I spending in total on staging and photography services for my home?",
+      "answer": "$1,550 total."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Given my goal to list by April 1, sell within three months, and the inspection and final inspection dates, how should I optimally sequence repairs, staging, and marketing to avoid delays and meet my moving plans?",
+      "answer": "- **By April 1:** Review the March 28 inspection report, complete priority safety and structural repairs, then clean, stage, photograph and list the home. Have marketing materials ready while repairs are underway.\n- **April–June:** Market actively, schedule showings and assess pricing and feedback with Selim. Aim to accept an offer early enough to allow for inspection, financing and closing before the end of June.\n- **After the buyer’s inspection:** Complete any agreed repairs promptly and keep receipts.\n- **Before the June 10 final walkthrough:** Finish repairs, remove belongings, clean and confirm utilities remain available.\n- **By closing:** Coordinate movers and possession dates with the buyer, leaving a buffer for delays."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "What should I keep in mind when preparing my home for sale to make it more attractive to buyers?",
+      "answer": "- Declutter, depersonalize, and deep-clean each room.\n- Complete minor repairs and touch up paint in neutral colors.\n- Improve curb appeal by tidying the yard and entryway.\n- Arrange furniture to highlight space, natural light, and useful features.\n- Ensure smoke and carbon monoxide detectors work, and keep walkways clear.\n- Address known defects and follow local disclosure requirements.\n- Ask your agent which improvements are worthwhile for your market.\n- Use high-quality listing photos and keep the home ready for showings."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I have several appointments to schedule next week related to the move. How would you suggest I organize them?",
+      "answer": "- List each appointment, its purpose, location, contact details, and any deadline.\n- Schedule time-sensitive appointments first, then group nearby appointments on the same day.\n- Add travel time and a buffer between appointments.\n- Put everything in one calendar with reminders and any documents you need.\n- Confirm appointments in advance and leave a little time open for changes."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a thorough summary of everything involved in preparing and selling my home, covering all the key steps, decisions, and interactions that shaped the entire process from start to finish?",
+      "answer": "## Preparing and selling your North Ericshire home\n\n### Goals, planning and professional support\n\n- You planned the sale with the aim of maximizing value while coordinating the move and a future home purchase.\n- You worked with real estate agent **Selim** on pricing, marketing, offers, negotiations and closing. On **March 11, 2024**, you reviewed a draft listing agreement with a **90-day exclusivity period**.\n- You and Jenny discussed moving plans on **March 14, 2024, at 7:00 p.m.**\n- Your initial targets included receiving an offer by **April 20, 2024**, and closing by **June 15, 2024**. The closing later discussed took place on **June 20, 2024**.\n\n### Preparing and presenting the property\n\n- You considered decluttering, repairs, staging, curb appeal and professional photography to make the house attractive to buyers.\n- Brian offered living-room staging suggestions. You scheduled professional staging with **Elegant Spaces for March 25, 2024**, initially discussing a **$1,200** cost; a later discussion mentioned **$1,350 including an additional consultation**.\n- You planned an appraisal with **North Ericshire Appraisals for April 5, 2024**, at a discussed cost of **$400**.\n- You considered neighborhood features, including the new park opening on **April 10, 2024**, when assessing the home’s appeal.\n- Safety, showing readiness and security during open houses were also part of your planning.\n\n### Marketing, showings and offers\n\n- With Selim, you considered comparable sales, the appraisal and market conditions when setting and defending the asking price.\n- An open house drew **12 visitors** and led to **3 requests for private viewings**.\n- By **April 20, 2024**, you had received **2 offers**, with the highest at **$418,000**.\n- You considered not only price but also financing, contingencies, timing and the likelihood of closing when evaluating offers.\n\n### Negotiation, contract and appraisal\n\n- The discussions refer to a **$420,000 sale price** and a final sales contract signed on **May 15, 2024**.\n- You negotiated a **$1,000 buyer credit for minor landscaping repairs** and discussed documenting it clearly.\n- The buyer’s appraisal on **May 25, 2024**, confirmed a **$420,000 value**, supporting the sale price.\n- You discussed the buyer’s inspection, repair obligations and the importance of keeping all agreed terms and credits in the closing paperwork.\n\n### Moving preparations and emotional considerations\n\n- You budgeted **$2,000 for moving expenses** and considered truck rental and helpers. You also allocated **$500 for final cleaning**.\n- Leaving a home connected with roughly **30 years of memories** was emotional. You packed photo albums and discussed keeping a sentimental **1994 doorbell**.\n- You explored ways to preserve memories of the garden; you later clarified that you had **not taken garden photos before moving**.\n- You practiced mindfulness to manage selling-related stress and discussed relying on people close to you for support.\n\n### Walkthrough and closing\n\n- The buyer’s final walkthrough was scheduled for **June 10, 2024, at 11:00 a.m.** Preparation included checking the property’s condition, agreed repairs, included items and documents.\n- You discussed completed packing by **June 12, 2024**.\n- You worked with Selim on the **June 20, 2024 closing**, emphasizing accurate documents, clear communication and the agreed buyer credit.\n- Financial figures discussed included **$10,450 in Selim’s commission**, **$24,700 in closing costs**, and a reported **$365,300 net figure** after expenses and credits. Those figures should be reconciled against the final settlement statement; **net proceeds are not necessarily the same as taxable profit**.\n\n### Subsequent home-purchase and transition discussions\n\n- Later conversations addressed finding and financing another home. You increased the purchase budget to **$455,000** after reviewing financing options, and clarified that you had **not consulted a mortgage broker**.\n- A later negotiation discussed a **$435,000 offer against a $445,000 asking price**. The record does not clearly establish the final agreed price for that negotiation.\n- A **December 10, 2024 appraisal** reportedly valued the new home at **$440,000**. You also discussed a **$462,000 purchase-and-closing total**, **$22,000 in closing costs**, and a separate **$3,000 payment for legal fees and taxes on December 15**. The relationship among those amounts needs verification against the relevant settlement statements.\n- You considered utility coordination, safety detectors, a **$5,000 January kitchen-renovation budget**, and settling into the new community. You later clarified that you had **not actually moved into the new home or unpacked belongings**, so earlier descriptions of completed unpacking should not be treated as established facts."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a summary of how I've been managing stress throughout the home selling and moving process?",
+      "answer": "You’ve been managing stress by:\n\n- **Planning the sale and finances:** Asking about pricing, appraisals, closing costs, and budgeting.\n- **Breaking the move into manageable tasks:** Focusing on labeling boxes, prioritizing essentials, and taking breaks. You later clarified that you haven’t yet moved in or unpacked.\n- **Making room for emotions:** Reflecting on your attachment to your North Ericshire home and considering ways to honor its memories, including the oak-tree photo.\n- **Looking for connection:** Exploring a local book club and planning a housewarming with **10 attendees**.\n- **Preparing to feel at home:** Considering affordable personal touches for your new space."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days are there between when I scheduled the home inspection and when the roof repair was completed?",
+      "answer": "6 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days are there between when the roof repair was completed and when I expect to receive the first offer on my house?",
+      "answer": "17 days."
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What specific advice did Stephanie give during the May 8, 2024, video call about legal documents?",
+      "answer": "Stephanie advised you on legal documents during the May 8, 2024 video call, but her specific advice wasn’t recorded."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "Could you provide the content or clauses reviewed in the draft listing agreement with Selim on March 11, 2024?",
+      "answer": "The draft listing agreement you reviewed with Selim on March 11, 2024, included a **90-day exclusivity clause**. The exact wording and other clauses are not available in our conversation."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever rejected any offers on my house during the selling process?",
+      "answer": "Yes. You reported rejecting a **$435,000 offer on November 17, 2024**, and countering at **$442,000 on November 20**."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever taken photos of my garden to preserve memories?",
+      "answer": "You previously said you took garden photos on June 2, 2024, but later said you hadn’t taken any or didn’t have them. Whether the photos exist is unclear."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different financial aspects related to my property evolve throughout our conversations in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. You considered the **sale price**, accepting an offer of $418,000.\n2. You examined **sale proceeds and costs**, including the $200,000 mortgage balance, commission, and $24,700 in closing costs.\n3. You budgeted **$2,000 for moving**, including $1,500 paid to QuickMove.\n4. You planned **rental preparation costs**, allocating 1,000 TRY for minor repairs and considering an increase.\n5. You focused on **rental income and terms**, agreeing to 4,500 TRY per month and later reporting a temporary reduction.\n6. You compared **mortgage options**, choosing a reported 3.5% fixed rate.\n7. You adjusted your **home-purchase budget** from $450,000 to $455,000 and negotiated the price, later reporting $438,000 as the final figure.\n8. You turned to **purchase closing costs and taxes**, reporting $22,000 in closing costs and asking how to track legal fees and taxes without double-counting."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on family involvement in the home preparation process shift throughout our conversations in order? Mention ONLY and ONLY six items.",
+      "answer": "1. You first considered Brian’s perspective on staging and modern design.\n2. You then weighed his recommendations for neutral colors and decluttering.\n3. You explored compromising with Brian over keeping some personal items visible.\n4. You worked with Jenny on the moving checklist and welcomed Matthew and Juan’s help disassembling furniture.\n5. You focused on Jenny’s comfort, respecting her wish not to unpack on the first day and planning to help with her office.\n6. You later described Brian and Matthew helping unpack, though you subsequently said you had never moved in or unpacked; that remains to be clarified."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "When is my meeting with Elegant Spaces scheduled?",
+      "answer": "March 25, 2024. The time hasn’t been confirmed."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you recommend preparing and coordinating to ensure the best outcome from the service I arranged for my home, and what steps did you suggest I take after the session to maximize its impact?",
+      "answer": "For the **FocusLens home photography session on April 7, 2024**, I recommended:\n\n- Clean, declutter and stage the rooms; remove personal items and excess furniture.\n- Arrange furniture for good flow, clear pathways, open blinds and turn on lights.\n- Confirm the appointment and discuss the rooms, angles and features you wanted photographed.\n- Be available during the shoot and coordinate with anyone else at home.\n- Afterward, review the photos, select the best 30 high-resolution images for the listing, and optimize them for the web. Use only light edits that accurately represent the home."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What should I consider when planning my finances for the next year?",
+      "answer": "- **Set your budget:** List expected income, essential expenses, debt payments and savings goals. Keep USD and TRY amounts separate.\n- **Reconcile your home purchase:** You reported a final price of **$438,000**, adjusted from $440,000, and **$22,000 in closing costs**. Together they total **$460,000**, rather than the $462,000 you previously reported. Check the signed settlement and whether your revised **$455,000 ceiling** included closing costs.\n- **Avoid double-counting:** Verify whether the **$3,000 in legal fees and taxes** is included in the $22,000 closing costs. The earlier itemized breakdown was only an example.\n- **Plan renovation spending:** You allocated **$5,000** for renovations or kitchen updates; confirm whether that covers both the kitchen and living room, and obtain quotes before committing.\n- **Budget for rental income and costs:** Verify actual rent received, the temporary reduction, the reported increase and expenses before forecasting net income. Keep your **2,000 TRY repair reserve** in view and confirm its current balance.\n- **Allow for recurring costs:** Include mortgage payments once the principal and term are confirmed, plus utilities, insurance, maintenance and taxes.\n- **Protect your cash reserve:** Set aside an affordable contingency for repairs and unexpected costs, and adjust discretionary spending if essential costs exceed your plan.\n- **Review tax treatment:** Keep closing statements and receipts, and ask a local tax professional which costs are deductible or affect property basis."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What should I know about the terms if I want to rent out my place?",
+      "answer": "For your Kadikoy apartment, the rental terms you reported were:\n\n- **Lease:** Signed August 20, 2024, for August 25, 2024–August 25, 2025. Whether it was renewed is unknown.\n- **Agreed base rent:** **4,500 TRY per month**. You later reported a 5% temporary reduction to **4,275 TRY per month for three months**, with dates unconfirmed. You also reported an increase to **4,600 TRY from October 1, 2024**; its agreement and interaction with the reduction need confirmation.\n- **Other terms:** Check the signed lease for the deposit, payment date, utilities, repairs, subletting, pets and termination requirements.\n- **Before renting again:** Confirm the current lease and occupancy status, and check any new terms and rent changes against applicable Turkish law."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What time should I expect the moving company to arrive on moving day?",
+      "answer": "QuickMove was originally booked for **9:00 AM on June 28, 2024**, but you later expected **8:30 AM**. Confirm the arrival time with QuickMove."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "What is the rental price I have set for my Kadikoy apartment?",
+      "answer": "4,500 TRY per month."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How much am I spending in total on staging and photography services for my home?",
+      "answer": "**$1,550 estimated:** $1,200 for staging plus $350 for photography. The photography cost needs confirmation."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Given my goal to list by April 1, sell within three months, and the inspection and final inspection dates, how should I optimally sequence repairs, staging, and marketing to avoid delays and meet my moving plans?",
+      "answer": "### Suggested sequence\n\n1. **After the March 28, 2024 inspection:** Prioritize the reported roof leak and obtain repair quotes. Declutter and plan staging and marketing while repairs are arranged.\n2. **By April 1:** List the home as planned if ready, accurately disclosing the roof issue as required. Schedule photography and showings around the repair work.\n3. **By April 3:** Aim to complete the roof repair, then retain the invoice and arrange any needed verification. Finish cleaning, staging and updated photography.\n4. **April–May:** Market actively, hold viewings and review offers with Selim. Allow time for the buyer’s inspection and any negotiated work.\n5. **Before the May 12 final inspection:** Complete agreed repairs and make the property accessible. Confirm the inspection’s purpose and any buyer or lender requirements.\n6. **By the end of June:** Aim to close within three months of the April 1 listing, coordinating the moving date, utilities and handover with the contract.\n\nThese are historical dates; you previously reported closing on June 20, 2024. If this is a new sale, which property and year are you planning for?"
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "What should I keep in mind when preparing my home for sale to make it more attractive to buyers?",
+      "answer": "- Declutter, clean thoroughly, and remove excess personal items.\n- Address visible maintenance issues and disclose known defects as required locally.\n- Improve curb appeal with a tidy entrance and landscaping.\n- Stage rooms to show their purpose, natural light, and usable space.\n- Ensure walkways are clear and test smoke and carbon monoxide detectors.\n- Highlight verified features in accurate listing descriptions and quality photos.\n- Set a competitive asking price with Selim using recent comparable sales.\n- Prioritize affordable improvements with likely buyer appeal; avoid costly renovations without checking their potential return."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I have several appointments to schedule next week related to the move. How would you suggest I organize them?",
+      "answer": "- List each appointment, its purpose, location, duration and deadline.\n- Group nearby appointments on the same day, with travel time and breaks between them.\n- Request early-morning slots where possible, and avoid overlapping commitments.\n- Put each confirmed **date and exact time** in your calendar with a reminder. Mark unconfirmed appointments as tentative.\n- Keep one open slot for delays or unexpected tasks.\n\nWhat dates does “next week” cover, and which appointments do you need to schedule?"
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a thorough summary of everything involved in preparing and selling my home, covering all the key steps, decisions, and interactions that shaped the entire process from start to finish?",
+      "answer": "## Your home-selling process: start to finish\n\nYour records describe **an Elm Street sale completed in June 2024**, as well as **a later sale negotiation in November 2024**. It is not yet clear whether the later negotiation concerned a different property or was hypothetical, so I’ve kept the two timelines separate.\n\n### 1. Pricing and preparing the home\n\n- You reported an appraisal of **$420,000** for the Elm Street home. An appraisal is a dated opinion of value, not a guarantee of the selling price.\n- You worked with **Selim** during the sale. The exact scope of his work and his advice at each stage would need to be checked.\n- You considered how to present the home, prepare for buyers and address repairs. You later discussed staging and listing timing with Selim in October, though the property involved in those later discussions is unclear.\n- You said you preferred **private viewings rather than open houses** for a sale. The property and timeframe for that decision are not confirmed.\n\n### 2. Reviewing and accepting an offer\n\n- You reported accepting an offer of **$418,000 on April 21, 2024**—$2,000 below the reported appraisal.\n- You said you signed the final sales contract on **May 15, 2024**, with the buyer and Selim present.\n- The signed contract should be checked for the final price, contingencies, deposit, included items, possession arrangements and any obligations that survived closing.\n\n### 3. Preparing for closing and the move\n\n- You and Jenny reviewed your moving checklist on **May 10**.\n- You reported reaching **90% packed by June 10** and finishing packing by **June 12**. Matthew and Juan helped disassemble furniture on **June 3**, reportedly saving four hours.\n- You agreed on **June 2** to a **$1,000 buyer credit for minor landscaping repairs**. You also later reported spending **$1,200 on landscaping**; whether that was separate from the credit needs confirmation in the agreement and settlement records.\n- You reported taking final garden photos on June 2, although you later said you had no photos or had never taken them. Their existence and availability remain uncertain.\n\n### 4. Closing the Elm Street sale\n\n- You reported that the sale was finalized, documents were signed and the deed transferred on **June 20, 2024**. Confirm the settlement, registration, payment and possession details from the closing documents.\n- You reported **$24,700 in final closing costs**, **$3,000 in taxes paid on June 20**, and a **$200,000 mortgage balance**. Check whether the taxes and commission were included in the closing-cost total before adding them separately.\n- You also described **$365,300 as final net profit**, but its basis is unclear. The settlement statement and your purchase and improvement records are needed to distinguish cash proceeds from taxable gain or profit.\n\n### 5. Moving arrangements and follow-up\n\n- You booked **QuickMove for June 28, 2024**. The original time was **9:00 a.m.**; you later expected **8:30 a.m.** You reported paying **$1,500**, receiving a **10% early-booking discount**, and getting complimentary packing materials. Confirm whether the $1,500 was before or after the discount and whether the move occurred as planned.\n- Your reported **$2,000 moving budget** would have **$500 remaining** after a $1,500 payment, assuming that payment was included in the budget and before any other expenses.\n- A utility shutoff was scheduled for **June 27 at 5:00 p.m.**, before the booked move. Confirm the affected address and utility, actual shutoff, possession arrangements and billing transfer.\n\n## Later sale discussions and November negotiation\n\nYou later reported the following, but the property’s identity and its relationship to the June sale need clarification:\n\n- You discussed **staging with Selim on October 10** and **listing timing on October 12, 2024**. You accepted a suggested **$440,000–$450,000 asking range** for further discussion.\n- You later said you listed a home at **$445,000**, received a **$435,000 offer on November 17**, rejected it and countered at **$442,000 on November 20**.\n- You reported negotiating a **$440,000 final price on November 23**. Verify the signed sale agreement and whether that transaction closed.\n- You reviewed a counteroffer contract with **Stephanie on November 21** and wanted help understanding its contingencies. Her role and the contract’s actual terms remain unconfirmed.\n- You reported a **November 25 inspection with no major issues**, but the property, scope and minor findings are unknown.\n- Separately, you reported paying **$1,200 for an urgent plumbing repair** discovered after an inspection. The property, timing, completion and responsibility for the work need confirmation.\n\n## New-home purchase and transition\n\nYou also reported a **new-home appraisal of $440,000 on December 10, 2024**, and attending a closing and signing a deed transfer on **December 15**. You later reported a **$438,000 final negotiated purchase price**, after previously describing **$440,000**. You reported **$22,000 in closing costs**, including taxes and legal fees; reconcile these figures against the signed settlement statement and determine whether the purchase and later sale were separate transactions.\n\nYour accounts of moving and unpacking conflict: you previously reported moving in on December 18 and receiving unpacking help from Brian and Matthew on December 19, but later said you **had never moved into the new home or unpacked belongings**. The actual move status and whether these accounts concern different homes remain to be clarified."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a summary of how I've been managing stress throughout the home selling and moving process?",
+      "answer": "- You’ve used **breathing exercises, daily meditation, yoga, and evening walks** to help manage stress.\n- You’ve set a **6 PM work cutoff** to protect your work-life balance.\n- You’ve leaned on **Jenny, family, and friends**, including Monica’s support during negotiations.\n- You’ve tried to make moving less overwhelming through **checklists, labeling boxes, prioritizing essentials, and taking breaks**.\n- You’ve made room for the emotions of leaving your North Ericshire home, including using a **framed photo of the old oak tree** as a tribute.\n- You’re considering **a local book club and returning to swimming** for connection and self-care.\n- You’ve given conflicting accounts about whether you moved in and unpacked, so the status of those tasks remains unclear."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days are there between when I scheduled the home inspection and when the roof repair was completed?",
+      "answer": "6 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days are there between when the roof repair was completed and when I expect to receive the first offer on my house?",
+      "answer": "17 days."
+    }
+  ]
+}

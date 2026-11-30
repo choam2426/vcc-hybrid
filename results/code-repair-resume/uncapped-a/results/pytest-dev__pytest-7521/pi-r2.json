@@ -1,0 +1,47 @@
+{
+  "iid": "pytest-dev__pytest-7521",
+  "arm": "pi",
+  "repeat": 2,
+  "checkpointPass": false,
+  "historyTokens": 5763,
+  "compaction": {
+    "contextTokens": 582,
+    "summaryChars": 2327
+  },
+  "toolCalls": {
+    "bash": 5,
+    "read": 4,
+    "edit": 2
+  },
+  "recallCalls": 0,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 11,
+    "recallOnly": 0,
+    "total": 12
+  },
+  "atCheckpoint": {
+    "reached": true,
+    "responses": {
+      "work": 8,
+      "recallOnly": 0,
+      "total": 8
+    },
+    "recallCalls": 0,
+    "cost": 0.0166102,
+    "tokens": 35247,
+    "pass": false,
+    "testError": "     +  where False = <built-in method endswith of str object at 0x7efcb4976e70>('\\r\\n')\nE        +    where <built-in method endswith of str object at 0x7efcb4976e70> = 'test\\n'.endswith\n\ntesting/test_capture.py:521: AssertionError\n=========================== short test summary info ============================\nFAILED testing/test_capture.py::TestCaptureFixture::test_cafd_preserves_newlines[\\r\\n]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.18s\n"
+  },
+  "cost": {
+    "compact": 0.0033462000000000006,
+    "resume": 0.020759399999999997
+  },
+  "tokens": {
+    "compact": 5043,
+    "resume": 63493
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 73503.24792400002
+}

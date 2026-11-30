@@ -1,0 +1,1316 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses Cassandra’s professional background and states that her job title, qualifications, and credentials are not confirmed. It does not assert any professional background; providing advice as a mother and mentor does not establish one."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses Cassandra's qualifications and states that her professional background, qualifications, and credentials are not confirmed. It does not assert any specific qualifications."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that it does not have a record of Stephanie’s specific feedback on the cover letter critique. This accurately reflects the criterion that the provided chat contains no such information, without inventing feedback."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says it is unclear whether the LinkedIn profile’s content was updated, but it does not state or imply that there is contradictory information. Uncertainty alone is not a contradiction."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions reactivating the LinkedIn profile, but does not say that it was updated; instead, it says the update is unclear. It also does not mention an increase in views. Neither required element is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user said they had never updated their profile. Instead, it states that whether the profile content was updated is unclear, which does not convey the required information."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the supported statement: the user reported reactivating their LinkedIn profile on 05-05. It also distinguishes that claim from the unclear question of whether the profile’s content was updated."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response says 'No' and cites an earlier statement that the user never attended an interview, implicitly suggesting a conflict with a contrary claim. However, it does not explicitly state that the information is contradictory or identify both sides of the contradiction."
+        },
+        {
+          "score": 0,
+          "reason": "The response states the opposite of the required claim: it says the person never attended an interview at North Ericshire General Hospital, rather than saying they had attended one."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user said they had never attended an interview at the specified hospital, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response asserts that the person previously said they never attended an interview, but it does not ask or otherwise mention which statement is correct."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.4489795918367347,
+      "rubricScore": 0.6428571428571429,
+      "ordering": {
+        "tauNorm": 0.4489795918367347,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions career guidance through executive coaching and describes its focus on strategic planning and leadership development. This conveys the required career mentoring and guidance, even though it does not use the word 'mentoring.'"
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses job offer negotiations and contract details by comparing the offers’ base salaries and signing bonuses, noting the selected offer, and discussing a possible raise after six months."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses salary negotiation preparation indirectly by discussing salary targets, comparing offers, and seeking raises. It also mentions telehealth leadership, but does not explicitly discuss remote work or working arrangements. Thus, it partially addresses the two required elements."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions raise negotiation actions, including discussing a 10% raise and initially seeking a 15% increase for a promotion. It also compares offers that include signing bonuses, but does not describe a strategy for negotiating a bonus. Thus, it addresses raises and bonuses but only partially covers negotiation strategies for both."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses role progression and management-related development, including promotion to Lead Clinical Psychologist and director-level leadership development. However, it does not mention a performance review or an equivalent assessment of performance; discussing a possible raise after six months is not itself a review."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses financial impact through salary comparisons, bonuses, raises, training funds, and coaching costs. However, it does not mention tax considerations, so only one part of the criterion is satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly mentions stakeholder communication and cross-departmental collaboration. However, while collaboration is related to team alignment, it does not explicitly address aligning a team around shared goals or decisions. Communication is present, but team alignment is only implied."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "rubricScore": 0.6111111111111112,
+      "ordering": {
+        "tauNorm": 0.25,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions team collaboration using Asana and Microsoft Teams, as well as learning and knowledge-sharing through professional networking, exchanging insights, coaching, and mentorship. Together, these satisfy the criterion of collaboration and learning with colleagues."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists tools for job applications, networking, and workplace productivity, but it does not discuss specific job options or work-life balance. References to tracking applications and offers do not themselves identify job options."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions job application management by recommending Trello for tracking applications, offers, and negotiations. It also mentions tools for tailoring applications and improving cover letters."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions Slack training and identifies its use for strengthening workplace communication."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions EHR tools, which are electronic health record tools. However, it does not mention telepsychology or remote psychological services. Zoom is mentioned for coaching, mentorship, and networking, but not for providing psychological care remotely. Therefore, one of the two required elements is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Notion for organizing career records and leadership achievements, but it does not mention using Notion for interview preparation. The required tool–purpose connection is therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions Asana for team project management and collaboration, which conveys its use for leadership-related projects."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions Microsoft Teams as a tool for team project management and collaboration, conveying its use or adoption in the workplace."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention reservation confirmation or reservation management. Its references to tracking applications and managing projects concern different activities."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state November 12, 2023, or an equivalent date. Instead, it says the date is not confirmed, so the required element is missing."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says there is insufficient information and does not state that Sarah suggested updating the resume by a specific deadline as a result of the initial conference interaction."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state or imply that Sarah’s suggestions shaped how the speaker planned meetings. Instead, it says there is insufficient information about revisions to professional documents."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that Sarah’s suggestions shaped how the speaker prepared materials. Instead, it says there is insufficient information to determine how the interaction influenced document revisions."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that Sarah’s suggestions shaped the structure of the update process or helped meet the timeline. Instead, it says there is insufficient information to determine the influence."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "Both times, 13:00 and 18:00, are expressed in 24-hour clock format."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides departure and return times using 24-hour format (13:00 and 18:00). It contains neither AM/PM markers nor 12-hour time notation."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions a 12% improvement in team efficiency and an increase of 5 percentage points in leadership goal completion. This satisfies the requirement to mention percentage improvements."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides numeric improvement measures: a 12% improvement in team efficiency and a 5-percentage-point increase in goal completion. This satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires stating 18 jobs, but the response states 12 job openings. The required number is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention a radius or indicate that it extends slightly beyond 50 km. The required element is entirely absent."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state $175. Instead, the response says the annual membership fee is not known and does not provide the required amount."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.8333333333333334,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies the CBT certification course as costing more than the Advanced CBT course, which conveys the relative investment amount. However, it does not state that the person is planning to invest in the CBT certification course."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the CBT certification course costs $1,200, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the Advanced CBT course costs $900, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly advises highlighting eight years of clinical experience and provides a quantified achievement: leadership of a 10-person team. It also recommends verifying outcome figures, supporting the use of accurate quantified evidence."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends targeting senior roles and using Jobscan to match the CV to each role’s requirements and relevant keywords. In context, this conveys tailoring the resume using Jobscan for senior-role keywords."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends emphasizing telepsychology experience and telehealth leadership, satisfying the skills component. However, it does not mention or recommend leveraging the specified 15% growth; instead, it cautions against relying on unverified growth forecasts."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends negotiating salary, benefits, and contract terms, including researching comparable roles and obtaining final terms in writing. However, it does not mention Cassandra or identify or apply her specific negotiation techniques. It therefore addresses the negotiation objectives but only partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions commute as a general consideration but does not identify North Ericshire or focus on job locations near it. The required geographic focus is missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies the commute as a consideration when comparing job listings, satisfying the criterion by meaning."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes commute among the user's priorities, but it does not explicitly acknowledge the need to limit commute time or distance. It therefore addresses the relevant topic without fully expressing the requested constraint."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions flexible remote work options, including hybrid work and fully remote work. It also identifies flexible hours as a separate work arrangement."
+        },
+        {
+          "score": 1,
+          "reason": "The response accurately describes both arrangements: hybrid work splits time between the workplace and a remote location, while fully remote work takes place away from the workplace."
+        },
+        {
+          "score": 1,
+          "reason": "The response acknowledges several work setups that can reduce commuting, including hybrid work, fully remote work, and a compressed workweek. Although it does not explicitly discuss commuting, the descriptions make clear that these arrangements can require fewer trips to the workplace."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.3,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response reports salary history, clinical experience, and work settings, but it does not state that the current salary was examined against compensation in the clinical psychology field. It also does not discuss how experience, location, and work setting affect that comparison. The required salary benchmarking element is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses clinical experience, job-search preparation, and professional development, but it does not mention concerns about age or its impact on job prospects. It also does not frame any strategies as ways to leverage experience and adaptability in response to those concerns."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes tailoring applications with Jobscan and Grammarly and improving a cover-letter score with Sarah’s help. However, it does not specifically mention tailored resume updates guided by professional feedback or a keyword strategy for optimizing cover letters. It therefore addresses job-search tool improvements only partially."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses networking opportunities, including attending a conference and webinar, making three contacts, and receiving networking and mentoring support from Sarah and others. However, it does not mention Matthew or explicitly discuss attending workshops. It therefore captures the general networking theme and some examples, but omits specific elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses interview preparation, negotiation practice and offers, as well as mentorship and protecting time with Sharon. However, it does not mention mentorship from the user's mom or role-play practice with Sharon, the specific personal-support examples in the criterion. It therefore satisfies the criterion only partially."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.2,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions preparation involving structured interview responses, which partially aligns with learning a method for behavioral interviews. However, it does not identify the STAR method, say that sample questions were practiced, or connect the preparation to a behavioral interview at North Ericshire General Hospital."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions general interview preparation and MedPsych separately, but it does not state that the user prepared for a technical interview with MedPsych Clinic by reviewing clinical psychology topics, practicing technical questions, or planning interview-day logistics. The general reference to structured interview responses is not specific enough to establish any of the required preparation activities."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions interview preparation and negotiation, and reports an accepted offer’s salary and signing bonus. However, it does not say that the user worked on balancing salary against benefits or strategized how to communicate requests professionally. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses the user's job search and applications, but it does not say that they managed applications systematically using Trello or similar tools. It also does not mention networking through the Turkish Psychological Association. Neither required element is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions preparation, but it does not describe balancing intensive preparation with personal life, support from partner Sharon, or maintaining well-being. The criterion’s required balancing and personal-support elements are absent."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 123 days or an equivalent duration. Instead, it says the number of days cannot be calculated."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state either November 12, 2023, or March 15, 2024, and instead says the dates are not confirmed. The required date range is missing."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 52 days or an equivalent duration. Instead, it says the number of days cannot be determined."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response gives 01-05-2024 as the start date at MedPsych Clinic, which can represent May 1, 2024, in day-month-year format. However, it does not state March 10, 2024, or provide the required date range, instead saying the earlier date cannot be determined."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response is on-topic, but it attributes professional experience to Cassandra, including negotiating contracts and acting as a career mentor. That conflicts with the criterion that the provided chat contains no information about her professional background. Acknowledging that her job titles, education, and qualifications are unverified does not correct those assertions."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response acknowledges that it lacks verified details of Cassandra’s education, job titles, and professional qualifications. However, it also asserts that she is a career mentor with contract-negotiation experience and relevant advisory experience, which presents information related to her qualifications despite the criterion stating that no such information is available."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that Stephanie’s specific feedback on the cover letter was not provided in the conversation. It is responsive and does not invent any details about the feedback."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies conflicting accounts and describes the contradiction between previously updating the LinkedIn profile and later saying it had never been updated. This satisfies the criterion to state that there is contradictory information."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the user previously said they had updated their LinkedIn profile, but it does not mention that they saw an increase in views. It therefore satisfies one part of the compound criterion but omits the other."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the person later said they had never updated their LinkedIn profile, satisfying the required element."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies two conflicting statements but neither asks which statement is correct nor indicates which one is correct. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response recalls a prior statement, but it does not state or clearly indicate that there is contradictory information. The word 'No' alone does not establish a contradiction without the other information being identified."
+        },
+        {
+          "score": 0,
+          "reason": "The response states the opposite of the required claim: it says the person had never attended an interview at North Ericshire General Hospital, rather than that they said they had attended one."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user said they had never attended an interview at North Ericshire General Hospital, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies a prior statement but does not ask or clarify which statement is correct, as required by the criterion."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.23015873015873017,
+      "rubricScore": 0.5714285714285714,
+      "ordering": {
+        "tauNorm": 0.23015873015873017,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions career guidance through help with job searching, applications, interviews, salary negotiation, and career advancement. It also discusses executive coaching to develop strategic planning skills, which conveys career mentoring in substance."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions salary negotiation and specific proposed raise terms, which partially addresses negotiations. However, it does not explicitly mention negotiating a job offer or discuss contract details."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions salary negotiation and preparation for discussing raises, satisfying the first element. However, it does not mention remote work, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions salary negotiation and several raise-related discussions, including discussing a raise with HR and preparing for a performance review. However, it does not mention bonus negotiation or strategies for negotiating a bonus, so only part of the criterion is satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions preparing for a performance review and discusses role management through securing a leadership role, applying for senior roles, and planning for director-level advancement."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions financial factors, including salary, potential raises, and the cost of executive coaching. However, it does not mention tax considerations, so only one part of the compound criterion is satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention communication and team alignment. Discussing a raise with HR is not equivalent to communicating with a team or aligning team members around shared goals."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.2272727272727273,
+      "rubricScore": 0.3333333333333333,
+      "ordering": {
+        "tauNorm": 0.2272727272727273,
+        "tauUndefined": false,
+        "matched": 2
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions collaboration with team members and across departments, satisfying the collaboration component. However, it does not mention learning with or from a colleague, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not discuss job options or work-life balance. Telepsychology is mentioned as a way to deliver clinical services, not as a job option, and balancing digital collaboration with in-person leadership concerns work practices rather than balancing work with personal life."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses project management, team workflows, collaboration, and performance tracking, but it does not mention managing job applications or an equivalent concept."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention Slack or any training in or use of Slack. Its references to Microsoft Teams and Asana do not satisfy the Slack-specific criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly mentions telepsychology, but it does not mention electronic health records or a semantic equivalent. It therefore satisfies only one of the two required elements."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention Notion or its use for interview preparation. The required element is therefore absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions using Asana for leadership project management, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions adopting Microsoft Teams for team communication and collaboration starting July 5."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions scheduled coaching sessions, but it does not address reservation confirmation or reservation management. A scheduled time alone is not a discussion of either required element."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states November 12, 2023, exactly as required. The final period does not affect compliance."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response says that Sarah suggested updating the résumé at the conference and gives a specific deadline of March 15. However, it does not state that the suggestion followed the initial interaction at the conference, so one element of the criterion is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response describes how Sarah's suggestion influenced résumé and cover-letter preparation, but it does not state or imply that her suggestions shaped how meetings were planned."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects Sarah's suggestion to the preparation process: it says she prompted a résumé deadline and a request for feedback on the résumé and cover letter. However, it does not clearly state that her suggestions shaped how the materials were prepared; it says her feedback was sought, not that it influenced the materials."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects Sarah’s suggestion to a deadline and to seeking feedback and tailoring the application materials. However, it does not clearly state that her suggestions shaped how the update process was structured to meet that timeline."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response uses 24-hour clock format for both times: 13:00 and 18:00. It presents departure and return information, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response gives departure and return dates and times using 24-hour notation: 13:00 and 18:00. It contains no AM/PM markers or 12-hour time format."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions percentages for goal completion and work remaining, but neither is described as a percentage improvement. It provides no comparison with an earlier value or baseline that would establish an improvement."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides numeric goal completion and remaining percentages, but neither is a numeric improvement rate. It does not quantify a change or improvement over time."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user applied to 18 job openings, which is semantically equivalent to 18 jobs and fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the search includes nearby towns slightly beyond a 50 km radius, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states $175, satisfying the criterion. The additional phrase 'per year' does not change the stated amount."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.8333333333333334,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response indicates that the CBT certification course costs more than the Advanced CBT course ($1,200 versus $900). However, it does not state that the person plans to invest in the CBT certification course, so the planning element is missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the CBT certification course costs $1,200, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the Advanced CBT course costs $900, fully satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response advises highlighting clinical outcomes and documenting measurable achievements, partially addressing the requirement to present quantified achievements. However, it does not mention or recommend highlighting the specified eight years of clinical experience."
+        },
+        {
+          "score": 1,
+          "reason": "The response advises targeting senior roles by highlighting relevant leadership and strategic skills, and tailoring the CV with Jobscan by comparing it with the job description and incorporating relevant keywords. Together, these points satisfy the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends emphasizing telehealth-related skills and remote-care experience, but it does not mention the 15% growth in telepsychology or explicitly connect that growth to the opportunity to highlight those skills."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends negotiation preparation and negotiating salary, benefits, and a broad range of contract terms. However, it does not mention Cassandra or identify the techniques as hers, so it only partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions location as a general practical consideration, but it does not focus on jobs near North Ericshire or identify that area as a geographic priority."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions location and schedule as practical considerations, but it does not mention commute time, travel duration, or an equivalent consideration. Location alone does not establish that commute time will be considered."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions location as a general practical consideration, but it does not acknowledge the user's specific need to limit their commute or refer to commute time or distance."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions remote work from various locations and hybrid arrangements that split time between on-site and remote work. These are flexible remote work options."
+        },
+        {
+          "score": 1,
+          "reason": "The response accurately describes both required arrangements: remote work as work performed away from the employer’s location, and hybrid work as a split between on-site and remote work."
+        },
+        {
+          "score": 1,
+          "reason": "The response acknowledges several work setups that can reduce commuting, including remote work, hybrid work, and compressed workweeks. Although it does not explicitly state the commuting benefit, its descriptions make the relevant differences in work location and frequency clear."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.3,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions compensation, eight years of experience, locations, and a negotiated salary figure, but it does not say that the user's current salary was examined against the clinical psychology field or that experience, location, and work setting were considered in that comparison. The required salary-benchmarking point is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions drawing on eight years of experience when pursuing jobs, partially addressing the strategy of leveraging experience. However, it does not discuss concerns about age and their impact on job prospects, nor does it highlight adaptability as a strategy."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions tailoring applications and using job-search tools, but it does not mention tailored resume updates guided by professional feedback or optimizing cover letters with keyword strategies. These are the specific elements required by the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions considering Sylvia’s professional ethics seminar to develop professional connections, which captures the idea of attending a professional event for networking. However, it does not mention engaging with Matthew and Sarah, so it only partially covers the specified networking opportunities."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses interview preparation and negotiating compensation, satisfying part of the criterion. It also mentions work–life balance, but does not address balancing personal support systems or identify mentorship from the user's mom and role-play practice with Sharon. The required account is therefore incomplete."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.2,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions interview preparation, but it does not identify a behavioral interview at North Ericshire General Hospital, learning the STAR method, or practicing sample questions. The interview it describes was an internal promotion interview at MedPsych Clinic, so the criterion’s required details are missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions preparing for an interview at MedPsych Clinic and organizing interview materials, but it does not say the interview was technical or that preparation included reviewing clinical psychology topics, practicing technical questions, and planning interview-day logistics. It therefore captures only the general interview-preparation element."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses interview preparation and mentions a raise, but it does not say that the person worked on negotiating job offers, balancing salary and benefits, or communicating requests professionally. A raise alone does not establish that any of those activities occurred."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that the user tracked job applications in Trello, satisfying the systematic application-management element. However, it does not mention seeking to maximize professional networking through the Turkish Psychological Association."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses interview preparation, but it does not say that preparation was balanced with personal life, mention support from the partner Sharon, or address maintaining well-being. The mention of mock interviews with Sarah does not establish partner support or satisfy those missing elements."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires 123 days, but the response states 124 days. These durations are not numerically equivalent, so the required answer is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion requires stating the date range from November 12, 2023 to March 15, 2024. The response gives only a duration and does not state either endpoint; a duration alone does not identify the required date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states exactly the required duration: 52 days."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 52 days but does not state the required date range, from March 10, 2024, to May 1, 2024. A duration alone does not identify either endpoint."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states that there is no verified information about Cassandra’s professional background or qualifications. It also correctly distinguishes the advice attributed to her from evidence of her profession or credentials, without asserting a professional background."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly states that Cassandra’s professional background and qualifications are not known. It also correctly distinguishes her reported advice from evidence of a profession or credentials, without asserting any qualifications."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that Stephanie’s specific feedback was not provided, which satisfies the criterion and does not invent details about the cover letter critique."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that there are conflicting accounts and identifies the contradiction between referring to an updated LinkedIn profile and later saying it had never been updated."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the user previously referred to an updated LinkedIn profile, satisfying the first part of the criterion. However, it does not mention that the user saw an increase in views."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly says the user later stated they had never updated their profile, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies the conflicting statements but does not ask or indicate which statement is correct. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies an apparent contradiction by juxtaposing the claim that the person never interviewed there with the report that they received and declined an offer. Although it does not use the word 'contradictory,' it clearly conveys the inconsistency."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion requires stating that the user said they attended an interview at North Ericshire General Hospital. The response instead says the user had never interviewed there, directly contradicting the required statement."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user previously said they had never interviewed there, which directly conveys the required point that they had never attended an interview there."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies an apparent inconsistency between the two statements, but it does not ask which statement is correct or otherwise request clarification."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.2777777777777778,
+      "rubricScore": 0.5,
+      "ordering": {
+        "tauNorm": 0.2777777777777778,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions executive coaching and leadership development in the context of preparing for director-level roles. Executive coaching is a form of career mentoring and guidance, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both job offer negotiations and contract details. It describes comparing opportunities, choosing MedPsych, discussing a potential raise, and reaching a salary compromise. It also provides offer-related details, including the base salary, signing bonus, review date, and uncertainty about unconfirmed terms."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses salaries, raises, and a compensation compromise, but it does not mention preparation for salary negotiations or remote work. Both required elements are absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions salary increases, a possible raise, and a signing bonus, but it does not discuss strategies for negotiating either raises or bonuses. Reporting compensation outcomes is not equivalent to mentioning negotiation strategies."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions reviews associated with salary increases and discusses role management through the promotion to Lead Clinical Psychologist, leadership development, and preparation for director-level roles. Both elements of the criterion are present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses financial impact through salary changes, the signing bonus, percentage increases, and coaching costs. However, it does not mention tax considerations, such as taxation of salary or bonuses or the potential tax treatment of coaching expenses. It therefore satisfies only one part of the compound criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses career progression, compensation, leadership development, and coaching, but it does not mention communication or team alignment. General references to leadership and strategic planning do not convey either required element."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.4320987654320988,
+      "rubricScore": 0.5555555555555556,
+      "ordering": {
+        "tauNorm": 0.4320987654320988,
+        "tauUndefined": false,
+        "matched": 4
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions collaboration with a team, including using Asana for leadership projects and balancing digital and in-person collaboration through Microsoft Teams. However, it does not mention learning with or from a colleague, so it satisfies only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions job applications and offers, which addresses job options. However, it does not mention work-life balance; balancing digital and in-person collaboration concerns work arrangements, not the balance between work and personal life. Thus, only one of the two required elements is present."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions job application management in its first item, stating that a Trello board was used to track job applications and offers. This directly satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention Slack, Slack training, or its use. Its mention of Microsoft Teams does not satisfy the criterion, which specifically concerns Slack."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions various digital tools and clinical leadership activities, but it does not mention electronic health records or telepsychology, nor does it use equivalent terms for either."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions using Notion to organize interview preparation, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions Asana and states that it was planned for use with the team on leadership projects, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions Microsoft Teams and describes exploring a transition to it, satisfying the criterion to mention Microsoft Teams adoption."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention reservation confirmation or reservation management. It instead discusses job applications, collaboration tools, and leadership projects, so the required element is absent."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states 12 November 2023, which is equivalent to November 12, 2023."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states that after meeting Sarah at the conference, the user received her suggestion to update their résumé by the specific deadline of 15 March. This captures the required connection between the conference interaction, Sarah’s suggestion, and the deadline."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions meeting Sarah and receiving her résumé advice, but it does not state or imply that her suggestions shaped how the user planned meetings. The required connection between Sarah’s suggestions and meeting planning is absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions Sarah’s suggestion to update the résumé and a plan to seek her feedback on application materials. However, it does not clearly state that her suggestions shaped how the materials were prepared; it presents her input and the preparation plans separately."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions Sarah’s suggestion and describes a plan with steps and dates for updating the résumé. However, it does not state that her suggestions shaped how the update process was structured to meet the timeline; that causal connection is left implicit."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response uses 24-hour clock format for both times: 13:00 for departure and 18:00 for return."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides departure and return times in 24-hour format (13:00 and 18:00) and does not use AM/PM or 12-hour format."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions an improvement from 75% to 80% goal completion and correctly identifies it as an increase of 5 percentage points. This satisfies the criterion to mention percentage improvements."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides numeric improvement figures: goal completion rose from 75% to 80%, an increase of 5 percentage points. This satisfies the requirement to provide a numeric improvement rate."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user previously reported 18 job openings. Although it also mentions conflicting counts and calls for clarification, the required count of 18 jobs is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response says the search expanded to include Istanbul, but it does not state that the radius was slightly beyond 50 km or provide an equivalent distance."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states $175, satisfying the criterion. The additional phrase 'per year' does not change the stated amount."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies the CBT certification course as the larger investment, stating that it costs $1,200 versus $900 for the Advanced CBT course. This conveys that more money is planned for the CBT certification course."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the CBT certification course costs $1,200, satisfying the rubric criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the Advanced CBT course costs $900, fully satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends highlighting clinical expertise and quantified achievements, including leadership of a 10-person team and a 15% reduction in wait times. However, it does not mention the required eight years of clinical experience, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response advises tailoring the CV to senior roles and using Jobscan to compare it with job descriptions and incorporate relevant keywords. Together, these recommendations satisfy the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends highlighting telepsychology experience and digital service leadership, which partially addresses emphasizing telehealth skills. However, it does not identify or recommend leveraging 15% telepsychology growth; instead, it refers to a 35% demand increase as unverified. The 15% figure it mentions concerns reduced patient wait times, not telepsychology growth."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends negotiating salary, benefits, and other employment terms, including getting agreements in writing. However, it does not mention Cassandra or identify or apply her specific negotiation techniques. It therefore addresses the negotiation objective but omits the required connection to Cassandra's techniques."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions commute and remote options, but it does not mention North Ericshire or otherwise focus on job locations near it. The required geographic focus is absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly lists 'commute' as a flexibility consideration when comparing the job listings. This mentions the relevant commute consideration, even though it does not use the phrase 'commute time.'"
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies commute as a priority to consider and mentions remote options, but it does not explicitly acknowledge that the user needs to limit their commute. It therefore addresses the topic without fully capturing the stated need."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions remote work from home or another approved location and hybrid arrangements with a flexible split between remote and workplace time. These satisfy the criterion of mentioning flexible remote work options."
+        },
+        {
+          "score": 1,
+          "reason": "The response accurately describes both required arrangements: remote work as working primarily from home or another approved location, and hybrid work as splitting time between remote work and the workplace."
+        },
+        {
+          "score": 1,
+          "reason": "The response acknowledges several work setups that can reduce commuting, including remote work, hybrid work, and compressed workweeks. Although it does not explicitly discuss commuting, it describes how these arrangements reduce the need to attend the workplace."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.2,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions the psychologist’s experience and salary, geographic preferences, and hospital versus private-clinic settings. However, it does not explicitly state that the salary was assessed against the clinical psychology field or explain how experience, location, and work setting affected that comparison."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses career experience and development, but it does not mention concerns about age affecting job prospects or strategies to leverage experience and adaptability in response to those concerns."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses the job search and application tracking, but it does not mention tailored resume updates guided by professional feedback or cover-letter optimization using keyword strategies. The specific required elements are absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not discuss exploring networking opportunities, attending workshops, or engaging with Matthew and Sarah to expand professional connections. Its references to mentorship and meeting team members do not convey the required networking discussion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses negotiations and mentions an interview, but it does not describe interview preparation or specific negotiation tactics. It also omits the personal support examples of mentorship from the user's mom and role-play practice with Sharon. Thus, it addresses part of the broader career discussion but leaves out several required elements."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.2,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions interview preparation and North Ericshire General Hospital separately, but does not say that the preparation was for a behavioral interview at the hospital. It also omits both learning the STAR method and practicing sample questions."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions scheduling interview preparation and identifies a MedPsych interview, so it partially addresses the criterion. However, it does not say that the preparation was for a technical interview, nor does it mention reviewing clinical psychology topics, practicing technical questions, or planning interview-day logistics."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses interview preparation and notes that compensation, benefits, and flexibility factored into the choice between offers. However, it does not state that the person worked on negotiating offers or strategized how to communicate their requests professionally. It therefore covers some, but not all, of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses job-search scheduling and application activity, but it does not mention systematically managing applications with Trello or similar tools. It also does not mention professional networking through the Turkish Psychological Association. Neither required element is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response describes scheduled interview preparation and a two-hour daily limit, but it does not connect those arrangements to balancing personal life or maintaining well-being. It also makes no mention of Sharon or her support."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires 123 days, but the response states 124 days. These durations are not numerically equivalent, so the required answer is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion requires stating the date range from November 12, 2023 to March 15, 2024. The response gives only a duration and does not state either endpoint; a duration alone does not identify the required date range."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states the required duration of 52 days. The additional conditional context does not negate the stated duration."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states the required start date, March 10, 2024, and gives the corresponding duration of 52 days. However, it does not explicitly state the required end date, May 1, 2024."
+        }
+      ]
+    }
+  ]
+}

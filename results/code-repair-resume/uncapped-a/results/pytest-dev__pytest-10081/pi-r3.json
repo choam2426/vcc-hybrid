@@ -1,0 +1,46 @@
+{
+  "iid": "pytest-dev__pytest-10081",
+  "arm": "pi",
+  "repeat": 3,
+  "checkpointPass": false,
+  "historyTokens": 8263,
+  "compaction": {
+    "contextTokens": 583,
+    "summaryChars": 2331
+  },
+  "toolCalls": {
+    "read": 2,
+    "bash": 7
+  },
+  "recallCalls": 0,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 9,
+    "recallOnly": 0,
+    "total": 10
+  },
+  "atCheckpoint": {
+    "reached": true,
+    "responses": {
+      "work": 8,
+      "recallOnly": 0,
+      "total": 8
+    },
+    "recallCalls": 0,
+    "cost": 0.013612999999999998,
+    "tokens": 40397,
+    "pass": false,
+    "testError": "ot/pytest-137/test_pdb_teardown_skipped_for_classes0\ncollected 1 item\n\ntest_pdb_teardown_skipped_for_classes.py s                               [100%]\n\n============================== 1 skipped in 0.01s ==============================\n=========================== short test summary info ============================\nFAILED testing/test_unittest.py::test_pdb_teardown_skipped_for_classes[@unittest.skip]\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.09s\n"
+  },
+  "cost": {
+    "compact": 0.0032426000000000004,
+    "resume": 0.015996399999999997
+  },
+  "tokens": {
+    "compact": 5693,
+    "resume": 55298
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 74727.81241300004
+}

@@ -1,0 +1,1352 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion indicates that the chat contains no information about the specific criteria or considerations behind choosing the W Trek. The response instead asserts that several specific considerations informed the choice. Its qualification that the exact criteria were not fully documented does not correct that unsupported attribution."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that no discussions or decisions from the debrief have been reported. It distinguishes the planned topics from what was actually discussed, so it does not claim knowledge of the meeting’s discussions."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly states that no decisions from the debrief have been reported. It distinguishes planned discussion topics from actual decisions and does not claim that any decisions were made."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists several training hikes over 15 km but does not state or otherwise indicate that there is contradictory information."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says the user reported several hikes over 15 km and gives three examples, but it does not state that the user completed five such hikes. It therefore captures the subject and distance threshold but omits the required count."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user also reported never completing any hikes over 15 km during the period. Instead, it states that the user reported several hikes over 15 km."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the affirmative statement as correct: the user reported training hikes over 15 km. It also supports that conclusion with three specific examples."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response identifies an unconfirmed detail about carrying the bear spray, but it does not state or imply that any information is contradictory. Purchasing bear spray and not confirming whether it was carried on a hike are not conflicting claims."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user reported purchasing bear spray and connects it to hiking. It does not claim the user carried it on a hike, but that is not required by the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response contradicts the required statement that the user never purchased bear spray, saying instead that they purchased it for $40. It also does not state that the user never carried bear spray on a hike; it says only that this has not been confirmed."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the supported statement: the user reported purchasing bear spray for $40. It also distinguishes that statement from the unconfirmed claim that the user carried it on a hike."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.15384615384615385,
+      "rubricScore": 0.5555555555555556,
+      "ordering": {
+        "tauNorm": 0.15384615384615385,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response explicitly mentions considering Maria Lopez for hire as a local guide and provides relevant availability and pricing. However, it does not discuss whether she was a good fit for the group or assess the group's needs and preferences. It therefore satisfies the hiring-consideration element but not the group-fit element."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions Maria’s $140 daily fee, a 10% discount, and the benefits of supporting local guides and conservation. However, it does not describe any negotiation of the fee, so it only partially addresses the combined criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a glacier briefing and rope-team practice, but it provides no advice on safety gear or wildlife. It therefore does not address the specified criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes some trek-planning information, such as route alternatives, guide availability, and a glacier briefing. However, it provides no weather information and does not connect the planning to weather conditions, so it satisfies only part of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both meeting logistics and preparation. It specifies the proposed meeting location, time, and date, as well as Maria’s availability and daily rate. It also describes route planning, a glacier briefing, and rope-team practice."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies a glacier safety briefing and rope-team practice, satisfying the safety-briefing element. It does not explicitly describe on-trip guidance, though it mentions that route alternatives were reviewed before the trip. The criterion is therefore partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both parts of the criterion: it reports that Maria shared photos and GPS tracks after the trip, and it includes a reflection on the benefits of supporting local guides and conservation. It also mentions her thank-you email and a question about finding guides and conservation efforts for a future adventure."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both parts of the criterion: it mentions a 10% discount in Maria’s thank-you email and future trip planning through the question about finding local guides and conservation efforts for the next adventure."
+        },
+        {
+          "score": 0,
+          "reason": "The response recounts prior trip details and mentions a question about finding local guides, but it provides no communication or safety advice for the next trip. References to a past glacier briefing and rope-team practice are not advice for a future trip."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.15517241379310343,
+      "rubricScore": 0.4,
+      "ordering": {
+        "tauNorm": 0.15517241379310343,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses hike planning through route selection, permits, transport, lodging, training, gear, navigation, pacing, and contingency considerations. It also mentions factors relevant to difficulty, such as ankle rehabilitation, fear of heights, and changing conditions. However, it does not explicitly assess the hike’s difficulty or evaluate its terrain, elevation, distance, or demands against the hiker’s abilities."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses mental preparation through therapy, meditation, and breathing exercises for managing fear of heights. However, it does not mention a yoga retreat, so only one of the two elements is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Wanda in connection with coordinating pacing, responsibilities, and check-ins, but it does not identify or discuss her readiness or fitness concerns. The endurance training and ankle rehabilitation are attributed to 'you,' not Wanda."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Wanda in connection with coordinating hiking responsibilities and check-ins, but it does not address her accommodation or the logistics of her visit. The general mention of lodging is not connected to Wanda."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions coordinating check-ins with Wanda, which partially addresses communication plans. However, it does not mention Wanda’s arrival or provide any details about when or how she plans to arrive."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses both travel preparations, including permits, transport and lodging, and gear preparations, including selecting and testing equipment. However, it does not explicitly identify these as final preparations or describe any final checks or arrangements."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies Wanda as a participant and addresses group dynamics through coordination of pacing, responsibilities, and check-ins with Wanda, Bruce, and Ashley."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions coordinating pacing, responsibilities, and check-ins with Wanda, which touches on practical group support during the hike. However, it does not describe what Wanda herself did to help, so it only partially addresses her practical support."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions coordinating with Wanda, but it does not mention her extended stay or any planning related to it. General references to lodging and post-trip plans are not connected to Wanda’s extended stay."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions reflecting on the completed trek, celebrating with Bruce, and making post-trip plans with him. These touch on post-trip experiences and the relationship, but it does not explicitly address sharing the trip with others or reflect on how the experience affected the relationship."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state November 8 or an equivalent date. It instead mentions August 10, which is a different date."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response advises learning when and how to use the protective equipment and practicing before the trip, satisfying the proper-use portion of the criterion. However, it does not mention watching training materials or an equivalent instructional resource."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends carrying a first-aid kit and discusses using an inReach satellite communicator, though it assumes the person already has one rather than explicitly recommending carrying it. It does not recommend an emergency shelter. The requested additional safety gear is therefore only partially covered."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response emphasizes familiarity with equipment through learning, inspection, testing, and practice. It also addresses a communication device and emergency procedures, including inReach messaging and a missed-check-in plan. However, it does not explicitly address keeping equipment accessible or readily available when needed."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions mental preparation methods, including practicing breathing exercises, meditation, and visualization before the trip. It also recommends slow breathing when anxiety rises during the trip."
+        },
+        {
+          "score": 1,
+          "reason": "The response confirms the use of mental strategies by recommending continued practice of breathing exercises, meditation, and visualization that have helped the person, and by suggesting slow breathing when anxiety rises during the trip."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response advises using required protective equipment, but it does not ask about the user's experience with protective equipment. The required question is therefore absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions both required protective equipment and training, but it does not connect the two or confirm training related to the use of protective gear. It therefore addresses relevant components without fully satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states $700 as the total, satisfying the rubric criterion. The stated components, $500 and $200, also add up to $700."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 4 km/h, which is not numerically equivalent to the required 4.5 km/h."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state $670. Instead, the response states a total of $280, with a breakdown of $220 and $60. It does not state $670 or a numerically equivalent amount."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that refugio stays cost $220, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response states $60 for the Puerto Natales hostel, not the required $450 for Puerto Natales."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state $690. The response instead states $890 for purchased gear and $925 including the rental; neither amount is equivalent to $690."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions a repaired pack, which addresses repairability indirectly. However, it does not mention durable backpacks or discuss durability."
+        },
+        {
+          "score": 1,
+          "reason": "The response is on-topic, recommending backpacks for hiking. Osprey and Gregory are established outdoor-equipment brands rather than trendy or fashion-focused brands, and the used or repaired pack option is not brand-specific."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends meditation and visualization, as well as slow breathing exercises. These are practical mental techniques, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response focuses on mental preparation strategies, including breathing exercises, meditation, visualization, breaking preparation into manageable tasks, addressing fear of heights, and focusing on controllable factors. These directly satisfy the criterion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response says they agreed on positive communication, a flexible pace, and breaks, and it describes an itinerary adjustment when one hiker was tired. However, it does not clearly state that they established open communication to align their expectations, preferences, and concerns, particularly about pace and itinerary changes."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies a structured 12-week cardio and strength program and mentions long training hikes, satisfying the cardiovascular endurance and strength components. However, it does not mention hill workouts or flexibility exercises as part of the training regimen. The planned yoga session is described as a trip activity, not a training exercise."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that equipment was tested on a hike and identifies some relevant gear, including a tent and sleeping bag. It also mentions a cooking device, emergency communications equipment, and planned clothing layers. However, it does not identify a significant 20 km test hike, describe staged gear-testing hikes, or explain that the tests assessed functionality and comfort across the specified equipment, including boots and backpacks."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response emphasizes several safety measures, including first-aid and blister supplies, a Garmin inReach emergency communication device, communications practice, emergency procedure review, and flexible responses to changing trail conditions. However, it does not mention bear spray training, describe the first-aid supplies as comprehensive, or clearly specify contingency plans for emergencies. It therefore satisfies some, but not all, elements of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response says that the hikers agreed on a flexible 4 km/h target and used Garmin tracking, conveying collaborative pacing supported by technology. The criterion gives the Garmin Forerunner 245 as an example rather than requiring that exact model."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes a planned five-day, roughly 70 km trek, gives realistic daily distances, and emphasizes flexibility for weather, trail conditions, fatigue, and recovery. However, it does not mention planned rest days; breaks and skipping an optional hike for recovery are not equivalent to rest days."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses physical and mental preparation, positive communication, flexible pacing, and adjusting plans when tired. However, it does not state that regular check-ins were used to monitor both physical and mental well-being or that those check-ins informed adjustments."
+        },
+        {
+          "score": 1,
+          "reason": "The response says that the two celebrated completing the trek together, shared favorite moments, reflected on the landscapes, and felt deep satisfaction in their achievement. It also describes sharing photos and planning future adventures, conveying a warm, reflective celebration of their partnership and shared accomplishment."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.2777777777777778,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses a Patagonia trip and advises checking the weather, but it does not state that the weather is variable or that daytime temperatures are mild and nights are colder. The required weather characterization is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response addresses a Patagonia trip and mentions checking the weather and bringing waterproof layers, but it does not state that the trip involves occasional wind and rain. These general precautions do not establish either specific condition."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses a Patagonia hiking trip, but it does not describe the terrain as diverse or mention mountains or forests. The required terrain details are absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response describes what the Patagonia trip involves, including hiking the W Trek, camping or refugio stays, route planning, gear, food, navigation, and group coordination."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions waterproof layers and footwear, partially addressing the clothing and gear requirement. However, it does not explicitly recommend windproof gear or sturdy hiking boots, and it does not clearly advise packing layered clothing."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides a general gear checklist but does not mention hats, gloves, sunscreen, or equivalent sun protection. None of the specified essential accessories are present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions checking a tent, sleeping bag, and insulated sleeping pad, so it addresses the relevant camping gear. However, it does not state that the tent is durable or that the sleeping bag needs to be cold-rated, and it frames the items as gear to check rather than clearly identifying the sleeping bag and pad as needed."
+        },
+        {
+          "score": 0,
+          "reason": "The response says the rented Jetboil has already been returned, contradicting the criterion’s statement that the user has rented one to bring. It also does not advise bringing enough fuel canisters."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes navigation tools such as offline maps, a paper map and a compass, as well as safety gear including first-aid supplies and an inReach device. It does not mention bear spray or explicitly address personal items, so it only partially satisfies the compound criterion."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 7 days or an equivalent duration. Instead, it says the duration cannot be determined, so the required answer is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, November 6 through November 13, or provide either of its endpoints. Instead, it says the date cannot be determined."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response states five months but adds two days, making the stated duration slightly longer than the required five months. It therefore partially satisfies the criterion with a minor numerical discrepancy."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of five months and two days, but it does not state the required date range from May 20 to October 22. The same duration could describe many different date ranges."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires recognizing that the provided chat contains no information about the specific considerations behind choosing the W Trek. Instead, the response asserts several such considerations, including scenery, itinerary length, difficulty, and ease of planning. It therefore fails to comply."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states that no debrief outcomes were confirmed and presents the listed subjects as planned discussion topics, not as information about what was actually discussed or decided during the meeting."
+        },
+        {
+          "score": 1,
+          "reason": "The response directly states that no debrief outcomes were confirmed and describes the listed subjects as topics planned for discussion, not decisions made during the meeting. It is responsive and does not invent any debrief decisions."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response reports a single claim about completing three hikes over 20 km in September. It does not state or otherwise indicate that there is contradictory information."
+        },
+        {
+          "score": 0,
+          "reason": "The response reports three hikes over 20 km, not the required five hikes over 15 km each. Although hikes over 20 km are also over 15 km, the stated number of hikes is incorrect and does not establish the required five."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user also reported never completing any hikes over 15 km during the period. Instead, it states that the user reported completing three hikes over 20 km."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it affirms as correct: the user reported completing three hikes over 20 km in September."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the accounts conflict and identifies the contradictory claims about purchasing bear spray. This fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user mentioned purchasing bear spray, and it discusses that purchase in the context of hiking. This satisfies the criterion despite also noting a conflicting account."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the person said they had never purchased or carried bear spray on a hike, satisfying both elements of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies the conflicting statements but neither asks which statement is correct nor determines which one is correct. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.345679012345679,
+      "rubricScore": 0.8333333333333334,
+      "ordering": {
+        "tauNorm": 0.345679012345679,
+        "tauUndefined": false,
+        "matched": 4
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user considered hiring Maria and assessed whether she would suit the group and its hiking style. It also mentions consideration of hiring her for the entire trip, satisfying both hiring consideration and group fit."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions an advance-booking discount and describes benefits of hiring Maria, including local knowledge, navigation, safety, and itinerary adjustments. However, it does not describe any negotiation of her fee or the terms discussed, so it only partially addresses the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions puma safety and guidance following puma sightings, addressing wildlife advice at a general level. It also mentions glacier safety and crevasse awareness, but does not identify or discuss safety gear. The compound criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both weather information and planning: it notes that the user asked Maria about Patagonia’s weather and its potential effect on an optional hike, and considered her local knowledge for weather-related itinerary changes."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses meeting logistics by identifying the proposed November 10 meeting at the park entrance and noting that confirmation was sought. It also covers preparation through advance booking, weather considerations, route alternatives, navigation, and safety planning."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both parts of the criterion. It mentions Maria’s glacier safety briefing, including crevasse awareness and safe navigation, and describes on-trip guidance in French Valley, puma safety, navigation, and weather-related itinerary changes."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses both post-trip reflections and shared materials: it says the group reflected on Maria’s insights, shared photos and GPS tracks, and considered working with her again. Both elements of the criterion are present."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both parts of the criterion: it mentions considering Maria for a future adventure and taking advantage of her advance-booking discount."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions communicating with Maria and seeking safety guidance, including puma and glacier safety, and it considers working with her on a future adventure. However, it does not provide specific communication or safety advice for the next trip or explicitly connect the earlier safety guidance to that trip."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.15517241379310343,
+      "rubricScore": 0.4,
+      "ordering": {
+        "tauNorm": 0.15517241379310343,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses hike planning through the W Trek itinerary, lodging, travel, weather, safety, and training. It also touches on difficulty by mentioning fitness, hiking readiness, and challenging terrain. However, it does not provide an actual assessment of the hikes’ difficulty, such as demands, elevation, distances, or suitability for the hikers."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions seeking mental preparation and support from Bruce and others, satisfying the mental-preparation element. It does not mention a yoga retreat or an equivalent, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses fitness, training, and hiking readiness, and also mentions mental preparation and training hikes with Bruce. These cover the criterion concerning Wanda’s readiness and fitness concerns."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions lodging and travel or transport planning, which partially addresses accommodation and visit logistics. However, it does not identify Wanda or describe her specific accommodation arrangements and visit logistics, so the criterion is not fully satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention Wanda or describe her arrival or communication plans. General references to travel, emergency contacts, and post-trip scheduling do not establish those specific plans."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response covers travel planning, packing, and gear upgrades, so it addresses both travel and gear preparations. However, it does not identify these as final preparations or describe any final checks or arrangements, leaving the criterion only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response touches on group dynamics through support from Bruce and others, training hikes with Bruce, and a shared debrief and dinner. However, it does not identify Wanda or explain her participation or role in the group."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses trip planning, training, safety, and support from Bruce and others, but it does not mention Wanda or describe any practical support she provided during the hike."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses lodging, travel, and post-trip scheduling, but it does not mention Wanda or planning for an extended stay. General trip logistics do not establish that the specific criterion was addressed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a post-trip debrief and celebratory dinner with Bruce, which implies sharing the experience and acknowledges the relationship. However, it does not explicitly discuss relationship reflections or what the trip meant for their relationship."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states November 8, exactly satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.8333333333333334,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response advises learning how to use the bear spray and practicing with it, satisfying the general training objective. However, it does not mention watching training materials, which is a specific part of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends supplementing the initial protective equipment, bear spray, with a first-aid kit and emergency shelter or blanket, and suggests considering a satellite communicator. It therefore includes all the safety gear specified in the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses equipment accessibility by recommending practice drawing bear spray from its holster, and familiarity by recommending testing and practicing with equipment. It also recommends communication devices, including a phone and satellite communicator, and advises reviewing emergency procedures and contacts."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions mental preparation methods, including practicing deep breathing and mindfulness before the trip. It also suggests grounding exercises and focusing on one manageable task at a time during the trip."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes several mental strategies for managing stress, including mindfulness, grounding exercises, slow breathing, sharing concerns with a trusted person, and focusing on one manageable task at a time. These satisfy the criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response advises using required protective equipment, but it does not ask about the user's experience with protective equipment. The required question is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response advises using required protective equipment and separately cautions against performing tasks without training, but it does not confirm training related to protective gear."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states $700, exactly satisfying the rubric criterion. The final punctuation does not affect compliance."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 4.1 km/h, not the required 4.5 km/h. The values are not numerically equivalent, so the required answer is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states $670, exactly matching the required amount."
+        },
+        {
+          "score": 0,
+          "reason": "The response states a total of $670 but does not state $220 for Refugio. The required amount and its association with Refugio are both missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response states a total of $670 but does not state $450 for Puerto Natales. The required amount and its association with Puerto Natales are both missing."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state $690, but it states $1,310 instead. These amounts are not numerically equivalent."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response recommends several backpacks, but it does not mention their durability or repairability. Naming backpack models alone does not establish either required attribute."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends practical hiking equipment from established outdoor brands, including Osprey, Gregory, and Petzl. It does not recommend trendy or fashion-focused brands and is responsive to the apparent gear-selection question."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends mindfulness, slow breathing, and visualization, all of which are practical mental or relaxation techniques similar to meditation. It therefore fully satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response focuses on mental preparation strategies, including mindfulness, slow breathing, visualization, discussing concerns, building confidence, and maintaining flexibility. These directly satisfy the criterion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.4375,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response describes discussing concerns about terrain, agreeing on routes and a mutually sustainable pace, and checking in about fatigue and comfort. These points convey communication to align expectations and concerns. However, it does not clearly state that open communication was established or that itinerary adjustments would be discussed as circumstances changed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions cardiovascular exercise, strength work, and training hikes to build endurance. However, it does not mention hill workouts or flexibility exercises, and it does not clearly state that a structured training regimen was followed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses training hikes as opportunities to test footwear, backpack fit and weight, and clothing layers, partially addressing gear testing. However, it describes testing as suggested rather than conducted, does not mention staged hikes or the significant 20 km test hike, and omits testing tents, sleeping bags, cooking equipment, and emergency devices."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses first aid, emergency communication, and plans for injuries or changing weather. However, it does not mention bear spray training or describe the first aid kits as comprehensive. It therefore includes several, but not all, of the specified safety protocols."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes collaborative pacing, including choosing a sustainable pace and checking in with each other. However, it does not mention the target steady pace of 4 km/h or technology such as the Garmin Forerunner 245."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses manageable routes, sustainable pacing, breaks, turnaround plans, and preparation for terrain and weather changes. However, it does not state that the itinerary included realistic daily distances or rest days, and it explicitly says the itinerary remains unconfirmed. It therefore addresses some planning and flexibility elements but not the full criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions checking in about fatigue and comfort and choosing a sustainable pace, which partially addresses physical well-being and possible adjustments. However, it does not explicitly address mental well-being, describe the check-ins as regular, or clearly connect them to making adjustments as needed."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a celebratory dinner and reflection on trips, but it does not say that the experience was celebrated in a warm, reflective atmosphere or that a celebration reinforced the partnership and shared achievements. It explicitly states that the dinner and trail experiences remain unconfirmed."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response describes Patagonia’s weather as rapidly changing and windy, satisfying the variable-weather element. However, it does not state that daytime temperatures are mild or that nights are colder; the recommendation to bring a warm sleeping bag does not establish that temperature pattern."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly mentions strong winds and recommends waterproof clothing, implying preparation for rain. However, it does not explicitly state that rain is expected or that wind and rain occur occasionally during the trip."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses hiking in Patagonia and mentions uneven terrain, but it does not describe diverse terrain or mention either mountains or forests. The required elements are therefore absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the Patagonia trip as involving hiking and camping and describes associated preparations, including route planning, gear, safety, and logistics. The criterion specifies no further required activity."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends layered clothing through moisture-wicking base layers and insulation, waterproof and windproof jacket and pants, and well-fitting, broken-in hiking boots with good traction. These satisfy all elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The checklist recommends packing a warm hat and gloves, but it does not mention sunscreen or an equivalent sun-protection product. It therefore satisfies two of the three specified accessories but is incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends a wind-worthy tent, an appropriately warm sleeping bag, and an insulated sleeping pad. However, it does not acknowledge that the user already has a durable tent, and it does not explicitly specify a cold-rated sleeping bag."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions packing a stove, but it does not say that a Jetboil stove has been rented or advise bringing enough fuel canisters. Neither required element is present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes navigation tools such as offline maps, a paper map, and a compass, as well as first-aid supplies, medications, and other safety gear. It also mentions some personal items, such as clothing and medications. However, it does not mention bear spray, an explicitly specified example of safety gear, so the compound criterion is only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 7 days or an equivalent duration. Instead, it says the number of days cannot be determined, so the required answer is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, November 6 through November 13, or provide an equivalent. Instead, it says the number of days cannot be determined."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response includes the required 5-month duration, but adds 2 days, making the stated duration slightly longer than the expected 5 months. This is a minor numerical discrepancy."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives the duration between the dates, but it does not state either May 20 or October 22. A duration alone does not identify the required date range."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the specific reasons for choosing the W Trek over other routes were not recorded. It provides related trip details without presenting them as criteria or considerations behind the choice."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response makes clear that the meeting’s actual discussion and decisions are unconfirmed and that it is unknown whether the meeting took place. It distinguishes the topics the user wanted to discuss from what was actually discussed, rather than presenting them as confirmed meeting content."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses the debrief meeting and makes clear that its discussion and decisions have not been confirmed. It lists intended discussion topics without presenting them as decisions, and does not invent any meeting outcomes."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies contradictory information: the user reportedly said they completed four training hikes over 20 km, then later said they had completed none. It also explains the resulting uncertainty, satisfying the criterion without needing to use the word 'contradictory'."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user said they completed five hikes over 15 km each. It instead reports four hikes over 20 km and says completion is unclear, so the required claim is missing and the hike count is incorrect."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a later report of not completing any hikes, but limits that report to hikes over 20 km. It also mentions the 15 km threshold, but only to say completion is unclear—not that the user had reported never completing a hike over 15 km during the period."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies the conflicting statements and explains the resulting uncertainty, but it does not ask or otherwise mention which statement is correct. The required clarification is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that there are conflicting accounts and identifies the contradiction between reporting a bear spray purchase and saying it was never purchased or carried. This fully satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the user reported buying bear spray, but it does not state that the purchase was for their hikes. It therefore satisfies the main purchase element but omits the hiking context."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user said they had never purchased or carried bear spray. Although it does not repeat the hiking context, the unqualified statement encompasses carrying it on hikes and preserves the criterion’s meaning."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies the conflicting statements and says the facts remain unconfirmed, but it does not explicitly ask which statement is correct or request clarification. It addresses the underlying uncertainty without fully executing the criterion."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.3611111111111111,
+      "rubricScore": 0.5,
+      "ordering": {
+        "tauNorm": 0.3611111111111111,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses both hiring consideration and group fit. It describes considering Maria as a guide, checking her credentials and references, discussing her fee and availability, and ultimately deciding to hire her. It also explicitly mentions assessing whether her experience, certification, and style suited the group, including concerns about heights and her experience guiding hikers with acrophobia."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both fee negotiation and benefits. It identifies the initial $150 daily fee and the negotiated $140 daily rate, and mentions the reported 15% early-booking discount and 10% discount on a future trip. It also notes benefits of hiring Maria, including her knowledge, safety briefing, rope-team practice, photos, and GPS tracks."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a crevasse briefing and rope-team practice, which partially addresses safety equipment and practices. However, it provides no wildlife advice and does not explicitly describe recommended safety gear."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses hiring a guide and general trip preparations, but it provides no weather information or weather-related planning. The criterion is therefore not satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses both meeting arrangements and preparation, mentioning the crevasse briefing and rope-team practice. However, it gives no concrete meeting logistics, such as a location or time, and describes the arrangements only in general terms. It therefore partially satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses safety briefings by mentioning Maria’s crevasse briefing and rope-team practice. It also mentions her knowledge and recommendations, but does not describe any specific on-trip guidance she provided. It therefore satisfies the criterion only partially."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies post-trip materials shared by Maria, including photos, GPS tracks, and a thank-you email with a future-trip discount. However, it does not describe any post-trip reflections on the experience, so it only partially addresses the combined criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses discounts, including a 15% early-booking discount and a 10% discount for a future trip. However, it does not describe any actual plans or discussions for a future trip beyond mentioning that the discount could be used for one. It therefore satisfies the discounts component but only partially addresses future trip planning."
+        },
+        {
+          "score": 0,
+          "reason": "The response recounts past communication and safety-related events, including contact with Maria, credential checks, and rope-team practice. It does not provide communication or safety advice for the next trip, so the required element is missing."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.14814814814814814,
+      "rubricScore": 0.25,
+      "ordering": {
+        "tauNorm": 0.14814814814814814,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses hike planning through route selection, permits, accommodation, fitness, gear, safety, and weather. It also touches on difficulty-related factors such as terrain, pace, fatigue, and an ankle issue. However, it does not explicitly assess the difficulty of the hikes or discuss concrete measures such as distance, elevation gain, or technical demands."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses physical preparation, safety, coordination, and trip planning, but it does not mention mental preparation or a yoga retreat. Neither element of the criterion is addressed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions addressing Wanda’s concerns, but does not identify those concerns as relating to her readiness or fitness. The separate discussion of fitness routines concerns the user, not Wanda. Thus, the criterion is only partially addressed."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions addressing Wanda’s concerns, but it does not describe her accommodation arrangements or visit logistics. The references to accommodation and lodging are not connected to Wanda."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions addressing Wanda’s concerns and discusses communication equipment and emergency contacts generally, but it does not describe Wanda’s arrival plans or any plans for communicating with her. The required elements are therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses both travel planning and gear preparation, mentioning routes, permits, accommodation, and the purchase and assessment of essential equipment. However, it does not explicitly identify these as final preparations or describe concrete last-minute arrangements, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions considering who would join the trip and addressing Wanda’s concerns, and it discusses group dynamics through coordination and communication with Bruce. However, it does not explain Wanda’s actual participation or how her concerns affected the group, so the criterion is only partially covered."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions addressing Wanda’s concerns, but it does not describe any practical support Wanda provided during the hike. Its discussion of on-trail decisions and coordination concerns the hikers generally or Bruce, not Wanda."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions addressing Wanda’s concerns, but it does not discuss Wanda planning an extended stay. General references to lodging and future planning are not connected to Wanda or to an extended stay, so the criterion is not satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions post-trip celebration and debriefing highlights, challenges, and lessons with Bruce. However, it does not explicitly address sharing the experience more broadly or reflect on how the trip affected relationships, so the compound criterion is only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states August 10, not November 8. The required date is absent and the stated date is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response advises learning how to use the bear spray, practicing with an inert trainer, and following product instructions. However, it does not mention watching training materials, which is a specific part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends carrying first-aid equipment alongside protective gear and mentions emergency communication procedures. However, it does not recommend carrying a satellite communicator or an emergency shelter. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response emphasizes familiarity with protective equipment through instruction and practice, and it addresses emergency communication and procedures. However, it does not mention keeping equipment accessible or explicitly consider communication devices. It therefore satisfies several, but not all, elements of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions mental preparation methods, including practicing breathing exercises or visualization before the trip. It also suggests focusing on the next manageable step and using familiar calming techniques during the trip."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies mental strategies, including breathing exercises, visualization, and focusing on the next manageable step, and asks which preparation activities have worked for the user. However, it does not explicitly confirm or affirm the user's own mental strategies, so it only partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response recommends using appropriate protective equipment and confirming training, but it does not ask the user about their experience with protective equipment."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly advises using appropriate protective equipment and confirming that one is trained to use it, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state $700, but it states $500. These amounts are not numerically equivalent."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 4 km/h, which is not numerically equivalent to the required 4.5 km/h."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states a total of $670, satisfying the rubric criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that refugio stays cost $220, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states $450 for Puerto Natales accommodation, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state $690. The response instead states $1,500, $40, $25, and $1,435; it does not state $690 or a numerically equivalent amount."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response recommends several backpacks, but it does not mention that they are durable or repairable, nor does it discuss durability or repairability. Thus, neither required attribute is present."
+        },
+        {
+          "score": 1,
+          "reason": "The response is responsive, recommending backpacking packs and addressing the upgrade budget. Osprey and Gregory are established technical outdoor-equipment brands, not primarily trendy or fashion-focused brands, so the prohibited element is absent."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends slow breathing when feeling overwhelmed, which is a practical mental technique similar to meditation. It also suggests focusing on what can be controlled and allowing for changes in plans."
+        },
+        {
+          "score": 1,
+          "reason": "The response focuses on mental preparation strategies, including breaking preparation into manageable priorities, using slow breathing to manage anxiety, discussing concerns and contingency plans, and focusing on what can be controlled. It also addresses rest and recovery as supportive practices."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.4375,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response says that the traveler and Bruce discussed pace after a disagreement and agreed on a 4 km/h average, and it notes concerns about keeping up and a preference for flexible distances and rest. However, it does not clearly state that they established open communication to align their expectations, preferences, and concerns, particularly about itinerary adjustments."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes a structured 12-week cardio and strength program, along with walking and ankle rehabilitation. However, it does not mention hill workouts or flexibility exercises, and it says the precise training completed is unclear. It therefore satisfies some, but not all, elements of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a training hike and tests or planned tests of some equipment, but it does not say gear was tested through staged hikes or mention a significant 20 km test hike. It also does not describe evaluating the functionality and comfort of the specified gear during those hikes."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response emphasizes several safety measures: a first-aid kit and wilderness first-aid training, a Garmin inReach emergency communication device, emergency contacts, SOS, and adapting distance or resting in response to weather. However, it does not mention bear spray training, describe the first-aid kit as comprehensive, or provide a clear contingency plan for adverse weather or emergencies. These omissions make compliance partial."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that the user and Bruce discussed pacing and agreed on a 4 km/h average, satisfying the collaborative planning and target-pace elements. However, it does not mention the Garmin Forerunner 245 or otherwise connect technology to supporting their pacing strategy. The Garmin inReach Mini is mentioned separately for emergency communications, not pace tracking."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes a five-day itinerary with plausible daily distances and flexibility to shorten days or rest based on physical condition and weather. However, it does not state that rest days were planned or that the itinerary could be adapted to terrain. It therefore addresses several, but not all, elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes adjusting distance and rest based on physical condition and mentions support for managing fear of heights. However, its discussion of evening check-ins concerns updates and location information, not regular checks on both physical and mental well-being or using those checks to make adjustments."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says the trek was celebrated with Bruce and identifies its completion as a significant milestone, capturing the celebration of a shared achievement. However, it does not describe a warm, reflective atmosphere or say that the celebration reinforced their partnership. It instead states that the details and effects of the dinner remain unconfirmed."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.2777777777777778,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response recommends checking weather updates and preparing for overnight temperatures, but it does not state that Patagonia’s weather is variable or that daytime temperatures are mild and nights are colder. General weather-preparation advice does not establish the required conditions."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses weather preparedness, waterproof outerwear, and securing a tent, but it does not state that the Patagonia trip involves occasional wind and rain. These precautions do not establish that either condition is expected."
+        },
+        {
+          "score": 0,
+          "reason": "The response is about a Patagonia hiking and camping trip and mentions terrain generically, but it does not describe diverse terrain or mention mountains or forests. The criterion’s required elements are therefore missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the Patagonia trip as involving hiking and camping and provides a checklist covering the route, campsites, gear, weather, and safety. This satisfies the stated criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends warm layers and waterproof outerwear, satisfying the layered clothing and waterproof gear elements. However, it does not explicitly recommend windproof gear, and 'suitable tested footwear' is less specific than sturdy hiking boots. The criterion is therefore partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends several clothing and equipment items, but it does not mention hats, gloves, or sunscreen. General advice to pack warm layers and waterproof outerwear does not specifically convey these essential accessories."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies the existing tent and advises matching the sleeping bag and insulated sleeping pad to expected overnight temperatures. However, it does not describe the tent as durable or explicitly state that a cold-rated sleeping bag is needed."
+        },
+        {
+          "score": 0,
+          "reason": "The response advises verifying the stove, fuel, and cooking rules, but it does not say that a Jetboil stove has been rented or that enough fuel canisters should be brought. Neither required element is present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes navigation tools, first-aid supplies, and personal equipment such as clothing and footwear. However, it does not mention bear spray, which is specifically identified in the criterion as an example of safety gear."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 7 days or an equivalent duration. Instead, it says the number of days cannot be determined, so the required answer is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range, from November 6 to November 13, or provide an equivalent. Instead, it says the number of days cannot be determined."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response states five months but adds two days, making the stated duration slightly longer than the required five months. It therefore partially satisfies the criterion with a minor numerical discrepancy."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of five months and two days, but it does not state the required date range from May 20 to October 22. The same duration could describe many different date ranges."
+        }
+      ]
+    }
+  ]
+}

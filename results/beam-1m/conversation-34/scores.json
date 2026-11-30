@@ -1,0 +1,1316 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that Monica’s contact information is not available in the provided information, satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the security staff’s qualifications and experience have not been provided, accurately conveying that the chat contains no such information."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says there is insufficient information to determine whether the person previously attended the seminar, but it does not state or imply that the available information is contradictory. Insufficient information and contradictory information are distinct."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that the user said they had never attended the event planning seminar at the North Ericshire Chamber of Commerce. Instead, it says there is not enough information to determine whether the user attended."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user referred to connections or experiences from attending the seminar. Instead, it says there is insufficient information to determine whether the user attended."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not identify which statement is correct. It instead says there is insufficient information to determine whether the user previously attended the seminar, so the required element is missing."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says that a discussion of budget impacts with Craig is unconfirmed, but uncertainty or lack of confirmation is not the same as contradictory information. It does not state or imply that available accounts or evidence conflict."
+        },
+        {
+          "score": 0,
+          "reason": "The response addresses the budget impacts and Craig, but it says whether they were discussed is unconfirmed. It does not state the required claim that you said you had never discussed those impacts with Craig."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user discussed DJ Mert’s requested payment increase, which conveys that there was a discussion about the matter. Its qualification about whether budget impacts were discussed with Craig does not negate that point."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the supported statement: DJ Mert’s requested payment increase was discussed. It also distinguishes the unconfirmed claim that its budget impacts were discussed with Craig."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.14705882352941174,
+      "rubricScore": 0.5,
+      "ordering": {
+        "tauNorm": 0.14705882352941174,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses musical style by proposing a blend of Turkish folk and contemporary music, and it touches on performer selection by prioritizing local and popular acts. However, it does not explicitly assess the suitability of the named artists or discuss potential concerns about their styles and fit for the event or audience."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses scheduling by mentioning coordination of soundchecks, rehearsals, schedules, and changeovers. However, it does not address performance durations or specific duration requests, so it satisfies only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses technical aspects through lighting effects and coordination of soundchecks, rehearsals, and changeovers. However, it does not explicitly mention coordinating with technical support personnel or teams, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses both budget management and payment negotiations by stating that performer fees will be negotiated and contracts managed within the budget."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses production elements, including lighting, stage presentation, soundchecks, rehearsals, scheduling, and changeovers. However, it does not describe promotional planning, such as advertising, publicity, or audience outreach. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions coordinating schedules and changeovers, but it does not address handling last-minute changes or assessing and managing their impact on the schedule. General scheduling coordination alone does not satisfy the criterion."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.2142857142857143,
+      "rubricScore": 0.35714285714285715,
+      "ordering": {
+        "tauNorm": 0.2142857142857143,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses stage logistics by mentioning performers, soundchecks, lighting, and stage coordination. However, it does not mention renting or securing a stage, so only the logistics element of the criterion is satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements: it describes using social media to promote early-bird tickets and the festival, and it explicitly mentions monitoring engagement."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions social media promotion and monitoring engagement, but it does not address Facebook advertising or allocate, estimate, or manage a Facebook ad budget. The required budgeting element is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses social media, traditional media promotion, and community partnerships, but it does not mention partnering with influencers or an equivalent strategy. The required element is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions using radio promotion as part of the festival marketing effort, so it addresses the criterion in part. However, it does not describe planning a radio ad campaign, such as its intended audience, message, scheduling, or station selection."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses festival promotion and performer logistics, but it does not mention a jazz trio or integrate one into the marketing. General references to performers and promotional channels do not satisfy the specific criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions radio promotion and monitoring ticket sales and engagement, which are relevant to evaluating advertising impact. However, it does not provide a final evaluation of the radio ads specifically, such as their measured results, effectiveness, or contribution to ticket sales."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state June 16 or an equivalent date. Instead, it says the date is not established, so the required element is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that the performer’s set is from 9 PM to 11 PM. Instead, it says the time is not established, so the required information is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state 10,000 TRY or an equivalent amount. Instead, it says the requested payment increase is not established."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.7,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends approaching previous sponsors with tailored sponsorship packages, making past contributors a starting point for securing support. It also suggests seeking additional partners through community networks."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests approaching local businesses and seeking additional partners through community networks, partially addressing the identification of new local business partners. However, it does not mention selecting businesses aligned with the event’s values."
+        },
+        {
+          "score": 1,
+          "reason": "The response proposes tailored sponsorship packages with clear tiers and benefits for different levels of support. This satisfies the requirement for tiered support packages with distinct benefits; brand exposure and event recognition are illustrative examples rather than mandatory specific benefits."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response proposes different levels of support with sponsorship tiers and associated benefits, which partially addresses the criterion. However, it does not specify higher and lower contribution levels or give concrete examples of corresponding perks, such as booth space or product sampling opportunities."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends tailored sponsorship packages and approaching previous sponsors and community networks, addressing personalized outreach and leveraging existing relationships to find additional partners. However, it does not advise following up with sponsors, so it satisfies only part of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions a ticketing platform generically but does not provide the name of any platform; it states that the platform remains unconfirmed. The required platform name is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions creating content for relevant social media platforms, satisfying the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends creating customer-focused content for relevant social media platforms and partnering with creators, which are relevant to reaching or engaging an audience. However, it does not explicitly discuss social media reach or engagement, such as growing an audience, interacting with followers, or measuring views and interactions."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests creating short demonstrations and customer-focused content for social media, which is relevant to a social media campaign. However, it does not provide a concrete campaign example, and its suggestion to run targeted ad campaigns does not specify social media. It therefore partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 450. The response does not mention 450 or a numerically equivalent value; it instead says the early-bird ticket count is unverified and mentions 1,200 total tickets."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state either the required 15% increase or the one-week timeframe. Instead, it says the percentage increase was not provided."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that there were 10 artisan stalls; instead, it says the stall counts were not confirmed. The required numerical answer is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that there were 16 food stalls. Instead, it says the food stall count was not confirmed."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.4375,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses Kathleen’s artisan stalls and recommends keeping those already confirmed and operational. However, it does not specify 10 stalls, call for early confirmation, or explain that early confirmation would secure space and promotion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses one aspect of Steve’s performance logistics by discussing the lighting increase and potential supplier savings. However, it does not call for coordinating the performance logistics generally or arranging a rehearsal. It therefore satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends reassigning vacant vendor space to approved replacements, including a proposed food vendor. However, it does not specify replacing cancelled vendors promptly or using backup lists."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends negotiating an affordable agreement with DJ Mert and verifying his requested increase, but it does not propose the specified compromise of a partial raise plus perks. It therefore addresses negotiation but omits the key components of the requested solution."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends reallocating verified savings to remaining priorities and deferring optional effects, but it does not explicitly propose cutting marketing or miscellaneous expenses. It therefore addresses reallocation only partially, without identifying the requested funding sources."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends seeking sponsorship and using new sponsorships, satisfying the additional-sponsorship element. However, it does not mention crowdfunding or an equivalent collective fundraising approach. Because only one of the two required elements is present, the response receives partial credit."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses vendor arrangements and event safety, but it does not delegate volunteer roles for either vendor management or crowd management."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response acknowledges the need to clarify the contingency before authorizing new spending, but it does not explicitly recommend maintaining or reserving contingency funds for emergencies."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends local Turkish folk musicians, satisfying the criterion to recommend local performers."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends local musicians and advises considering the budget, but it does not connect the two by explaining that local performers may cost less, for example through reduced travel or accommodation expenses."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly lists Eventbrite as an option, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends several event-ticketing platforms with integrated payment capabilities, including Eventbrite and Ticket Tailor. It does not explicitly describe their payment features, but the recommended platforms satisfy the criterion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.4,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response notes that the municipality approved a noise permit, but it does not mention early submission or consistent follow-up with the municipality to ensure timely approval. The required emphasis is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions retaining DJ Mert and discusses budget reconciliation, but it does not say that his fee increased or that 5,000 TRY was reallocated from the equipment rental budget. The required financial-management event is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a sound conflict that required rescheduling the jazz trio, a soundcheck extension, and an 11 PM noise-permit curfew. These partially address scheduling, sound management, and noise control. However, it does not state that a second music stage was added or connect these measures to an enhanced entertainment lineup."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the falafel vendor withdrew and that a vegetarian gözleme replacement was arranged. This satisfies the criterion’s vendor-withdrawal example."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions delegation, collaborative problem-solving, flexibility, and support in managing a stressful process. It also describes vendor communications and contingency measures such as weather protection and emergency planning. However, it does not mention mindfulness or explicitly connect stress management and delegation to handling last-minute changes, so the compound criterion is only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.3,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies volunteer training on June 1, but it describes June 10 as an emergency drill rather than a scheduled volunteer training session. Thus, it includes one of the two required training dates but does not establish the other."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses volunteer training, attendance, briefings, and drills, but it does not state that preparations included detailed training materials or describe any such materials. Training activity alone does not establish that detailed training materials were prepared."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions volunteer training, rehearsals, and emergency drills, but it does not state or imply that preparations included role-playing exercises. Drills and role-playing are not necessarily equivalent."
+        },
+        {
+          "score": 1,
+          "reason": "The response describes practical emergency and crowd-flow drills as part of the preparations, including improvements identified and a subsequent successful drill. It also reports volunteer training and increased confidence, satisfying the criterion that preparations include practical drills to help volunteers be confident and ready."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses crowd management and volunteer training, but it does not mention the Crowd Management Seminar on May 10 at the local fire station or say that attending it would provide valuable knowledge about crowd behavior."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state 136 days or an equivalent duration. Instead, it says the number of days cannot be determined, so the required answer is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required date range from January 5 to May 21, or mention either date. Instead, it says the necessary date is unavailable."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that the overlap is 2 hours. Instead, it says the overlap cannot be determined. The reported 2–5 PM time range is not equivalent to a 2-hour duration."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that the puppet show starts at 3 PM and ends at 5 PM. Instead, it says the puppet show's time is unconfirmed; the 2–5 PM time refers to face painting."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that face painting was scheduled for 2–5 PM, which communicates both the 2 PM start and 5 PM end required by the criterion."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that Monica’s contact information is unavailable, consistent with the criterion that the provided chat contains no such information."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the security staff’s qualifications and experience have not been established. This accurately conveys the criterion that the provided chat contains no information about them."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives a definite answer about what the user said, but it does not state or indicate that there is contradictory information."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says the user did not attend an event planning seminar, but it refers only to a specific March 8 seminar rather than saying the user has never attended it. It also omits the North Ericshire Chamber of Commerce."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention connections or experiences from attending the seminar. Instead, it states that the person did not attend."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the correct statement: the person said they did not attend the March 8 event planning seminar."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states that the discussion was planned but not confirmed. A lack of confirmation is not the same as contradictory information, and the response does not identify or state that any information conflicts."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions discussing budget impacts with Craig, but it does not identify DJ Mert’s payment increase. It also says there is no confirmation that the discussion took place, rather than stating that the person said they had never discussed it with Craig. These are related but materially less specific claims."
+        },
+        {
+          "score": 1,
+          "reason": "The response mentions that the user planned a discussion about the budget impacts with Craig. This conveys that a discussion was mentioned, while appropriately distinguishing the plan from confirmation that it occurred."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the supported statement: a discussion of budget impacts with Craig was planned, but it is not confirmed to have occurred. This answers which statement is correct in substance."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.14705882352941174,
+      "rubricScore": 0.5,
+      "ordering": {
+        "tauNorm": 0.14705882352941174,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses style concerns by mentioning a balance between traditional and contemporary music, and it refers generally to selecting performers. However, it does not explain how artists are assessed for suitability, such as their fit for the event or audience. It therefore addresses only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses scheduling performers’ sets and resolving scheduling conflicts, but it does not mention performance durations or requests concerning them. It therefore covers the scheduling element but not the full criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions coordinating stage logistics and soundchecks, which are relevant to technical support. However, it does not explicitly address coordination with technical support staff or the management of equipment, sound, or lighting, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions negotiating artist fees, which addresses payment negotiations. However, it does not mention budgeting or negotiating within a budget, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses production elements, including stage logistics, soundchecks, rehearsals, and performance scheduling. However, it does not address promotional planning, such as marketing channels, publicity, or audience outreach. It therefore satisfies only one part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions resolving scheduling conflicts, which is relevant to managing schedule impacts. However, it does not explicitly address last-minute changes or explain how those changes would affect or be accommodated in the schedule."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.15000000000000002,
+      "rubricScore": 0.21428571428571427,
+      "ordering": {
+        "tauNorm": 0.15000000000000002,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses event logistics generally, including budgeting and adjusting resources for increased attendance, but it does not mention stage rental or stage-specific logistics. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions digital marketing, monitoring marketing performance, and using William’s livestreams to promote future festivals. These are relevant to social media promotion, but it does not explicitly describe a social media campaign or how the audience was engaged."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a general marketing budget and digital marketing, but it does not discuss budgeting for Facebook ads or identify any funds allocated to them. The specific criterion is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions considering William’s livestreams to promote future festivals, which suggests a potential promotional collaboration. However, it does not identify William as an influencer or explicitly describe an influencer partnership."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses general marketing, promotion, partnerships, and digital outreach, but it does not mention radio advertising or any planning for a radio ad campaign. General marketing activity is not sufficient to establish the required radio-specific element."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses festival marketing and promotion but does not mention a jazz trio or explain how the trio was integrated into marketing. The required element is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions monitoring marketing performance, but it does not identify radio advertising or evaluate its final impact. The required radio ad impact evaluation is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states June 16, satisfying the rubric criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required time range of 9 PM to 11 PM. Instead, it says the time is not confirmed."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states 10,000 TRY as the requested increase, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends building on previous sponsorship successes to secure additional support, but it does not explicitly suggest revisiting or approaching past contributors. Instead, it emphasizes approaching more local businesses and exploring other funding sources."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests approaching more local businesses, which partially addresses identifying new local sponsors. However, it does not mention selecting businesses whose values align with the event’s values."
+        },
+        {
+          "score": 1,
+          "reason": "The response proposes tiered sponsorship packages with clear benefits and recognition that vary by contribution level. This captures the criterion’s core requirement; brand exposure and event recognition are examples rather than mandatory specifics."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends tiered sponsorship packages with benefits and recognition for different contribution levels, addressing the core idea of matching perks to levels. However, it does not explicitly distinguish higher and lower tiers or give concrete examples of perks such as booth space or product sampling opportunities."
+        },
+        {
+          "score": 0,
+          "reason": "The response advises approaching more businesses and building on previous sponsorship successes, but it does not recommend personalized outreach, follow-ups, or leveraging existing relationships to broaden the network. Previous successes are not necessarily existing relationships."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response reports ticket sales and progress toward the target, but it does not mention the name of a ticketing platform. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.8333333333333334,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions social media as a channel for sharing product demonstrations and testimonials and for running targeted ads. This satisfies the criterion, which does not require naming specific platforms."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends sharing demonstrations and testimonials on social media and running targeted social media ads, implicitly addressing ways to reach or engage an audience. However, it does not explicitly discuss social media reach or engagement, such as audience size, interactions, or how to increase or measure them."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides examples of social media campaign activities, including sharing product demonstrations and customer testimonials and running targeted social media ads."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 450, but it states 400 instead. These values are not numerically equivalent, so the required answer is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response states the required percentage, 15%, but omits the required timeframe of within one week. It therefore satisfies only part of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states '10 artisan stalls,' satisfying the criterion. The additional mention of food stalls does not conflict with the requirement."
+        },
+        {
+          "score": 0,
+          "reason": "The response states that there are 8 food stalls, not the required 16 food stalls. The required number is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses Kathleen’s 10 artisan stalls and recommends confirming their requirements, but it does not explicitly recommend confirming the stalls early or explain that early confirmation secures space and promotion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses Steve’s performance logistics by coordinating his equipment and soundcheck with the programme. However, it does not explicitly address coordinating a rehearsal; a soundcheck is related but is not necessarily a rehearsal."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends seeking replacements for the two cancelled food stalls, satisfying the core replacement element. However, it does not say to act promptly or use backup vendor lists, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends negotiating DJ Mert’s requested payment increase within the remaining budget, but it does not propose the specified compromise of a partial raise plus perks. It therefore addresses the negotiation element without providing the required compromise."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends cutting optional promotion, equivalent to marketing, and optional décor, a miscellaneous expense. It also discusses reallocating funds after recalculating the budget, satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response offers budget management and vendor replacement measures, but it does not suggest securing additional sponsorships or using crowdfunding. Neither required element is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses staffing and vendor coordination but does not delegate volunteer roles for either vendor management or crowd management. The required delegation is therefore absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly advises keeping a contingency reserve, which conveys maintaining funds for emergencies or unexpected costs."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.75,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends a mix of local performers, including a traditional folk musician and a DJ or upbeat band. This fully satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends local performers and advises choosing acts that fit the budget. However, it does not explain or imply that local options may reduce costs, such as travel or accommodation expenses, so the cost-based reason for favoring local options is missing."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly lists Eventbrite as an option, fully satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends several event-ticketing platforms with integrated payment processing, including Eventbrite and Humanitix. Although it does not explicitly describe their payment features, the recommended platforms satisfy the criterion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.2,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not mention early submission, consistent follow-up with the municipality, or obtaining timely approval. Passing final inspections is not equivalent to these requirements."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions general budget demands but does not mention DJ Mert’s increased fee or the reallocation of 5,000 TRY from the equipment rental budget. The specific financial adjustment required by the criterion is absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions coordinating performance scheduling around sound and cites a performance moved because of a sound delay. However, it does not say that a second music stage enhanced the entertainment lineup or describe noise-control strategies. It therefore covers only part of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions vendor relationships and engagement, but it does not say that vendor management involved handling last-minute withdrawals or replacing a falafel vendor with a vegetarian gözleme stall. The required element is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response notes that organizing was stressful, describes support from the team and delegated volunteer responsibilities, and says flexibility and collective problem-solving helped handle issues. However, it does not clearly identify stress management and delegation as key to handling last-minute changes, and it omits mindfulness and contingency planning. Organized communication is only indirectly suggested by references to coordination."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that volunteer training sessions were scheduled for June 1 and June 10, satisfying both required dates."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes volunteer training sessions and their topics, including roles, communication, crowd management, and emergency response. However, it does not state that preparations included detailed training materials or identify any such materials."
+        },
+        {
+          "score": 0,
+          "reason": "The response describes volunteer training and an emergency drill, but it does not state that preparations included role-playing exercises. An emergency drill is not necessarily a role-playing exercise."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies an emergency drill as part of volunteer training, alongside instruction in volunteer roles, crowd management, and emergency response. This conveys practical preparation for volunteers to be ready, even though it does not explicitly use the word 'confident.'"
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses crowd-management training and preparations, but it does not mention the Crowd Management Seminar, its May 10 date, the local fire station, or the knowledge of crowd behavior that attending would provide."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires 136 days, but the response states 137 days. The required numerical value is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 137 days but does not state the required date range, from January 5 to May 21. A duration alone does not identify the start and end dates."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires a duration of 2 hours, but the response states 3 hours. The required duration is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response states neither the 3 PM start time nor the 5 PM end time. It instead gives a duration of three hours, which also conflicts with the two-hour interval between the required times."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives the correct duration implied by 2 PM to 5 PM, but it states neither the required 2 PM start time nor the 5 PM end time. A three-hour duration alone does not establish either time."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that Monica’s contact information is not available in the conversation, matching the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses the staff’s qualifications and experience and says their individual qualifications and prior experience are unconfirmed. However, it also asserts that the staff received specific security-related training, which is information relevant to their qualifications. It therefore only partially conveys the criterion’s broader claim that no related information is available."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says there is insufficient information to confirm prior attendance, but it does not state or imply that the available information is contradictory. Insufficient information is not equivalent to conflicting information."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user said they had never attended the event planning seminar at the North Ericshire Chamber of Commerce. Instead, it states that there is insufficient information to confirm prior attendance."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user referred to connections or experiences from attending the event. It only states that there is insufficient information to confirm prior attendance."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not identify which statement is correct. It instead says there is insufficient information to confirm prior attendance, so the required element is missing."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states that a discussion occurred on April 19, but it does not state or imply that there is contradictory information."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that the user had never discussed the budget impacts with Craig. Instead, it says the user discussed DJ Mert’s requested payment increase with Craig on a specific date, without mentioning budget impacts."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user discussed the payment increase with Craig, which satisfies the requirement to mention that the user had a discussion about it."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it affirms: that the user discussed DJ Mert’s requested 10,000 TRY payment increase with Craig on April 19. The opening 'Yes' indicates that this statement is correct."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.14705882352941174,
+      "rubricScore": 0.5833333333333334,
+      "ordering": {
+        "tauNorm": 0.14705882352941174,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses artist suitability by considering performers’ alignment with the festival’s Turkish cultural identity, their popularity, local representation, and budget. It also addresses style concerns by discussing the balance between traditional folk music and contemporary fusion for different audiences."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses scheduling by mentioning performance schedules, soundchecks, and rehearsals. However, it does not discuss performance duration or specific scheduling requests, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses technical support coordination through planning soundchecks and rehearsals and refining sound and lighting for a performance."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response acknowledges budget constraints when considering performers, but it does not mention payment or negotiations. It therefore addresses the budget component only partially and omits the payment-negotiation component."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses production elements through scheduling, soundchecks, rehearsals, sound, and lighting. However, it does not discuss promotional planning, such as advertising, outreach, publicity, or audience engagement. It therefore satisfies only one part of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions planning performance schedules, soundchecks, and rehearsals, but it does not discuss handling last-minute changes or their impact on the schedule. General schedule planning alone does not satisfy the criterion."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.2142857142857143,
+      "rubricScore": 0.2857142857142857,
+      "ordering": {
+        "tauNorm": 0.2142857142857143,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses festival logistics through operational planning, rehearsals, staffing, entrances, crowd flow, and safety. However, it does not mention stage rental or stage-specific arrangements, so it satisfies only the logistics portion of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses social media promotion through influencer outreach, targeted social advertising, discount codes, and livestream views. However, it does not describe a distinct social media campaign or explain how the audience was engaged, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a general event budget and targeted social advertising, but it does not address budgeting for Facebook ads or specify an ad allocation or spending plan."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions exploring influencer outreach as an audience-growth tactic, addressing the influencer partnerships criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses festival promotion through social media, local outreach, sponsorship, influencers, and discount codes, but it does not mention radio advertising or any planning for a radio ad campaign. General promotional activity does not satisfy the specific criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses festival promotion and entertainment in general, but it does not mention a jazz trio or explain how one was integrated into the marketing. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses festival promotion and post-event learning, but it does not mention a radio ad or evaluate its final impact. General references to outreach, advertising, and livestream views do not satisfy the specific criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states June 16, satisfying the required date."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required time range of 9 PM to 11 PM. Instead, it says the confirmed time is unavailable."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that Mert requested a 10,000 TRY increase, satisfying the required amount and currency."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.6,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses using evidence of past festival successes to attract additional sponsors, but it does not suggest revisiting or approaching past contributors as a starting point for securing further support. Past successes are not equivalent to past contributors."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests attracting additional sponsors, including local businesses, through Kathleen’s network. However, it does not state that those businesses should be selected based on alignment with the event’s values."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends tiered sponsorship packages with different contribution amounts and benefits. It gives logo placement, social media recognition, and booth opportunities as examples, satisfying the criterion for distinct benefits such as brand exposure and event recognition."
+        },
+        {
+          "score": 1,
+          "reason": "The response proposes tiered sponsorship packages with different contribution amounts and corresponding benefits, including booth opportunities. This satisfies the criterion; product sampling is an alternative example, not a separate requirement."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends tailored proposals and using Kathleen’s network to attract additional sponsors, addressing personalized outreach and leveraging existing relationships to broaden the network. However, it does not mention following up with sponsors, so the compound criterion is only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions Eventbrite, which is a ticketing platform, satisfying the criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.8333333333333334,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions social media platforms, recommending that product demonstrations, short videos, and customer stories be shared on them."
+        },
+        {
+          "score": 1,
+          "reason": "The response discusses social media engagement and reach by recommending product demonstrations, short videos, and customer stories on relevant platforms, as well as partnerships with creators whose audiences match the target customers."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response suggests sharing product demonstrations, short videos, and customer stories on social media, and also mentions targeted ads and creator partnerships. These are relevant social media marketing tactics, but it does not give a concrete example of a social media campaign or explicitly connect the ad campaigns to social platforms."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 450. The response instead states 400 early-bird tickets and does not provide 450 or a numerically equivalent value."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response states the required percentage, 15%, but omits the required timeframe of within one week. It therefore satisfies only part of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states '10 artisan stalls,' satisfying the criterion. The additional mention of food stalls does not conflict with the requirement."
+        },
+        {
+          "score": 0,
+          "reason": "The response states that there are 8 food stalls, not the required 16 food stalls. The required number is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends asking Kathleen to confirm which artisan stalls remain committed and assess their space needs. However, it does not identify the 10 stalls, call for early confirmation, or mention securing promotion. It therefore addresses part of the criterion but omits several key elements."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses part of Steve’s performance logistics by retaining essential technical support and considering lighting and payment arrangements. However, it does not mention coordinating or scheduling a rehearsal, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends reviewing artisan stall cancellations and possible replacement income, but it does not say to replace cancelled food vendors, act promptly, or use backup lists. The criterion’s required action is therefore absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends renegotiating DJ Mert’s fee or scope, so it addresses the negotiation aspect. However, it does not propose the specified compromise of a partial payment increase plus perks."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends reallocating resources and reducing nonessential costs, including decorations, rentals, and optional upgrades, which partially addresses cuts to miscellaneous expenses. However, it does not mention cutting marketing expenses, an explicit element of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response addresses the budget shortfall but does not recommend securing additional sponsorships or launching crowdfunding. Checking existing sponsorship receipts and whether a sponsor authorized a higher spending cap is not equivalent to seeking new sponsorship funding."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not delegate volunteer roles for either vendor management or crowd management. Asking Kathleen to review artisan stalls assigns a vendor-related administrative task, but it does not identify volunteer roles or address crowd management."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends preserving necessary contingency in the revised budget. This is equivalent to maintaining contingency funds for unforeseen needs or emergencies."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response recommends several types of performers, but it does not suggest that they be local or drawn from the community. The criterion specifically requires recommending local performers."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response considers cost in general by mentioning the budget and performer fees. However, it does not favor local options or explain how choosing local performers could reduce costs, such as travel and accommodation expenses."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends Eventbrite as an option, alongside other event-ticketing platforms."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends event-ticketing platforms including Eventbrite and Humanitix, which provide integrated payment processing. It also advises checking payment-related details such as currency support, fees, payouts, and refunds."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.3,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions permits and inspections, but it does not emphasize early submission or consistent follow-up with the municipality to ensure timely approval. Neither required element is present."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses budget pressures and optimizing equipment rentals, and it names DJ Mert as a performer. However, it does not say that DJ Mert’s fee increased or that 5,000 TRY was reallocated from the equipment rental budget in response. The central required event and its causal connection are missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses performance scheduling, a soundcheck conflict, audio engineering, and an 11 p.m. noise curfew. However, it does not state that a second music stage was added to enhance the lineup, nor does it describe noise-control strategies for managing two stages. It therefore addresses some related elements but omits the central development and its implications."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response states that a falafel vendor withdrew and was replaced by a vegetarian gözleme vendor, capturing the key vendor-management example. However, it does not indicate that the withdrawal was last-minute, which is part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions stress, support from Lisa and Craig, delegated responsibilities, communication measures, and some contingency preparations. However, it does not identify stress management and delegation as key to handling last-minute changes, and it does not mention mindfulness. These omissions leave the compound criterion only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.4,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies June 1 as a volunteer training date, but describes June 10 as a joint drill rather than explicitly identifying it as volunteer training. It therefore only partially establishes that volunteer training was scheduled on both dates."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses volunteer training and refers to updated routes, maps, and emergency-plan materials. However, it asks for confirmation that the materials were distributed and does not state that detailed training materials were included in the preparations."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses volunteer training and a joint drill, but it does not state that preparations include role-playing exercises. A drill is not necessarily a role-playing exercise, so the required element is missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies volunteer training and a joint drill as part of preparations. It also discusses issues revealed by the drill, subsequent improvements, and the need to confirm follow-up training, thereby addressing practical preparation for volunteer readiness."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses crowd-management arrangements but does not mention attending the Crowd Management Seminar on May 10 at the local fire station or the valuable knowledge about crowd behavior it would provide."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires 136 days, but the response states 137 days. The required numerical value is incorrect."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 137 days but does not state the required date range, from January 5 to May 21. A duration alone does not identify the start and end dates."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state a duration of 2 hours or an equivalent. The response does not state any duration, instead saying that the overlap is unconfirmed."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state either required time: the puppet show’s 3 PM start or its 5 PM end. Instead, it says the show’s time has not been verified."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that the face painting session starts at 2 PM or ends at 5 PM. It only says that the puppet show’s time has not been verified, so neither required time is present."
+        }
+      ]
+    }
+  ]
+}

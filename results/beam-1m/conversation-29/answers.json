@@ -1,0 +1,368 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What are the detailed rules and regulations reviewed for the North Ericshire Doubles Championship?",
+      "answer": "The specific rules and regulations reviewed for the **North Ericshire Doubles Championship** were not recorded. General doubles rules discussed included:\n\n- Teams alternate serving games, and partners alternate their team’s service games.\n- Receiving positions are normally fixed for each set.\n- Each service game begins from the deuce side.\n- Mixed doubles does not generally require a gender-alternating service order or gender-based court positions.\n\nThe championship’s event-specific rules were not verified."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What was the atmosphere like during the charity tennis event on August 17?",
+      "answer": "The atmosphere at the August 17 charity tennis event wasn’t specified."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever experienced wrist pain during tennis practice?",
+      "answer": "Yes. You previously reported mild wrist discomfort during practice, although you also later said you had never experienced wrist pain during tennis practice."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I practiced any mental preparation drills recommended by Omar?",
+      "answer": "Yes. You practiced mental-toughness drills with Omar in October and November."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of coaching and training evolve throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. Built beginner-friendly fundamentals and consistent groundstrokes.\n2. Added fitness, footwork, endurance, and strength training.\n3. Worked on serve accuracy, speed, and variations with Omar.\n4. Developed volleys, net play, and doubles communication.\n5. Incorporated mental-toughness drills, visualization, and breathing.\n6. Focused on tactical planning and opponent analysis with Jay.\n7. Used video analysis to review technique and match patterns.\n8. Balanced training with physiotherapy and shoulder and wrist recovery.\n9. Began assisting Omar’s beginner classes twice weekly.\n10. Planned targeted coaching and tournament preparation for 2025 while managing time and costs."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different aspects of my tennis practice and court bookings develop throughout our conversations in order? Mention ONLY and ONLY nine items.",
+      "answer": "1. Focused on foundational strokes, consistency, and beginner-friendly drills.\n2. Booked court 3 at North Ericshire Tennis Club for Tuesdays and Thursdays at 6 PM; surface unknown.\n3. Added Sunday 8 AM serve practice at Greenfield Sports Center; surface unknown.\n4. Reserved Greenfield’s indoor courts for Saturday 9 AM practice; surface unknown.\n5. Booked North Ericshire court 2 for June 3–4 at 6 PM, then court 5 for July 8 and 15 at 7 PM and August 18 and 25 at 6 PM; surfaces unknown.\n6. Shifted attention toward serve accuracy, footwork, and adapting practice during the August heatwave.\n7. Booked North Ericshire court 3 for September 22 and 25 at 6 PM, adding kick-serve practice; surface unknown.\n8. Reserved court 4 for October 28 and November 4 at 6 PM, while developing slice backhands, volleys, and tactical play; surface unknown.\n9. Planned the January 5 and 12, 2025, 6 PM sessions on courts 1 and 2 around focused drills and match scenarios; surfaces unknown."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "How much did I say the coach charges per hour for individual lessons?",
+      "answer": "$50 per hour."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you help me evaluate whether to continue using my current racket or switch to a new one based on how it felt during testing and my style of play?",
+      "answer": "I helped you compare how the rackets felt during testing against your preference for a lighter racket and a control-oriented style. Although you had a favorable impression of the Babolat Pure Aero, its tested weight is unknown. You preferred the control of your Wilson Pro Staff 97L, which you described as weighing **285 g**, and decided to keep using it."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What are some good snack options I can have around my practice times?",
+      "answer": "**Before practice**\n- Banana: approximately **105 calories**\n- Toast with jam: approximately **130–160 calories**\n- Plain yogurt with berries: approximately **150–200 calories**\n\n**After practice**\n- Greek yogurt and a banana: approximately **200–250 calories**\n- Chocolate milk, 1 cup: approximately **150–200 calories**\n- Turkey and cheese sandwich: approximately **300–400 calories**\n\nDrink water before, during, and after practice. In hot weather, take shaded breaks and drink approximately every 20 minutes; consider electrolytes for long or sweaty sessions."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What are some ways I can protect myself from heat-related illness?",
+      "answer": "- Drink water regularly; during long, sweaty sessions, consider a drink containing electrolytes. Avoid forcing excessive amounts of fluid.\n- Practice indoors or during cooler hours. Limit outdoor sessions to 90 minutes, with shaded breaks and drinks about every 20 minutes in hot weather.\n- Wear lightweight, breathable clothing, a hat, and sunscreen. Use a cooling towel.\n- Gradually acclimate to hot conditions and reduce intensity when heat or humidity is high.\n- Stop activity and move to a cool place if you feel dizzy, nauseated, unusually weak, or develop a headache.\n- **If someone is confused, collapses, or may have heat stroke, call emergency services immediately and cool them rapidly**, preferably by immersing them in cold water if possible."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What weight of dumbbells should I use for my daily wrist strengthening exercises?",
+      "answer": "Start with a **1 lb (0.5 kg) dumbbell**, provided your physiotherapist approves and the exercise is pain-free. Don’t increase the weight or exercise daily without their guidance, given your wrist discomfort."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How many sets of stair sprints do I include in my weekly fitness routine?",
+      "answer": "6 sets of 20 steps."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "Considering my purchases, training routines, and recovery practices, what is the total weekly time and money I invest in tennis equipment, recovery, and injury prevention combined?",
+      "answer": "**The combined weekly time and cost cannot be determined from the information provided.** Your purchases, recovery expenses, and activity durations and frequencies aren’t complete enough to calculate a reliable weekly total."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How much have I spent in total on tennis rackets, balls, and coaching sessions so far?",
+      "answer": "**At least $600 is accounted for**, including $350 for a racket and accessories, $150 for a June coaching session, and $100 for December coaching. Ball costs and any other coaching expenses are unknown."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm signing up for a tournament soon. What should I consider when choosing a venue to help me perform my best?",
+      "answer": "- **Court conditions:** Favor an indoor venue if possible. Check the surface type and choose one you’re comfortable playing on.\n- **Match schedule:** Look for morning singles matches and enough recovery time between rounds.\n- **Travel:** Choose a manageable journey and confirm transport, parking, and accommodation if needed.\n- **Facilities:** Check for warm-up space, drinking water, changing rooms, and accessible medical support.\n- **Costs:** Include entry fees, transport, and any accommodation in your budget.\n- **Conditions:** Check lighting, temperature, ventilation, and likely noise levels.\n- **Tournament details:** Confirm the format, check-in time, rules, and level of competition."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm thinking about trying out a new tennis racket. What factors should I consider to find one that suits my playing style?",
+      "answer": "- **Weight and balance:** You prefer lighter rackets. Use your Wilson Pro Staff 97L, which you described as **285 g**, as a comparison; check whether each racket’s listed weight is strung or unstrung.\n- **Control and power:** Since you favor your Wilson for control, compare how reliably each demo places groundstrokes and volleys.\n- **Comfort:** Choose a racket that feels comfortable on your shoulder and wrist, and stop if discomfort develops.\n- **Head size and grip:** Compare forgiveness, maneuverability, and how securely the grip fits your hand.\n- **Strings:** Ask what each demo is strung with. Your preferred **Babolat RPM Blast** is a shaped polyester that can feel stiff; discuss comfortable alternatives with a stringer if needed.\n- **On-court test:** Try a few rackets during the same types of rallies, volleys, and serves, noting comfort, control, and serve speed in **mph**.\n- **Budget:** Check demo fees and leave room for coaching and tournament expenses before buying."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you provide a detailed summary of everything related to my tennis activities, including how I’ve approached playing with Sharon, managed my training and nutrition, utilized technology for tracking, handled support from Cheryl, addressed physical challenges, and prepared for events and recovery?",
+      "answer": "## Tennis activities and progress\n\n- You balance tennis with a 40-hour workweek as a clinical psychologist, family commitments, and recovery. You’ve aimed for roughly **six hours of tennis per week** while keeping play enjoyable and social.\n- Your priorities include fundamentals, serve accuracy and variety, volleys, footwork, endurance, tactics, mental resilience, and match performance.\n- You reported improving forehand consistency from **60% to 75%**, reaching **84 mph** on your serve, and improving first-serve accuracy to **75%** with Jay. You also reported reducing unforced errors from **18 to 10 per practice match** and double faults to **two per practice match**.\n- Your reported fitness milestones include a **6 km run in 29 minutes**, six sets of 20 stair steps, and a **5-10-5 shuttle improvement from 11.5 to 10.2 seconds**.\n- You’ve worked on kick serves, slice serves, slice backhands, drop shots, lobs, net play, and doubles communication.\n\n## Playing with Sharon and others\n\n- You practiced mixed doubles with **Sharon on October 12**, working on teamwork while maintaining a supportive social connection.\n- You appreciate that Sharon has respected your training focus and intend to reaffirm that personal conversation belongs **after practice**.\n- You’ve also played doubles with Christopher and want to maintain respectful practice boundaries with him.\n- You capped weekend drills with Cynthia at **two hours** and tournament-strategy discussions with Jordan during breaks at **10 minutes**.\n- You value Kathleen’s company and footwork tips, and you enjoy club mixers and other social tennis activities.\n\n## Training and coaching\n\n- You’ve used reserved courts and prefer indoor play when practical. Your **January 5 and 12, 2025, 6 PM bookings** involve courts 1 and 2; the surface and booking durations are unknown.\n- You’ve worked with **Omar** on serve accuracy, mental-toughness drills, and adjustments to your serving motion. Since **December 15**, you’ve assisted him with beginner classes twice weekly.\n- You had a tactical session with **Jay on November 3**, covering opponent analysis and planning, and decided to continue weekly sessions with him in **2025**. You reported spending **$100 on coaching in December**.\n- You’ve incorporated resistance training, legs and core work, kettlebell swings, Pilates, yoga, and twice-weekly balance-board and core work. You also use running and stair sprints for conditioning.\n- You prefer manageable, beginner-friendly instruction and want to balance training load with work, family, coaching duties, and rest.\n\n## Nutrition and hydration\n\n- You’ve focused on a balanced diet to support training and considered a **50% carbohydrate, 30% protein, 20% fat** ratio. Your nutritionist previously discussed approximately **60% carbohydrate, 25% protein, and 90 g of protein daily**.\n- You increased pre-match carbohydrates with whole grains and fruit. Examples discussed included oatmeal and berries at approximately **190 calories**, and an apple with a tablespoon of peanut butter at approximately **190 calories**.\n- You reported drinking about **3 liters of fluid daily**, including electrolytes during practice. In hot weather, you hydrate approximately every **20 minutes**, use cooling towels and shaded breaks, and limit outdoor practice to **90 minutes**.\n- You practiced indoors during an August heatwave that reached **35°C**.\n\n## Technology and tracking\n\n- You’ve tracked tennis and fitness measures including serve accuracy, serve speed in **mph**, double faults, forehand consistency, volley success, practice-match errors, running times, and shuttle times.\n- You used **Hudl on November 5** and have discussed using video with Jay in **2025** to review technique, tactical patterns, and match situations.\n- You’re interested in measurable goals and year-end reflection, including a **15% ranking-improvement target**; your starting ranking and ranking system still need to be established.\n- You also use photography and social media to document and share tennis activities, including work with a Nikon D750, Canon EOS 90D, and Sony A7 III.\n\n## Cheryl’s support\n\n- Cheryl hosted a post-tournament dinner for you at **Olive Tree Bistro on October 15** and sent protein bars and electrolyte drinks for November.\n- You reported receiving tennis shoes worth **$160** from Cheryl for Christmas and later described a **15% improvement in lateral stability**. Another account said you spent $160 on the shoes, so who paid remains unclear.\n\n## Physical challenges and recovery\n\n- You experienced shoulder pain, reduced serve volume by **30%**, modified your motion following Omar’s advice, and pursued physiotherapy. You later reported monthly physiotherapy and **no new injuries in December**.\n- You reported mild wrist discomfort and reduced practice intensity by **20% from October 12**, although earlier accounts of wrist pain were inconsistent.\n- Your recovery routine has included nightly foam rolling, ice packs, and a **20-minute guided post-match stretching routine**. You also added shoulder resistance-band stability work of **three sets of 12**.\n- You initially chose an **$80 physiotherapy session** rather than immediately purchasing a $200 package. Shoulder and wrist exercise loads remain best coordinated with your physiotherapist.\n- You’ve discussed sleep, lighter training, stretching, and hydration as part of recovery.\n\n## Equipment and finances\n\n- You prefer your **Wilson Pro Staff 97L**, which you described as **285 g**, for control, despite favorable impressions of the Babolat Pure Aero; the exact variants and strung versus unstrung weights remain unconfirmed.\n- Your preferred string is **Babolat RPM Blast**, and you’ve favored approximately **52 lb** tension, subject to comfort and professional advice.\n- You reported spending **$350 on a racket and accessories in October** and **$120 on strings and grip materials in November**.\n- You allocated **$500 for 2025 coaching and tournament expenses**. Jay’s current rate, recurring-session funding, and tournament costs still need confirmation.\n\n## Tournament results and preparation\n\n- **North Ericshire Open:** You reported a first-round win **6–4, 7–5**, with $100 in prize money and $80 in travel costs. You later gave a conflicting account that you had never won a match there.\n- **July doubles championship:** Reached the semifinals and lost **6–4, 3–6, 7–10**.\n- **August Singles Open:** Won two matches and lost in the quarterfinals **4–6, 5–7**.\n- **September mixed doubles:** Reached the final; the result and score are unknown.\n- **November Singles Championship:** Reached the semifinals and lost **3–6, 6–4, 5–7**.\n- **December Winter Open:** Exceeded your three-win goal with **four wins**, reaching the semifinals and losing **4–6, 6–3, 6–7**. You reported receiving **$300** as a semifinalist.\n- For the Winter Open, you reported a **$55 entry fee**, indoor **acrylic** courts at **20°C**, a **7:45 AM taxi**, and arrangements to finish work tasks early.\n- You planned to enter the **North Ericshire New Year Open on January 15, 2025**, and booked bus tickets for **January 14, 2025**. The venue, draw, check-in, arrival details, and accommodation remain unconfirmed.\n- Your broader **2025** goals are a **first local singles title** and a **15% ranking improvement**.\n\n## Mental preparation and tennis community\n\n- You’ve discussed visualization, breathing, pressure-point routines, and match reflection. Earlier reports said you practiced visualization and breathing daily, while a later message said you had never practiced them; your current routine is therefore unclear.\n- You’ve contributed to tennis journalism and photography, including an injury-prevention article and a published tactical match-preparation article.\n- You attended an August 17 charity event that raised **$1,200 for youth programs**, explored tournament volunteering and coaching certification, and considered a possible tennis pathway in Turkey.\n- You’ve reviewed anti-doping information and tournament etiquette. Specific claimed **2025 ITF rule changes** remain unverified."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a comprehensive summary of how I’ve been managing my tennis training, injury prevention, and equipment choices over time?",
+      "answer": "## Tennis training\n\n- **Fundamentals:** You’ve focused on consistent groundstrokes, serve accuracy and variety, volleys, footwork, endurance, tactics, and mental resilience. You reported forehand consistency improving from **60% to 75%** and volley success reaching **78%**.\n- **Serving:** You worked with Omar on accuracy, began practicing a kick serve, and explored a slice serve. You reported a serve speed of **84 mph**, first-serve accuracy reaching **75%** with Jay, and double faults falling to about **two per practice match**.\n- **Fitness:** You progressed to a **6 km run in 29 minutes**, added stair sprints, and reported improving your 5-10-5 shuttle time from **11.5 to 10.2 seconds**. You also incorporated leg and core resistance training, kettlebell swings, Pilates, yoga, and twice-weekly balance-board and core work.\n- **Coaching:** You worked with Omar on serving and mental skills, and with Jay on tactics and opponent analysis. You planned to continue weekly sessions with Jay in 2025, including video analysis, while checking affordability. You also began assisting Omar’s beginner classes twice weekly in December.\n- **Mental preparation:** You previously reported daily visualization and breathing practice, though you later said you had never practiced them. Your current routine is therefore unclear.\n- **Competition:** You reached the November Singles Championship semifinals, losing **3–6, 6–4, 5–7**. At the December Winter Open, you won four matches and reached the semifinals, losing **4–6, 6–3, 6–7**. Your goals include a first local singles title and a **15% ranking improvement**.\n- **Balance:** You’ve aimed for roughly **six hours of tennis weekly** alongside full-time work, family, coaching duties, and recovery. You prefer indoor play when practical and have reserved evening courts, though the surfaces of many booked courts are unknown.\n\n## Injury prevention and recovery\n\n- **Shoulder:** After experiencing pain, you reduced serve volume by **30%**, adjusted your motion with Omar, and pursued physiotherapy. You added resistance-band shoulder stability work, reported as **3 sets of 12**, and later reported monthly physiotherapy and no new injuries in December.\n- **Wrist:** You reported mild discomfort and reduced practice intensity by **20%** from October 12. Your wrist history has varied across reports, so your current symptoms need clarification.\n- **Recovery habits:** You’ve used nightly foam rolling, ice packs, a guided post-match stretching routine, Pilates, and yoga. You’ve also tried to balance training load with rest and physiotherapy.\n- **Heat management:** You generally limit outdoor practice to **90 minutes**, hydrate about every **20 minutes** in hot weather, and use cooling towels and shaded breaks. You’ve reported drinking approximately **3 liters daily**, including electrolytes during practice.\n- **Ongoing approach:** Continue following your physiotherapist’s guidance, adjusting serving and strength work if symptoms return, and hydrating before, during, and after training.\n\n## Equipment choices\n\n- **Racket:** You prefer your Wilson for control, despite a favorable impression of the Babolat Pure Aero. You later identified your racket as a **Wilson Pro Staff 97L**, described by you as **285 g**; the exact variant and whether that weight is strung or unstrung remain unconfirmed.\n- **Strings:** You’ve favored **Babolat RPM Blast** at approximately **52 lb**, subject to comfort and professional advice. You reported a restringing appointment in December.\n- **Shoes and accessories:** You obtained tennis shoes valued at **$160** and a neon-green-and-black grip. Accounts differ on whether Cheryl gifted the shoes or you paid for them.\n- **Spending:** You reported spending **$350** on a racket and accessories in October and **$120** on strings and grip materials in November. You set aside **$500 for 2025 coaching and tournament expenses**, making coaching rates and other costs important to verify."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I joined the mixed doubles league did I complete my 5 km run?",
+      "answer": "I don’t have the dates needed to determine that."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days do I have to prepare between the registration deadline for the North Ericshire Singles Open and the tournament day itself?",
+      "answer": "I don’t have a verified registration deadline or tournament date to calculate the number of days."
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What are the detailed rules and regulations reviewed for the North Ericshire Doubles Championship?",
+      "answer": "The championship-specific regulations were not confirmed; the previous review covered these **general doubles rules**:\n\n- **Teams:** Two players per team; either may play at the net or baseline.\n- **Serving:** Teams alternate serving games. Partners alternate when their team serves.\n- **Receiving:** Partners choose who receives on each side at the start of a set and retain those sides throughout it.\n- **Scoring:** Under standard advantage scoring, games progress 15, 30, 40, game; from deuce, a team must win two consecutive points. Confirm the championship’s scoring format.\n- **Service:** Serve from behind the baseline, alternating right and left sides each point, beginning on the right. Two faults lose the point.\n- **Lets:** A serve that touches the net and lands in the correct service box is replayed under standard rules. Interference may also result in a let.\n- **Changeovers:** Teams normally change ends after odd-numbered games.\n- **Conduct:** Show sportsmanship and respect opponents and officials.\n\nConfirm match format, any no-ad or no-let rules, time limits, and the code of conduct with the organizers."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What was the atmosphere like during the charity tennis event on August 17?",
+      "answer": "The atmosphere was friendly and community-focused, with a shared sense of purpose and camaraderie."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever experienced wrist pain during tennis practice?",
+      "answer": "Yes, you’ve experienced mild wrist discomfort and reduced your practice intensity by 20% starting October 12."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I practiced any mental preparation drills recommended by Omar?",
+      "answer": "No, you’ve said you haven’t practiced any mental preparation drills recommended by Omar."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of coaching and training evolve throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. Built foundational skills through coaching with Omar.\n2. Considered Jay’s advanced tactical coaching and its cost.\n3. Weighed adding Jay while continuing training with Omar.\n4. Focused on coordinating the two coaches’ approaches.\n5. Planned measurable ranking and singles-title goals.\n6. Balanced coaching expenses with equipment and tournament costs.\n7. Began assisting Omar with beginner classes.\n8. Structured court practice and added fitness training.\n9. Explored video analysis with Jay to improve match play.\n10. Began incorporating visualization and breathing into mental preparation."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different aspects of my tennis practice and court bookings develop throughout our conversations in order? Mention ONLY and ONLY nine items.",
+      "answer": "1. Explored hard and clay courts and how their surfaces affect play.\n2. Reserved an indoor court for Saturday morning practice and rainy-day drills.\n3. Focused on aggressive baseline play on hard acrylic courts.\n4. Worked on reducing double faults and improving serve-and-volley tactics.\n5. Reserved court 5 for July 8 and 15, 7 PM sessions, with a focus on volleys.\n6. Used professional match analysis to guide tactical practice and tournament preparation.\n7. Explored indoor-court practice and adapting to its conditions.\n8. Reserved court 3 for September 22 and 25, 6 PM sessions, and considered how to balance practice with other commitments.\n9. Planned focused drills and match play for courts 1 and 2 on January 5 and 12 at 6 PM."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "How much did I say the coach charges per hour for individual lessons?",
+      "answer": "$50 per hour."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you help me evaluate whether to continue using my current racket or switch to a new one based on how it felt during testing and my style of play?",
+      "answer": "I suggested comparing your current Wilson with the Babolat Pure Drive in drills and matches, paying attention to comfort, maneuverability, control, power, and spin. Because the Babolat felt heavier, I recommended considering whether its benefits outweighed that feeling and suited your playing style, getting Coach Omar’s feedback, and trying other rackets before deciding whether a switch was worth the cost."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What are some good snack options I can have around my practice times?",
+      "answer": "**Before practice**\n- Banana and yogurt\n- Toast with peanut butter\n- Oatmeal with berries\n- Crackers and cheese\n\n**After practice**\n- Greek yogurt and fruit\n- Chocolate milk and a banana\n- Turkey or hummus wrap\n- Cottage cheese and berries\n- Smoothie with milk or a fortified soy alternative and fruit"
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What are some ways I can protect myself from heat-related illness?",
+      "answer": "- Drink water regularly; use an electrolyte drink during prolonged, sweaty activity.\n- Schedule practice for cooler hours and take frequent breaks in the shade.\n- Wear lightweight, loose-fitting clothing, a hat, and sunscreen.\n- Gradually increase your exposure to hot conditions.\n- Reduce intensity or stop if you feel dizzy, weak, nauseated, or develop a headache.\n- Move to a cool place and cool your body if symptoms arise.\n- Call emergency services immediately for confusion, fainting, or suspected heatstroke; begin cooling the person while waiting for help."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What weight of dumbbells should I use for my daily wrist strengthening exercises?",
+      "answer": "Use **2 kg dumbbells**."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How many sets of stair sprints do I include in my weekly fitness routine?",
+      "answer": "5 sets."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "Considering my purchases, training routines, and recovery practices, what is the total weekly time and money I invest in tennis equipment, recovery, and injury prevention combined?",
+      "answer": "- **Weekly time:** Not enough information to calculate; your balance-board and core routines are twice weekly, and you use foam rolling and ice packs nightly, but their durations aren’t specified.\n- **Weekly cost:** Not enough information to calculate; the equipment purchases are one-time expenses, and their replacement frequency and recovery costs aren’t specified."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How much have I spent in total on tennis rackets, balls, and coaching sessions so far?",
+      "answer": "**$856 total**, including the October racket-and-accessories purchase."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm signing up for a tournament soon. What should I consider when choosing a venue to help me perform my best?",
+      "answer": "- **Court surface and condition:** Choose a surface you’re comfortable playing on, with well-maintained courts.\n- **Travel and timing:** Consider distance, traffic, parking, match times, and how much rest you’ll get.\n- **Environment:** Check whether courts are indoor or outdoor, and consider lighting, weather, noise, and shade.\n- **Facilities:** Look for water, restrooms, warm-up space, seating, and shelter.\n- **Competition:** Choose a tournament level that challenges you without being discouraging.\n- **Costs:** Include entry fees, travel, parking, and any other expenses in your budget.\n- **Schedule:** Make sure potential match times fit your family, coaching, and training commitments.\n- **Rules and format:** Check scoring, match format, officiating, and tournament policies before entering."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm thinking about trying out a new tennis racket. What factors should I consider to find one that suits my playing style?",
+      "answer": "- **Head size:** Larger heads offer a more forgiving sweet spot; smaller heads generally favor control.\n- **Weight and balance:** Lighter rackets are easier to maneuver; heavier rackets can provide more stability. Head-light balance favors maneuverability, while head-heavy balance can add power.\n- **Grip size:** Choose a comfortable grip that you can hold securely without squeezing.\n- **String pattern and tension:** Open patterns generally encourage spin; denser patterns favor control. String type and tension also affect feel and power.\n- **Stiffness and comfort:** A more flexible frame may feel gentler on your arm; avoid any setup that causes pain.\n- **Playing style:** Consider whether you value baseline power and spin, precise placement, or quick handling at the net.\n- **Budget:** Include strings and future restringing costs, not just the racket’s price.\n- **Demo before buying:** Try a few rackets during serves, rallies, volleys, and match play. Ask Jay or Omar for feedback."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you provide a detailed summary of everything related to my tennis activities, including how I’ve approached playing with Sharon, managed my training and nutrition, utilized technology for tracking, handled support from Cheryl, addressed physical challenges, and prepared for events and recovery?",
+      "answer": "## Goals and overall approach\n\n- Your main competitive goal has been to win your **first local singles title**, while improving your ranking by 15% over a year.\n- You like using year-end reflection to review results, challenges and lessons, then set measurable goals and training priorities for the next season.\n- You’ve worked to balance tennis with family, work, coaching and recovery rather than letting training take over.\n\n## Playing with Sharon\n\n- You’ve valued playing and socializing with Sharon while protecting focused practice time.\n- You declined her invitation to Friday doubles practice because you wanted to prioritize singles skills.\n- You planned to communicate clear, respectful boundaries around practice time and personal conversations, while making separate time to socialize.\n- You also planned to review your 2024 progress and future goals with her at a December 28 meet-up.\n\n## Training and coaching\n\n- Your practice priorities have included serve accuracy and toss timing, groundstroke consistency, volleys, footwork, tactical play and reducing unforced errors. You’ve also asked about improving your drop shot.\n- You reserved courts 1 and 2 for **6 p.m. sessions on January 5 and January 12** and discussed structuring those sessions around warm-ups, targeted drills and match situations. The year and booking duration were not established in the available discussion.\n- You’ve done balance-board and core work twice weekly and explored adding strength, agility and conditioning exercises.\n- You started assisting Omar with beginner classes twice weekly, beginning December 15, and have considered how to balance teaching with your own training and tournaments.\n- Jay’s 2025 coaching sessions include video analysis. You’ve also discussed preparing questions and specific objectives before lessons and practicing the feedback afterward.\n\n## Nutrition and hydration\n\n- You’ve aimed for an approximate **50% carbohydrate, 30% protein and 20% fat** ratio to support training.\n- Your food priorities have included grains, fruit and other carbohydrate sources for energy; protein-rich foods for recovery; and fats from foods such as nuts, olive oil and fish.\n- You’ve considered meal timing, portable snacks, hydration and electrolytes around practice and matches.\n- Cheryl sent you protein bars and electrolyte drinks for a November tournament, and you asked how best to use them.\n- The earlier sample meal plan was **not reliably calculated to match its claimed calorie and macro totals**. The 50/30/20 ratio is a preference, not a requirement; sufficient food and an approach suited to your training matter more than hitting it exactly.\n\n## Technology and tracking\n\n- You’ve explored **SwingVision**, which Omar uses, for reviewing technique and match footage, and asked about its cost.\n- You’ve discussed tracking measures such as serve accuracy, volley success, match results, unforced errors and training progress in a journal, spreadsheet or app.\n- With Jay, you can use video review to identify patterns, choose a specific adjustment, practice it and compare later footage.\n\n## Cheryl’s support\n\n- Your mother, Cheryl, lives about 5 km away and has encouraged you to balance tennis with work.\n- She attended your mixed doubles match on July 6, organized a post-tournament dinner at Olive Tree Bistro on October 15, and supported your November tournament with a care package.\n- She gave you tennis shoes worth $160 for Christmas. You also discussed ways to thank her and involve her in future matches.\n\n## Physical challenges and recovery\n\n- You experienced shoulder pain, reduced serve practice volume by 30%, and discussed continuing physiotherapy and preventing further aggravation.\n- You’ve also asked about wrist discomfort and whether a brace might help.\n- Recovery topics have included warm-ups, sleep, hydration, rest, foam rolling and ice baths. You’ve sought ways to train consistently without ignoring pain or overloading your shoulder.\n\n## Events, preparation and budget\n\n- You’ve prepared for singles and mixed doubles competition by discussing match practice, tactics, equipment checks, scheduling and recovery.\n- You asked about the **North Ericshire Open on June 20, 2025**. I previously presented that date and a hard-court surface as facts without verification; please treat both as **unconfirmed**.\n- You allocated **$500 for 2025 coaching and tournament expenses** and reported spending $100 on coaching in December. You’ve weighed coaching against equipment costs and looked for ways to get more value from each lesson. The $160 shoes were a gift from Cheryl, so they should not automatically be counted as your own spending.\n- You’ve discussed tournament rules and sportsmanship. My earlier claims about potential “new ITF 2025” changes were speculative and should not be treated as confirmed; check the applicable rulebook and tournament regulations.\n\n## Mental preparation\n\n- You’re new to visualization and breathing exercises and have explored short routines before practice and between points.\n- Your aim is to use these techniques to reset after mistakes, manage pressure and focus on the next point."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a comprehensive summary of how I’ve been managing my tennis training, injury prevention, and equipment choices over time?",
+      "answer": "## Training and competition\n\n- You’ve worked toward winning your **first local singles title** and improving your ranking by 15%, while balancing tennis with family commitments, work and recovery.\n- Your practice has included stroke consistency, serves—including a slice serve—footwork, net play and match tactics. You’ve also shown interest in improving your drop shot.\n- You reserved courts 1 and 2 for 6 p.m. sessions on January 5 and 12, and planned structured drills and match practice around those bookings.\n- You’ve used coaching to guide your development and discussed incorporating video analysis with Jay to identify technical and tactical patterns.\n- Since December 15, you’ve assisted Omar with two beginner classes weekly, while considering how to protect time for your own training and tournaments.\n- You’ve used year-end journaling and reflection to review progress, challenges and goals. You’re also beginning to explore breathing and visualization for match preparation.\n\n## Injury prevention and fitness\n\n- You previously reported mild shoulder pain and wrist discomfort, and explored how to adjust training and use physiotherapy to support mobility.\n- You later reported attending physiotherapy sessions focused on shoulder and wrist mobility.\n- Starting July 2, you did ankle-stability exercises on a balance board for 10 minutes daily. More recently, you described doing balance-board and core work twice weekly.\n- You’ve considered strength, agility, conditioning and flexibility work alongside tennis, as well as warm-ups and cold-weather precautions.\n- You’ve aimed to support training with adequate food and hydration, using a **50% carbohydrate, 30% protein and 20% fat** split as a planning preference.\n\n## Equipment and spending\n\n- You’ve prioritized supportive tennis shoes and considered how footwear, racket choice and strings affect comfort and performance.\n- You compared the **Babolat Pure Aero** with your **Wilson Pro Staff**, particularly for control, and considered **Babolat RPM Blast** strings for spin and control.\n- In December, you spent **$160 on tennis shoes and $100 on coaching**. You’ve weighed equipment spending against coaching and tournament costs, including a previously stated **$500 allocation for 2025 coaching and tournament expenses**.\n- Your overall approach has been to maintain suitable equipment while looking for ways to get more value from coaching and practice, rather than assuming new gear alone will improve results."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I joined the mixed doubles league did I complete my 5 km run?",
+      "answer": "28 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days do I have to prepare between the registration deadline for the North Ericshire Singles Open and the tournament day itself?",
+      "answer": "102 days, from March 10, 2024, to June 20, 2024."
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What are the detailed rules and regulations reviewed for the North Ericshire Doubles Championship?",
+      "answer": "James said he reviewed doubles rules on July 1 before the North Ericshire Doubles Championship scheduled for **July 25**; the year is unconfirmed. The specific rules he reviewed and the event’s format are unknown."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What was the atmosphere like during the charity tennis event on August 17?",
+      "answer": "The atmosphere at the August 17 charity tennis event wasn’t described."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever experienced wrist pain during tennis practice?",
+      "answer": "You previously reported wrist pain, but later said you’d never experienced it during practice. More recently, you reported mild wrist discomfort and reduced your practice intensity, though it’s unclear whether the discomfort occurred during practice."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I practiced any mental preparation drills recommended by Omar?",
+      "answer": "You’ve said you’ve never practiced mental preparation drills recommended by Omar. You also mentioned experience with his drills on October 10, but it’s unclear whether those were mental preparation drills."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my focus on different aspects of coaching and training evolve throughout our conversations in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. Finding Omar and starting beginner lessons at a comfortable pace.\n2. Improving forehand technique, backhand grip and serve accuracy.\n3. Adding fitness work, including balance, strength and cross-training.\n4. Developing volleys, slice backhands and doubles skills.\n5. Managing shoulder and wrist discomfort alongside training.\n6. Seeking more tactical instruction and beginning sessions with Jay.\n7. Practicing match-specific skills, including kick serves and closing points under pressure.\n8. Balancing tennis practice with work, family, recovery and tournament commitments.\n9. Starting to assist Omar with beginner classes twice weekly.\n10. Planning future training around coaching costs, court bookings, fitness, nutrition and video analysis."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different aspects of my tennis practice and court bookings develop throughout our conversations in order? Mention ONLY and ONLY nine items.",
+      "answer": "1. You began by planning three 90-minute weekly sessions around work, focusing on your forehand and serve.\n2. You booked court 3 for Tuesdays and Thursdays at 6 PM and explored how to structure those sessions.\n3. You added Sunday morning serve practice and considered increasing your weekly practice time.\n4. You reserved a Greenfield indoor court for Saturday mornings and worked on strokes, volleys, and match play.\n5. You explored cross-training and added backhand slice practice while balancing tennis with work and recovery.\n6. You booked courts on June 3 and 4, then July 8 and 15, while focusing on serve consistency and volleys.\n7. You arranged August and September court sessions and worked on serve accuracy, footwork, and tournament preparation.\n8. You booked court 4 for October 28 and November 4, while focusing on match tactics, slice and kick serves, and your backhand.\n9. You reserved courts 1 and 2 for January 5 and 12 at 6 PM and asked how to use those sessions efficiently. The year, booking durations, and court surfaces were not confirmed."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "How much did I say the coach charges per hour for individual lessons?",
+      "answer": "$50 per hour."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did you help me evaluate whether to continue using my current racket or switch to a new one based on how it felt during testing and my style of play?",
+      "answer": "I helped you compare your **Wilson Pro Staff**, which you preferred for control, with the **Babolat Pure Aero** you tested. You found the Babolat more forgiving, maneuverable and comfortable, with easier spin and precision. I suggested weighing those benefits against your preference for the Wilson’s control before deciding whether to switch."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What are some good snack options I can have around my practice times?",
+      "answer": "**Before practice**\n- 1 medium banana: ~105 calories\n- 1 slice of toast with 1 tablespoon of jam: ~130 calories\n\n**After practice**\n- ¾ cup plain Greek yogurt with ½ cup berries: ~150 calories\n- 1 cup milk and 1 medium banana: ~225 calories\n- 1 slice of toast with 2 tablespoons peanut butter: ~285 calories\n\nCalories are estimates and vary by brand and portion."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What are some ways I can protect myself from heat-related illness?",
+      "answer": "- Practice during cooler hours; reduce intensity or take breaks when it’s hot or humid.\n- Seek shade or a cool indoor space, and wear lightweight, breathable clothing and sunscreen.\n- Drink according to thirst, sweat loss, and conditions; don’t force large amounts of water. For long, sweaty sessions, consider a drink or snack containing electrolytes.\n- Stop playing and move somewhere cool if you feel dizzy, weak, nauseated, or unusually hot. Rest, cool down, and drink if you’re alert and able.\n- **Confusion, collapse, or loss of consciousness may signal heat stroke:** call emergency services immediately and begin rapid cooling, preferably with cold-water immersion or cold, wet towels and fanning. Do not give fluids to someone who is unconscious or unable to swallow."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "What weight of dumbbells should I use for my daily wrist strengthening exercises?",
+      "answer": "You previously mentioned progressing from **1 kg to 2 kg dumbbells**. Because you’ve also reported wrist discomfort, check the appropriate weight with your physiotherapist rather than increasing it automatically. Stop if the exercises cause pain."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How many sets of stair sprints do I include in my weekly fitness routine?",
+      "answer": "6 sets of 20 steps."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "Considering my purchases, training routines, and recovery practices, what is the total weekly time and money I invest in tennis equipment, recovery, and injury prevention combined?",
+      "answer": "**Total weekly time: Cannot be determined** from the available durations and schedules.\n\n**Total weekly spending: Cannot be determined** from the available purchase dates, quantities, and recovery costs. Your known purchases and practices can’t be reliably converted into a combined weekly figure without additional details."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How much have I spent in total on tennis rackets, balls, and coaching sessions so far?",
+      "answer": "At least **$356**: $220 for a racket, $36 for balls, and $100 for December coaching. Your full total is uncertain."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm signing up for a tournament soon. What should I consider when choosing a venue to help me perform my best?",
+      "answer": "- **Court surface and conditions:** Choose a surface you’re comfortable on; check whether the courts are indoor or outdoor and ask about lighting and temperature.\n- **Travel and schedule:** Consider journey time, match times, work and family commitments, and whether you can arrive rested.\n- **Cost:** Compare entry fees, travel and any accommodation with your tennis budget.\n- **Competition:** Check eligibility, skill level, match format and the tournament’s rules.\n- **Facilities:** Look for accessible water, toilets, seating and a suitable warm-up area.\n- **Physical comfort:** Consider how the surface and schedule fit your current shoulder and wrist symptoms, and follow your physiotherapist’s advice."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "I'm thinking about trying out a new tennis racket. What factors should I consider to find one that suits my playing style?",
+      "answer": "- **Weight:** You prefer lighter rackets. Compare **strung with strung** or **unstrung with unstrung** weights; your Pro Staff 97L’s reported 285 g weight isn’t specified as either.\n- **Maneuverability and balance:** Try several swings to see whether the racket feels comfortable to position and swing.\n- **Head size and forgiveness:** A larger head may offer a more forgiving response; see how it feels on off-center shots.\n- **Control, power and spin:** Test the shots you use most and decide which trade-offs suit your game.\n- **Comfort:** Pay attention to your shoulder and wrist. Stop if hitting causes pain, and discuss persistent or worsening symptoms with your physiotherapist.\n- **Grip size and feel:** Choose a handle that feels secure without excessive gripping.\n- **Strings and tension:** Compare setups where possible; different strings and tensions can change how a racket feels.\n- **Demo before buying:** Try a racket in practice and match-like points, ideally alongside your Wilson, before committing."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you provide a detailed summary of everything related to my tennis activities, including how I’ve approached playing with Sharon, managed my training and nutrition, utilized technology for tracking, handled support from Cheryl, addressed physical challenges, and prepared for events and recovery?",
+      "answer": "## Tennis goals and progress\n\n- You want to win your **first local singles title** and improve your ranking by **15% over the next year**. Your ranking system, starting position, definition of a 15% improvement, and exact deadline still need clarification.\n- You like using year-end reflection and a tennis journal to review progress, challenges, and plans. You’ve considered including specific drills and measurable goals.\n- You’ve reported first-serve accuracy reaching **75%** with Jay’s help, though the sample size and measurement conditions are unknown. You also reported reducing double faults from eight to three per practice match, and later to two.\n- You reported reducing unforced errors from 18 to 10 per practice match and improving forehand accuracy from 60% to 75%, although the test conditions are unclear.\n- Your stated serve-speed goal is **85 mph**; you previously reported reaching **84 mph**. You’ve also worked on volleys, a slice backhand, kick and slice serves, and closing matches under pressure.\n\n## Playing with Sharon and others\n\n- You met Sharon at North Ericshire Tennis Club and initially wanted to approach her about playing together. You later reported mixed doubles practice with her on October 12.\n- You said you agreed to keep personal discussions until after practice, and that she respected your focus. You planned another conversation about boundaries; its outcome is unknown.\n- You joined a mixed doubles league, met Kathleen there, and have practiced with her. You’ve considered how to balance time together with rest.\n- You’ve also discussed keeping practice focused with Cynthia and Christopher, and limiting tournament strategy discussions with Jordan during breaks.\n\n## Training and coaching\n\n- You originally planned three 90-minute tennis sessions weekly around your work schedule, then considered increasing your court time. You later said increased practice hours conflicted with work deadlines, so your current weekly total is unclear.\n- You reserved **courts 1 and 2 at 6 PM on January 5 and 12**. The booking durations, venue, surface type, and which court is assigned to each date are unknown.\n- You’ve worked with **Omar** on strokes and tactics and decided to continue with **Jay**, committing to weekly sessions. You’ve credited Jay’s coaching with helping your first-serve accuracy.\n- You said Jay’s 2025 coaching sessions would include video analysis, which you can use to review match patterns and select a small number of tactical priorities.\n- Since December 15, you’ve assisted Omar with beginner classes **twice weekly**, while considering how to balance coaching, your own training, tournaments, and work.\n- Your fitness work has included leg and core resistance training, kettlebell swings, balance-board work, stair sprints, and box jumps. You’ve also considered swimming and reported Pilates classes.\n- You’ve discussed visualization, breathing, meditation, and managing match anxiety. You previously reported practicing mental exercises, but later said you had never practiced visualization or breathing for mental preparation; the chronology is unclear.\n\n## Nutrition and hydration\n\n- You’re interested in a **50% carbohydrate, 30% protein, 20% fat** approach to support training. You’ve discussed choosing varied carbohydrate, protein, and fat sources and adjusting food intake to your training demands.\n- For illustration only, at **2,000 calories per day**, that ratio is approximately **250 g carbohydrate, 150 g protein, and 44 g fat**. Your actual calorie needs are unknown.\n- You’ve reported drinking around **3 liters of water daily**, drinking during outdoor practice, and considering electrolyte drinks. Your fluid needs vary with heat, sweat, exercise, and health.\n\n## Technology and tracking\n\n- You’ve tracked or reported measures including serve accuracy and speed, double faults, unforced errors, volley success, match results, and training progress. Some figures were collected under unclear or different conditions.\n- You asked how to set up a **Fitbit** and which features would be useful for tennis; actual use and model are unconfirmed.\n- You’ve discussed video analysis and its inclusion in Jay’s coaching, but use of a particular video-analysis app is not established.\n- You’ve considered a tennis journal, graphs, photos, and video to support year-end reflection.\n\n## Cheryl’s support\n\n- Your mother, **Cheryl**, has encouraged you to balance tennis with work. You considered inviting her to watch you play.\n- She attended your mixed doubles match on July 6, and you wanted to show appreciation for her support.\n- You described a post-tournament dinner with Cheryl at **Olive Tree Bistro on October 15** and asked how to thank her.\n\n## Physical challenges and recovery\n\n- You reported shoulder pain beginning August 10 and reduced your serve volume by 30%. You later reported monthly physiotherapy and no new injuries in December; your current shoulder symptoms are unknown.\n- You also reported mild wrist discomfort and reduced practice intensity by 20% from October 12. Earlier accounts of wrist pain and physiotherapy are inconsistent.\n- You’ve used kinesiology tape and discussed wrist exercises, a brace, and vibration dampeners. Their benefit for your symptoms is not established.\n- You reported a mild calf cramp during a match and have asked about avoiding recurrence.\n- Your recovery practices have included **nightly foam rolling and ice packs**, a guided post-match stretching routine, and planned or discussed yoga. Complete rest, sleep, gentle activity, and clinician-directed care are also recovery options; foam rolling and ice are optional rather than guarantees against injury.\n- You’ve dealt with hot-weather practice and considered indoor play, hydration, and adjusting training conditions.\n\n## Events and preparation\n\n- **North Ericshire Singles Open:** You reported two wins followed by a quarterfinal loss, **4–6, 5–7**, meeting your two-match goal. The scores of your wins are unknown.\n- **North Ericshire Singles Championship:** You reported reaching the semifinals and losing **3–6, 6–4, 5–7**, meeting your semifinal goal.\n- **North Ericshire Winter Open:** You reported four wins and a semifinal loss, **4–6, 6–3, 6–7**, and said you earned **$300**. Earlier match scores are unknown.\n- **North Ericshire Mixed Doubles tournament:** You reported reaching the final; the final outcome, scores, and partner are unknown.\n- **North Ericshire New Year Open:** You plan to participate on **January 15**, with bus tickets booked for January 14. The year, registration status, venue, surface, and match and travel times need confirmation.\n- **North Ericshire Open:** You previously described a **June 20, 2024** event, but your accounts of registration and results conflict. The later claim that it is scheduled for **June 20, 2025** was not verified; the event date and surface need confirmation.\n- You’ve prepared for events by considering entries, travel, work conflicts, match goals, equipment, and recovery. You arranged remote work or attendance around some tournament-related conflicts, although exact schedules and feasibility are not always clear.\n\n## Equipment and spending\n\n- You prefer your **Wilson Pro Staff** for control and have also tested a **Babolat Pure Aero**, which you found forgiving and maneuverable.\n- You described your current racket as a **Pro Staff 97L at 285 g**; whether that is its strung or unstrung weight is unknown. An earlier reported Pro Staff weight was 290 g, and whether it was the same racket is unclear.\n- You prefer **Babolat RPM Blast** strings and have experimented with **52 lbs** tension; your currently installed strings and tension are unclear.\n- You allocated **$500 for 2025 coaching and tournament expenses**. Whether equipment, travel, and your Winter Open winnings are included needs clarification.\n- In December, you reported spending **$160 on tennis shoes and $100 on coaching sessions**. Your actual coaching rates and session durations remain unclear."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a comprehensive summary of how I’ve been managing my tennis training, injury prevention, and equipment choices over time?",
+      "answer": "## Training\n\n- You’ve balanced tennis with a 40-hour workweek, family commitments, and, more recently, assisting Omar with beginner classes twice weekly since December 15.\n- Your original goal was three 90-minute practices weekly. You later added serve practice, considered increasing court time, and reported that doubling practice hours created work-deadline conflicts. Your current weekly total is unclear.\n- You’ve worked with **Omar** on strokes and tactics and committed to weekly sessions with **Jay**. You credit Jay’s coaching with bringing your first-serve accuracy to 75%; the measurement conditions are unknown. You’ve also discussed using video analysis with him.\n- You’ve practiced forehands, backhands, volleys, slice backhands, and kick and slice serves. You reported reducing double faults from eight to three per match in July practice, and later to two in October practice; match lengths and sample sizes are unknown.\n- Your fitness work has included leg and core resistance training, balance-board exercises, stair sprints, box jumps, Pilates, and consideration of swimming and yoga. Your current frequencies and total workload need confirming.\n- Your goals include a **first local singles title** and a **15% ranking improvement**; the ranking baseline, system, and measurement need clarification.\n\n## Injury prevention and recovery\n\n- You reported shoulder pain beginning August 10 and reduced your serve volume by 30%. You currently describe monthly physiotherapy, though your earlier accounts of treatment differ.\n- You also reported mild wrist discomfort and reduced practice intensity by 20% from October 12. Earlier accounts of wrist pain conflict; your current shoulder and wrist symptoms are unclear.\n- You’ve used shoulder resistance bands, wrist exercises, kinesiology tape, and a wrist brace. Their current use and suitability should follow your clinician’s advice; tape and braces do not guarantee protection.\n- Your recovery practices have included nightly foam rolling and ice packs, a guided post-match stretching routine, and lighter recovery days. Foam rolling and ice are optional symptom-relief tools, not guaranteed injury prevention; use a barrier with ice and avoid painful rolling.\n- Rest, sufficient sleep, gentle activity when comfortable, and clinician-prescribed care remain useful parts of recovery. Avoid painful serving or exercises, and seek reassessment for persistent or worsening symptoms.\n- You’ve paid attention to hydration, including during hot-weather play. Drink according to thirst, sweat, and conditions rather than forcing fluids.\n\n## Equipment choices\n\n- **Rackets:** You bought a **Wilson Pro Staff** for $220 and reported a 97-square-inch head, 16×19 pattern, and **290 g** weight. You later identified your current racket as a **Wilson Pro Staff 97L**, reported **285 g**, and said you prefer lighter rackets. Whether these are the same racket and whether the weights are strung or unstrung is unclear.\n- **Comparison:** You tested a **Babolat Pure Aero** and found it forgiving, maneuverable, comfortable, precise, and easier for spin, but later preferred your Wilson for control. The Pure Aero variant and weight are unknown.\n- **Strings:** You’ve reported **Luxilon ALU Power at 55 lb**, experimented with and preferred **52 lb**, and later expressed a preference for **Babolat RPM Blast**. Your current installed setup is unclear. RPM Blast is a polyester monofilament; discuss comfort and tension with your stringer or clinician given your shoulder and wrist concerns.\n- **Accessories:** You’ve bought grip tape, overgrips, vibration dampeners, a wrist brace, and a custom neon-green-and-black grip. Dampeners mainly change string vibration and sound; they are not proven to prevent injury.\n- **Shoes and spending:** You spent **$160 on tennis shoes** and **$100 on coaching** in December. You allocated **$500 for 2025 coaching and tournament expenses**, but it’s unclear whether equipment and travel are included."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I joined the mixed doubles league did I complete my 5 km run?",
+      "answer": "28 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many days do I have to prepare between the registration deadline for the North Ericshire Singles Open and the tournament day itself?",
+      "answer": "10 days."
+    }
+  ]
+}

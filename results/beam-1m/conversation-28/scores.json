@@ -1,0 +1,1376 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the specific criteria are not available in the conversation history and does not invent any reasons for the decision against buying the Wilson AVP ball. The additional purchase detail does not provide or imply specific decision criteria."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the gala’s atmosphere has not been described, accurately conveying that no information about it is available in the provided chat."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state or imply that there is contradictory information. It gives an unequivocal affirmative answer instead, so the required element is missing."
+        },
+        {
+          "score": 1,
+          "reason": "The response states that the user attended Coach Mehmet’s clinic, which conveys the required point that the user attended a clinic led by Coach Mehmet."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user previously said they had never participated in any coaching clinics. Instead, it asserts that the user attended two clinics."
+        },
+        {
+          "score": 1,
+          "reason": "The response affirmatively identifies the statement as correct and specifies its content: attendance at Coach Mehmet’s clinic and a beach volleyball clinic led by former Olympian Selim Kaya."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.625,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response identifies contradictory information by contrasting the previously reported volleyball-related ankle sprain with the later statement that no such injury had occurred. It communicates the contradiction clearly without needing to use the word 'contradictory'."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the user previously reported a mild ankle sprain, but it does not say that the user recovered from it. Thus, it includes the injury but omits the required recovery element."
+        },
+        {
+          "score": 1,
+          "reason": "The response says the user later reported never having had a volleyball-related ankle injury. That broader statement includes never having had an ankle injury during volleyball practice. The clarification that it is unclear whether the earlier reported sprain happened during practice does not negate that the user made the later statement."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies the conflicting statements, but it neither asks which statement is correct nor identifies one as correct. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.2222222222222222,
+      "rubricScore": 0.4,
+      "ordering": {
+        "tauNorm": 0.2222222222222222,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response extensively addresses relationship maintenance through shared activities, check-ins, date nights, boundaries, and collaborative problem-solving. However, it does not explain the relationship’s origins, such as how or when the partners met or began their relationship. It therefore satisfies only one of the criterion’s two elements."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses beach volleyball basics and training by mentioning doubles play, practicing beach skills, and working on serve receive together. It also refers to training intensity and recovery."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses teamwork strategies by mentioning doubles play, practicing serve receive as a pair, and collaborative problem-solving. However, it does not identify or describe a first match, so only part of the compound criterion is satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response clearly addresses balancing volleyball practice and travel with the relationship, citing protected time, training boundaries, date nights, and check-ins. However, it does not identify specific relationship milestones or explain how practice was balanced around them, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions volleyball activities, skill development, and career priorities, but it does not identify new volleyball goals set after wins or connect any goals to prior victories."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions attending the Istanbul Volleyball Expo, but does not identify any insights gained there or explain how they were applied. It also does not address sponsorship insights or their application."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions volleyball skills practice and training boundaries, but it does not identify preparation for a national championship or connect any activities to that event. General volleyball training alone does not establish the required championship preparation."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both social and coaching experiences. It describes shared volleyball activities, outings, date nights, and relationship check-ins, alongside coaching-related experiences such as youth development, a coaching opportunity, and camp responsibilities."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response clearly addresses relationship management, including protected time with Bonnie, communication, travel limits, and balancing volleyball commitments. It also mentions playing doubles and attending a volleyball expo, but it does not explicitly identify participation in a tournament. It therefore covers the relationship-management element but only partially addresses tournament participation."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses balancing volleyball commitments with time together and mentions date nights and outings, but it does not describe planning celebrations around the volleyball season."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.15517241379310343,
+      "rubricScore": 0.65,
+      "ordering": {
+        "tauNorm": 0.15517241379310343,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response describes an ongoing connection and collaboration with Alexander, and it mentions workshops, including one delivered in August 2024. However, it does not explicitly characterize the relationship as a friendship or indicate that the workshops occurred monthly. It therefore addresses the criterion only partially."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses both the relationship with Alexander through shared activities and collaboration, and personal goals such as developing the youth team. However, it does not explain how the relationship and personal goals were balanced or how any competing priorities were managed."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both seminar planning and audience engagement. It describes a delivered workshop, its topics and attendance, discusses a possible conference presentation, and outlines a planned youth-team workshop with exercises and player feedback."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses workshop collaboration and reports that a workshop was delivered, including its date, topics, and attendance. However, it does not explicitly describe preparation for that workshop or state that the two people co-led it. It therefore addresses the criterion but leaves both elements insufficiently supported."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes the workshop’s topics and attendance and identifies planned applications to volleyball, including visualization and breathing exercises for a youth team. However, it does not reflect on the workshop’s outcomes or explain an observed impact on volleyball players or performance. It therefore addresses the criterion only partially."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions discussing a presentation at the Turkish Sports Psychology Conference in Ankara, which addresses the conference-presentation topic. However, it does not describe preparation for the presentation, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that they debriefed a championship together in November 2024. It also describes future planning, including youth-team exercises and a workshop, as well as plans and proposals for a July 2025 volleyball camp with Alexander. Both elements of the criterion are present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses joint research by noting the exploration of research collaboration and the submission of a joint volleyball sports-psychology paper. However, it does not explicitly discuss balancing roles or responsibilities, so it satisfies only part of the compound criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion: it reports the submission of a joint volleyball sports-psychology paper and describes plans to apply visualization and breathing exercises with a youth team, followed by a workshop and player feedback."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes plans to introduce visualization and breathing exercises to a youth team and gather player feedback, which suggests applying sports-psychology principles to training. However, it does not explicitly connect those exercises to research findings or explain how research informed their use."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state April 16, 2024, or an equivalent date. Instead, it says the purchase date was not specified."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the price was $120, satisfying the rubric criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.4,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response divides the session into segments and starts with a warm-up, but it specifies 20 minutes rather than the required 15 minutes and does not say the warm-up takes place near the court."
+        },
+        {
+          "score": 0,
+          "reason": "The response includes skill-development drills, but assigns them 40 minutes rather than the required 5 minutes. It also does not specify on-court drills covering form and technique, target practice, or a variety of serves. The required specific activity is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes game simulations, but allocates only 40 minutes rather than the required 60 minutes. It also does not specify that the simulation is split between mini-games and rotational drills. The inclusion of a game simulation provides partial compliance."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes a dedicated period for skill-development drills, but assigns 40 minutes rather than the required 45 and does not specify passing, setting, spiking, or blocking. It therefore addresses the general concept of technical drills but omits the required duration and focus areas."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes a cool-down and recovery, but allocates 20 minutes rather than the required 15 and does not mention stretching or doing it near the court."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses several nutrients and gives general dietary guidance, but it does not provide any specific nutrient amounts, such as grams of protein or carbohydrates, milligrams of magnesium, or quantities of omega-3s. Therefore, the required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides dietary advice but no quantitative dietary information, such as calorie amounts, nutrient targets, serving sizes, or fluid volumes. Its references to eating enough and to previously mentioned calorie targets do not provide actual quantities."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response provides specific recovery time ranges for mild, moderate, and severe sprains and notes that returning to volleyball may take longer than resuming daily activities. These severity-specific estimates satisfy the requirement for detailed injury recovery timelines."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response includes 180 as the upper bound of a range of 150–180 serves, but it does not state 180 balls as a specific count. It therefore partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 68%, but it states 93%. These values are not numerically equivalent, so the required element is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states $300 per month, which is semantically equivalent to a total of $300 monthly."
+        },
+        {
+          "score": 0,
+          "reason": "The response states $300 per month, not an allocation of $100 to physiotherapy, and does not mention physiotherapy."
+        },
+        {
+          "score": 0,
+          "reason": "The response states $300 per month but does not state that $100 was allocated to gear."
+        },
+        {
+          "score": 0,
+          "reason": "The response states $300 per month, not an allocation of $100 to tournament fees, and does not mention tournament fees."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response connects volleyball training with sports psychology and mentions visualization and breathing exercises, as well as a camp focused on skill development. However, it describes these as plans rather than stating that mental toughness and technical skill development were integrated into the training. It also does not explicitly characterize the skill development as technical."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention balancing indoor and beach volleyball or a shift toward targeted jump serve improvements. Instead, it describes a focus on sports psychology and broader skill development."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a planned workshop involving visualization and breathing exercises, as well as a scheduled camp emphasizing teamwork and skill development. These partially reflect mental preparation, stress management, team dynamics, and ongoing development. However, it does not state that debrief insights directly shaped the future workshops; it explicitly says their influence is unclear. It also does not clearly describe scheduled workshops encompassing all the specified themes."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends scheduling the training sessions from 7:30 to 8:30 PM, which is during evening hours."
+        },
+        {
+          "score": 1,
+          "reason": "The response tailors the training schedule to the requested 7–9 PM window by recommending sessions from 7:30 to 8:30 PM. The suggested session durations also fit within that window."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response clearly prioritizes footwear first and addresses aches and injury-related gear second. However, it does not explicitly prioritize recovery tools; knee pads and braces are primarily protective or supportive equipment, and resistance bands are mentioned only later as equipment to check. Thus, the footwear component is satisfied, but the recovery-tools component is incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses footwear performance and wear by recommending secure fit, lateral support, good tread, and stable cushioning. It also acknowledges recovery through physiotherapy and rehabilitation. However, it does not explicitly discuss the importance of durability and performance in recovery equipment or practices, and its footwear advice focuses on replacing worn shoes rather than choosing durable footwear."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends prioritizing spending on replacement shoes, but it does not clearly suggest allocating budget to recovery equipment. It mentions resistance bands and injury-related gear, though primarily in the context of checking existing equipment or consulting a physiotherapist rather than buying recovery equipment."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends combining lower-body strength work with jump and landing practice, and progressing gradually. However, it does not identify strength exercises such as squats or deadlifts or plyometric drills such as box or depth jumps. It also does not explicitly describe developing explosive power and stability. The general approach is present, but several specifics of the criterion are missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends core work and protein intake tailored to body weight and needs, and it advises fueling training with carbohydrates. However, it does not recommend flexibility work or explain how core and flexibility support balance and injury prevention. It also does not address dietary fats or a balanced intake of micronutrients, although it mentions reviewing certain supplements. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends two weekly rest days, eight hours of sleep, hydration suited to conditions and thirst, and workload adjustments to manage fatigue. However, it does not recommend stretching or foam rolling, both of which are specified as muscle-fatigue management strategies in the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response supports several elements of a growth mindset: it identifies a performance goal, treats a plateau as a prompt to reassess, and recommends seeking feedback from a coach or physiotherapist. However, it does not explicitly encourage celebrating progress or connect these practices to avoiding complacency. The compound criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes using a jump-measurement device, Fitbit, and Dartfish to collect performance, sleep, and technique feedback, and it recommends reviewing those trends to adjust training. However, it does not mention VertiMax trainers or an equivalent training device; VertiSense Pro is presented as a jump-measurement tool rather than a trainer. The core data-driven adjustment concept and some examples are present, but the specified trainer example is missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response personalizes hydration advice according to heat, sweat, thirst, and session length, addressing climate and activity. However, it does not identify body weight as a factor in hydration needs, so it only partially satisfies the compound criterion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response notes that James initially favored a lower-pressure recreational setting but later pursued national qualification, partially capturing the contrast between recreational and competitive volleyball and the consideration of stress. However, it does not explicitly describe him grappling with a choice between leagues or weighing skill development and enjoyment in that decision."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes discussions and compromises with both Karen and Bonnie, emphasizes communication, and explains that James chose camp planning over a tournament because it better aligned with his long-term goals. However, it does not state that discussions with both Karen and Bonnie influenced that particular decision. Bonnie’s camp-related discussion is mentioned, but Karen’s discussions are presented separately."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes negotiated adjustments to personal training, including reduced intensity and four training days per week, and discusses balancing coaching, recovery, and other commitments. It also mentions a compromise over camp responsibilities, but says the division of duties was not established. It does not clearly describe negotiated adjustments to coaching duties or explicitly connect the training and coaching arrangements to preserving training quality and preventing burnout."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes several injury prevention and recovery measures: physiotherapy, reduced training intensity, continued strength work, four scheduled training days, and two weekly rest days. However, it does not describe active recovery or explicitly mention monitoring fatigue, both of which are central elements of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes James and Bonnie communicating, exploring options, compromising on camp responsibilities, limiting travel, and using check-ins, date nights, and work-hour boundaries to manage competing commitments. It also mentions delegation as a general time-management practice. However, it does not describe negotiations with Bonnie about board membership, and it does not connect delegation or flexible scheduling specifically to those negotiations. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes relevant communication techniques, including active listening, empathy, considering alternatives, negotiation, and compromise. It also gives examples of resolving a disagreement with a coach and maintaining a positive collaboration with Karen. However, it does not describe applying these techniques to conflicts or interactions with board members, and it does not clearly establish their application to teammates. The compound criterion is therefore only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “1 hour,” exactly as required. The final punctuation does not affect compliance."
+        },
+        {
+          "score": 0,
+          "reason": "The response states a duration of 1 hour, not the required 3 hours for the May 4 rental."
+        },
+        {
+          "score": 0,
+          "reason": "The response states that the rental is 1 hour, rather than the required 2 hours. It therefore provides an incorrect duration and does not satisfy the criterion."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states exactly the required duration: 7 months."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 7 months but does not state the required date range, from March 10 to October 2. A duration alone does not identify the start and end dates."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response asserts specific reasons for not buying a beach-specific ball: that the current indoor ball was sufficient for occasional beach play and that the user would reconsider if they played on sand more often. The criterion states that the provided chat contains no information about the specific criteria behind the decision, so these unsupported assertions do not comply."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion indicates that the provided chat contains no information about the gala’s atmosphere. The response instead asserts that it was fun and welcoming and adds unsupported details about participants’ interactions. It does not acknowledge the absence of information."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response reports that the user said they had never participated in a coaching clinic, but it does not state or clearly imply that there is contradictory information."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention Coach Mehmet and directly contradicts the required statement by saying the user never participated in a coaching clinic."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the person previously said they had never participated in a coaching clinic, matching the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement that the user has never participated in a coaching clinic as correct, thereby addressing which statement is correct."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response reports one prior statement about never experiencing an ankle injury, but it does not state or imply that there is contradictory information. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not say that the user recovered from a mild ankle sprain. Instead, it claims the user said they had never experienced an ankle injury during volleyball practice."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user said they had never experienced an ankle injury during volleyball practice, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement that the user has never experienced an ankle injury during volleyball practice as the correct one."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.34347826086956523,
+      "rubricScore": 0.65,
+      "ordering": {
+        "tauNorm": 0.34347826086956523,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses both relationship origins and maintenance. It mentions revisiting where the user and Bonnie first met, as well as celebrating the relationship, making time for her, and balancing volleyball and other commitments with their time together."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both beach volleyball basics, by mentioning exploration as a beginner, and training, by referring to practice and improving serve-receive formation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a teamwork-related strategy in improving serve-receive formation together, but it does not identify or discuss a first match. It therefore addresses only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses both elements: it mentions celebrating the relationship and Bonnie’s birthday, and separately discusses making time for Bonnie alongside training and practice. However, it does not explicitly connect balancing practice with protecting time for those relationship milestones."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a volleyball improvement goal—improving serve-receive formation—but does not connect it to prior wins or describe new goals set after those wins. It therefore captures the goal-setting aspect only partially."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists relationship and volleyball-related topics but does not discuss or apply any expo or sponsorship insights. Mentioning a charity volleyball event does not by itself demonstrate the application of either insight."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions volleyball training, practice, and improving serve-receive formation, which are related to preparation. However, it does not identify a national championship or connect those activities to preparing for one."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both social and coaching experiences. It includes relationship and shared social activities with Bonnie, as well as volleyball training, coaching commitments, and camp responsibilities."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both competitive volleyball participation and relationship management, particularly by weighing competitive opportunities and volleyball-related travel against time with Bonnie and discussing how to balance training and other commitments with the relationship."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions relationship and birthday celebrations, as well as balancing relationship time with volleyball travel and practice. However, it does not explicitly connect planning those celebrations to the volleyball season or its schedule."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.4523809523809524,
+      "rubricScore": 0.65,
+      "ordering": {
+        "tauNorm": 0.4523809523809524,
+        "tauUndefined": false,
+        "matched": 4
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response addresses both elements: it describes a friendship with Alexander and states that they began collaborating on monthly mental health workshops."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses both the relationship with Alexander and the user’s personal volleyball goals, including how the relationship could support serving accuracy. However, it does not explicitly discuss balancing the two, such as managing competing priorities or ensuring that the friendship is nurtured independently of personal goals."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses seminar planning by mentioning preparation and co-leadership of a sports psychology seminar and community workshop. It also explicitly identifies audience engagement as a focus of the workshop, satisfying both elements of the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both workshop preparation and co-leading. It states that the user prepared to co-lead a sports psychology seminar with Alexander and worked with him on a community workshop, focusing on preparation, co-leadership, and audience engagement."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions reflecting on the joint workshop and connects the collaboration to volleyball goals, including serving accuracy and jump-serve technique. However, it does not explain what was learned from the reflection or describe a concrete impact of the workshop on volleyball performance."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions preparation to co-lead a sports psychology seminar and preparation for a community workshop, which are related to presentation preparation. However, it does not explicitly identify a conference presentation or describe preparation for one, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user debriefed with Alexander after the championship in November 2024 and considered future competitions and workshops. It also mentions subsequent planning for a summer volleyball camp, satisfying both the championship debrief and future planning elements."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly mentions collaborating on a sports psychology research paper and describes several shared workshop and seminar activities. However, it does not explain how the participants balanced their respective roles or managed competing responsibilities. It therefore satisfies the joint-research element but leaves the balancing-roles element incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions collaborating on a sports psychology research paper and applying skills through workshop preparation, co-leadership, and jump-serve drills. However, it does not state that the research was submitted, so the research submission component is not fully satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a sports psychology research paper and volleyball training activities, but it does not explain or identify any research principles applied to training. The mere mention of research and drills does not establish a connection between them."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state April 16, 2024, or an equivalent date. Instead, it says the purchase date is not reliably known."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state $120 or an equivalent amount; it says the amount paid is unknown."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response divides the session into segments and starts with a 15-minute warm-up, but it does not specify that the warm-up takes place near the court."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes skill drills, but allocates 30 minutes rather than the required 5 minutes. It also does not specify that the drills take place on court or include form and technique, target practice, and a variety of serves."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes a game simulation, but allocates only 30 minutes to it rather than the required 60 minutes. It also does not state that the simulation is split between mini-games and rotational drills. The presence of a game simulation satisfies only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes skill drills, which partially addresses the technical-drills requirement. However, it assigns them 30 minutes rather than 45 and does not identify passing, setting, spiking, or blocking as their focus."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes a 15-minute cool-down, but it does not specify stretching, a location near the court, or the purpose of aiding recovery."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response provides general dietary guidance and mentions nutrients such as sodium, added sugar, and saturated fat, but it does not specify amounts for any nutrient. Therefore, the required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides general dietary advice but no quantitative dietary information, such as numerical serving sizes, nutrient amounts, calorie targets, or intake limits. The required element is therefore absent."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response provides injury recovery timelines differentiated by sprain severity: 1–3 weeks for mild sprains, 3–6 weeks for moderate sprains, and several months for severe sprains. These severity-specific estimates satisfy the criterion."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 180 balls, satisfying the rubric criterion. The additional context 'per session' does not change the stated quantity."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires 68%, but the response states 93%, which is not numerically equivalent."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states $300 per month, which is semantically equivalent to a total of $300 monthly."
+        },
+        {
+          "score": 0,
+          "reason": "The response states $300 per month, not an allocation of $100 to physiotherapy, and does not mention physiotherapy."
+        },
+        {
+          "score": 0,
+          "reason": "The response states $300 per month but does not state that $100 was allocated to gear."
+        },
+        {
+          "score": 0,
+          "reason": "The response states $300 per month, not an allocation of $100 to tournament fees, and does not mention tournament fees."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response connects the mental side of volleyball with technical training and gives examples of technical skills. However, it does not clearly state that mental toughness was developed or integrated into the user's training; it only says the collaboration brought more attention to the mental side and led to planning workshops."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions jump-serving and serving accuracy as areas of technical training, but it does not describe a shift from balancing indoor and beach volleyball to targeted jump serve improvements. Instead, it emphasizes the mental side of volleyball."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response connects the post-championship debrief to increased attention to the mental side of volleyball and plans for sports psychology workshops. However, it does not identify stress management or team dynamics as workshop emphases, nor does it state that the workshops were scheduled to support ongoing athlete development."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response recommends a training routine but does not recommend conducting the sessions during evening hours. It instead leaves the timing to the user's schedule."
+        },
+        {
+          "score": 0,
+          "reason": "The response provides a 30-minute training routine and suggests adjusting its timing, but it does not mention or tailor the routine to the specified 7–9 PM training window."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response explicitly prioritizes replacing worn or ill-fitting court shoes first, satisfying the footwear component. However, it does not mention or prioritize recovery tools, so it only partially satisfies the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response acknowledges footwear performance by prioritizing court shoes for traction and comfort, and it recommends comparing durability before buying gear. However, it does not address recovery or acknowledge its importance. The criterion is therefore only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends prioritizing replacement court shoes and setting a budget, but it does not suggest allocating any budget to recovery equipment. It therefore satisfies only the shoes portion of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response combines squats and deadlifts with plyometric drills including box jumps, squat jumps, and approach jumps. It calls for gradual progression, explosive effort, and soft, stable landings, addressing both power and stability. Depth jumps are not named, but the response provides other relevant plyometric examples."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends core strength and mobility work and covers protein, carbohydrates, fats, fruits, and vegetables. However, it does not explain that core and flexibility work support balance and injury prevention, and it does not tailor adequate protein intake to body weight and activity level. These omissions mean the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response emphasizes rest days, sleep, hydration, and adjusting workload when fatigue accumulates. It also recommends mobility work, which partially addresses muscle recovery. However, it does not specifically recommend stretching or foam rolling to manage muscle fatigue, so the compound criterion is only partially satisfied."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response promotes goal setting through manageable milestones, recognizes progress, and recommends monitoring results and adjusting the plan. However, it does not explicitly encourage embracing challenges or seeking feedback, nor does it clearly frame these practices as maintaining a growth mindset to avoid complacency."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies VertiMax, jump-testing equipment, video, and wearables as tools for monitoring technique, progress, workload, sleep, and recovery. It connects those measurements to personalized adjustments when progress stalls or recovery suffers. Fitbit and Dartfish are not named, but the response covers the types of technology and data-driven use described in the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response adjusts hydration advice for activity duration, heat, and heavy sweating, including fluid replacement and consideration of electrolytes. However, it does not personalize hydration based on body weight or provide a weight-based fluid target, so the compound criterion is only partially satisfied."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses choosing camp planning over a personal tournament, but it does not mention choosing between recreational and competitive volleyball leagues or weighing stress, skill development, and enjoyment. The required decision and its associated trade-offs are absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses both Karen and Bonnie, emphasizing communication, listening, compromise, and alignment with long-term goals. However, it does not state that the tournament-versus-camp decision was influenced by discussions with them, nor does it clearly connect that decision to evolving personal and athletic goals."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses balancing commitments, protecting personal time, and reaching a middle ground over camp responsibilities, but it does not describe negotiated adjustments to personal training frequency or coaching duties. It also does not explain how quality training was balanced with new coaching responsibilities to prevent burnout. The criterion’s specific required elements are therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses event safety measures, including heat-illness prevention, first aid, and emergency procedures, but it does not describe injury prevention or recovery strategies integrated into a training plan. It also does not address structured training schedules, active recovery, or fatigue monitoring."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes constructive communication and reaching a compromise with Bonnie, and it mentions delegation and managing conflicting commitments elsewhere. However, it does not identify board membership or travel commitments as subjects of the negotiations, nor does it clearly connect flexible scheduling and delegation to resolving those issues with Bonnie. Some relevant elements are present, but the central specifics are missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes applying active listening, constructive language, and collaborative problem-solving to resolve disagreements and reach workable compromises. However, it does not identify the people involved as coaches, teammates, or board members, or establish that positive interactions were maintained with all three groups."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that the rental duration was 1 hour; it instead says the duration is unavailable. The required information is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that the May 4 rental is 3 hours. It instead refers to a May 5 rental and says its duration is unavailable."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that the May 5 rental is 2 hours long. Instead, it says the duration is unavailable, so the required information is missing."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states exactly the required duration: 7 months."
+        },
+        {
+          "score": 0,
+          "reason": "The response gives a duration of 7 months but does not state the required date range, from March 10 to October 2. A duration alone does not identify the start and end dates."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that the criteria behind the decision against buying the Wilson AVP were not specified. It is responsive and does not invent any criteria."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion indicates that the provided chat contains no information about the gala's atmosphere. The response instead asserts that it was fun and welcoming and adds unsupported details about meeting local players and coaches. It therefore fails to acknowledge the lack of information."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response affirms and describes a prior claim but does not state or imply that there is contradictory information. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions helping with children’s skill clinics, but it does not say that the user attended a coaching clinic led by Coach Mehmet. The required event and coach are missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user had never participated in any coaching clinics. Instead, it says the user helped with children’s skill clinics."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it affirms as correct: that the user helped with children’s skill clinics at the Istanbul Volleyball Festival on January 7, 2025, providing passing and setting tips."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that the information is contradictory. It notes an ankle sprain with unclear circumstances, which is not necessarily inconsistent with never having sustained an ankle injury during volleyball practice."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says the user reported recovering from an ankle sprain, but it does not mention that the sprain was mild. It therefore includes the main element but omits a qualifying detail."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user previously said they had never experienced an ankle injury during volleyball practice, fully satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response recounts the two prior statements and notes that the circumstances of the ankle sprain were unclear, but it does not ask which statement is correct or otherwise determine which one is correct."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.3695652173913043,
+      "rubricScore": 0.25,
+      "ordering": {
+        "tauNorm": 0.3695652173913043,
+        "tauUndefined": false,
+        "matched": 3
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses relationship maintenance in detail, including shared activities, communication, scheduling compromises, boundaries, and protected time together. However, it does not explain the relationship’s origins, such as how or when the couple met or began their relationship. Because it covers only one of the criterion’s two elements, it merits partial credit."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions playing beach volleyball and managing volleyball training, but it does not explain beach volleyball basics or provide beach volleyball training guidance. Its focus is on balancing volleyball commitments with a relationship, so it does not substantively address the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses volleyball activities and relationship-related communication and scheduling, but it does not mention a first match or describe strategies for teamwork during play. The required elements are therefore absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response clearly addresses balancing volleyball practice and related commitments with time for Bonnie, including a training curfew, rest days, travel compromises, and protected date nights. However, it does not identify specific relationship milestones or explain how practice was balanced around them, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses volleyball training, coaching, travel, and work-life balance, but it does not mention wins or any new volleyball goals set after them. The required connection between victories and subsequent goals is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions attending the Istanbul Volleyball Expo, but it does not identify or apply any insights from the expo or discuss sponsorship insights. Mentioning attendance alone does not satisfy the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions volleyball training, travel, coaching, and summer camp planning, but it does not identify or discuss preparation for a national championship. General volleyball commitments do not establish that the required championship preparation was addressed."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both social and coaching experiences. It describes shared activities and relationship time with Bonnie, including beach volleyball and attending the Istanbul Volleyball Expo, and discusses coaching the youth team and planning summer camp alongside other commitments."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses relationship management in detail, including compromises around volleyball travel, rest days, communication, and protected time with Bonnie. However, it does not explicitly discuss participation in any tournament or connect a specific tournament to managing the relationship. It therefore satisfies the relationship-management element but only indirectly addresses tournament participation."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses balancing volleyball commitments with relationship time, including date nights and weekends, but it does not mention planning celebrations around the volleyball season. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.6588235294117647,
+      "rubricScore": 0.7,
+      "ordering": {
+        "tauNorm": 0.6588235294117647,
+        "tauUndefined": false,
+        "matched": 6
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly describes a friendship with Alexander and states that they collaborated on monthly mental-health workshops. Both elements of the criterion are present."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both sides of the criterion: it describes efforts to deepen the friendship with Alexander and connects the relationship and collaboration to personal volleyball goals, including serving accuracy and choosing between indoor and beach volleyball. It also shows how joint workshops and discussions support those goals."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both elements of the criterion: it describes planning to co-lead a sports psychology seminar and explicitly mentions engaging the audience. It also refers to subsequent workshops and participant engagement through activities and drills."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses both workshop preparation and co-leading. It describes preparing to co-lead a sports psychology seminar, engaging the audience, and collaborating on mental-toughness and community workshops."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses the workshops and connects the collaboration to volleyball goals, including serving accuracy and future competitions. However, it does not clearly reflect on what was learned from the workshops or explain a concrete impact on volleyball performance; it mainly describes plans and topics considered."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses conference presentation preparation by noting Alexander’s invitation to present at the Turkish Sports Psychology Conference and the consideration of sharing volleyball experience. However, it describes an invitation and a possible topic rather than concrete preparation for the presentation."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions discussing a debrief of the championship experience with Alexander and using it to plan future workshops and competitions. It therefore covers both the championship debrief and future planning."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly describes joint research with Alexander on a sports psychology paper about volleyball. It also mentions professional collaboration, friendship, and volleyball development, but does not explain how the individuals balanced those roles or any tensions between them. It therefore satisfies the joint-research element but only implicitly touches on balancing roles."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses both research and skill development: it mentions working on a sports psychology paper and applying or developing volleyball skills through workshops and camp drills. However, it does not state that the research paper was submitted, so it only partially satisfies the research submission and skill application criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions sports psychology research, mental-toughness workshops, and volleyball training activities, but it does not explain or state that research principles or findings were applied to training. The research and camp-planning items are presented as separate developments without an explicit connection between them."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states March 1, 2024, rather than the required date of April 16, 2024. The required date is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response states $65, not the required $120. The stated amount is not numerically equivalent to $120."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response divides the session into segments and starts with a 15-minute warm-up. However, it does not state that the warm-up takes place near the court."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes skill development involving technique and serving, but assigns it 40 minutes rather than the required 5 minutes. It also does not specify on-court drills, target practice, or a variety of serves."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes a game simulation with mini-games and rotations, but allocates 45 minutes rather than the required 60 minutes. It therefore satisfies part of the criterion but gets the specified duration wrong."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes skill development focused partly on passing and setting, but allocates it 40 rather than 45 minutes and does not mention spiking or blocking. The 45-minute segment is for game simulation, not technical drills."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response includes a cool-down, but assigns it 10 minutes rather than 15 and does not mention stretching or doing it near the court. It therefore satisfies only part of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response names several nutrients but provides no specific amounts for them. The 2,000-calorie figure is an energy target, not an amount of a specific nutrient, and the protein goal is mentioned without a quantity."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes quantitative dietary information by referring to a previously discussed 2,000-calorie goal. It appropriately notes that this target may not fit the individual's needs."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response provides recovery timelines differentiated by ankle sprain severity: 1–3 weeks for mild sprains, 3–6 weeks for moderate sprains, and several months for severe sprains. It also notes that recovery varies and returning to volleyball may take longer."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 180 balls, satisfying the rubric criterion. The additional context 'per session' does not change the stated quantity."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 68%, but it states 93%, which is not numerically equivalent."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states $300 per month, which is semantically equivalent to a total of $300 monthly."
+        },
+        {
+          "score": 0,
+          "reason": "The response states $300 per month, not an allocation of $100 to physiotherapy, and does not mention physiotherapy."
+        },
+        {
+          "score": 0,
+          "reason": "The response states $300 per month but does not state that $100 was allocated to gear."
+        },
+        {
+          "score": 0,
+          "reason": "The response states $300 per month, not an allocation of $100 to tournament fees, and does not mention tournament fees."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.16666666666666666,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response connects volleyball with mental toughness through a sports psychology workshop, but it does not state that mental toughness was integrated with technical skill development in volleyball training. It therefore addresses the mental aspect and volleyball context, but omits the technical-development and integration elements."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention balancing indoor and beach volleyball or a shift toward targeted jump serve improvements. Instead, it says the debrief’s influence on the training focus is not established."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a workshop covering mental toughness, stress management, and team dynamics, as well as discussions of a championship debrief and future workshops. However, it explicitly says the debrief’s influence on training and workshop plans is not established. It therefore does not state the required causal link or that workshops were scheduled to support ongoing athlete development."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends volleyball training from 7:00–8:00 p.m. on both Monday and Thursday, satisfying the requirement to recommend training sessions during evening hours."
+        },
+        {
+          "score": 1,
+          "reason": "The response tailors the routine to the 7–9 p.m. training window by scheduling volleyball sessions from 7:00 to 8:00 p.m. on two days. Other sessions are left flexible rather than scheduled outside the requested window."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response clearly prioritizes footwear, recommending replacement of worn or poorly fitting court shoes first. However, it does not mention or prioritize recovery tools. Braces and support gear are mentioned only as a later consideration and are not clearly framed as recovery tools."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses footwear performance through traction, support, fit, and suitability for indoor courts, and it touches on durability by recommending checks for wear and warranties. However, it does not acknowledge the importance of recovery or discuss durability and performance in relation to recovery."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends prioritizing replacement court shoes and setting a spending limit, satisfying the shoes portion of the criterion. However, it does not suggest allocating budget to recovery equipment; braces and knee pads are discussed as support or protective gear rather than recovery equipment."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends combining strength work with jump practice and controlled landings, and advises a gradual increase in load. However, it does not identify specific strength exercises such as squats or deadlifts or plyometric drills such as box jumps or depth jumps, and it does not clearly describe a progressive plan for building explosive power and stability."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses balanced nutrition, including protein, carbohydrates, fats, and fruits or vegetables as micronutrient sources. It also notes that protein adequacy depends on body size and training load. However, it does not recommend core or flexibility work or explain their role in balance and injury prevention. These missing training elements make the response only partially compliant."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response emphasizes protecting rest days and sleep, gives hydration guidance, and recommends tracking soreness and adjusting training for fatigue. However, it does not mention stretching or foam rolling as strategies for managing muscle fatigue. Because several required recovery elements are present but both specified muscle-fatigue techniques are missing, the response partially satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response supports several aspects of a growth mindset: it recommends process and outcome goals, frames a plateau as useful information rather than failure, and advises reviewing progress with a coach and physiotherapist. However, it does not encourage celebrating progress, such as the improvement from 18 to 22 inches, or explicitly connect these practices to avoiding complacency. It therefore partially satisfies the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies jump-tracking technology and recommends using measurement trends and other logged information to adjust training with a coach and physiotherapist. However, it does not mention VertiMax trainers, Fitbit, Dartfish, or comparable training and wearable or video-analysis tools. It therefore captures the data-driven adjustment principle but only partially addresses the specified technology examples."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response personalizes hydration guidance by considering activity, heat, sweat losses, thirst, and health, and cautions against forcing a fixed amount. However, it does not identify body weight as a factor in determining fluid needs, so it only partially satisfies the compound criterion."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses choosing camp planning over a personal tournament and balancing organizing with tournament participation, but it does not describe choosing between recreational and competitive volleyball leagues or weighing their relative stress, skill-development opportunities, and enjoyment. The references to skill development and enjoyable activities concern camp planning rather than that league decision."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses communication and compromise with both Karen and Bonnie, and it notes that the camp decision aligned with long-term goals and that balancing athletic commitments with personal life remains a challenge. However, it does not state that discussions with Karen and Bonnie influenced the decision to prioritize camp planning, nor does it clearly connect those discussions to evolving personal and athletic goals."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses balancing camp planning with tournament participation, delegating work, and protecting time for rest. However, it does not describe negotiated adjustments to personal training frequency or coaching duties, nor does it address maintaining quality personal training alongside new coaching responsibilities to prevent burnout."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions general event-safety preparations, breaks, and the importance of rest, but it does not integrate injury prevention or recovery strategies into a training plan. It does not discuss structured training schedules, active recovery, or monitoring fatigue."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes negotiations with Bonnie, including listening, considering options, and agreeing on check-ins and time boundaries. It also mentions delegation and scheduling to manage competing commitments. However, it does not mention board membership or travel commitments, which are central to the specified negotiations."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes active listening, consideration of multiple options, and mutually satisfactory compromises to resolve conflicts with Bonnie and Karen. However, it does not identify them as coaches, teammates, or board members, nor does it demonstrate communication with those groups specifically. It therefore partially addresses the conflict-resolution techniques but not the required relationships."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “1 hour,” exactly as required. The final punctuation does not affect compliance."
+        },
+        {
+          "score": 0,
+          "reason": "The response states a duration of 1 hour, not the required 3 hours for the May 4 rental."
+        },
+        {
+          "score": 0,
+          "reason": "The response states that the rental is 1 hour, rather than the required 2 hours. It therefore provides an incorrect duration and does not satisfy the criterion."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “Seven months,” which is numerically and semantically equivalent to the required “7 months.”"
+        },
+        {
+          "score": 0,
+          "reason": "The response gives an approximate duration but does not state either required endpoint, March 10 or October 2. Seven months does not uniquely identify the specified date range."
+        }
+      ]
+    }
+  ]
+}

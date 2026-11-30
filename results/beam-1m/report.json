@@ -1,0 +1,3088 @@
+{
+  "dryRun": false,
+  "benchmark": "BEAM",
+  "beamCommit": "b2da22eac88bb0874c64665f13457eb99835774a",
+  "tier": "1M",
+  "conversations": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "compactionBoundary": "batch",
+  "retainedRawMessages": "default",
+  "indexBudgetTokens": 8000,
+  "indexExposure": "latest-rewrite",
+  "compactionByMethod": {
+    "vanilla": "vanilla",
+    "vcc": "vcc",
+    "C-state": "hybrid-index-state"
+  },
+  "comparisons": [
+    [
+      "C-state",
+      "vcc"
+    ],
+    [
+      "C-state",
+      "vanilla"
+    ]
+  ],
+  "answer": {
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "lanes": 5
+  },
+  "judge": {
+    "provider": "openai",
+    "model": "gpt-6.1-terra",
+    "effort": "low"
+  },
+  "phaseTimeoutMs": 900000,
+  "indexTimeoutMs": 600000,
+  "answerSystemPrompt": "pi-default",
+  "sessionDirs": {
+    "vanilla": "session-a",
+    "vcc": "session-b",
+    "hybrid-index-state": "session-c"
+  },
+  "answersFrom": ".bench/beam-eExW0e",
+  "sizes": [
+    {
+      "conversation": 1,
+      "compactions": 10,
+      "messages": 1710,
+      "renumbered": 0,
+      "characters": 4246095,
+      "questions": 20
+    },
+    {
+      "conversation": 2,
+      "compactions": 10,
+      "messages": 1780,
+      "renumbered": 0,
+      "characters": 4224620,
+      "questions": 20
+    },
+    {
+      "conversation": 3,
+      "compactions": 10,
+      "messages": 1556,
+      "renumbered": 0,
+      "characters": 3614064,
+      "questions": 20
+    },
+    {
+      "conversation": 4,
+      "compactions": 10,
+      "messages": 1600,
+      "renumbered": 0,
+      "characters": 3637025,
+      "questions": 20
+    },
+    {
+      "conversation": 5,
+      "compactions": 10,
+      "messages": 1750,
+      "renumbered": 150,
+      "characters": 4126095,
+      "questions": 20
+    },
+    {
+      "conversation": 6,
+      "compactions": 10,
+      "messages": 1772,
+      "renumbered": 0,
+      "characters": 3328628,
+      "questions": 20
+    },
+    {
+      "conversation": 7,
+      "compactions": 10,
+      "messages": 1662,
+      "renumbered": 0,
+      "characters": 2911810,
+      "questions": 20
+    },
+    {
+      "conversation": 8,
+      "compactions": 10,
+      "messages": 1764,
+      "renumbered": 0,
+      "characters": 2903313,
+      "questions": 20
+    },
+    {
+      "conversation": 9,
+      "compactions": 10,
+      "messages": 1802,
+      "renumbered": 0,
+      "characters": 2842702,
+      "questions": 20
+    },
+    {
+      "conversation": 10,
+      "compactions": 10,
+      "messages": 1776,
+      "renumbered": 0,
+      "characters": 3237916,
+      "questions": 20
+    },
+    {
+      "conversation": 11,
+      "compactions": 10,
+      "messages": 2294,
+      "renumbered": 0,
+      "characters": 5101002,
+      "questions": 20
+    },
+    {
+      "conversation": 12,
+      "compactions": 10,
+      "messages": 2214,
+      "renumbered": 0,
+      "characters": 5166235,
+      "questions": 20
+    },
+    {
+      "conversation": 13,
+      "compactions": 10,
+      "messages": 2988,
+      "renumbered": 0,
+      "characters": 6735207,
+      "questions": 20
+    },
+    {
+      "conversation": 14,
+      "compactions": 10,
+      "messages": 2694,
+      "renumbered": 0,
+      "characters": 5787526,
+      "questions": 20
+    },
+    {
+      "conversation": 15,
+      "compactions": 10,
+      "messages": 1936,
+      "renumbered": 0,
+      "characters": 4038476,
+      "questions": 20
+    },
+    {
+      "conversation": 16,
+      "compactions": 10,
+      "messages": 2182,
+      "renumbered": 0,
+      "characters": 4377987,
+      "questions": 20
+    },
+    {
+      "conversation": 17,
+      "compactions": 10,
+      "messages": 1966,
+      "renumbered": 0,
+      "characters": 4107323,
+      "questions": 20
+    },
+    {
+      "conversation": 18,
+      "compactions": 10,
+      "messages": 2612,
+      "renumbered": 0,
+      "characters": 5717412,
+      "questions": 20
+    },
+    {
+      "conversation": 19,
+      "compactions": 10,
+      "messages": 1970,
+      "renumbered": 0,
+      "characters": 4534543,
+      "questions": 20
+    },
+    {
+      "conversation": 20,
+      "compactions": 10,
+      "messages": 2410,
+      "renumbered": 0,
+      "characters": 5201907,
+      "questions": 20
+    },
+    {
+      "conversation": 21,
+      "compactions": 10,
+      "messages": 2334,
+      "renumbered": 0,
+      "characters": 5052434,
+      "questions": 20
+    },
+    {
+      "conversation": 22,
+      "compactions": 10,
+      "messages": 2202,
+      "renumbered": 0,
+      "characters": 4402529,
+      "questions": 20
+    },
+    {
+      "conversation": 23,
+      "compactions": 10,
+      "messages": 2016,
+      "renumbered": 0,
+      "characters": 4194968,
+      "questions": 20
+    },
+    {
+      "conversation": 24,
+      "compactions": 10,
+      "messages": 1894,
+      "renumbered": 0,
+      "characters": 4723760,
+      "questions": 20
+    },
+    {
+      "conversation": 25,
+      "compactions": 10,
+      "messages": 3008,
+      "renumbered": 0,
+      "characters": 7376557,
+      "questions": 20
+    },
+    {
+      "conversation": 26,
+      "compactions": 10,
+      "messages": 2418,
+      "renumbered": 424,
+      "characters": 5878865,
+      "questions": 20
+    },
+    {
+      "conversation": 27,
+      "compactions": 10,
+      "messages": 2210,
+      "renumbered": 0,
+      "characters": 4348844,
+      "questions": 20
+    },
+    {
+      "conversation": 28,
+      "compactions": 10,
+      "messages": 2356,
+      "renumbered": 0,
+      "characters": 5300143,
+      "questions": 20
+    },
+    {
+      "conversation": 29,
+      "compactions": 10,
+      "messages": 2026,
+      "renumbered": 0,
+      "characters": 4253013,
+      "questions": 20
+    },
+    {
+      "conversation": 30,
+      "compactions": 10,
+      "messages": 2356,
+      "renumbered": 0,
+      "characters": 4566487,
+      "questions": 20
+    },
+    {
+      "conversation": 31,
+      "compactions": 10,
+      "messages": 1982,
+      "renumbered": 0,
+      "characters": 3594320,
+      "questions": 20
+    },
+    {
+      "conversation": 32,
+      "compactions": 10,
+      "messages": 2088,
+      "renumbered": 0,
+      "characters": 3819077,
+      "questions": 20
+    },
+    {
+      "conversation": 33,
+      "compactions": 10,
+      "messages": 2312,
+      "renumbered": 206,
+      "characters": 5105053,
+      "questions": 20
+    },
+    {
+      "conversation": 34,
+      "compactions": 10,
+      "messages": 2874,
+      "renumbered": 940,
+      "characters": 7294186,
+      "questions": 20
+    },
+    {
+      "conversation": 35,
+      "compactions": 10,
+      "messages": 2116,
+      "renumbered": 0,
+      "characters": 4323233,
+      "questions": 20
+    }
+  ],
+  "partial": false,
+  "answeredConversations": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "failures": [],
+  "waiting": [],
+  "judgeUsage": {
+    "thisRun": {
+      "calls": 1091,
+      "estimatedCostUsd": 0.5687809999999994
+    },
+    "recordedCalls": 21119,
+    "recordedCostUsd": 11.916545000000186,
+    "callsWithoutCost": 0,
+    "nonCanonicalResponses": 0,
+    "responsesWithoutKind": 0
+  },
+  "results": {
+    "vanilla": {
+      "overall": 0.4355076877787586,
+      "categories": {
+        "abstention": 0.8428571428571429,
+        "contradiction_resolution": 0.2910714285714286,
+        "event_ordering": 0.2455564180885541,
+        "information_extraction": 0.3524149659863945,
+        "instruction_following": 0.6648809523809524,
+        "knowledge_update": 0.21071428571428572,
+        "multi_session_reasoning": 0.41204931972789116,
+        "preference_following": 0.7309523809523808,
+        "summarization": 0.45577045969903107,
+        "temporal_reasoning": 0.14880952380952384
+      },
+      "units": {
+        "compactCostUsdPerCompaction": 0.12453269714285713,
+        "compactSecondsPerCompaction": 72.094864024,
+        "answerCostUsdPerQuestion": 0.01000257342857143,
+        "answerSecondsPerQuestion": 5.831808575857147,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 25244.70857142857,
+        "totalCostUsdUnderBeam": 50.58824539999999
+      },
+      "counts": {
+        "compactions": 350,
+        "compactCostUsd": 43.58644399999999,
+        "compactElapsedMs": 25233202.4084,
+        "questions": 700,
+        "answerCostUsd": 7.0018014000000015,
+        "answerElapsedMs": 4082266.003100003,
+        "recallCalls": 0,
+        "firstRequests": 700,
+        "firstRequestInputTokens": 17671296
+      },
+      "failedArmAttempts": 0,
+      "systemChars": [
+        1644,
+        1645
+      ]
+    },
+    "vcc": {
+      "overall": 0.49774744218563355,
+      "categories": {
+        "abstention": 0.5357142857142857,
+        "contradiction_resolution": 0.375,
+        "event_ordering": 0.25551941257989746,
+        "information_extraction": 0.6708928571428571,
+        "instruction_following": 0.611904761904762,
+        "knowledge_update": 0.5714285714285714,
+        "multi_session_reasoning": 0.5037585034013605,
+        "preference_following": 0.6702380952380952,
+        "summarization": 0.4365893630179344,
+        "temporal_reasoning": 0.3464285714285714
+      },
+      "units": {
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.08063965142857242,
+        "answerCostUsdPerQuestion": 0.01430166,
+        "answerSecondsPerQuestion": 14.28034145771429,
+        "recallCallsPerQuestion": 3.184285714285714,
+        "firstRequestInputTokens": 26070.737142857142,
+        "totalCostUsdUnderBeam": 10.011162
+      },
+      "counts": {
+        "compactions": 350,
+        "compactCostUsd": 0,
+        "compactElapsedMs": 28223.878000000346,
+        "questions": 700,
+        "answerCostUsd": 10.011162,
+        "answerElapsedMs": 9996239.020400003,
+        "recallCalls": 2229,
+        "firstRequests": 700,
+        "firstRequestInputTokens": 18249516
+      },
+      "failedArmAttempts": 0,
+      "systemChars": [
+        1883,
+        1884
+      ]
+    },
+    "C-state": {
+      "overall": 0.5399890166788903,
+      "categories": {
+        "abstention": 0.6964285714285714,
+        "contradiction_resolution": 0.44107142857142856,
+        "event_ordering": 0.27014526882971984,
+        "information_extraction": 0.6380442176870749,
+        "instruction_following": 0.7517857142857144,
+        "knowledge_update": 0.5714285714285714,
+        "multi_session_reasoning": 0.5152380952380952,
+        "preference_following": 0.7357142857142858,
+        "summarization": 0.4288435374149661,
+        "temporal_reasoning": 0.35119047619047616
+      },
+      "units": {
+        "compactCostUsdPerCompaction": 0.14952318942857146,
+        "compactSecondsPerCompaction": 117.5291975277143,
+        "answerCostUsdPerQuestion": 0.016919160285714285,
+        "answerSecondsPerQuestion": 9.818824986714288,
+        "recallCallsPerQuestion": 1.2385714285714287,
+        "firstRequestInputTokens": 33749.508571428574,
+        "totalCostUsdUnderBeam": 64.17652850000002
+      },
+      "counts": {
+        "compactions": 350,
+        "compactCostUsd": 52.333116300000015,
+        "compactElapsedMs": 41135219.13470001,
+        "questions": 700,
+        "answerCostUsd": 11.8434122,
+        "answerElapsedMs": 6873177.490700002,
+        "recallCalls": 867,
+        "firstRequests": 700,
+        "firstRequestInputTokens": 23624656
+      },
+      "failedArmAttempts": 0,
+      "systemChars": [
+        1883,
+        1884
+      ],
+      "memoryIndex": {
+        "ready": 350,
+        "empty": 0,
+        "failed": 0
+      }
+    }
+  },
+  "paired": {
+    "C-state - vcc": {
+      "meanDifference": 0.04224157449325681,
+      "bootstrap95": [
+        0.017863125051289747,
+        0.06739749697853153
+      ],
+      "wins": 22,
+      "losses": 13,
+      "ties": 0,
+      "signTestP": 0.17546524899080396
+    },
+    "C-state - vanilla": {
+      "meanDifference": 0.10448132890013184,
+      "bootstrap95": [
+        0.07498087668665196,
+        0.13423747155826984
+      ],
+      "wins": 31,
+      "losses": 4,
+      "ties": 0,
+      "signTestP": 0.0000034654513001441956
+    }
+  },
+  "perConversation": {
+    "1": {
+      "vanilla": {
+        "overall": 0.41538724990533,
+        "categories": {
+          "abstention": 0.25,
+          "contradiction_resolution": 0.25,
+          "event_ordering": 0.18859472127552254,
+          "information_extraction": 0.9166666666666667,
+          "instruction_following": 1,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.4375,
+          "preference_following": 0.75,
+          "summarization": 0.3611111111111111,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.12209109999999998,
+        "compactSecondsPerCompaction": 83.79149723,
+        "answerCostUsdPerQuestion": 0.009625249999999998,
+        "answerSecondsPerQuestion": 8.840014004999999,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 27627.8,
+        "totalCostUsdUnderBeam": 1.4134159999999998,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.4921034125998621,
+        "categories": {
+          "abstention": 0.375,
+          "contradiction_resolution": 0.1875,
+          "event_ordering": 0.20228412599862136,
+          "information_extraction": 0.9166666666666667,
+          "instruction_following": 0.5,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.4375,
+          "preference_following": 0.5,
+          "summarization": 0.3020833333333333,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.10304122999999972,
+        "answerCostUsdPerQuestion": 0.013514009999999996,
+        "answerSecondsPerQuestion": 16.110075694999995,
+        "recallCallsPerQuestion": 3.1,
+        "firstRequestInputTokens": 24825.8,
+        "totalCostUsdUnderBeam": 0.2702801999999999,
+        "recallCalls": 62
+      },
+      "C-state": {
+        "overall": 0.5358039165719968,
+        "categories": {
+          "abstention": 0.25,
+          "contradiction_resolution": 0.625,
+          "event_ordering": 0.17748361016441144,
+          "information_extraction": 0.9166666666666667,
+          "instruction_following": 0.5,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.375,
+          "preference_following": 0.75,
+          "summarization": 0.2638888888888889,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0.1449875,
+        "compactSecondsPerCompaction": 114.20355584000004,
+        "answerCostUsdPerQuestion": 0.011166530000000001,
+        "answerSecondsPerQuestion": 11.006642814999994,
+        "recallCallsPerQuestion": 0.85,
+        "firstRequestInputTokens": 32107.8,
+        "totalCostUsdUnderBeam": 1.6732056,
+        "recallCalls": 17,
+        "finalIndexCharacters": 31830
+      }
+    },
+    "2": {
+      "vanilla": {
+        "overall": 0.45822557471264364,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.125,
+          "event_ordering": 0.15517241379310343,
+          "information_extraction": 0.375,
+          "instruction_following": 0.5,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.625,
+          "preference_following": 0.8333333333333333,
+          "summarization": 0.46875,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0.1155988,
+        "compactSecondsPerCompaction": 76.35760728000001,
+        "answerCostUsdPerQuestion": 0.012247969999999999,
+        "answerSecondsPerQuestion": 8.869500945000002,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 27383.7,
+        "totalCostUsdUnderBeam": 1.4009474,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.6177777777777778,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.3125,
+          "event_ordering": 0.2849206349206349,
+          "information_extraction": 0.5,
+          "instruction_following": 0.75,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.7916666666666666,
+          "preference_following": 0.8333333333333333,
+          "summarization": 0.45535714285714285,
+          "temporal_reasoning": 0.75
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.09825641999999889,
+        "answerCostUsdPerQuestion": 0.01478938,
+        "answerSecondsPerQuestion": 14.80140283,
+        "recallCallsPerQuestion": 2.95,
+        "firstRequestInputTokens": 25293.7,
+        "totalCostUsdUnderBeam": 0.2957876,
+        "recallCalls": 59
+      },
+      "C-state": {
+        "overall": 0.5868681216931217,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.3125,
+          "event_ordering": 0.2154074074074074,
+          "information_extraction": 0.5,
+          "instruction_following": 1,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.6666666666666667,
+          "preference_following": 1,
+          "summarization": 0.42410714285714285,
+          "temporal_reasoning": 0.75
+        },
+        "compactCostUsdPerCompaction": 0.13611888,
+        "compactSecondsPerCompaction": 128.09543335,
+        "answerCostUsdPerQuestion": 0.0136146,
+        "answerSecondsPerQuestion": 13.13760982,
+        "recallCallsPerQuestion": 2.05,
+        "firstRequestInputTokens": 32404.7,
+        "totalCostUsdUnderBeam": 1.6334808,
+        "recallCalls": 41,
+        "finalIndexCharacters": 31656
+      }
+    },
+    "3": {
+      "vanilla": {
+        "overall": 0.4282348111658457,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.125,
+          "event_ordering": 0.29901477832512313,
+          "information_extraction": 0,
+          "instruction_following": 0.9166666666666667,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.6666666666666667,
+          "preference_following": 0.875,
+          "summarization": 0.4,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.10319439999999998,
+        "compactSecondsPerCompaction": 74.10817284000001,
+        "answerCostUsdPerQuestion": 0.00844025,
+        "answerSecondsPerQuestion": 6.564179670000013,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 25111.75,
+        "totalCostUsdUnderBeam": 1.2007489999999996,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.5991798941798943,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.375,
+          "event_ordering": 0.29179894179894184,
+          "information_extraction": 1,
+          "instruction_following": 0.8333333333333333,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.6666666666666667,
+          "preference_following": 0.875,
+          "summarization": 0.2,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.07899104999999854,
+        "answerCostUsdPerQuestion": 0.030270090000000006,
+        "answerSecondsPerQuestion": 10.762947575000004,
+        "recallCallsPerQuestion": 2.25,
+        "firstRequestInputTokens": 26339.75,
+        "totalCostUsdUnderBeam": 0.6054018000000001,
+        "recallCalls": 45
+      },
+      "C-state": {
+        "overall": 0.6871175523349436,
+        "categories": {
+          "abstention": 0.75,
+          "contradiction_resolution": 0.375,
+          "event_ordering": 0.18784219001610306,
+          "information_extraction": 1,
+          "instruction_following": 0.9166666666666667,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.6666666666666667,
+          "preference_following": 0.875,
+          "summarization": 0.35,
+          "temporal_reasoning": 0.75
+        },
+        "compactCostUsdPerCompaction": 0.1296224,
+        "compactSecondsPerCompaction": 126.77600737,
+        "answerCostUsdPerQuestion": 0.025508399999999997,
+        "answerSecondsPerQuestion": 9.39748895,
+        "recallCallsPerQuestion": 0.85,
+        "firstRequestInputTokens": 33494.75,
+        "totalCostUsdUnderBeam": 1.806392,
+        "recallCalls": 17,
+        "finalIndexCharacters": 31987
+      }
+    },
+    "4": {
+      "vanilla": {
+        "overall": 0.5705324074074074,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.5625,
+          "event_ordering": 0.2574074074074074,
+          "information_extraction": 0.75,
+          "instruction_following": 0.4166666666666667,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.4375,
+          "preference_following": 1,
+          "summarization": 0.53125,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0.0990591,
+        "compactSecondsPerCompaction": 63.149198610000006,
+        "answerCostUsdPerQuestion": 0.00686607,
+        "answerSecondsPerQuestion": 7.186850805000001,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 22735.85,
+        "totalCostUsdUnderBeam": 1.1279124,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.5482407407407408,
+        "categories": {
+          "abstention": 0.75,
+          "contradiction_resolution": 0.375,
+          "event_ordering": 0.2574074074074074,
+          "information_extraction": 0.85,
+          "instruction_following": 0.3333333333333333,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.375,
+          "preference_following": 1,
+          "summarization": 0.5416666666666667,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.07288960999999926,
+        "answerCostUsdPerQuestion": 0.025073650000000003,
+        "answerSecondsPerQuestion": 11.556753774999999,
+        "recallCallsPerQuestion": 2.35,
+        "firstRequestInputTokens": 25050.85,
+        "totalCostUsdUnderBeam": 0.5014730000000001,
+        "recallCalls": 47
+      },
+      "C-state": {
+        "overall": 0.6395436507936508,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.5,
+          "event_ordering": 0.40793650793650793,
+          "information_extraction": 0.8,
+          "instruction_following": 0.9166666666666667,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.5,
+          "preference_following": 1,
+          "summarization": 0.5208333333333333,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0.1287214,
+        "compactSecondsPerCompaction": 125.38902451999998,
+        "answerCostUsdPerQuestion": 0.012093989999999997,
+        "answerSecondsPerQuestion": 11.100319874999993,
+        "recallCallsPerQuestion": 1.2,
+        "firstRequestInputTokens": 32310.85,
+        "totalCostUsdUnderBeam": 1.5290938,
+        "recallCalls": 24,
+        "finalIndexCharacters": 31572
+      }
+    },
+    "5": {
+      "vanilla": {
+        "overall": 0.3980010893246187,
+        "categories": {
+          "abstention": 0.75,
+          "contradiction_resolution": 0.25,
+          "event_ordering": 0.15501089324618736,
+          "information_extraction": 0.875,
+          "instruction_following": 0.5,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.3,
+          "preference_following": 0.75,
+          "summarization": 0.4,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.1116916,
+        "compactSecondsPerCompaction": 66.26117298,
+        "answerCostUsdPerQuestion": 0.00675594,
+        "answerSecondsPerQuestion": 6.250271615000005,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 24158.3,
+        "totalCostUsdUnderBeam": 1.2520348000000001,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.5543016989404458,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.375,
+          "event_ordering": 0.26265984654731456,
+          "information_extraction": 1,
+          "instruction_following": 0.125,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.39285714285714285,
+          "preference_following": 0.75,
+          "summarization": 0.6375,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.07968852000000001,
+        "answerCostUsdPerQuestion": 0.01267662,
+        "answerSecondsPerQuestion": 13.217037690000003,
+        "recallCallsPerQuestion": 3.05,
+        "firstRequestInputTokens": 25693.3,
+        "totalCostUsdUnderBeam": 0.2535324,
+        "recallCalls": 61
+      },
+      "C-state": {
+        "overall": 0.547381636562671,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.375,
+          "event_ordering": 0.22203065134099614,
+          "information_extraction": 1,
+          "instruction_following": 0.25,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.41428571428571426,
+          "preference_following": 0.75,
+          "summarization": 0.4625,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0.1456844,
+        "compactSecondsPerCompaction": 135.54014954,
+        "answerCostUsdPerQuestion": 0.03668622000000001,
+        "answerSecondsPerQuestion": 12.579403994999995,
+        "recallCallsPerQuestion": 2.55,
+        "firstRequestInputTokens": 32859.3,
+        "totalCostUsdUnderBeam": 2.1905684,
+        "recallCalls": 51,
+        "finalIndexCharacters": 31520
+      }
+    },
+    "6": {
+      "vanilla": {
+        "overall": 0.28155555555555556,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0,
+          "event_ordering": 0.3322222222222222,
+          "information_extraction": 0,
+          "instruction_following": 0.3333333333333333,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.375,
+          "preference_following": 0.375,
+          "summarization": 0.4,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.12639969999999998,
+        "compactSecondsPerCompaction": 63.954690240000005,
+        "answerCostUsdPerQuestion": 0.00862133,
+        "answerSecondsPerQuestion": 4.373902725000004,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 33944,
+        "totalCostUsdUnderBeam": 1.4364236,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.34249999999999997,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0,
+          "event_ordering": 0.26666666666666666,
+          "information_extraction": 0.75,
+          "instruction_following": 0.08333333333333333,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.5,
+          "preference_following": 0.375,
+          "summarization": 0.44999999999999996,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.06495319999999996,
+        "answerCostUsdPerQuestion": 0.016285960000000006,
+        "answerSecondsPerQuestion": 13.170946464999991,
+        "recallCallsPerQuestion": 2.5,
+        "firstRequestInputTokens": 37142,
+        "totalCostUsdUnderBeam": 0.3257192000000001,
+        "recallCalls": 50
+      },
+      "C-state": {
+        "overall": 0.34597222222222224,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.25,
+          "event_ordering": 0.33472222222222225,
+          "information_extraction": 0.75,
+          "instruction_following": 0.3333333333333333,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.5416666666666666,
+          "preference_following": 0.25,
+          "summarization": 0.5,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.1607193,
+        "compactSecondsPerCompaction": 136.14023188999997,
+        "answerCostUsdPerQuestion": 0.016486570000000002,
+        "answerSecondsPerQuestion": 8.764010560000001,
+        "recallCallsPerQuestion": 1.55,
+        "firstRequestInputTokens": 46252,
+        "totalCostUsdUnderBeam": 1.9369244,
+        "recallCalls": 31,
+        "finalIndexCharacters": 31710
+      }
+    },
+    "7": {
+      "vanilla": {
+        "overall": 0.3744642857142857,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.3125,
+          "event_ordering": 0.19285714285714284,
+          "information_extraction": 0.3333333333333333,
+          "instruction_following": 0.25,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.7,
+          "preference_following": 0.29166666666666663,
+          "summarization": 0.41428571428571426,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0.11864929999999996,
+        "compactSecondsPerCompaction": 70.73505817999998,
+        "answerCostUsdPerQuestion": 0.00965883,
+        "answerSecondsPerQuestion": 4.087026114999992,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 37862.4,
+        "totalCostUsdUnderBeam": 1.3796695999999995,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.41946428571428573,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.3125,
+          "event_ordering": 0.17976190476190476,
+          "information_extraction": 0.4166666666666667,
+          "instruction_following": 0.25,
+          "knowledge_update": 0.375,
+          "multi_session_reasoning": 0.65,
+          "preference_following": 0.375,
+          "summarization": 0.3857142857142857,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.061914379999999616,
+        "answerCostUsdPerQuestion": 0.014926950000000005,
+        "answerSecondsPerQuestion": 8.708826394999994,
+        "recallCallsPerQuestion": 1.65,
+        "firstRequestInputTokens": 41477.4,
+        "totalCostUsdUnderBeam": 0.2985390000000001,
+        "recallCalls": 33
+      },
+      "C-state": {
+        "overall": 0.3204166666666667,
+        "categories": {
+          "abstention": 0,
+          "contradiction_resolution": 0.625,
+          "event_ordering": 0.1755952380952381,
+          "information_extraction": 0.25,
+          "instruction_following": 0.125,
+          "knowledge_update": 0.375,
+          "multi_session_reasoning": 0.7,
+          "preference_following": 0.375,
+          "summarization": 0.32857142857142857,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0.1545567,
+        "compactSecondsPerCompaction": 150.80643116000002,
+        "answerCostUsdPerQuestion": 0.01762955,
+        "answerSecondsPerQuestion": 6.407288810000051,
+        "recallCallsPerQuestion": 0.7,
+        "firstRequestInputTokens": 51533.4,
+        "totalCostUsdUnderBeam": 1.898158,
+        "recallCalls": 14,
+        "finalIndexCharacters": 31800
+      }
+    },
+    "8": {
+      "vanilla": {
+        "overall": 0.3498015873015873,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.1875,
+          "event_ordering": 0.2688492063492064,
+          "information_extraction": 0.25,
+          "instruction_following": 0.5,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.3125,
+          "preference_following": 0.41666666666666663,
+          "summarization": 0.5625,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0.11820999999999997,
+        "compactSecondsPerCompaction": 70.19067195000004,
+        "answerCostUsdPerQuestion": 0.0304588,
+        "answerSecondsPerQuestion": 5.287686849999992,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 29959.55,
+        "totalCostUsdUnderBeam": 1.7912759999999999,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.45779761904761906,
+        "categories": {
+          "abstention": 0,
+          "contradiction_resolution": 0.3125,
+          "event_ordering": 0.16130952380952382,
+          "information_extraction": 0.75,
+          "instruction_following": 0.5,
+          "knowledge_update": 0.625,
+          "multi_session_reasoning": 0.8125,
+          "preference_following": 0.41666666666666663,
+          "summarization": 0.5,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.056848849999997765,
+        "answerCostUsdPerQuestion": 0.007884119999999998,
+        "answerSecondsPerQuestion": 10.25249418999998,
+        "recallCallsPerQuestion": 2.2,
+        "firstRequestInputTokens": 32352.55,
+        "totalCostUsdUnderBeam": 0.15768239999999997,
+        "recallCalls": 44
+      },
+      "C-state": {
+        "overall": 0.4553174603174604,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.5625,
+          "event_ordering": 0.2490079365079365,
+          "information_extraction": 0.75,
+          "instruction_following": 0.5,
+          "knowledge_update": 0.75,
+          "multi_session_reasoning": 0.375,
+          "preference_following": 0.41666666666666663,
+          "summarization": 0.45,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.1497308,
+        "compactSecondsPerCompaction": 136.14681586000006,
+        "answerCostUsdPerQuestion": 0.0160224,
+        "answerSecondsPerQuestion": 10.181574484999954,
+        "recallCallsPerQuestion": 1.85,
+        "firstRequestInputTokens": 42198.55,
+        "totalCostUsdUnderBeam": 1.8177559999999997,
+        "recallCalls": 37,
+        "finalIndexCharacters": 31445
+      }
+    },
+    "9": {
+      "vanilla": {
+        "overall": 0.3662,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.25,
+          "event_ordering": 0.312,
+          "information_extraction": 0.25,
+          "instruction_following": 0,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.4375,
+          "preference_following": 0.75,
+          "summarization": 0.6625,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.1080341,
+        "compactSecondsPerCompaction": 61.05725160000005,
+        "answerCostUsdPerQuestion": 0.00877874,
+        "answerSecondsPerQuestion": 4.496356625000003,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 34395.25,
+        "totalCostUsdUnderBeam": 1.2559158,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.46022745571658613,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.25,
+          "event_ordering": 0.28977455716586153,
+          "information_extraction": 0.25,
+          "instruction_following": 0.25,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.5,
+          "preference_following": 0.75,
+          "summarization": 0.5625,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.06488816999995616,
+        "answerCostUsdPerQuestion": 0.014331659999999993,
+        "answerSecondsPerQuestion": 8.91579064999998,
+        "recallCallsPerQuestion": 1.8,
+        "firstRequestInputTokens": 37382.25,
+        "totalCostUsdUnderBeam": 0.28663319999999987,
+        "recallCalls": 36
+      },
+      "C-state": {
+        "overall": 0.4556086206896552,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.1875,
+          "event_ordering": 0.1935862068965517,
+          "information_extraction": 0.25,
+          "instruction_following": 0.5,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.375,
+          "preference_following": 0.75,
+          "summarization": 0.55,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0.131185,
+        "compactSecondsPerCompaction": 105.10957122999999,
+        "answerCostUsdPerQuestion": 0.015238070000000003,
+        "answerSecondsPerQuestion": 8.756000100000028,
+        "recallCallsPerQuestion": 1.15,
+        "firstRequestInputTokens": 45970.25,
+        "totalCostUsdUnderBeam": 1.6166114,
+        "recallCalls": 23,
+        "finalIndexCharacters": 31729
+      }
+    },
+    "10": {
+      "vanilla": {
+        "overall": 0.3605864197530864,
+        "categories": {
+          "abstention": 0.125,
+          "contradiction_resolution": 0.1875,
+          "event_ordering": 0.31419753086419755,
+          "information_extraction": 0.8125,
+          "instruction_following": 0,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.9166666666666667,
+          "preference_following": 0.25,
+          "summarization": 0.5,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0.11164889999999998,
+        "compactSecondsPerCompaction": 54.32282664000003,
+        "answerCostUsdPerQuestion": 0.007161029999999997,
+        "answerSecondsPerQuestion": 4.283802250000008,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 26929.8,
+        "totalCostUsdUnderBeam": 1.2597095999999999,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.46574074074074084,
+        "categories": {
+          "abstention": 0,
+          "contradiction_resolution": 0.3125,
+          "event_ordering": 0.3407407407407408,
+          "information_extraction": 0.9375,
+          "instruction_following": 0,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.9166666666666667,
+          "preference_following": 0.25,
+          "summarization": 0.4,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.06298419000001158,
+        "answerCostUsdPerQuestion": 0.011683120000000002,
+        "answerSecondsPerQuestion": 9.697693945000006,
+        "recallCallsPerQuestion": 1.8,
+        "firstRequestInputTokens": 29573.8,
+        "totalCostUsdUnderBeam": 0.23366240000000002,
+        "recallCalls": 36
+      },
+      "C-state": {
+        "overall": 0.42833333333333334,
+        "categories": {
+          "abstention": 0,
+          "contradiction_resolution": 0.25,
+          "event_ordering": 0.29166666666666663,
+          "information_extraction": 0.875,
+          "instruction_following": 0,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.9166666666666667,
+          "preference_following": 0.25,
+          "summarization": 0.7,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0.1399976,
+        "compactSecondsPerCompaction": 109.72685537000002,
+        "answerCostUsdPerQuestion": 0.04381797999999999,
+        "answerSecondsPerQuestion": 6.035453544999985,
+        "recallCallsPerQuestion": 0.5,
+        "firstRequestInputTokens": 38238.8,
+        "totalCostUsdUnderBeam": 2.2763356,
+        "recallCalls": 10,
+        "finalIndexCharacters": 31267
+      }
+    },
+    "11": {
+      "vanilla": {
+        "overall": 0.4672208605664488,
+        "categories": {
+          "abstention": 0.875,
+          "contradiction_resolution": 0.5,
+          "event_ordering": 0.3242919389978214,
+          "information_extraction": 0.5,
+          "instruction_following": 0.875,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.4,
+          "preference_following": 0.6666666666666666,
+          "summarization": 0.53125,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.1263305,
+        "compactSecondsPerCompaction": 71.44606181000006,
+        "answerCostUsdPerQuestion": 0.008084550000000001,
+        "answerSecondsPerQuestion": 7.961445340000023,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 23073.6,
+        "totalCostUsdUnderBeam": 1.4249960000000002,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.5390046296296296,
+        "categories": {
+          "abstention": 0.625,
+          "contradiction_resolution": 0.3125,
+          "event_ordering": 0.3296296296296296,
+          "information_extraction": 1,
+          "instruction_following": 1,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.425,
+          "preference_following": 0.6666666666666666,
+          "summarization": 0.53125,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.06568638999999966,
+        "answerCostUsdPerQuestion": 0.011401700000000004,
+        "answerSecondsPerQuestion": 13.857755565000023,
+        "recallCallsPerQuestion": 2.65,
+        "firstRequestInputTokens": 22680.6,
+        "totalCostUsdUnderBeam": 0.2280340000000001,
+        "recallCalls": 53
+      },
+      "C-state": {
+        "overall": 0.619760348583878,
+        "categories": {
+          "abstention": 0.875,
+          "contradiction_resolution": 0.625,
+          "event_ordering": 0.3059368191721133,
+          "information_extraction": 0.875,
+          "instruction_following": 0.875,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.475,
+          "preference_following": 0.6666666666666666,
+          "summarization": 0.5,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0.14665910000000001,
+        "compactSecondsPerCompaction": 102.92816606000004,
+        "answerCostUsdPerQuestion": 0.011417050000000002,
+        "answerSecondsPerQuestion": 12.202408504999989,
+        "recallCallsPerQuestion": 1.45,
+        "firstRequestInputTokens": 29850.6,
+        "totalCostUsdUnderBeam": 1.694932,
+        "recallCalls": 29,
+        "finalIndexCharacters": 31612
+      }
+    },
+    "12": {
+      "vanilla": {
+        "overall": 0.4578656462585034,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.3125,
+          "event_ordering": 0.3494897959183674,
+          "information_extraction": 0,
+          "instruction_following": 1,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.7916666666666667,
+          "preference_following": 0.75,
+          "summarization": 0.25,
+          "temporal_reasoning": 0.125
+        },
+        "compactCostUsdPerCompaction": 0.1255008,
+        "compactSecondsPerCompaction": 74.60270321999998,
+        "answerCostUsdPerQuestion": 0.006916900000000001,
+        "answerSecondsPerQuestion": 5.248903310000012,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 25146.5,
+        "totalCostUsdUnderBeam": 1.393346,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.5207882395382396,
+        "categories": {
+          "abstention": 0.625,
+          "contradiction_resolution": 0.4375,
+          "event_ordering": 0.22871572871572873,
+          "information_extraction": 0.6875,
+          "instruction_following": 0.5,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.7291666666666667,
+          "preference_following": 0.5,
+          "summarization": 0.25,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.08503058999991045,
+        "answerCostUsdPerQuestion": 0.013830959999999995,
+        "answerSecondsPerQuestion": 12.820277775000013,
+        "recallCallsPerQuestion": 3.1,
+        "firstRequestInputTokens": 22508.5,
+        "totalCostUsdUnderBeam": 0.2766191999999999,
+        "recallCalls": 62
+      },
+      "C-state": {
+        "overall": 0.6554938271604939,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.5625,
+          "event_ordering": 0.3549382716049383,
+          "information_extraction": 0.75,
+          "instruction_following": 1,
+          "knowledge_update": 0.75,
+          "multi_session_reasoning": 0.8125,
+          "preference_following": 0.75,
+          "summarization": 0.2,
+          "temporal_reasoning": 0.375
+        },
+        "compactCostUsdPerCompaction": 0.14664839999999996,
+        "compactSecondsPerCompaction": 110.0141098399998,
+        "answerCostUsdPerQuestion": 0.00970104,
+        "answerSecondsPerQuestion": 7.917981354999997,
+        "recallCallsPerQuestion": 0.8,
+        "firstRequestInputTokens": 29836.5,
+        "totalCostUsdUnderBeam": 1.6605047999999996,
+        "recallCalls": 16,
+        "finalIndexCharacters": 31949
+      }
+    },
+    "13": {
+      "vanilla": {
+        "overall": 0.5250063492063493,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.25,
+          "event_ordering": 0.21911111111111112,
+          "information_extraction": 0.65,
+          "instruction_following": 0.8333333333333333,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.9166666666666667,
+          "preference_following": 0.9166666666666667,
+          "summarization": 0.4642857142857143,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.1678773,
+        "compactSecondsPerCompaction": 88.13896700000004,
+        "answerCostUsdPerQuestion": 0.0080958,
+        "answerSecondsPerQuestion": 6.721859469999979,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 23720.6,
+        "totalCostUsdUnderBeam": 1.840689,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.6628294159544159,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.375,
+          "event_ordering": 0.25954415954415955,
+          "information_extraction": 0.9,
+          "instruction_following": 0.8333333333333333,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.9166666666666667,
+          "preference_following": 1,
+          "summarization": 0.59375,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.09168763999994844,
+        "answerCostUsdPerQuestion": 0.014234580000000002,
+        "answerSecondsPerQuestion": 17.539286140000005,
+        "recallCallsPerQuestion": 3.5,
+        "firstRequestInputTokens": 23181.6,
+        "totalCostUsdUnderBeam": 0.28469160000000004,
+        "recallCalls": 70
+      },
+      "C-state": {
+        "overall": 0.6358597883597884,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.5,
+          "event_ordering": 0.32407407407407407,
+          "information_extraction": 0.85,
+          "instruction_following": 0.8333333333333333,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.9166666666666667,
+          "preference_following": 0.9166666666666667,
+          "summarization": 0.39285714285714285,
+          "temporal_reasoning": 0.625
+        },
+        "compactCostUsdPerCompaction": 0.1932043,
+        "compactSecondsPerCompaction": 128.26669818000008,
+        "answerCostUsdPerQuestion": 0.015100059999999998,
+        "answerSecondsPerQuestion": 13.457817800000019,
+        "recallCallsPerQuestion": 2.05,
+        "firstRequestInputTokens": 30274.6,
+        "totalCostUsdUnderBeam": 2.2340442,
+        "recallCalls": 41,
+        "finalIndexCharacters": 31939
+      }
+    },
+    "14": {
+      "vanilla": {
+        "overall": 0.4239583333333333,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.3125,
+          "event_ordering": 0.20833333333333334,
+          "information_extraction": 0.5,
+          "instruction_following": 0.75,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0,
+          "preference_following": 1,
+          "summarization": 0.46875,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.1414844,
+        "compactSecondsPerCompaction": 69.06906886999994,
+        "answerCostUsdPerQuestion": 0.01234082,
+        "answerSecondsPerQuestion": 5.870454544999998,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 19965.7,
+        "totalCostUsdUnderBeam": 1.6616604,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.5760416666666667,
+        "categories": {
+          "abstention": 0.75,
+          "contradiction_resolution": 0.25,
+          "event_ordering": 0.22916666666666666,
+          "information_extraction": 1,
+          "instruction_following": 0.875,
+          "knowledge_update": 0.75,
+          "multi_session_reasoning": 0.125,
+          "preference_following": 1,
+          "summarization": 0.28125,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.0800209199999459,
+        "answerCostUsdPerQuestion": 0.011897429999999995,
+        "answerSecondsPerQuestion": 14.577010005000037,
+        "recallCallsPerQuestion": 3.2,
+        "firstRequestInputTokens": 22118.7,
+        "totalCostUsdUnderBeam": 0.2379485999999999,
+        "recallCalls": 64
+      },
+      "C-state": {
+        "overall": 0.5830357142857142,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.3125,
+          "event_ordering": 0.33035714285714285,
+          "information_extraction": 1,
+          "instruction_following": 0.75,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0,
+          "preference_following": 1,
+          "summarization": 0.4375,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0.16979519999999998,
+        "compactSecondsPerCompaction": 124.38900457999992,
+        "answerCostUsdPerQuestion": 0.010861729999999997,
+        "answerSecondsPerQuestion": 9.633989075000025,
+        "recallCallsPerQuestion": 1.2,
+        "firstRequestInputTokens": 30125.7,
+        "totalCostUsdUnderBeam": 1.9151865999999997,
+        "recallCalls": 24,
+        "finalIndexCharacters": 31732
+      }
+    },
+    "15": {
+      "vanilla": {
+        "overall": 0.4042285714285715,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.3125,
+          "event_ordering": 0.25895238095238093,
+          "information_extraction": 0,
+          "instruction_following": 0.9375,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.5,
+          "preference_following": 0.5,
+          "summarization": 0.5333333333333333,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.10992389999999999,
+        "compactSecondsPerCompaction": 66.3469043300001,
+        "answerCostUsdPerQuestion": 0.006405649999999999,
+        "answerSecondsPerQuestion": 5.063462280000036,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 23830.7,
+        "totalCostUsdUnderBeam": 1.2273519999999998,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.5328492003998001,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.4375,
+          "event_ordering": 0.24932533733133433,
+          "information_extraction": 0.8,
+          "instruction_following": 0.75,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.29166666666666663,
+          "preference_following": 0.5,
+          "summarization": 0.3,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.0567056899999734,
+        "answerCostUsdPerQuestion": 0.009422740000000002,
+        "answerSecondsPerQuestion": 15.781736505000003,
+        "recallCallsPerQuestion": 3.6,
+        "firstRequestInputTokens": 24543.7,
+        "totalCostUsdUnderBeam": 0.18845480000000003,
+        "recallCalls": 72
+      },
+      "C-state": {
+        "overall": 0.5877645502645503,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.5625,
+          "event_ordering": 0.285978835978836,
+          "information_extraction": 0.8,
+          "instruction_following": 0.9375,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.5,
+          "preference_following": 0.5,
+          "summarization": 0.5416666666666667,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0.13141609999999998,
+        "compactSecondsPerCompaction": 111.33447413999993,
+        "answerCostUsdPerQuestion": 0.01077959,
+        "answerSecondsPerQuestion": 7.99285936499997,
+        "recallCallsPerQuestion": 0.95,
+        "firstRequestInputTokens": 31781.7,
+        "totalCostUsdUnderBeam": 1.5297527999999998,
+        "recallCalls": 19,
+        "finalIndexCharacters": 31753
+      }
+    },
+    "16": {
+      "vanilla": {
+        "overall": 0.5354166666666667,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.125,
+          "event_ordering": 0.375,
+          "information_extraction": 0.375,
+          "instruction_following": 1,
+          "knowledge_update": 0.625,
+          "multi_session_reasoning": 0.6875,
+          "preference_following": 0.75,
+          "summarization": 0.41666666666666663,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.11342650000000001,
+        "compactSecondsPerCompaction": 67.36916820999998,
+        "answerCostUsdPerQuestion": 0.006561779999999999,
+        "answerSecondsPerQuestion": 5.004315585000045,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 23715.05,
+        "totalCostUsdUnderBeam": 1.2655006,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.4967757936507936,
+        "categories": {
+          "abstention": 0.125,
+          "contradiction_resolution": 0.3125,
+          "event_ordering": 0.2906746031746032,
+          "information_extraction": 0.84375,
+          "instruction_following": 0.75,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.8125,
+          "preference_following": 0.25,
+          "summarization": 0.33333333333333337,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.06360710999998263,
+        "answerCostUsdPerQuestion": 0.01380611,
+        "answerSecondsPerQuestion": 13.890895550000016,
+        "recallCallsPerQuestion": 3.25,
+        "firstRequestInputTokens": 23942.05,
+        "totalCostUsdUnderBeam": 0.2761222,
+        "recallCalls": 65
+      },
+      "C-state": {
+        "overall": 0.5091156462585034,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.4375,
+          "event_ordering": 0.29948979591836733,
+          "information_extraction": 0.75,
+          "instruction_following": 1,
+          "knowledge_update": 0.375,
+          "multi_session_reasoning": 0.6875,
+          "preference_following": 0.5,
+          "summarization": 0.2916666666666667,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0.1345294,
+        "compactSecondsPerCompaction": 108.73537076000007,
+        "answerCostUsdPerQuestion": 0.01124439,
+        "answerSecondsPerQuestion": 7.102617894999962,
+        "recallCallsPerQuestion": 0.6,
+        "firstRequestInputTokens": 31745.05,
+        "totalCostUsdUnderBeam": 1.5701818,
+        "recallCalls": 12,
+        "finalIndexCharacters": 31673
+      }
+    },
+    "17": {
+      "vanilla": {
+        "overall": 0.501959300961764,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.4375,
+          "event_ordering": 0.2612596762843068,
+          "information_extraction": 0.5,
+          "instruction_following": 0.8333333333333333,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.6,
+          "preference_following": 1,
+          "summarization": 0.3875,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.10715839999999999,
+        "compactSecondsPerCompaction": 69.81442370000006,
+        "answerCostUsdPerQuestion": 0.00875462,
+        "answerSecondsPerQuestion": 5.133508855000022,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 23796.2,
+        "totalCostUsdUnderBeam": 1.2466764,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.5988690476190476,
+        "categories": {
+          "abstention": 0.25,
+          "contradiction_resolution": 0.5,
+          "event_ordering": 0.4928571428571429,
+          "information_extraction": 1,
+          "instruction_following": 0.5833333333333334,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.75,
+          "preference_following": 1,
+          "summarization": 0.4125,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.09171231000004336,
+        "answerCostUsdPerQuestion": 0.01171326,
+        "answerSecondsPerQuestion": 13.502394449999974,
+        "recallCallsPerQuestion": 3.15,
+        "firstRequestInputTokens": 23645.2,
+        "totalCostUsdUnderBeam": 0.2342652,
+        "recallCalls": 63
+      },
+      "C-state": {
+        "overall": 0.6790599017384731,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.75,
+          "event_ordering": 0.26976568405139834,
+          "information_extraction": 1,
+          "instruction_following": 0.8333333333333333,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.6,
+          "preference_following": 1,
+          "summarization": 0.3375,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0.1258372,
+        "compactSecondsPerCompaction": 106.33442567999995,
+        "answerCostUsdPerQuestion": 0.008607640000000001,
+        "answerSecondsPerQuestion": 5.42683747000005,
+        "recallCallsPerQuestion": 0.15,
+        "firstRequestInputTokens": 31381.2,
+        "totalCostUsdUnderBeam": 1.4305248000000002,
+        "recallCalls": 3,
+        "finalIndexCharacters": 31434
+      }
+    },
+    "18": {
+      "vanilla": {
+        "overall": 0.35445737505528524,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.375,
+          "event_ordering": 0.27225232198142413,
+          "information_extraction": 0.25,
+          "instruction_following": 0.25,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.25,
+          "preference_following": 0.625,
+          "summarization": 0.5223214285714286,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.1426751,
+        "compactSecondsPerCompaction": 71.16312512999997,
+        "answerCostUsdPerQuestion": 0.006511869999999999,
+        "answerSecondsPerQuestion": 5.575634800000023,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 22764.9,
+        "totalCostUsdUnderBeam": 1.5569883999999998,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.3608928571428571,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.125,
+          "event_ordering": 0.19226190476190477,
+          "information_extraction": 0,
+          "instruction_following": 0.8333333333333333,
+          "knowledge_update": 0.25,
+          "multi_session_reasoning": 0.5833333333333333,
+          "preference_following": 0.375,
+          "summarization": 0.5,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.07526628999998794,
+        "answerCostUsdPerQuestion": 0.010460979999999998,
+        "answerSecondsPerQuestion": 11.08621075500003,
+        "recallCallsPerQuestion": 2.05,
+        "firstRequestInputTokens": 24224.9,
+        "totalCostUsdUnderBeam": 0.20921959999999998,
+        "recallCalls": 41
+      },
+      "C-state": {
+        "overall": 0.5722689075630252,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.5625,
+          "event_ordering": 0.4191176470588235,
+          "information_extraction": 0.25,
+          "instruction_following": 0.5833333333333334,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.41666666666666663,
+          "preference_following": 0.75,
+          "summarization": 0.4910714285714286,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0.1703447,
+        "compactSecondsPerCompaction": 123.96658886000003,
+        "answerCostUsdPerQuestion": 0.008657730000000002,
+        "answerSecondsPerQuestion": 8.965057664999994,
+        "recallCallsPerQuestion": 0.7,
+        "firstRequestInputTokens": 31846.9,
+        "totalCostUsdUnderBeam": 1.8766015999999999,
+        "recallCalls": 14,
+        "finalIndexCharacters": 31764
+      }
+    },
+    "19": {
+      "vanilla": {
+        "overall": 0.349969806763285,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.25,
+          "event_ordering": 0.18719806763285024,
+          "information_extraction": 0,
+          "instruction_following": 0.5,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.1875,
+          "preference_following": 0.875,
+          "summarization": 0.5,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.1165983,
+        "compactSecondsPerCompaction": 55.179520199999956,
+        "answerCostUsdPerQuestion": 0.00604259,
+        "answerSecondsPerQuestion": 5.040686840000027,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 22233,
+        "totalCostUsdUnderBeam": 1.2868348,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.5238650632666859,
+        "categories": {
+          "abstention": 0.75,
+          "contradiction_resolution": 0.625,
+          "event_ordering": 0.29817444219066935,
+          "information_extraction": 0.32142857142857145,
+          "instruction_following": 1,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0,
+          "preference_following": 1,
+          "summarization": 0.7440476190476191,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.06191716000000015,
+        "answerCostUsdPerQuestion": 0.014996599999999999,
+        "answerSecondsPerQuestion": 17.39704616999999,
+        "recallCallsPerQuestion": 4.35,
+        "firstRequestInputTokens": 25742,
+        "totalCostUsdUnderBeam": 0.299932,
+        "recallCalls": 87
+      },
+      "C-state": {
+        "overall": 0.444663382594417,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.1875,
+          "event_ordering": 0.1936576354679803,
+          "information_extraction": 0.14285714285714285,
+          "instruction_following": 1,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.16666666666666666,
+          "preference_following": 0.875,
+          "summarization": 0.38095238095238093,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.1412959,
+        "compactSecondsPerCompaction": 106.64811590999989,
+        "answerCostUsdPerQuestion": 0.016046269999999998,
+        "answerSecondsPerQuestion": 10.967079310000013,
+        "recallCallsPerQuestion": 1.7,
+        "firstRequestInputTokens": 33229,
+        "totalCostUsdUnderBeam": 1.7338844,
+        "recallCalls": 34,
+        "finalIndexCharacters": 31734
+      }
+    },
+    "20": {
+      "vanilla": {
+        "overall": 0.4486801242236025,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.25,
+          "event_ordering": 0.2040631469979296,
+          "information_extraction": 0.25,
+          "instruction_following": 1,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0,
+          "preference_following": 0.9166666666666667,
+          "summarization": 0.3660714285714286,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.13197989999999998,
+        "compactSecondsPerCompaction": 70.76586831000019,
+        "answerCostUsdPerQuestion": 0.005966459999999998,
+        "answerSecondsPerQuestion": 5.7460328800000715,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 21666.25,
+        "totalCostUsdUnderBeam": 1.4391281999999999,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.5387292960662526,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.3125,
+          "event_ordering": 0.15217391304347827,
+          "information_extraction": 0.75,
+          "instruction_following": 0.75,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.5,
+          "preference_following": 0.8333333333333333,
+          "summarization": 0.5892857142857143,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.07394268000014126,
+        "answerCostUsdPerQuestion": 0.013113540000000003,
+        "answerSecondsPerQuestion": 14.064094214999978,
+        "recallCallsPerQuestion": 3.3,
+        "firstRequestInputTokens": 24071.25,
+        "totalCostUsdUnderBeam": 0.2622708000000001,
+        "recallCalls": 66
+      },
+      "C-state": {
+        "overall": 0.5527173913043478,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.25,
+          "event_ordering": 0.15217391304347827,
+          "information_extraction": 0.25,
+          "instruction_following": 1,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.5,
+          "preference_following": 0.75,
+          "summarization": 0.625,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0.15718669999999996,
+        "compactSecondsPerCompaction": 120.42814049999993,
+        "answerCostUsdPerQuestion": 0.011868900000000002,
+        "answerSecondsPerQuestion": 8.753954490000009,
+        "recallCallsPerQuestion": 0.9,
+        "firstRequestInputTokens": 31509.25,
+        "totalCostUsdUnderBeam": 1.8092449999999998,
+        "recallCalls": 18,
+        "finalIndexCharacters": 31587
+      }
+    },
+    "21": {
+      "vanilla": {
+        "overall": 0.45582875457875466,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.625,
+          "event_ordering": 0.2749542124542125,
+          "information_extraction": 0,
+          "instruction_following": 0.9166666666666667,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.25,
+          "preference_following": 0.6666666666666667,
+          "summarization": 0.45,
+          "temporal_reasoning": 0.375
+        },
+        "compactCostUsdPerCompaction": 0.13358169999999997,
+        "compactSecondsPerCompaction": 89.03429500000011,
+        "answerCostUsdPerQuestion": 0.009957510000000004,
+        "answerSecondsPerQuestion": 5.750786589999963,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 26655.6,
+        "totalCostUsdUnderBeam": 1.5349671999999999,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.5140571083505866,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.5,
+          "event_ordering": 0.22053140096618357,
+          "information_extraction": 0.9375,
+          "instruction_following": 0.6666666666666667,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.8214285714285714,
+          "preference_following": 0.25,
+          "summarization": 0.24444444444444446,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.07197888999991119,
+        "answerCostUsdPerQuestion": 0.013533049999999996,
+        "answerSecondsPerQuestion": 15.366506645000026,
+        "recallCallsPerQuestion": 3.55,
+        "firstRequestInputTokens": 24166.6,
+        "totalCostUsdUnderBeam": 0.27066099999999993,
+        "recallCalls": 71
+      },
+      "C-state": {
+        "overall": 0.5738983781918565,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.5,
+          "event_ordering": 0.19830917874396137,
+          "information_extraction": 0.9375,
+          "instruction_following": 0.9166666666666667,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.7142857142857143,
+          "preference_following": 0.5833333333333333,
+          "summarization": 0.3888888888888889,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0.153416,
+        "compactSecondsPerCompaction": 121.3016889300001,
+        "answerCostUsdPerQuestion": 0.013041430000000003,
+        "answerSecondsPerQuestion": 11.701851125000022,
+        "recallCallsPerQuestion": 1.95,
+        "firstRequestInputTokens": 31766.6,
+        "totalCostUsdUnderBeam": 1.7949886,
+        "recallCalls": 39,
+        "finalIndexCharacters": 31854
+      }
+    },
+    "22": {
+      "vanilla": {
+        "overall": 0.47611772486772486,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.3125,
+          "event_ordering": 0.29867724867724865,
+          "information_extraction": 0.25,
+          "instruction_following": 1,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.2,
+          "preference_following": 0.75,
+          "summarization": 0.45,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.11708279999999997,
+        "compactSecondsPerCompaction": 71.75749297999981,
+        "answerCostUsdPerQuestion": 0.0067759699999999975,
+        "answerSecondsPerQuestion": 4.613522350000008,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 25236.6,
+        "totalCostUsdUnderBeam": 1.3063473999999997,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.5514252873563219,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.5,
+          "event_ordering": 0.2392528735632184,
+          "information_extraction": 0.5,
+          "instruction_following": 0.875,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.7,
+          "preference_following": 0.75,
+          "summarization": 0.7,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.058920210000034424,
+        "answerCostUsdPerQuestion": 0.015696699999999997,
+        "answerSecondsPerQuestion": 17.61621086499996,
+        "recallCallsPerQuestion": 4.2,
+        "firstRequestInputTokens": 25925.6,
+        "totalCostUsdUnderBeam": 0.31393399999999994,
+        "recallCalls": 84
+      },
+      "C-state": {
+        "overall": 0.496287037037037,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.4375,
+          "event_ordering": 0.24203703703703705,
+          "information_extraction": 0.08333333333333333,
+          "instruction_following": 1,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.7,
+          "preference_following": 0.75,
+          "summarization": 0.5,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0.13816920000000002,
+        "compactSecondsPerCompaction": 110.54589208000004,
+        "answerCostUsdPerQuestion": 0.013761109999999998,
+        "answerSecondsPerQuestion": 10.376945515000006,
+        "recallCallsPerQuestion": 1.6,
+        "firstRequestInputTokens": 32934.6,
+        "totalCostUsdUnderBeam": 1.6569142000000001,
+        "recallCalls": 32,
+        "finalIndexCharacters": 31685
+      }
+    },
+    "23": {
+      "vanilla": {
+        "overall": 0.3907108350586611,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.25,
+          "event_ordering": 0.3055210489993099,
+          "information_extraction": 0.10714285714285714,
+          "instruction_following": 0.875,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.25,
+          "preference_following": 0.5,
+          "summarization": 0.24444444444444446,
+          "temporal_reasoning": 0.375
+        },
+        "compactCostUsdPerCompaction": 0.1165261,
+        "compactSecondsPerCompaction": 65.73353594999993,
+        "answerCostUsdPerQuestion": 0.007520549999999998,
+        "answerSecondsPerQuestion": 4.827423659999971,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 23311.5,
+        "totalCostUsdUnderBeam": 1.3156719999999997,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.6952057226399332,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.625,
+          "event_ordering": 0.3522556390977444,
+          "information_extraction": 0.6428571428571428,
+          "instruction_following": 1,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.9375,
+          "preference_following": 0.5,
+          "summarization": 0.3944444444444445,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.07460292999995873,
+        "answerCostUsdPerQuestion": 0.01577461,
+        "answerSecondsPerQuestion": 14.860673634999989,
+        "recallCallsPerQuestion": 3.65,
+        "firstRequestInputTokens": 26507.5,
+        "totalCostUsdUnderBeam": 0.31549220000000006,
+        "recallCalls": 73
+      },
+      "C-state": {
+        "overall": 0.6834834368530022,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.375,
+          "event_ordering": 0.3235248447204969,
+          "information_extraction": 0.6071428571428571,
+          "instruction_following": 1,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.8125,
+          "preference_following": 1,
+          "summarization": 0.21666666666666667,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0.1372711,
+        "compactSecondsPerCompaction": 107.00767821999993,
+        "answerCostUsdPerQuestion": 0.02852374,
+        "answerSecondsPerQuestion": 10.864670150000066,
+        "recallCallsPerQuestion": 1.5,
+        "firstRequestInputTokens": 33753.5,
+        "totalCostUsdUnderBeam": 1.9431858,
+        "recallCalls": 30,
+        "finalIndexCharacters": 31661
+      }
+    },
+    "24": {
+      "vanilla": {
+        "overall": 0.37666906506192227,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.1875,
+          "event_ordering": 0.30141287284144425,
+          "information_extraction": 0.4375,
+          "instruction_following": 0.5,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.14583333333333331,
+          "preference_following": 0.5833333333333333,
+          "summarization": 0.6111111111111112,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.12747099999999995,
+        "compactSecondsPerCompaction": 47.33307737000017,
+        "answerCostUsdPerQuestion": 0.024134799999999994,
+        "answerSecondsPerQuestion": 5.428920144999935,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 23296.8,
+        "totalCostUsdUnderBeam": 1.7574059999999996,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.44718614718614724,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.5,
+          "event_ordering": 0.32602813852813856,
+          "information_extraction": 0.4375,
+          "instruction_following": 0.3333333333333333,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.5833333333333333,
+          "preference_following": 1,
+          "summarization": 0.5416666666666667,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.09143662999998778,
+        "answerCostUsdPerQuestion": 0.014569100000000001,
+        "answerSecondsPerQuestion": 12.510315749999974,
+        "recallCallsPerQuestion": 2.65,
+        "firstRequestInputTokens": 28026.8,
+        "totalCostUsdUnderBeam": 0.29138200000000003,
+        "recallCalls": 53
+      },
+      "C-state": {
+        "overall": 0.6270691609977324,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.625,
+          "event_ordering": 0.3956916099773242,
+          "information_extraction": 0.625,
+          "instruction_following": 1,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.5208333333333333,
+          "preference_following": 1,
+          "summarization": 0.6041666666666667,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0.1448988,
+        "compactSecondsPerCompaction": 74.59346782999998,
+        "answerCostUsdPerQuestion": 0.034991499999999995,
+        "answerSecondsPerQuestion": 7.796059470000001,
+        "recallCallsPerQuestion": 0.35,
+        "firstRequestInputTokens": 34658.8,
+        "totalCostUsdUnderBeam": 2.148818,
+        "recallCalls": 7,
+        "finalIndexCharacters": 26058
+      }
+    },
+    "25": {
+      "vanilla": {
+        "overall": 0.4833527432712216,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.375,
+          "event_ordering": 0.15644409937888198,
+          "information_extraction": 0.2857142857142857,
+          "instruction_following": 0.5,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.75,
+          "preference_following": 0.8333333333333333,
+          "summarization": 0.4330357142857143,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.17833539999999998,
+        "compactSecondsPerCompaction": 89.93130752999977,
+        "answerCostUsdPerQuestion": 0.0239757,
+        "answerSecondsPerQuestion": 5.6339353250000155,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 23042.45,
+        "totalCostUsdUnderBeam": 2.2628679999999997,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.4318646480331263,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.4375,
+          "event_ordering": 0.1683488612836439,
+          "information_extraction": 0.2857142857142857,
+          "instruction_following": 0.5,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.20833333333333334,
+          "preference_following": 1,
+          "summarization": 0.46875,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.10550829999987037,
+        "answerCostUsdPerQuestion": 0.014185539999999993,
+        "answerSecondsPerQuestion": 18.23165377,
+        "recallCallsPerQuestion": 4.4,
+        "firstRequestInputTokens": 22800.45,
+        "totalCostUsdUnderBeam": 0.2837107999999999,
+        "recallCalls": 88
+      },
+      "C-state": {
+        "overall": 0.5020087583088155,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.375,
+          "event_ordering": 0.19121853546910755,
+          "information_extraction": 0.2857142857142857,
+          "instruction_following": 0.5,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.75,
+          "preference_following": 0.8333333333333333,
+          "summarization": 0.3348214285714286,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0.23407014999999998,
+        "compactSecondsPerCompaction": 123.32304385999991,
+        "answerCostUsdPerQuestion": 0.015405399999999996,
+        "answerSecondsPerQuestion": 12.909989909999982,
+        "recallCallsPerQuestion": 1.75,
+        "firstRequestInputTokens": 30154.45,
+        "totalCostUsdUnderBeam": 2.6488094999999996,
+        "recallCalls": 35,
+        "finalIndexCharacters": 31901
+      }
+    },
+    "26": {
+      "vanilla": {
+        "overall": 0.4901400560224089,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.1875,
+          "event_ordering": 0.272233893557423,
+          "information_extraction": 0.2,
+          "instruction_following": 0.5,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.5666666666666667,
+          "preference_following": 1,
+          "summarization": 0.425,
+          "temporal_reasoning": 0.75
+        },
+        "compactCostUsdPerCompaction": 0.1443637,
+        "compactSecondsPerCompaction": 85.13296917000012,
+        "answerCostUsdPerQuestion": 0.006768720000000001,
+        "answerSecondsPerQuestion": 6.404077059999993,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 23329.15,
+        "totalCostUsdUnderBeam": 1.5790114000000002,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.4476785714285715,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.4375,
+          "event_ordering": 0.22619047619047616,
+          "information_extraction": 0.65,
+          "instruction_following": 0.5,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.21666666666666667,
+          "preference_following": 1,
+          "summarization": 0.19642857142857142,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.07406833999985829,
+        "answerCostUsdPerQuestion": 0.013951029999999998,
+        "answerSecondsPerQuestion": 19.382855605000024,
+        "recallCallsPerQuestion": 4.2,
+        "firstRequestInputTokens": 22913.15,
+        "totalCostUsdUnderBeam": 0.27902059999999995,
+        "recallCalls": 84
+      },
+      "C-state": {
+        "overall": 0.503235294117647,
+        "categories": {
+          "abstention": 0.75,
+          "contradiction_resolution": 0.5625,
+          "event_ordering": 0.31985294117647056,
+          "information_extraction": 0.65,
+          "instruction_following": 0.5,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.15,
+          "preference_following": 1,
+          "summarization": 0.35,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0.1678125,
+        "compactSecondsPerCompaction": 126.4597236999997,
+        "answerCostUsdPerQuestion": 0.01217112,
+        "answerSecondsPerQuestion": 10.871751734999986,
+        "recallCallsPerQuestion": 1,
+        "firstRequestInputTokens": 30020.15,
+        "totalCostUsdUnderBeam": 1.9215474000000001,
+        "recallCalls": 20,
+        "finalIndexCharacters": 31669
+      }
+    },
+    "27": {
+      "vanilla": {
+        "overall": 0.5158566252587992,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.3125,
+          "event_ordering": 0.29606625258799174,
+          "information_extraction": 0.8333333333333333,
+          "instruction_following": 1,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.25,
+          "preference_following": 0.3333333333333333,
+          "summarization": 0.6333333333333333,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.11990229999999999,
+        "compactSecondsPerCompaction": 89.67290340999989,
+        "answerCostUsdPerQuestion": 0.008904049999999997,
+        "answerSecondsPerQuestion": 5.384308394999942,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 28088.15,
+        "totalCostUsdUnderBeam": 1.3771039999999999,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.44448226544622427,
+        "categories": {
+          "abstention": 0,
+          "contradiction_resolution": 0.375,
+          "event_ordering": 0.25732265446224256,
+          "information_extraction": 0.375,
+          "instruction_following": 1,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.3125,
+          "preference_following": 0.3333333333333333,
+          "summarization": 0.5416666666666667,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.06409354999996722,
+        "answerCostUsdPerQuestion": 0.012433840000000002,
+        "answerSecondsPerQuestion": 15.874629124999885,
+        "recallCallsPerQuestion": 3.1,
+        "firstRequestInputTokens": 24492.15,
+        "totalCostUsdUnderBeam": 0.24867680000000003,
+        "recallCalls": 62
+      },
+      "C-state": {
+        "overall": 0.5314285714285714,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.25,
+          "event_ordering": 0.24761904761904763,
+          "information_extraction": 0.75,
+          "instruction_following": 1,
+          "knowledge_update": 0.75,
+          "multi_session_reasoning": 0.5,
+          "preference_following": 0.3333333333333333,
+          "summarization": 0.4833333333333333,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.1358704,
+        "compactSecondsPerCompaction": 115.28408946000002,
+        "answerCostUsdPerQuestion": 0.012380590000000004,
+        "answerSecondsPerQuestion": 11.371395539999963,
+        "recallCallsPerQuestion": 1.75,
+        "firstRequestInputTokens": 31591.15,
+        "totalCostUsdUnderBeam": 1.6063158,
+        "recallCalls": 35,
+        "finalIndexCharacters": 31768
+      }
+    },
+    "28": {
+      "vanilla": {
+        "overall": 0.49095306513409964,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.5625,
+          "event_ordering": 0.18869731800766282,
+          "information_extraction": 0.45,
+          "instruction_following": 0.5,
+          "knowledge_update": 0.25,
+          "multi_session_reasoning": 0.29166666666666663,
+          "preference_following": 0.75,
+          "summarization": 0.5,
+          "temporal_reasoning": 0.41666666666666663
+        },
+        "compactCostUsdPerCompaction": 0.13661969999999998,
+        "compactSecondsPerCompaction": 83.38922894000001,
+        "answerCostUsdPerQuestion": 0.00702454,
+        "answerSecondsPerQuestion": 6.1287945699999105,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 24780.05,
+        "totalCostUsdUnderBeam": 1.5066878,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.34812629399585926,
+        "categories": {
+          "abstention": 0,
+          "contradiction_resolution": 0.5,
+          "event_ordering": 0.3979296066252588,
+          "information_extraction": 0.25,
+          "instruction_following": 0.5,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.375,
+          "preference_following": 0.25,
+          "summarization": 0.4583333333333333,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.09703135000010953,
+        "answerCostUsdPerQuestion": 0.012912930000000006,
+        "answerSecondsPerQuestion": 16.992956594999995,
+        "recallCallsPerQuestion": 3.7,
+        "firstRequestInputTokens": 22682.05,
+        "totalCostUsdUnderBeam": 0.2582586000000001,
+        "recallCalls": 74
+      },
+      "C-state": {
+        "overall": 0.4576694373401534,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.3125,
+          "event_ordering": 0.5141943734015345,
+          "information_extraction": 0.25,
+          "instruction_following": 0.75,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.20833333333333331,
+          "preference_following": 0.75,
+          "summarization": 0.375,
+          "temporal_reasoning": 0.41666666666666663
+        },
+        "compactCostUsdPerCompaction": 0.1548467,
+        "compactSecondsPerCompaction": 110.42703103000001,
+        "answerCostUsdPerQuestion": 0.012796650000000001,
+        "answerSecondsPerQuestion": 12.528957174999965,
+        "recallCallsPerQuestion": 2.15,
+        "firstRequestInputTokens": 30121.05,
+        "totalCostUsdUnderBeam": 1.8044,
+        "recallCalls": 43,
+        "finalIndexCharacters": 31968
+      }
+    },
+    "29": {
+      "vanilla": {
+        "overall": 0.504074074074074,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.4375,
+          "event_ordering": 0.16574074074074074,
+          "information_extraction": 0.6666666666666666,
+          "instruction_following": 1,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.125,
+          "preference_following": 0.7083333333333333,
+          "summarization": 0.4375,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.11147250000000002,
+        "compactSecondsPerCompaction": 63.60324256000016,
+        "answerCostUsdPerQuestion": 0.010495679999999999,
+        "answerSecondsPerQuestion": 6.496816735000117,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 24315.45,
+        "totalCostUsdUnderBeam": 1.3246386,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.4524074074074075,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.4375,
+          "event_ordering": 0.23240740740740742,
+          "information_extraction": 0.875,
+          "instruction_following": 0.5,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0,
+          "preference_following": 0.7916666666666667,
+          "summarization": 0.4375,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.10461135000009089,
+        "answerCostUsdPerQuestion": 0.015266150000000003,
+        "answerSecondsPerQuestion": 18.511442339999952,
+        "recallCallsPerQuestion": 4,
+        "firstRequestInputTokens": 26128.45,
+        "totalCostUsdUnderBeam": 0.30532300000000007,
+        "recallCalls": 80
+      },
+      "C-state": {
+        "overall": 0.6261111111111111,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.4375,
+          "event_ordering": 0.21944444444444447,
+          "information_extraction": 0.7083333333333334,
+          "instruction_following": 1,
+          "knowledge_update": 1,
+          "multi_session_reasoning": 0.5,
+          "preference_following": 0.5,
+          "summarization": 0.39583333333333337,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0.1352343,
+        "compactSecondsPerCompaction": 113.36064347999991,
+        "answerCostUsdPerQuestion": 0.03659733999999999,
+        "answerSecondsPerQuestion": 9.263186824999936,
+        "recallCallsPerQuestion": 1.05,
+        "firstRequestInputTokens": 33500.45,
+        "totalCostUsdUnderBeam": 2.0842898,
+        "recallCalls": 21,
+        "finalIndexCharacters": 31943
+      }
+    },
+    "30": {
+      "vanilla": {
+        "overall": 0.40850648393751837,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.4375,
+          "event_ordering": 0.15450928381962864,
+          "information_extraction": 0.25,
+          "instruction_following": 0.625,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.16666666666666666,
+          "preference_following": 0.875,
+          "summarization": 0.4513888888888889,
+          "temporal_reasoning": 0.125
+        },
+        "compactCostUsdPerCompaction": 0.12122249999999998,
+        "compactSecondsPerCompaction": 71.75515585000012,
+        "answerCostUsdPerQuestion": 0.0076177499999999995,
+        "answerSecondsPerQuestion": 5.221074124999996,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 23732.55,
+        "totalCostUsdUnderBeam": 1.36458,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.4677509046402724,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.5,
+          "event_ordering": 0.2504257130693912,
+          "information_extraction": 0.9166666666666667,
+          "instruction_following": 0.5,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.16666666666666666,
+          "preference_following": 0.75,
+          "summarization": 0.46875,
+          "temporal_reasoning": 0.125
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.10235010000001639,
+        "answerCostUsdPerQuestion": 0.014088630000000001,
+        "answerSecondsPerQuestion": 15.930861125000101,
+        "recallCallsPerQuestion": 3.75,
+        "firstRequestInputTokens": 24575.55,
+        "totalCostUsdUnderBeam": 0.28177260000000004,
+        "recallCalls": 75
+      },
+      "C-state": {
+        "overall": 0.4424768518518519,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.5625,
+          "event_ordering": 0.25462962962962965,
+          "information_extraction": 0.25,
+          "instruction_following": 0.625,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.5,
+          "preference_following": 0.75,
+          "summarization": 0.3576388888888889,
+          "temporal_reasoning": 0.125
+        },
+        "compactCostUsdPerCompaction": 0.14405359999999998,
+        "compactSecondsPerCompaction": 115.99803717000039,
+        "answerCostUsdPerQuestion": 0.01109064,
+        "answerSecondsPerQuestion": 9.60612533499999,
+        "recallCallsPerQuestion": 1.05,
+        "firstRequestInputTokens": 32439.55,
+        "totalCostUsdUnderBeam": 1.6623487999999997,
+        "recallCalls": 21,
+        "finalIndexCharacters": 31863
+      }
+    },
+    "31": {
+      "vanilla": {
+        "overall": 0.33477861952861954,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.0625,
+          "event_ordering": 0.2474074074074074,
+          "information_extraction": 0,
+          "instruction_following": 0.5,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.125,
+          "preference_following": 0.9166666666666667,
+          "summarization": 0.3712121212121212,
+          "temporal_reasoning": 0.125
+        },
+        "compactCostUsdPerCompaction": 0.1017773,
+        "compactSecondsPerCompaction": 71.3204620500002,
+        "answerCostUsdPerQuestion": 0.0052448500000000006,
+        "answerSecondsPerQuestion": 6.303499010000098,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 21193.65,
+        "totalCostUsdUnderBeam": 1.12267,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.42135710553814,
+        "categories": {
+          "abstention": 0,
+          "contradiction_resolution": 0.375,
+          "event_ordering": 0.17758620689655172,
+          "information_extraction": 0.625,
+          "instruction_following": 0.75,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.1875,
+          "preference_following": 0.9166666666666667,
+          "summarization": 0.4318181818181818,
+          "temporal_reasoning": 0.75
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.07704619999993592,
+        "answerCostUsdPerQuestion": 0.01341399,
+        "answerSecondsPerQuestion": 15.54259044000008,
+        "recallCallsPerQuestion": 3.6,
+        "firstRequestInputTokens": 23710.65,
+        "totalCostUsdUnderBeam": 0.2682798,
+        "recallCalls": 72
+      },
+      "C-state": {
+        "overall": 0.5884166666666667,
+        "categories": {
+          "abstention": 0.75,
+          "contradiction_resolution": 0.625,
+          "event_ordering": 0.28,
+          "information_extraction": 0.875,
+          "instruction_following": 0.75,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.35416666666666663,
+          "preference_following": 1,
+          "summarization": 0.5,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0.1221692,
+        "compactSecondsPerCompaction": 114.35149333000015,
+        "answerCostUsdPerQuestion": 0.010480399999999999,
+        "answerSecondsPerQuestion": 9.762818339999951,
+        "recallCallsPerQuestion": 0.8,
+        "firstRequestInputTokens": 31607.65,
+        "totalCostUsdUnderBeam": 1.4313,
+        "recallCalls": 16,
+        "finalIndexCharacters": 31959
+      }
+    },
+    "32": {
+      "vanilla": {
+        "overall": 0.4620587649897995,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.375,
+          "event_ordering": 0.19122257053291536,
+          "information_extraction": 0,
+          "instruction_following": 0.625,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.4571428571428572,
+          "preference_following": 0.75,
+          "summarization": 0.4722222222222222,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0.11256920000000001,
+        "compactSecondsPerCompaction": 91.30930431000013,
+        "answerCostUsdPerQuestion": 0.0066656799999999985,
+        "answerSecondsPerQuestion": 5.392615740000037,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 24331.1,
+        "totalCostUsdUnderBeam": 1.2590056,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.4744184981684983,
+        "categories": {
+          "abstention": 0.75,
+          "contradiction_resolution": 0.4375,
+          "event_ordering": 0.1658119658119658,
+          "information_extraction": 1,
+          "instruction_following": 0.5,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.32142857142857145,
+          "preference_following": 0.375,
+          "summarization": 0.4444444444444444,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.09156473999973387,
+        "answerCostUsdPerQuestion": 0.014286649999999994,
+        "answerSecondsPerQuestion": 13.963898499999999,
+        "recallCallsPerQuestion": 3.6,
+        "firstRequestInputTokens": 25622.1,
+        "totalCostUsdUnderBeam": 0.2857329999999999,
+        "recallCalls": 72
+      },
+      "C-state": {
+        "overall": 0.5867724867724868,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.375,
+          "event_ordering": 0.20462962962962963,
+          "information_extraction": 1,
+          "instruction_following": 0.5,
+          "knowledge_update": 0.5,
+          "multi_session_reasoning": 0.32142857142857145,
+          "preference_following": 1,
+          "summarization": 0.4666666666666667,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0.13027729999999998,
+        "compactSecondsPerCompaction": 124.66853182999994,
+        "answerCostUsdPerQuestion": 0.019847829999999993,
+        "answerSecondsPerQuestion": 8.631160855000005,
+        "recallCallsPerQuestion": 1.3,
+        "firstRequestInputTokens": 33496.1,
+        "totalCostUsdUnderBeam": 1.6997296,
+        "recallCalls": 26,
+        "finalIndexCharacters": 31707
+      }
+    },
+    "33": {
+      "vanilla": {
+        "overall": 0.4351298701298701,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.0625,
+          "event_ordering": 0.1608225108225108,
+          "information_extraction": 0.41666666666666663,
+          "instruction_following": 1,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.5833333333333334,
+          "preference_following": 0.8333333333333333,
+          "summarization": 0.29464285714285715,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.12976359999999998,
+        "compactSecondsPerCompaction": 60.14641368999984,
+        "answerCostUsdPerQuestion": 0.006456869999999999,
+        "answerSecondsPerQuestion": 5.421845559999905,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 22733.65,
+        "totalCostUsdUnderBeam": 1.4267733999999999,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.5100267857142857,
+        "categories": {
+          "abstention": 0.75,
+          "contradiction_resolution": 0.25,
+          "event_ordering": 0.368125,
+          "information_extraction": 0.41666666666666663,
+          "instruction_following": 1,
+          "knowledge_update": 0.25,
+          "multi_session_reasoning": 0.75,
+          "preference_following": 0.8333333333333333,
+          "summarization": 0.23214285714285715,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.10351751000005752,
+        "answerCostUsdPerQuestion": 0.015633690000000013,
+        "answerSecondsPerQuestion": 13.962038394999999,
+        "recallCallsPerQuestion": 3.8,
+        "firstRequestInputTokens": 25292.65,
+        "totalCostUsdUnderBeam": 0.3126738000000002,
+        "recallCalls": 76
+      },
+      "C-state": {
+        "overall": 0.4951612554112554,
+        "categories": {
+          "abstention": 0.75,
+          "contradiction_resolution": 0.3125,
+          "event_ordering": 0.3236363636363636,
+          "information_extraction": 0.41666666666666663,
+          "instruction_following": 1,
+          "knowledge_update": 0.25,
+          "multi_session_reasoning": 0.5833333333333334,
+          "preference_following": 0.8333333333333333,
+          "summarization": 0.23214285714285715,
+          "temporal_reasoning": 0.25
+        },
+        "compactCostUsdPerCompaction": 0.1574138,
+        "compactSecondsPerCompaction": 111.72562051999998,
+        "answerCostUsdPerQuestion": 0.025075959999999998,
+        "answerSecondsPerQuestion": 7.956579530000002,
+        "recallCallsPerQuestion": 0.85,
+        "firstRequestInputTokens": 32987.65,
+        "totalCostUsdUnderBeam": 2.0756572,
+        "recallCalls": 17,
+        "finalIndexCharacters": 31336
+      }
+    },
+    "34": {
+      "vanilla": {
+        "overall": 0.3724422268907563,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.25,
+          "event_ordering": 0.18067226890756302,
+          "information_extraction": 0.35,
+          "instruction_following": 0.3333333333333333,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.21875,
+          "preference_following": 0.875,
+          "summarization": 0.35,
+          "temporal_reasoning": 0.16666666666666666
+        },
+        "compactCostUsdPerCompaction": 0.1716087,
+        "compactSecondsPerCompaction": 80.23599749999958,
+        "answerCostUsdPerQuestion": 0.0079235,
+        "answerSecondsPerQuestion": 6.16867753999997,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 24405.55,
+        "totalCostUsdUnderBeam": 1.8745569999999998,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.4623529411764705,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.5,
+          "event_ordering": 0.14852941176470588,
+          "information_extraction": 0.5833333333333333,
+          "instruction_following": 0.4166666666666667,
+          "knowledge_update": 0.25,
+          "multi_session_reasoning": 0.5,
+          "preference_following": 0.875,
+          "summarization": 0.35,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.12884612000025808,
+        "answerCostUsdPerQuestion": 0.013761680000000002,
+        "answerSecondsPerQuestion": 14.632553825000006,
+        "recallCallsPerQuestion": 4.1,
+        "firstRequestInputTokens": 23350.55,
+        "totalCostUsdUnderBeam": 0.2752336,
+        "recallCalls": 82
+      },
+      "C-state": {
+        "overall": 0.43931722689075625,
+        "categories": {
+          "abstention": 0.75,
+          "contradiction_resolution": 0.25,
+          "event_ordering": 0.18067226890756302,
+          "information_extraction": 0.6333333333333333,
+          "instruction_following": 0.9166666666666667,
+          "knowledge_update": 0.25,
+          "multi_session_reasoning": 0.4375,
+          "preference_following": 0.625,
+          "summarization": 0.35,
+          "temporal_reasoning": 0
+        },
+        "compactCostUsdPerCompaction": 0.2002989,
+        "compactSecondsPerCompaction": 124.12343638000023,
+        "answerCostUsdPerQuestion": 0.012412570000000001,
+        "answerSecondsPerQuestion": 9.89262688,
+        "recallCallsPerQuestion": 1.75,
+        "firstRequestInputTokens": 30971.55,
+        "totalCostUsdUnderBeam": 2.2512404,
+        "recallCalls": 35,
+        "finalIndexCharacters": 31872
+      }
+    },
+    "35": {
+      "vanilla": {
+        "overall": 0.5743981481481482,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.375,
+          "event_ordering": 0.26481481481481484,
+          "information_extraction": 0.5,
+          "instruction_following": 1,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.5,
+          "preference_following": 0.9166666666666667,
+          "summarization": 0.6875,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0.1188158,
+        "compactSecondsPerCompaction": 75.14089619999974,
+        "answerCostUsdPerQuestion": 0.026328650000000002,
+        "answerSecondsPerQuestion": 7.331107840000047,
+        "recallCallsPerQuestion": 0,
+        "firstRequestInputTokens": 25091.65,
+        "totalCostUsdUnderBeam": 1.714731,
+        "recallCalls": 0
+      },
+      "vcc": {
+        "overall": 0.44484195402298854,
+        "categories": {
+          "abstention": 1,
+          "contradiction_resolution": 0.25,
+          "event_ordering": 0.15258620689655172,
+          "information_extraction": 0.3125,
+          "instruction_following": 0.875,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.375,
+          "preference_following": 0.5833333333333334,
+          "summarization": 0.4,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0,
+        "compactSecondsPerCompaction": 0.08677918000034987,
+        "answerCostUsdPerQuestion": 0.014737050000000007,
+        "answerSecondsPerQuestion": 14.722088065000017,
+        "recallCallsPerQuestion": 3.35,
+        "firstRequestInputTokens": 24491.65,
+        "totalCostUsdUnderBeam": 0.29474100000000014,
+        "recallCalls": 67
+      },
+      "C-state": {
+        "overall": 0.5041772714833059,
+        "categories": {
+          "abstention": 0.5,
+          "contradiction_resolution": 0.625,
+          "event_ordering": 0.168856048166393,
+          "information_extraction": 0.5,
+          "instruction_following": 1,
+          "knowledge_update": 0,
+          "multi_session_reasoning": 0.375,
+          "preference_following": 0.6666666666666666,
+          "summarization": 0.70625,
+          "temporal_reasoning": 0.5
+        },
+        "compactCostUsdPerCompaction": 0.13926869999999997,
+        "compactSecondsPerCompaction": 109.37236501000002,
+        "answerCostUsdPerQuestion": 0.011045619999999999,
+        "answerSecondsPerQuestion": 10.338360265000071,
+        "recallCallsPerQuestion": 0.75,
+        "firstRequestInputTokens": 32278.65,
+        "totalCostUsdUnderBeam": 1.6135993999999998,
+        "recallCalls": 15,
+        "finalIndexCharacters": 31749
+      }
+    }
+  }
+}

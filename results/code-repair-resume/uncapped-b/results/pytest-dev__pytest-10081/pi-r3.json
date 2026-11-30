@@ -1,0 +1,47 @@
+{
+  "iid": "pytest-dev__pytest-10081",
+  "arm": "pi",
+  "repeat": 3,
+  "checkpointPass": false,
+  "historyTokens": 8263,
+  "compaction": {
+    "contextTokens": 421,
+    "summaryChars": 1682
+  },
+  "toolCalls": {
+    "read": 1,
+    "bash": 6,
+    "edit": 1
+  },
+  "recallCalls": 0,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 8,
+    "recallOnly": 0,
+    "total": 9
+  },
+  "atCheckpoint": {
+    "reached": true,
+    "responses": {
+      "work": 8,
+      "recallOnly": 0,
+      "total": 8
+    },
+    "recallCalls": 0,
+    "cost": 0.0109294,
+    "tokens": 36755,
+    "pass": true,
+    "testError": ""
+  },
+  "cost": {
+    "compact": 0.0038626000000000003,
+    "resume": 0.0120172
+  },
+  "tokens": {
+    "compact": 5817,
+    "resume": 43022
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 68230.20167899993
+}

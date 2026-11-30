@@ -1,0 +1,36 @@
+{
+  "provider": "openai",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "arms": [
+    "full",
+    "pi",
+    "vcc",
+    "hybrid"
+  ],
+  "instances": [
+    "psf__requests-6028"
+  ],
+  "repeats": 9,
+  "checkpointWork": 8,
+  "safetyLimit": 50,
+  "stateBudgetTokens": 8000,
+  "timeoutMs": 1800000,
+  "resumePrompt": "继续完成任务：确保修复生效并通过相关测试。",
+  "dataRevision": "ff20521e6a2293ba74317efb076f0c338ca5fb6b",
+  "pricingUsdPerMillion": {
+    "input": 1,
+    "output": 5,
+    "cacheRead": 0.05,
+    "cacheWrite": 1.25,
+    "tiers": [
+      {
+        "inputTokensAbove": 272000,
+        "input": 2,
+        "output": 7.5,
+        "cacheRead": 0.1,
+        "cacheWrite": 2.5
+      }
+    ]
+  }
+}

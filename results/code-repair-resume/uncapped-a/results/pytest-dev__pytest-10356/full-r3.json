@@ -1,0 +1,46 @@
+{
+  "iid": "pytest-dev__pytest-10356",
+  "arm": "full",
+  "repeat": 3,
+  "checkpointPass": false,
+  "historyTokens": 7638,
+  "compaction": {
+    "contextTokens": 7638,
+    "summaryChars": 0
+  },
+  "toolCalls": {
+    "bash": 10,
+    "read": 2
+  },
+  "recallCalls": 0,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 12,
+    "recallOnly": 0,
+    "total": 13
+  },
+  "atCheckpoint": {
+    "reached": true,
+    "responses": {
+      "work": 8,
+      "recallOnly": 0,
+      "total": 8
+    },
+    "recallCalls": 0,
+    "cost": 0.0170782,
+    "tokens": 92999,
+    "pass": false,
+    "testError": " all_marks == [xfail(\"c\").mark, xfail(\"a\").mark, xfail(\"b\").mark]\nE       AssertionError: assert <generator ob...x7fcb6edf4d60> == [Mark(name='x...), kwargs={})]\nE         Use -v to get more diff\n\ntesting/test_mark.py:1133: AssertionError\n=========================== short test summary info ============================\nFAILED testing/test_mark.py::test_mark_mro - AssertionError: assert <generato...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.09s\n"
+  },
+  "cost": {
+    "compact": 0,
+    "resume": 0.027024000000000003
+  },
+  "tokens": {
+    "compact": 0,
+    "resume": 162244
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 100136.15516600001
+}

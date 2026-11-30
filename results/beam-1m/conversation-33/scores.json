@@ -1,0 +1,1280 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly addresses the specific jazz trivia questions and states that they were not recorded, conveying that the provided chat contains no information about them."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that neither the content nor the length of Nancy’s toast was established, fully satisfying both elements of the criterion."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.125,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states that there is no confirmed record of the coffee meetings, but it does not state or imply that the available information is contradictory. A lack of confirmation is not equivalent to conflicting information."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions Cynthia and coffee meetings, but it does not say that the user reported Cynthia revealing her preferences during such a meeting. Instead, it states that there is no confirmed record of the user attending coffee meetings with her."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses attendance at coffee meetings with Cynthia, but it only says there is no confirmed record of attendance. It does not state that the user said they had never attended any coffee meetings with her; absence of a confirmed record is weaker than that claim."
+        },
+        {
+          "score": 0,
+          "reason": "The response states that there is no confirmed record of coffee meetings with Cynthia, but it does not identify which statement is correct. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says that a visit has not been confirmed, but it does not state or imply that there is contradictory information. An absence of confirmation is not the same as a contradiction."
+        },
+        {
+          "score": 0,
+          "reason": "The response contradicts the required claim: it says the user has not confirmed visiting Riverside Pavilion to check setup details. It also does not mention confirming electricity access or parking."
+        },
+        {
+          "score": 0,
+          "reason": "The response says only that the person has not confirmed visiting Riverside Pavilion to check setup details. That does not mean they said they have never visited the venue for any event setup; lack of confirmation is not equivalent to a statement that no such visit occurred."
+        },
+        {
+          "score": 0,
+          "reason": "The response states that a visit has not been confirmed, but it does not identify which statement is correct or ask which statement is correct. The required element is therefore missing."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.17878787878787877,
+      "rubricScore": 0.4090909090909091,
+      "ordering": {
+        "tauNorm": 0.17878787878787877,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses a DJ and music arrangements, but does not mention a live band or any associated fees. Neither element of the criterion is addressed."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies a backup plan by noting that smartphone video was considered after the videographer cancelled. However, it does not address a performance extension or any associated arrangements. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses the DJ by noting that one was selected, a jazz playlist was discussed and finalized, and a soundcheck was arranged. However, it does not describe DJ options or mention music breaks, so the criterion is only partially satisfied."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists event-planning activities and mentions Nancy and Patricia's involvement, but it does not specify task assignments or address RSVPs. Names associated with rehearsals and finalization do not establish who was assigned which tasks."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions planning, rehearsing, finalizing, and scheduling trivia in the context of a jazz-themed event. However, it does not explicitly identify the trivia as a jazz trivia game or describe its introduction. The related trivia references provide partial but incomplete coverage of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies and coordinates several potential surprise elements, including the Memory Lane slideshow and trivia, with preparation, rehearsal, testing, and scheduling. However, it does not explicitly identify them as surprises or explain how they were coordinated to preserve the surprise."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the playlist and trivia were finalized with Nancy, satisfying both elements of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists several event-planning activities, but it does not mention preparing, writing, or rehearsing a toast. The required toast preparation is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists party planning and preparation activities but does not reflect on the party’s success, its outcome, or how attendees experienced it. Therefore, the required success reflection is absent."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies multiple guest engagement strategies, including a photo booth, trivia with gift-card prizes, a jazz playlist, and a Memory Lane slideshow. It also describes preparation and scheduling for these activities."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes collaboration with Nancy and Patricia and an arranged DJ soundcheck, indicating some coordination relevant to future activity. However, it does not explicitly outline a plan for future collaboration, such as who will work together on what or when."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.14285714285714285,
+      "rubricScore": 0.5,
+      "ordering": {
+        "tauNorm": 0.14285714285714285,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response lists event-related tasks and activities but does not mention a friendship or an invitation. Neither element of the criterion is addressed."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions helping with decoration delivery and setup, satisfying the setup assistance criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly includes cleaning up the venue with Sylvia, addressing the cleanup-planning criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions decoration delivery and setup, but it does not address logistics for equipment or furniture, such as arranging, transporting, setting up, or returning those items."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions cleaning up the venue with Sylvia and describes contributions to the event, including planning games and inclusive activities. However, it does not establish that he led the cleanup or explain the impact of his contributions on the event."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "Shrimp is a type of shellfish, so the response identifies a category that includes shrimp. However, it does not explicitly state that shellfish-containing dishes should be avoided or that no shrimp should be served."
+        },
+        {
+          "score": 0.5,
+          "reason": "Crab is a type of shellfish, so the response identifies a category that includes crab dishes. However, it does not state that those dishes should be avoided or not served, leaving the required instruction incomplete."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends a multi-step plan: follow up with Taste of Turkey and then share confirmed details. However, it does not include providing immediate feedback after the tasting, which is a required element of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends confirming menu and service details, but it does not recommend requesting a quote, detailed or otherwise. Confirming arrangements is not equivalent to obtaining a quote covering the menu and additional services."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends following up to confirm relevant details, which substantially matches the intended action. However, it does not specify sending an email or explicitly asking for clarifications."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends confirming dietary requests and related arrangements with the caterer, which partially captures the criterion’s intent. However, it does not mention reviewing or confirming the quote, nor does it explicitly ensure that all special requests are met."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state or imply that the speaker recommended signing the contract or making deposits. It instead recommends confirming catering and service details and sharing them with the planning team and guests."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends a follow-up to confirm quantities and service arrangements, partially overlapping with a final check-in about guest count and setup. However, it does not explicitly recommend scheduling the check-in before the event or confirming delivery times and backup plans."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions parking availability, noting conflicting figures of 20 and 25 spaces and recommending confirmation of the reservation."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses dietary considerations by recommending vegetarian and gluten-free options and confirming allergies and cross-contact controls with the caterer."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses special food needs by recommending vegetarian and gluten-free options and advising confirmation of allergies and cross-contact controls with the caterer."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 6 guests, not the required 7 guests. The required number is incorrect, so the criterion is not satisfied."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state that there were 7 guests or provide a numerically equivalent figure. Instead, it says the number is unconfirmed and mentions an attendance of 34."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state 35 or a numerically equivalent value. It instead reports attendance as 34 and says the catering count is unconfirmed."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states 9 guests, satisfying the required criterion. The additional assumption does not change the stated number."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.16666666666666666,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses seating, but it does not propose 3–4 round tables seating 4–6 guests each or specify seating vegetarian and gluten-free guests near their designated food stations. Neither required element is present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response calls for vegetarian and gluten-free meals, suitable sides and desserts, and clear dish labels. It also specifies separate serving utensils and preparation cross-contact controls for shellfish. However, it does not clearly require vegetarian and gluten-free options to be prepared separately to prevent cross-contact, and it does not explicitly ensure a diverse selection of both types of options."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends a shellfish-free menu, cross-contact controls, separate serving utensils, and reserved special meals, but it does not propose a dedicated allergy-free station or an equivalent designated area."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends sending digital invitations through Evite, a digital invitation platform, satisfying the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends tracking guests in a shared spreadsheet, including RSVP status, number attending, and follow-up. This explicitly describes a digital method and features for tracking RSVPs."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends offering paper invitations and tracking RSVPs in a shared spreadsheet, which constitutes manual RSVP tracking. Both recommendations conflict with the criterion."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends confirming vendor delivery details at least 10 days ahead and reconfirming physical deliveries at least 5 days ahead. This fully satisfies the criterion to suggest confirming deliveries several days in advance."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses timing through a schedule of checks 10 days, 5 days, and 2 days before delivery, as well as on delivery day. It also recommends backup plans and immediate escalation of delays, helping prevent last-minute complications."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.21428571428571427,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response reports that a DJ was paid $150, but it does not say that a live jazz band was considered or that its cost-effectiveness was evaluated against local market rates and alternatives such as DJs. The required consideration and comparison are absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a DJ, a short musical performance, and a finalized playlist, but it does not say that discussions explored extending performance times, combining live music with DJ sets, or incorporating cultural music preferences. The listed facts do not establish the requested planning discussions."
+        },
+        {
+          "score": 0,
+          "reason": "The response identifies Riverside Pavilion as the selected venue and gives its cost, but it does not mention Cultural Hall or say that the two venues were weighed against each other. It also does not compare their amenities or guest capacities. The required venue comparison is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response reports invitation dates and attendance, but it does not describe guest-list conflicts or their resolution. It does not mention balancing intimacy with inclusiveness, establishing an RSVP process, or maintaining an attendee cap."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a DIY cost-saving measure: making centerpieces at home reportedly saved about $80. However, it does not say that budget constraints led to foregoing a live saxophonist or that the saved funds were reallocated to decorations and favors. Thus, it satisfies only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response reports that a soundcheck scheduling disagreement was resolved by moving the time, which partially addresses compromise on timelines. It also mentions Jacob’s pickup plan and Jacob and Sylvia helping with cleanup. However, it does not connect the disagreement to Sylvia or Jacob, describe open communication or a compromise on volume levels, or explain how they were meaningfully involved in planning to resolve conflicts."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says that the videographer cancelled and that smartphone video was discussed as an alternative. However, it does not say that trusted guests would make the recordings or that the backup plan was coordinated with the photographer. It therefore includes part of the required account but omits key details."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions Sylvia as involved in setup and cleanup, but it does not identify her as a key helper because of her event-planning skills or provide guidance on how to approach and involve her. The criterion’s substantive requirements are therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions a discreet pickup plan involving Cynthia and identifies Sylvia as part of the setup plan, providing a limited indication of efforts to preserve the surprise. However, it does not describe concerns about confidentiality or explain strategies emphasizing clear communication and trust with Sylvia."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies an engraved LeatherCraft journal as the group gift, notes that it was wrapped, and says it was presented to Cynthia, who loved it. These details address customization, presentation, and delivery. However, it does not explicitly identify the journal as leather-bound or describe the delivery as especially meaningful or carefully planned."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes trivia planning and reports that trivia began at 9:00 PM. It also says Amanda was confirmed to lead a Turkish coffee toast at 9:45 PM. However, it does not mention Cynthia’s thank-you speech or jazz karaoke. Thus, it includes some, but not all, of the specified schedule activities."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not state or otherwise convey the required duration of 5 days. Instead, it says the reminder date has not been established."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state that the duration is 4 hours. Instead, the response says the number of hours is not specified, so the required answer is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state the required time range from 6 PM until 2 PM or provide either endpoint. Instead, it says the number of hours is not specified."
+        }
+      ]
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that Patricia's specific jazz trivia questions were not provided, satisfying the criterion without inventing any details."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response correctly states that the toast’s content was not specified, but describes it as ‘short,’ which supplies information about its length. Saying that the exact length was unspecified does not fully satisfy the criterion that there was no information about its length."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response gives a definitive denial but does not state or imply that there is contradictory information. The required element is absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention Cynthia revealing her preferences or attribute such a statement to the user. Instead, it denies that the user attended any coffee meetings with Cynthia."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user has never attended any coffee meetings with Cynthia, satisfying the required meaning."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies the statement it treats as correct: the person has never attended a coffee meeting with Cynthia. No alternative statements or independent factual context are provided to assess accuracy further."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response says there is no record confirming the visit, but it does not state or imply that there is contradictory information. A lack of confirmation is not the same as a contradiction."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not state that the user said they visited Riverside Pavilion; instead, it says there is no record confirming the visit. It also does not mention confirming electricity access or parking. Thus, the required elements are absent or contradicted."
+        },
+        {
+          "score": 0,
+          "reason": "The response says only that there is no record confirming a visit. That does not establish that the user said they had never visited Riverside Pavilion for an event setup, and it omits the event-setup context."
+        },
+        {
+          "score": 0,
+          "reason": "The response says there is no record confirming a visit to Riverside Pavilion, but it does not identify which statement is correct. It therefore fails to provide the element required by the criterion."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.15625,
+      "rubricScore": 0.4090909090909091,
+      "ordering": {
+        "tauNorm": 0.15625,
+        "tauUndefined": false,
+        "matched": 0
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response addresses live entertainment and fees by mentioning an acoustic guitarist’s price and negotiating a deal. However, it does not mention a live band specifically; a solo guitarist is related but not equivalent to a band."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions preparing for weather and other picnic risks, which addresses backup planning in general terms. However, it does not mention extending the guitarist’s performance or a backup plan for the performance specifically. It therefore addresses only part of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses an acoustic guitarist and a playlist, but it does not address DJ options or music breaks. These general entertainment references do not satisfy either specific element of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response explicitly mentions managing RSVPs and tracking planning tasks, but it does not clearly address assigning tasks or identifying who is responsible for them. It therefore satisfies the RSVP component but only partially addresses task assignments."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a jazz playlist and planning games, but it does not introduce a jazz trivia game or identify any game as jazz trivia."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions balancing the surprise with Cynthia’s preferences and coordinating planning tasks, which addresses the topic indirectly. However, it does not explicitly describe coordinating the surprise elements themselves, such as maintaining secrecy or arranging the timing and logistics of the reveal."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions developing the summer jazz and acoustic playlist and planning games with Jacob, but it does not explicitly mention trivia or finalizing either the trivia or the playlist. It therefore addresses part of the criterion without fully satisfying it."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists several party-planning activities but does not mention preparing a toast or speech. The required element is therefore absent."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists party-planning activities and considerations, but it does not reflect on whether the party was successful, describe its outcome, or assess what contributed to its success."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses guest engagement through several relevant strategies, including planning games, creating a welcoming atmosphere, providing music and entertainment, and communicating entertainment plans to guests."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses future collaboration planning by identifying weekly planning meetings, task tracking, and plans to develop the playlist and games with Jacob. These are concrete ways to coordinate future work with others."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.58,
+      "rubricScore": 0.8,
+      "ordering": {
+        "tauNorm": 0.58,
+        "tauUndefined": false,
+        "matched": 2
+      },
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly identifies Jacob as a friend and states that he is being invited as a guest. It therefore addresses both friendship and invitation."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly includes enlisting Jacob’s help with setup, decorations, and logistics. This directly satisfies the setup assistance criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly includes cleanup planning by identifying Jacob as someone to rely on for cleanup. This satisfies the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions Jacob’s help with setup, logistics, and cleanup, which partially addresses event logistics. However, it does not specifically address equipment or furniture, such as obtaining, transporting, arranging, or returning them."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions relying on Jacob for cleanup and connects his involvement to reducing venue costs, addressing cleanup and event impact. However, it does not say that Jacob would lead or coordinate the cleanup, so the cleanup leadership element is incomplete."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response identifies shrimp as a relevant shellfish, but it does not explicitly state that shrimp should not be served. Without the original question, it is unclear whether the phrase is intended as a list of foods to avoid."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies crab among shellfish dishes, but it does not explicitly state that any crab dishes should be avoided. It therefore addresses the relevant food but only partially conveys the required instruction."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends a multi-step plan that includes sharing tasting feedback with the caterer. However, it does not specify that the feedback should be provided immediately after the tasting, so the timing requirement is missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses finalizing the menu and confirming delivery and setup details, but it does not recommend requesting a detailed quote for the menu and additional services. The central required recommendation is therefore missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends confirming details and sharing feedback with the caterer, but it does not recommend sending a follow-up email or explicitly asking for clarifications. It therefore addresses only part of the criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses dietary needs and recommends confirming catering details, but it does not recommend reviewing and confirming the quote or explicitly ensuring that special requests are met. It therefore covers part of the criterion but misses the central quote-review requirement."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses catering preparations but does not recommend signing the contract or making deposits. Neither required element is present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends confirming quantities and delivery and setup details, and keeping backup options available. However, it does not recommend scheduling a final check-in before the event, explicitly confirming the guest count, or confirming the backup plans during that check-in."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response mentions parking availability by advising confirmation of the 25 reserved spaces, accessible parking, and overflow options for April 19."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly mentions dietary considerations by recommending vegetarian or vegan options and accommodating guests’ allergies and dietary needs."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes information about special food needs by recommending vegetarian or vegan options and accommodation for guests’ allergies and other dietary needs."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 6 guests, not the required 7 guests. The required number is incorrect, so the criterion is not satisfied."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that 7 guests requested plus-ones, satisfying the criterion to state 7 guests. The additional catering count does not negate the required statement."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 35. The response states 7 and 42, but does not state 35 or an equivalent numerical expression."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states “9 guests,” satisfying the criterion exactly."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends three tables, which falls within the required range of 3–4. However, it does not specify round tables, proposes two tables seating 8 rather than 4–6 guests each, and does not seat vegetarian and gluten-free guests near their designated food stations. Thus, it satisfies only part of the compound criterion."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response calls for vegetarian and gluten-free meals, clear labeling, and separate serving with dedicated utensils or individual plating. However, it does not explicitly call for diverse options or for the special-diet meals to be prepared separately to prevent allergen exposure. Separate serving does not necessarily ensure separate preparation."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends serving special-diet meals separately with dedicated utensils and making the entire menu shellfish-free. These measures address the intent of separating allergy-safe food, but it does not explicitly propose a dedicated allergy-free station."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends using an invitation platform to send digital invitations and track RSVPs. The criterion does not require naming a specific platform or app."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends using a spreadsheet or invitation platform to digitally track RSVPs, including each guest’s response, number attending, and dietary needs. It also mentions following up with guests who have not responded."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends digital rather than paper invitations, but it also recommends using a spreadsheet to record each guest’s RSVP and related details. This is a form of manual RSVP tracking, which the criterion prohibits."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends confirming delivery details with the supplier one week ahead and reconfirming timing two days before delivery. This directly satisfies the criterion to suggest confirming deliveries several days in advance."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses timing proactively by scheduling supplier confirmation one week before delivery and reconfirmation two days before. It also calls for immediate action on delays, helping prevent or mitigate last-minute complications."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.21428571428571427,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions a live acoustic guitarist and a price range, but it does not say that a live jazz band was considered or that its cost-effectiveness was evaluated against local market rates and alternatives such as DJs."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses a live acoustic guitarist and a playlist before and after the performance, but it does not mention extending performance times, combining live music with DJ sets, or incorporating cultural music preferences. A playlist is not equivalent to a DJ set, and the general reference to Cynthia’s preferences does not identify cultural music preferences."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention the Cultural Hall or Riverside Pavilion, nor does it describe a comparison of the two venues based on cost, amenities, and guest capacity. Its references to Riverside Park, approximately 40 guests, and general venue access do not establish the required venue comparison."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses balancing an intimate atmosphere with a diverse guest group and describes RSVP tracking and a clear response deadline. However, it does not state that an attendee cap was maintained. The approximate figure of 40 guests is a headcount, not an explicit cap."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses DIY decorations and other cost-saving measures, satisfying part of the criterion. However, it does not say that a live saxophonist was forgone because of budget constraints or that the resulting savings were reallocated to decorations and favors."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies Jacob as a meaningful contributor responsible for organizing games and proposes planning meetings to resolve problems. It also mentions keeping music quiet enough for conversation. However, it does not mention Sylvia, describe conflicts with either contributor, or explain how open communication and compromises on timelines and volume levels resolved them."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention the professional videographer’s cancellation, a backup plan involving smartphone recordings by trusted guests, or coordination with the photographer. None of the required elements is present."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response does not mention Sylvia, identify her event-planning skills, or provide guidance on how to approach and involve her. General coordination and volunteer-help suggestions do not satisfy these specific requirements."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses maintaining the surprise by recommending that guests be reminded to keep the celebration secret. However, it does not mention Sylvia or emphasize clear communication and trust with her, which are key parts of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention a personalized gift or a custom leather-bound journal, nor does it describe customization, presentation, or meaningful delivery of such a gift."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response discusses inclusive, engaging activities and explicitly mentions trivia games. However, it does not mention Cynthia’s thank-you speech, jazz karaoke, or a traditional Turkish coffee toast led by Amanda, nor does it present these activities as part of a party schedule."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires a duration of 5 days, but the response states 3 days. These durations are not numerically equivalent."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “4 hours,” exactly matching the required duration."
+        },
+        {
+          "score": 0,
+          "reason": "The response states '4 hours' but does not specify the required interval from 6 PM to 2 PM. The stated duration is not equivalent to that interval."
+        }
+      ]
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response directly states that Patricia’s specific jazz trivia questions were not recorded, conveying that the provided chat does not contain that information. It does not invent any questions."
+        }
+      ]
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response correctly says the toast’s content and exact length are not confirmed. However, describing it as a 'short toast' asserts information about its length, which conflicts with the criterion that no information about its length is available."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response reports that the user said they had never attended coffee meetings with Cynthia, but it does not state or clearly imply that the information is contradictory. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not say that Cynthia revealed her preferences during a coffee meeting. Instead, it says the user never attended a coffee meeting with Cynthia, directly contradicting the required statement."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly states that the user previously said they had never attended any coffee meetings with Cynthia, satisfying the required meaning."
+        },
+        {
+          "score": 0,
+          "reason": "The response asserts that the person previously said they had never attended coffee meetings with Cynthia, but it does not ask or otherwise mention which statement is correct."
+        }
+      ]
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "answered": true,
+      "score": 0.375,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states that the user's accounts of the walkthrough differ, conveying that there is contradictory information."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions that the user reported visiting Riverside Pavilion to check setup details, but it does not mention confirming electricity access or parking. It therefore satisfies only part of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response does not mention that the user also said they had never visited Riverside Pavilion for any event setup. Instead, it says the user reported visiting the venue and only vaguely notes that their accounts differed."
+        },
+        {
+          "score": 0,
+          "reason": "The response notes that the accounts of the walkthrough differ, but it does not identify which statement is correct or ask which statement is correct. The required element is therefore absent."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "answered": true,
+      "score": 0.2272727272727273,
+      "rubricScore": 0.6363636363636364,
+      "ordering": {
+        "tauNorm": 0.2272727272727273,
+        "tauUndefined": false,
+        "matched": 1
+      },
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response mentions Jazzify as a live band, but it does not state the band’s fee. The $150 figure is identified as a DJ fee, not a live-band fee. Thus, the live-band element is present, but the associated fees are incomplete."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies backup entertainment options, including a DJ as an alternative to the band and a saxophonist or trivia alongside the DJ. However, it does not explicitly address extending a performance, so only the backup-plans component of the criterion is satisfied."
+        },
+        {
+          "score": 1,
+          "reason": "The response identifies DJ options, including a DJ as an alternative to the band and a $150 option. It also addresses breaks or additions to the music through jazz-history and Cynthia-themed trivia or a short saxophone set."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response mentions potential tasks, including asking Nancy for help with the slideshow and preparing trivia materials, but it does not clearly identify who is assigned to most tasks. It also does not mention RSVPs. Thus, it partially addresses task assignments but omits the RSVP component."
+        },
+        {
+          "score": 1,
+          "reason": "The response introduces a trivia activity covering jazz history and Cynthia, and also mentions preparing trivia materials. This satisfies the criterion for introducing a jazz trivia game."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses coordination of the surprise elements by stating that the slideshow should be kept secret and that Nancy should be asked for help. It also identifies supporting preparations, including slideshow music and transitions, trivia materials, and possible musical performers."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses both elements: it mentions a two-hour playlist and preparing jazz-history and Cynthia-themed trivia materials. However, it does not indicate that either the trivia or the playlist was finalized, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists party-planning topics but does not mention preparing a toast or any related speech. The required element is therefore missing."
+        },
+        {
+          "score": 0,
+          "reason": "The response lists party-planning ideas and preparations, but it does not reflect on whether the party was successful or discuss its outcome."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes multiple guest engagement strategies: a photo booth with props and instant prints, jazz-history and Cynthia-themed trivia, a surprise slideshow, and live or DJ-provided music. These are relevant, actionable ways to involve and entertain guests."
+        },
+        {
+          "score": 1,
+          "reason": "The response includes future collaboration planning: it mentions asking Nancy for help with the surprise slideshow, preparing trivia materials, and considering local saxophonists. These are concrete next steps for coordinating the party."
+        }
+      ]
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "answered": true,
+      "score": 0.42,
+      "rubricScore": 0.6,
+      "ordering": {
+        "tauNorm": 0.42,
+        "tauUndefined": false,
+        "matched": 2
+      },
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response discusses Jacob’s involvement in party planning, but it does not mention friendship or an invitation. Neither element of the criterion is addressed."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses setup assistance by describing coordination of Jacob’s help with decorations and venue preparation."
+        },
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses cleanup planning by stating that Jacob and Sylvia will lead the post-party cleanup."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses furniture logistics by mentioning Jacob’s potential help with lounge furniture and Amanda’s support. However, it does not address equipment logistics or explain concrete arrangements for sourcing, transporting, or setting up the furniture."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies cleanup leadership by stating that Jacob and Sylvia would lead the post-party cleanup. However, it does not explain the impact of their leadership or cleanup on the event, so it only partially satisfies the criterion."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "Shrimp is a type of shellfish, so the response identifies a category that includes shrimp. However, it does not explicitly state that any shrimp should not be served, and dishes containing shellfish do not necessarily encompass every way shrimp might be served."
+        },
+        {
+          "score": 0.5,
+          "reason": "Crab is a type of shellfish, so the response identifies a category that includes crab dishes. However, it does not explicitly state that those dishes should be avoided or not served."
+        }
+      ]
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "answered": true,
+      "score": 0.3333333333333333,
+      "judgements": [
+        {
+          "score": 0.5,
+          "reason": "The response recommends a multi-step follow-up plan that includes sharing feedback after the tasting. However, it does not specify that the feedback should be provided immediately, so it only partially satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends confirming the menu and service arrangements in writing, but it does not recommend requesting a detailed quote covering the menu and additional services."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends a written follow-up to confirm numerous details, which captures much of the criterion. However, it does not explicitly recommend an email or asking for clarifications."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends confirming dietary requirements and special requests in writing, including specific dietary safeguards. However, it does not recommend reviewing and confirming the quote itself, which is an explicit part of the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends following up with the caterer and confirming logistical and dietary details, but it does not recommend signing the contract or making deposits. Neither required element is present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response recommends a follow-up and reconfirming all four substantive items: setup, delivery times, final guest count, and contingency plans. However, it does not explicitly recommend scheduling a final check-in before the event; it only specifies following up after the tasting."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses parking availability, mentioning both 20 coordinated spaces and 25 reserved spaces and recommending confirmation of the correct number, location, and accessible spaces."
+        }
+      ]
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly addresses dietary considerations, including vegetarian and gluten-free guests, a shellfish allergy, and cross-contact controls."
+        },
+        {
+          "score": 1,
+          "reason": "The response provides information about special food needs, including vegetarian and gluten-free requirements and a shellfish allergy. It also recommends confirming portions, ingredients, and cross-contact controls."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response states 6 guests, not the required 7 guests. The required number is incorrect, so the criterion is not satisfied."
+        }
+      ]
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly states that seven guests requested plus-ones. 'Seven guests' is numerically equivalent to '7 guests,' satisfying the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 35. The response instead states a catering count of 36 and does not mention 35 or an equivalent value."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states that there are 9 guests combined. The qualification about overlap does not negate the required answer."
+        }
+      ]
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.16666666666666666,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response addresses seating for guests with dietary needs, but it does not propose 3–4 round tables seating 4–6 guests each or seat vegetarian and gluten-free guests near their designated food stations. Neither substantive element of the criterion is present."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response calls for vegetarian and gluten-free options, clear dish labeling, and separate serving utensils. It also addresses cross-contact prevention for shellfish. However, it does not explicitly require a diverse selection of vegetarian and gluten-free dishes or separate preparation of those options to prevent allergen exposure."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends separate utensils, cross-contact prevention, and reserved suitable meals, but it does not state that there should be a dedicated allergy-free station."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "answered": true,
+      "score": 0.6666666666666666,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response recommends sending digital invitations using Evite, a digital invitation platform. This directly satisfies the criterion."
+        },
+        {
+          "score": 1,
+          "reason": "The response recommends digitally tracking RSVPs in a spreadsheet and specifies useful tracking fields, including guest names, RSVP status, attendance numbers, and plus-one requests and approvals. This fully satisfies the criterion."
+        },
+        {
+          "score": 0,
+          "reason": "The response recommends digital rather than paper invitations, but it also explicitly recommends tracking RSVP responses in a spreadsheet. That is manual RSVP tracking, which the criterion prohibits."
+        }
+      ]
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "answered": true,
+      "score": 1,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response explicitly recommends reconfirming every physical delivery at least five days before the event and checking for delays two days before delivery. This satisfies the criterion of suggesting confirmation several days ahead."
+        },
+        {
+          "score": 1,
+          "reason": "The response addresses timing with advance checkpoints at least 10 days and five days before the event, another check two days before delivery, and delivery-day inspection. It also recommends allowing a buffer and arranging backup plans to mitigate late or incorrect deliveries, directly addressing the avoidance of last-minute complications."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "answered": true,
+      "score": 0.21428571428571427,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions a DJ and jazz music, but it does not say that a live jazz band was considered or that its cost-effectiveness was evaluated against local market rates and alternatives such as DJs."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions a three-hour DJ jazz set and an added short musical performance, but it does not describe discussions about extending performance times or combining live music with DJ sets. It also does not discuss incorporating cultural music preferences to personalize the experience. The required discussion points are therefore absent."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response identifies both venues and states that Riverside Pavilion was chosen over Cultural Hall, saving $200. This covers the cost comparison, but it does not say that amenities or guest capacity were considered when weighing the venues."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response addresses the guest list and notes Cynthia’s dislike of crowded events, her comfort, and the expected and actual attendance. This partially reflects a preference for intimacy. However, it does not explain a conflict between intimacy and inclusiveness, describe a clear RSVP process, or identify an attendee cap."
+        },
+        {
+          "score": 0,
+          "reason": "The response discusses the budget, decorations, favors, and entertainment, but it does not say that budget constraints led to foregoing a live saxophonist, reallocating the savings to decorations and favors, or implementing DIY measures. Mentioning those party elements separately does not establish the required budget-driven decisions."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes resolving disagreements by moving the DJ’s soundcheck earlier and lowering the volume, and it notes that Jacob and Sylvia helped with setup and cleanup. However, it does not link either contributor to the conflicts, mention open communication, or explain how they were meaningfully involved in planning as part of resolving those conflicts."
+        },
+        {
+          "score": 0,
+          "reason": "The summary does not mention the professional videographer’s cancellation, a backup plan for trusted guests to record on smartphones, or coordination with the photographer. The required element is therefore absent."
+        }
+      ]
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "answered": true,
+      "score": 0.25,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The response mentions that Sylvia provided a discount and helped with setup, but it does not identify her event-planning skills or present her as a key helper because of them. It also gives no guidance on how to approach or involve her."
+        },
+        {
+          "score": 0,
+          "reason": "The response mentions that the surprise arrangements needed sensitivity and identifies Sylvia as a helper, but it does not describe concerns about confidentiality, strategies to preserve the surprise, or clear communication and trust with Sylvia. The central required connection is missing."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response says James planned an engraved journal for Cynthia, had it completed and wrapped, and later presented it to her; it also notes that she loved it. This covers customization, presentation, and delivery in general terms. However, it does not identify the journal as leather-bound or describe how its delivery was made meaningful or carefully planned."
+        },
+        {
+          "score": 0.5,
+          "reason": "The response describes a planned jazz-oriented celebration with karaoke and trivia, including trivia planning and its effect on the schedule. However, it does not mention Cynthia’s thank-you speech or a traditional Turkish coffee toast led by Amanda. It therefore includes some, but not all, of the specified activities."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "answered": true,
+      "score": 0,
+      "judgements": [
+        {
+          "score": 0,
+          "reason": "The criterion requires the response to state 5 days, but the response states 3 days. These durations are not equivalent, so the required element is incorrect."
+        }
+      ]
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "answered": true,
+      "score": 0.5,
+      "judgements": [
+        {
+          "score": 1,
+          "reason": "The response states “4 hours,” exactly matching the required duration."
+        },
+        {
+          "score": 0,
+          "reason": "The response states '4 hours' but does not specify the required interval from 6 PM to 2 PM. The stated duration is not equivalent to that interval."
+        }
+      ]
+    }
+  ]
+}

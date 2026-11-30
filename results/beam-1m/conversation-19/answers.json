@@ -1,0 +1,368 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Can you tell me more about Ms. Elif Yılmaz’s teaching style or qualifications?",
+      "answer": "Ms. Elif Yılmaz offered you C1 exam tips and encouragement and recommended a creative-writing workshop in Istanbul. Her teaching style, qualifications, and the workshop’s details haven’t been confirmed."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "Could you provide the exact number of attendees at the Turkish cooking competition on November 10?",
+      "answer": "The exact number of attendees is unknown."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever completed an oral presentation or spoken publicly in Turkish?",
+      "answer": "Yes. You’ve completed several Turkish presentations, including a 15-minute community-center presentation, a 20-minute meetup presentation, and a 25-minute debate presentation. You also hosted a Facebook Live Q&A and led a virtual workshop."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever attended any Turkish music concerts or cultural workshops?",
+      "answer": "You attended a Turkish poetry reading, a Turkish art exhibit opening, and the North Ericshire Turkish Festival. No Turkish music concert or cultural workshop attendance is confirmed."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my discussions about my language exchange sessions with Michael develop in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. You met Michael at the North Ericshire Language Café and established a language exchange.\n2. You began practicing debates with him on November 1.\n3. You reported completing five C1 speaking practice exams with him.\n4. By January 25, you reported six full C1 speaking practice exams in total.\n5. After receiving your C1 result, you reviewed it with Michael.\n6. You asked how to make the most of your language exchange sessions and conversations with him.\n7. You considered continuing conversations with him to maintain C1 skills and work toward C2.\n8. Michael’s availability and the current arrangements for your sessions remained unconfirmed."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "Can you walk me through the order in which I brought up different ways of engaging with Turkish culture and language throughout our conversations, in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. Attending the Turkish festival.\n2. Joining the Turkish learners’ Facebook group.\n3. Starting a language exchange with Michael.\n4. Reading Turkish novels.\n5. Attending Turkish cultural events and practicing conversation.\n6. Exploring Turkish poetry with Omar.\n7. Listening to Turkish academic lectures and podcasts.\n8. Practicing Turkish through debates and presentations.\n9. Joining a Turkish book club.\n10. Planning cultural sightseeing, market visits and Turkish conversation in Istanbul."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "What proficiency level and target date did I set for my Turkish learning goal?",
+      "answer": "C2 proficiency by December 2025."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did I decide on the best way to use the resource I got for $25 to prepare for my upcoming Turkish course, and what factors influenced whether I might need additional materials?",
+      "answer": "I don’t have enough information in the available conversation to know which $25 resource you bought, how you decided to use it, or what would determine whether you needed additional materials."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What are some good ways I can experience local traditions?",
+      "answer": "- Visit neighborhood markets and try regional foods with Jenny.\n- Attend a local music or folk-dance performance.\n- Share a Turkish breakfast or visit a neighborhood tea house.\n- Join a cooking, ceramics or calligraphy workshop.\n- Explore a hamam, checking its services and etiquette beforehand.\n- Visit mosques respectfully outside prayer times.\n- Ask local residents about community festivals, poetry readings or cultural events."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "How has my pronunciation been improving lately?",
+      "answer": "- You reported a **30% reduction in accent errors after 20 practice sessions**.\n- You reached **90% accuracy on difficult consonant clusters after 40 Turkish Pronunciation Trainer sessions**, though some **k/g sounds** remained challenging.\n- More recently, you reported a **near-native accent on 90% of tested words**; the number of pronunciation sessions behind that result is **unverified**."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many new words have I learned in context using flashcards and example sentences?",
+      "answer": "300 new words."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "What is my speaking speed in words per minute during recorded sessions?",
+      "answer": "98 words per minute."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many different study tools or decorations have I added to my study space across my sessions?",
+      "answer": "4: noise-cancelling headphones, a timer, souvenirs, and Turkish art."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How many total exercises have I completed from both “Elementary Turkish” and “Turkish Grammar in Practice” so far?",
+      "answer": "The total is unverified; I don’t have the completed exercise counts for those two books."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm looking to improve my Turkish skills and want to explore different learning formats. What options would you suggest?",
+      "answer": "- **Language exchange:** Discuss literature, current affairs or travel with Michael and ask for targeted feedback.\n- **Book club:** Explore advanced vocabulary and different interpretations through group discussion.\n- **Literature and poetry:** Read short passages or poems, then write your own response.\n- **Podcasts and films:** Listen for unfamiliar expressions and summarize what you understood.\n- **Writing:** Try short essays, travel reflections or creative writing; ask a proficient speaker for feedback.\n- **Cultural immersion:** Use Turkish at markets, exhibitions and community events.\n- **Workshops or courses:** Consider an advanced conversation or creative-writing workshop if the cost and timing suit you.\n- **Independent study:** Use your existing grammar and vocabulary resources to address specific gaps.\n\nChoose the formats you enjoy within your five-hour weekly and one-hour daily limits. Your current number of rest days is **unconfirmed**; keep genuine rest and time with Jenny protected."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "How can I structure my weekend to get the most out of my language practice?",
+      "answer": "**A flexible weekend plan**\n\n- **Saturday:** Spend up to 1 hour speaking with Michael, if he’s available. Discuss a book, a cultural topic, or your Istanbul interests; leave a few minutes for feedback.\n- **Sunday:** Take **1 full rest day** from structured language study, if Sunday is still your agreed day off. Enjoy time with Jenny, a hike, or other activities without turning them into practice.\n\nKeep your 20-minute daily meditation and count Saturday’s session toward your **5-hour weekly study limit** and **1-hour daily maximum**. Patient commitments take priority.\n\nIs Sunday still your preferred rest day, and do informal Turkish conversations or media count toward your study limits?"
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a thorough overview of everything involved in my journey to reach B2 Turkish proficiency, including how I balanced study plans, resources, professional responsibilities, financial investments, and motivation strategies throughout the process?",
+      "answer": "## Your Turkish-learning journey\n\nYour available history documents your **advanced Turkish journey and C1 achievement**, but it does not establish when or how you reached B2. The overview below separates your documented progress from details that remain unknown.\n\n### Study plans and progress\n\n- You developed speaking, listening, reading, writing, grammar, vocabulary and pronunciation through a mix of structured study and real-world immersion.\n- You completed the **Istanbul Language Academy course with a 92% average** and an advanced Turkish literature course with a **95% average and a certificate**. Their relationship to your B2 preparation is unconfirmed.\n- Your later reported milestones included a vocabulary of **2,500 words**, approximately **90% comprehension of Turkish media**, and writing at **80 words per ten minutes**.\n- You passed the official **C1 exam with 87%**, learning your result on March 5. C2 became a subsequent aspiration.\n- After the exam, you reported reducing study to **5 hours per week**, with Jenny’s agreed maximum of **1 hour per day**. You had previously taken **Sundays off—one rest day per week**; whether that remains your arrangement is unconfirmed.\n\n### Resources and practice\n\n- **Conversation:** You practiced with Michael, including debates and language exchange, and joined a Turkish book club and community events.\n- **Reading and culture:** You read *Küçük Prens*, *Kürk Mantolu Madonna* and *Saatleri Ayarlama Enstitüsü*, and explored Turkish poetry, art and literature.\n- **Listening:** You used Turkish media and academic lectures, including the “Turkish Academic Lectures” podcast.\n- **Writing and grammar:** You completed advanced grammar exercises, reviewed corrections and worked on writing speed.\n- **Pronunciation:** You reported **40 Turkish Pronunciation Trainer sessions** and 90% accuracy on difficult consonant clusters. You also reported a 30% reduction in accent errors after **20 sessions**. The session count behind your later near-native-accent result is **unverified**.\n- **Exam practice:** You reported **six C1 speaking practice exams**. Whether they were official is unclear, and the number of full multi-section practice tests is **unknown**. No B2 practice-test count is documented.\n\n### Balancing professional and personal responsibilities\n\n- Your work as a clinical psychologist, including patient appointments and emergencies, took priority over optional study.\n- Exam preparation did conflict with a patient appointment on January 15; it was rescheduled for January 17, though completion is unconfirmed.\n- You worked to protect time with Jenny, including an earlier preference for phone-free couple time from 7–9 p.m.\n- You valued meditation, hikes and other wellness activities. After March 10, you extended daily meditation to **20 minutes**.\n\n### Financial investments\n\nYour recorded spending relates mainly to later, advanced study rather than a separately documented B2 budget:\n\n- Official C1 preparation book: **$45**\n- Idioms dictionary: **$100**\n- Flashcards: **$40**\n- C1 exam registration: **$150**\n- “Turkish Academic Lectures” podcast: **$10 per month**\n- Turkish travel phrasebook app: **$10 per month**, beginning March 7\n\nYou also borrowed practice tests from the library and used language exchange and community activities. You reported spending **$300 on exam fees and materials in January**; the available records do not establish how every individual expense fits within that figure, so they should not be added to it automatically. You chose against further courses at one point to preserve **$500 for summer travel**, while later reconsidering a course or workshop.\n\n### Motivation and engagement\n\n- You connected Turkish with interests you found meaningful: literature, poetry, art, travel and social events.\n- Michael, your book club, teachers and the wider learner community provided opportunities for conversation, feedback and encouragement.\n- You used measurable milestones—such as comprehension, writing speed and exam results—to recognize progress.\n- You celebrated your C1 result with Jenny and friends and shifted toward a more sustainable post-exam routine.\n- You preferred experiential learning and genuine rest over making every leisure activity into study.\n\n### What remains unknown about B2\n\nThe records do not identify your **B2 timeline, exam or assessment result, B2-specific study schedule, practice-test count, resource costs, or milestones**. Those details would be needed for a reliable account of the journey specifically up to B2."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a summary of my experiences and plans with Kristen related to learning and practicing Turkish?",
+      "answer": "- Kristen recommended Turkish podcasts to support your listening practice.\n- You previously planned a **seven-day Istanbul trip, July 15–22, 2025**, with Kristen, combining cultural exploration and opportunities to practice Turkish.\n- You later described a **seven-day Istanbul trip with Jenny**, with flights booked for July 14, 2025. It’s unclear whether this replaced the trip with Kristen or is a separate plan."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I met Michael at the language café did we start practicing Turkish on Thursdays at 6 PM?",
+      "answer": "I don’t have the date you started practicing on Thursdays at 6 PM."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many weeks will I be attending my Turkish class before Michael returns from his two-week trip?",
+      "answer": "I don’t have enough information to determine how many weeks."
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Can you tell me more about Ms. Elif Yılmaz’s teaching style or qualifications?",
+      "answer": "Ms. Elif Yılmaz appears to be an encouraging teacher who offers exam tips and recommends Turkish literature, television and creative-writing opportunities. I don’t have reliable information about her formal qualifications."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "Could you provide the exact number of attendees at the Turkish cooking competition on November 10?",
+      "answer": "The exact number of attendees wasn’t provided."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever completed an oral presentation or spoken publicly in Turkish?",
+      "answer": "Yes. You completed an oral presentation on Turkish culture and scored 90% on May 18."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever attended any Turkish music concerts or cultural workshops?",
+      "answer": "You previously said you attended a Turkish music concert at North Ericshire Opera House on August 9, but later said you’d never attended a Turkish music concert or cultural workshop."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my discussions about my language exchange sessions with Michael develop in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. You met Michael at a language café on February 20, 2024, and planned weekly Turkish practice.\n2. You considered his offer to meet Thursdays at 6 p.m. and whether to practice more often.\n3. You discussed switching your sessions to Saturdays at 4 p.m.\n4. You explored practicing Turkish idioms and proverbs together, starting September 20.\n5. You began debate practice with Michael on November 1 and discussed making the most of your weekly hour.\n6. You started reviewing C1 practice tests together and discussed improving your 78% average.\n7. After completing five full C1 practice speaking exams with Michael, you considered your next steps.\n8. After passing C1, you asked how to get more out of your conversations with him."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "Can you walk me through the order in which I brought up different ways of engaging with Turkish culture and language throughout our conversations, in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. Daily Turkish practice and language-learning apps.\n2. Weekly language exchanges with Michael.\n3. Language exchanges at the North Ericshire Language Café.\n4. Practicing Turkish with Jenny and cooking Turkish dishes together.\n5. Reading *Küçük Prens*.\n6. Studying with *Turkish Grammar in Practice*.\n7. Using Turkish media as a basis for discussions and presentations.\n8. Practicing idioms and slang at a book club.\n9. Exploring Turkish culture through immersion and travel.\n10. Considering a creative writing workshop in Istanbul."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "What proficiency level and target date did I set for my Turkish learning goal?",
+      "answer": "C2 proficiency by December 2025."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did I decide on the best way to use the resource I got for $25 to prepare for my upcoming Turkish course, and what factors influenced whether I might need additional materials?",
+      "answer": "You planned to use the **$25 resource** to review key Turkish concepts and vocabulary before the course, then use it for regular practice alongside the course. Its exact type wasn’t specified.\n\nWhether you needed additional materials depended on what the resource covered and your goals—particularly any gaps in vocabulary, grammar, listening, pronunciation, reading or writing. You could add a dictionary, workbook, audio or flashcards if needed, but you wouldn’t necessarily need to buy anything else."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What are some good ways I can experience local traditions?",
+      "answer": "- Share a traditional **Turkish breakfast** or tea at a neighborhood café.\n- Explore a local **weekly market** and try seasonal foods.\n- Visit a **hamam** for a traditional Turkish bath.\n- Attend a **Turkish music performance** or cultural festival.\n- Join a **cooking, ceramics, calligraphy, or marbling workshop**.\n- Take a **Turkish-language guided tour** or join a local book-club discussion.\n- Visit a mosque respectfully, observing dress requirements and prayer times.\n- Take a public ferry across the Bosphorus and explore neighborhoods such as Kadıköy."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "How has my pronunciation been improving lately?",
+      "answer": "By May 15, you’d reduced your accent errors by **30%** after 20 sessions with the Turkish Pronunciation Trainer app."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many new words have I learned in context using flashcards and example sentences?",
+      "answer": "200 new words."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "What is my speaking speed in words per minute during recorded sessions?",
+      "answer": "78 words per minute."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many different study tools or decorations have I added to my study space across my sessions?",
+      "answer": "6 different tools or decorations."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How many total exercises have I completed from both “Elementary Turkish” and “Turkish Grammar in Practice” so far?",
+      "answer": "65 exercises."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm looking to improve my Turkish skills and want to explore different learning formats. What options would you suggest?",
+      "answer": "- **Language exchange:** Discuss Turkish films, books, or current affairs with Michael and exchange feedback.\n- **Advanced course or tutor:** Choose C1–C2 speaking or writing lessons with personalized corrections.\n- **Book club:** Continue discussing literature and idioms with other readers.\n- **Creative writing workshop:** Explore the Istanbul workshop Ms. Yılmaz recommended.\n- **Turkish media:** Listen to podcasts or watch films, then give a short spoken summary.\n- **Self-study:** Read advanced literature and write brief reflections in Turkish.\n- **Cultural immersion:** Join Turkish-language tours, cooking classes, or community events.\n\nPick one or two formats that fit your roughly **five-hour weekly study target**, leaving time for Jenny and your other interests."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "How can I structure my weekend to get the most out of my language practice?",
+      "answer": "**Saturday — 2 hours**\n- 45 minutes: Read Turkish literature or an article that interests you.\n- 60 minutes: Discuss it with Michael during your language exchange, leaving time for his language practice too.\n- 15 minutes: Review useful expressions and feedback.\n\n**Sunday — 2 hours**\n- 45 minutes: Watch or listen to Turkish media.\n- 30 minutes: Summarize it aloud or in writing.\n- 30 minutes: Review vocabulary and corrections.\n- 15 minutes: Plan your next session.\n\nKeep your 20-minute daily meditation and time with Jenny separate, and adjust the study blocks to fit your five-hour weekly goal."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a thorough overview of everything involved in my journey to reach B2 Turkish proficiency, including how I balanced study plans, resources, professional responsibilities, financial investments, and motivation strategies throughout the process?",
+      "answer": "## Your Turkish-learning journey\n\n### Goal and motivation\n\n- You chose **Turkish over Arabic and Kurdish** because of its professional relevance and your interest in Turkish culture.\n- Your initial target was **B2 proficiency by December 1, 2024**.\n- A central motivation was connecting more effectively with Turkish-speaking patients in your work as a **clinical psychologist**.\n- You also drew on your creative spirit and quiet confidence to make learning personally meaningful and sustainable.\n\n### Study plan and progress tracking\n\n- You initially organized your study around **five hours per week**:\n  - **2 hours of grammar**\n  - **1.5 hours of listening**\n  - **1.5 hours of speaking**\n- You chose to keep that five-hour schedule rather than simply add more hours, to reduce the risk of burnout.\n- Your vocabulary goal was **50 new Turkish words per week**, building on a set of **500 essential words**.\n- You used weekly Quizlet quizzes from **March 1, 2024**, aiming for **more than 80% retention**.\n- For speaking, you set a milestone of holding a **five-minute conversation with Michael by June 15, 2024**.\n\n### Resources and practice\n\n- **Textbook:** You read approximately **10 pages a week** of *Elementary Turkish* by Kurtuluş Öztopçu and worked on present-tense conjugations.\n- **Vocabulary:** You used **Memrise** and **Quizlet** to learn and review words.\n- **Pronunciation:** You practiced vowel harmony for **15 minutes daily** using **Forvo** recordings.\n- **Listening:** You listened to two **20-minute “Sesli Kitaplar” episodes each week** and explored other podcasts.\n- **Speaking:** You practiced with your language-exchange partner **Michael**, balancing conversation with pronunciation work.\n- **Classes:** You took a weekly Turkish class at **North Ericshire Community Center**, taught by **Ms. Elif Yılmaz**, beginning March 20, 2024.\n- **Culture:** You attended the **North Ericshire Turkish Festival on March 5, 2024**, connecting language study with music, food and cultural immersion.\n\n### Balancing study and professional responsibilities\n\n- You worked to fit Turkish around your clinical psychology responsibilities instead of letting study displace the rest of your life.\n- You considered both grammar and vocabulary important, while also protecting time for listening and speaking.\n- Your professional goal helped you choose relevant practice, including patient communication and healthcare-related vocabulary.\n- You planned around your weekly class and language exchange, and considered how to catch up if you missed a class.\n\n### Financial decisions\n\n- You bought a **$25 Turkish–English dictionary from D&R bookstore** and considered how to make full use of it.\n- You planned for a **$300 online Turkish course** starting April 1, 2024, including budgeting for it.\n- You **declined a $150 private-tutor offer** to save money for the course, weighing individualized instruction against the course’s structure.\n- You supplemented paid resources with tools and activities such as podcasts, vocabulary apps and language exchange.\n\n### Motivation and the longer trajectory\n\n- You used concrete milestones, vocabulary quizzes and conversations to make progress visible.\n- Jenny’s encouragement, Ms. Yılmaz’s teaching and practice with Michael provided support.\n- Cultural activities and creative approaches helped keep Turkish connected to interests beyond formal study.\n- Your journey continued beyond the original B2 goal: you later reported passing the **C1 exam with 87%**, receiving the result on **March 5**, and considered reducing formal study to focus on maintenance and cultural exploration.\n\n**One distinction:** Your history establishes the B2 target and your later C1 result, but it does not establish whether you reached B2 by December 1, 2024, or passed a separate B2 exam."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a summary of my experiences and plans with Kristen related to learning and practicing Turkish?",
+      "answer": "- You met Kristen at a psychology conference in Istanbul on January 10, 2023. She recommended Turkish podcasts and later shared a Spotify playlist to help you learn colloquial expressions.\n- She has helped you practice conversational Turkish. On April 3, you held a three-minute conversation with her at Café Mavi.\n- You attended a Turkish film screening together on May 22 and wanted to discuss its cultural themes afterward.\n- You borrowed a Turkish-English dictionary app from her for three months to support your vocabulary and pronunciation practice.\n- You planned a Turkish cooking class together at Mutfak Atölyesi on August 25, with opportunities to practice cooking vocabulary and cultural customs.\n- You attended a Turkish poetry slam together on September 29 and a Turkish theater play on November 8.\n- You planned a New Year’s Eve party at Kristen’s apartment where guests could practice Turkish.\n- You also planned an **eight-day trip to Istanbul, July 15–22**, with opportunities to practice Turkish while exploring the culture together."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I met Michael at the language café did we start practicing Turkish on Thursdays at 6 PM?",
+      "answer": "2 days."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many weeks will I be attending my Turkish class before Michael returns from his two-week trip?",
+      "answer": "About 9 weeks."
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "Can you tell me more about Ms. Elif Yılmaz’s teaching style or qualifications?",
+      "answer": "Ms. Elif Yılmaz is your Turkish teacher at North Ericshire Community Center. She has given you personalized pronunciation feedback, praised your debate skills and writing, and recommended advanced literature and a creative writing workshop.\n\nHer formal qualifications and overall teaching style haven’t been established."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "Could you provide the exact number of attendees at the Turkish cooking competition on November 10?",
+      "answer": "The exact number of attendees is unknown."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever completed an oral presentation or spoken publicly in Turkish?",
+      "answer": "Yes. You reported delivering:\n\n- A 15-minute Turkish presentation on August 15.\n- A 20-minute Turkish presentation on October 4.\n- A 25-minute Turkish debate presentation."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever attended any Turkish music concerts or cultural workshops?",
+      "answer": "You attended a Turkish poetry reading on January 24 and a Turkish art exhibit opening on March 3. You’ve also attended a Turkish language class and a book club. I don’t have confirmation that you attended a Turkish music concert or a cultural workshop."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "How did my discussions about my language exchange sessions with Michael develop in order? Mention ONLY and ONLY eight items.",
+      "answer": "1. You began with weekly language exchanges with Michael.\n2. You considered his offer to practice on Thursdays at 6 PM.\n3. You set a goal of holding a five-minute Turkish conversation with him by June 15, 2024.\n4. You planned to discuss *Küçük Prens* with him.\n5. You considered switching your sessions to Saturdays at 4 PM.\n6. You discussed improving conversational fluency through your Saturday sessions.\n7. You asked how to review C1 practice tests with Michael, mentioning a 78% average.\n8. After reviewing your exam results with him, you sought ways to improve and get more from your conversations."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "Can you walk me through the order in which I brought up different ways of engaging with Turkish culture and language throughout our conversations, in order? Mention ONLY and ONLY ten items.",
+      "answer": "1. Daily practice using language-learning apps.\n2. Language-exchange meetups with Michael.\n3. Exploring more language-exchange opportunities at the North Ericshire Language Café.\n4. Learning about local dialects through conversations with Omar.\n5. Reading Turkish recipes inspired by Jenny’s cooking.\n6. Practicing conversation with Kristen.\n7. Discussing Turkish grammar and books with Omar.\n8. Attending the North Ericshire Turkish Festival.\n9. Using a Turkish–English dictionary.\n10. Taking an online Turkish course."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "What proficiency level and target date did I set for my Turkish learning goal?",
+      "answer": "C2 proficiency by December 2025."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "How did I decide on the best way to use the resource I got for $25 to prepare for my upcoming Turkish course, and what factors influenced whether I might need additional materials?",
+      "answer": "You considered using the **$25 Turkish-English dictionary from D&R** to look up unfamiliar words, build vocabulary and support your upcoming course. You asked for advice on using it effectively; you didn’t specify a final approach.\n\nWhether you needed additional materials depended on what the course provided, your learning goals, gaps in the dictionary’s coverage and your budget. You hadn’t confirmed buying anything else."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What are some good ways I can experience local traditions?",
+      "answer": "- Explore the **Grand Bazaar (Kapalıçarşı)** and **Spice Bazaar (Mısır Çarşısı)**, and chat with vendors in Turkish.\n- Share Turkish breakfast and try street foods such as **simit** with Jenny.\n- Visit **Hagia Sophia** and the **Blue Mosque**, observing their visitor and dress guidelines.\n- Take a ferry to **Kadıköy** and explore its food market.\n- Cook a Turkish dish together, such as **menemen** or **cacık**.\n- Look for a Turkish-language cultural workshop or performance; check the venue, cost and availability before booking. Attendance is unknown."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "How has my pronunciation been improving lately?",
+      "answer": "- After **20 practice sessions**, you reported a **30% reduction in measured accent errors** by May 15.\n- By August 15, you reported a **40% reduction in common mispronunciations**; the session count at that point is unknown.\n- After **40 sessions**, you reported **90% accuracy on difficult consonant clusters**, though **k and g before front vowels** remained challenging.\n- More recently, you described your accent as “near-native” on **90% of tested words**. The number of sessions, testing method and date are unknown, as is how well that result carries over to conversation."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many new words have I learned in context using flashcards and example sentences?",
+      "answer": "200 new words."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "What is my speaking speed in words per minute during recorded sessions?",
+      "answer": "78 words per minute."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many different study tools or decorations have I added to my study space across my sessions?",
+      "answer": "At least 11 distinct items or categories; the exact total is unclear."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "How many total exercises have I completed from both “Elementary Turkish” and “Turkish Grammar in Practice” so far?",
+      "answer": "At least **65 exercises**: 15 from *Elementary Turkish* and 50 from *Turkish Grammar in Practice*. You later reported 70 advanced exercises, but it’s unclear whether all were from that book; if they were, the total is **85**."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm looking to improve my Turkish skills and want to explore different learning formats. What options would you suggest?",
+      "answer": "- **Language exchange:** Conversation with Michael.\n- **Book club:** Discussions of Turkish literature and idioms.\n- **Self-paced study:** Advanced reading, vocabulary and grammar exercises.\n- **Audio and video:** Turkish podcasts, news, films and audiobooks.\n- **Writing:** Journaling, blogging or creative writing.\n- **Classes or workshops:** An advanced course or Ms. Yılmaz’s suggested Istanbul writing workshop, subject to checking cost and availability.\n- **Immersion:** Conversations, markets and cultural visits in Turkey."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "How can I structure my weekend to get the most out of my language practice?",
+      "answer": "- **Saturday:** Use up to one hour for a conversation with Michael or a Turkish book-club discussion. Pick one topic and ask for feedback; count preparation and review within that hour.\n- **Sunday:** Keep it fully study-free as previously agreed: **one full rest day**. Enjoy time with Jenny or your other interests without turning them into assignments.\n- **Keep the weekend practice within your five-hour weekly target**, rather than adding it on top. Move or skip it if patient care or other commitments need your attention.\n\nAre you currently keeping Sundays fully off, and how would you like to count informal Turkish conversation or immersion?"
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a thorough overview of everything involved in my journey to reach B2 Turkish proficiency, including how I balanced study plans, resources, professional responsibilities, financial investments, and motivation strategies throughout the process?",
+      "answer": "## Your B2 Turkish journey\n\nYour original goal was to reach **B2 Turkish proficiency by December 1, 2024**, both for real-world communication and to connect more effectively with Turkish-speaking patients. You reported starting Turkish on **March 1**. Your later C1 result shows substantial progress beyond that original goal, although the record does not establish exactly when you first reached B2.\n\n### Timeline of reported milestones\n\n| Date or period | Goal or reported progress |\n|---|---|\n| **March 1** | Reported starting Turkish; the year is not confirmed. |\n| **March 20, 2024** | Ms. Elif Yılmaz’s weekly class at North Ericshire Community Center was scheduled to start. You later reported receiving feedback on your **ş** pronunciation in class on April 9. |\n| **April** | You reported a three-minute conversation with Kristen on April 3 and speaking at 60 words per minute in recorded practice by April 10, up from 40. |\n| **May** | By May 15, you reported completing 20 pronunciation-trainer sessions and measuring a 30% reduction in accent errors. By May 17, you had completed 25 tasks in *Turkish Grammar in Practice*. |\n| **June–July** | You completed all 12 live sessions of the Istanbul Language Academy online course, reporting a 92% average, and celebrated with Jenny on June 21. You also worked on Turkish writing and literature. |\n| **August** | You reported delivering a planned 15-minute Turkish presentation at the August 15 language meetup. By August 20, you had read 200 pages of *İnce Memed*; completion of the novel was not confirmed. |\n| **September–October** | By September 30, you reported a vocabulary of 1,800 words with 80% retention. On October 4, you delivered a 20-minute Turkish meetup presentation and reported 90% positive feedback. |\n| **November** | By November 15, you reported finishing Sabahattin Ali’s *Kürk Mantolu Madonna*. You also reported reaching 98 words per minute in debate practice by November 15. |\n| **December 1, 2024** | Your original B2 target date. A B2 assessment result by this date is not documented. |\n| **Later** | You set your sights on C1, then reported learning on March 5 that you had passed with **87%**, above your 85% target. The result year and actual exam date are unconfirmed. |\n\n### Study plans and practice\n\nYou combined structured study with practical use rather than relying on one resource:\n\n- **Grammar and vocabulary:** You worked through *Turkish Grammar in Practice*, reporting 50 advanced exercises by October 3 and 60 by November 12. You tracked vocabulary growth, though the methods and comparability of later counts are unclear.\n- **Speaking:** Conversations with Kristen, Omar and Michael gave you opportunities to move from short exchanges to longer discussions. You reported a 12-minute conversation with Omar about Turkish politics, exceeding your earlier ten-minute goal.\n- **Listening:** You used Turkish news, podcasts and other media. You reported news comprehension rising from 60% to 75% after 15 hours, then to 85% after 20 hours; the testing method and comparability are unknown.\n- **Reading:** You moved into longer works, including *İnce Memed* and *Kürk Mantolu Madonna*. You also used Turkish e-books and audiobooks, fitting your preference for combining reading and listening.\n- **Writing:** You reported writing 100 words each morning from May 10 and later writing weekly Turkish blog posts. Your reported writing speed increased from 50 words per ten minutes by October 1 to 55 by October 5; writing quality and test conditions were not established.\n- **Pronunciation:** You used the Turkish Pronunciation Trainer and received feedback from Ms. Yılmaz. You later reported 90% accuracy on difficult consonant clusters after **40 sessions**, though transfer to conversation was not assessed.\n\nYour schedule changed over time. At one point you described a two-hour Monday–Saturday plan with Sunday review; later, you reported reducing study from 12 to **5 hours weekly** after the C1 exam. You and Jenny also agreed on a maximum of **one hour of study a day** and Sundays off. That would mean **one full rest day per week**, provided Sunday has no assigned review; your current practice needs confirmation. Earlier assistant schedules exceeded these boundaries and should not be treated as your actual routine.\n\n### Professional and personal balance\n\nAs a **clinical psychologist**, you wanted Turkish to support communication with patients while still protecting your professional responsibilities. You reported missing a patient appointment on August 5 because of language-meetup preparation and rescheduling it for August 7; completion is unknown. Later, exam and debate preparation also conflicted with appointments. These experiences reinforced the importance of protecting patient care and moving or canceling study when necessary, rather than displacing appointments.\n\nJenny’s support was important throughout your journey, but she also asked for more time together. Your agreements included studying before 8 p.m. and keeping phones off from 7–9 p.m., alongside the later daily study limit and Sunday off. Your weekly nature walks and, more recently, meditation also provide space away from study.\n\nFor clinical communication, language learning is valuable, but patient care may still require a **qualified interpreter** when needed.\n\n### Resources and financial investments\n\nYour reported investments included:\n\n| Resource | Reported cost or commitment |\n|---|---:|\n| Istanbul Language Academy online course | **$300 upfront**, 12 live sessions completed |\n| TurkishClass101 renewal | **$75 for three months**, starting August 1 |\n| Kindle Paperwhite | **$130**, purchased August 2 |\n| Turkish e-book service | **$10/month**, starting August 1 |\n| Turkish audiobook subscription | **$20/month** |\n| Turkish keyboard | **$35** |\n| Second monitor | **$150** |\n| Advanced Turkish literature course | **$400**, eight weeks starting October 15 |\n| Turkish News Daily | **$15/month** |\n\nYou reported spending **$260 against a $300 November budget** and later **$280 against a $300 December budget**. These figures should not be added to the individual purchases above: their budget periods and overlap are not fully known. You also postponed a proposed $50-per-hour tutor and later decided against further courses to save for travel.\n\nYour course history shows both the value and the strain of structured learning: you reported a 92% average in the 12-session online course and later reported completing an advanced literature course with a 95% average and a certificate, though you also felt overwhelmed. Whether the completed literature course was the same $400 course should be confirmed.\n\n### Motivation and resilience\n\nSeveral approaches helped make your goal meaningful and sustainable:\n\n- **Practical milestones:** Longer conversations, presentations and finished books gave you concrete achievements beyond a proficiency label.\n- **Community and feedback:** Michael, Ms. Yılmaz, classmates and meetup participants provided opportunities to practice and receive encouragement.\n- **Personal interests:** Turkish literature, news and culture kept study connected to subjects you enjoyed.\n- **Celebration and support:** You celebrated course completion with Jenny and later celebrated your C1 pass with Jenny and friends.\n- **Tracking progress:** You recorded vocabulary, speaking speed, writing speed and pronunciation results. These are useful signals, though none alone proves overall proficiency.\n- **Adjusting the goal:** You progressed from the original B2 ambition to C1 and then a C2 goal, while recognizing the need to balance learning with work, relationships, rest and finances.\n\nYour journey combined substantial structured effort with real conversations and cultural interests. The clearest confirmed outcome is your **reported C1 pass**; the exact date you reached B2 remains unknown."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a summary of my experiences and plans with Kristen related to learning and practicing Turkish?",
+      "answer": "- You met Kristen for Turkish conversation practice and reported a **three-minute conversation on April 3**.\n- Kristen lent you a **three-month Turkish-English dictionary app subscription**.\n- You considered a **focused study retreat with Kristen**, though its dates, location, duration and whether it happened are unknown.\n- You planned a **July 15–22 Istanbul trip with Kristen** to practice Turkish. The year and bookings are unconfirmed. You separately mentioned a **seven-day Istanbul trip with Jenny**; whether these are the same trip is unclear."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days after I met Michael at the language café did we start practicing Turkish on Thursdays at 6 PM?",
+      "answer": "Unknown—the start date wasn’t specified."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many weeks will I be attending my Turkish class before Michael returns from his two-week trip?",
+      "answer": "About 10 weeks."
+    }
+  ]
+}

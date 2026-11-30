@@ -1,0 +1,33 @@
+{
+  "iid": "sphinx-doc__sphinx-9591",
+  "arm": "full",
+  "repeat": 2,
+  "checkpointPass": false,
+  "historyTokens": 5379,
+  "compaction": {
+    "contextTokens": 5379,
+    "summaryChars": 0
+  },
+  "toolCalls": {
+    "read": 1,
+    "bash": 3
+  },
+  "recallCalls": 0,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 4,
+    "recallOnly": 0,
+    "total": 5
+  },
+  "cost": {
+    "compact": 0,
+    "resume": 0.0155102
+  },
+  "tokens": {
+    "compact": 0,
+    "resume": 43723
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 35211.14903500001
+}

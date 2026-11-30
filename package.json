@@ -1,0 +1,42 @@
+{
+  "name": "vcc-hybrid",
+  "version": "0.1.0",
+  "description": "Compaction for Pi that keeps a rewritten state index next to the pi-vcc summary",
+  "license": "MIT",
+  "repository": "github:choam2426/vcc-hybrid",
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "extensions": [
+      "./extension/index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-agent-core": "*",
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*",
+    "typebox": "*"
+  },
+  "scripts": {
+    "pi:vanilla": "node scripts/pi.mjs vanilla",
+    "pi:vcc": "node scripts/pi.mjs vcc",
+    "bench:practice": "node bench/practice.mjs",
+    "bench:practice:panel": "node bench/practice-panel.mjs",
+    "bench:beam": "node bench/beam.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.mjs",
+    "charts": "node scripts/charts/render.mjs && node scripts/charts/diagram.mjs"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "1.6.0",
+    "@earendil-works/pi-coding-agent": "1.6.0",
+    "@sting8k/pi-vcc": "0.12.0",
+    "jiti": "2.7.0",
+    "typescript": "7.0.2",
+    "@earendil-works/pi-agent-core": "1.6.0",
+    "@earendil-works/pi-tui": "1.6.0",
+    "typebox": "1.4.7"
+  }
+}

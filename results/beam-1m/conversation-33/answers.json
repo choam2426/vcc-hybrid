@@ -1,0 +1,368 @@
+{
+  "vanilla": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What specific jazz trivia questions did Patricia prepare for the game?",
+      "answer": "The specific jazz trivia questions Patricia prepared were not recorded."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What was the content and length of Nancy’s toast during the surprise party?",
+      "answer": "The content and length of Nancy’s toast were not established."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever attended coffee meetings with Cynthia?",
+      "answer": "There’s no confirmed record that you attended coffee meetings with Cynthia."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever visited Riverside Pavilion to check on the event setup details?",
+      "answer": "You haven’t confirmed that you visited Riverside Pavilion to check the setup details."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "Can you walk me through the order in which I brought up different aspects of the party entertainment and related preparations throughout our conversations, in order? Mention ONLY and ONLY eleven items.",
+      "answer": "1. Selected the DJ and discussed a jazz playlist.\n2. Booked the SnapFun photo booth.\n3. Chose a Vintage Jazz backdrop.\n4. Planned trivia and selected gift-card prizes.\n5. Booked a photographer and considered smartphone video after the videographer cancelled.\n6. Prepared the Memory Lane slideshow.\n7. Rehearsed trivia with Nancy and Patricia.\n8. Finalized the playlist and trivia with Nancy.\n9. Tested the slideshow and projector.\n10. Tested the music equipment and arranged the DJ soundcheck.\n11. Set the DJ start, photo-booth opening, and trivia times."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different ways Jacob contributed to the party evolve throughout our conversations in order? Mention ONLY and ONLY five items.",
+      "answer": "1. Helping with decoration delivery and setup.\n2. Picking up Cynthia and coordinating her arrival.\n3. Cleaning up the venue with Sylvia.\n4. Drawing on his previous event experience to plan picnic games.\n5. Organizing inclusive activities for guests of different ages and interests."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "What specific types of dishes did I say need to be avoided to keep the food safe for Cynthia?",
+      "answer": "Shellfish-containing dishes."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "What approach did you recommend to make sure all dietary needs were properly addressed and the event ran smoothly after the tasting session?",
+      "answer": "Follow up with Taste of Turkey to confirm the final menu, dietary requests, ingredient and cross-contact controls, quantities, and service arrangements; then share the confirmed details with the planning team and relevant guests."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What should I know about getting to the venue on April 19?",
+      "answer": "- **Venue:** Riverside Pavilion.\n- **Parking:** Confirm the reservation; earlier figures conflict between 20 and 25 spaces.\n- **Accessibility:** Check the accessible route and ask Amanda about her current mobility and seating needs.\n- **Arrivals:** Decoration delivery was planned for 2 p.m.; the DJ soundcheck was reportedly scheduled for 5:30 p.m. Confirm both before traveling.\n- **Pickup:** Jacob’s plan involved Cynthia’s Elm Street home and a 6:20 p.m. arrival target, but execution is unverified."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What options do I have for the food at the event?",
+      "answer": "- **Taste of Turkey catering:** A quoted three-course menu at $25 per person; confirm the final menu and pricing.\n- **Simplified catered menu:** Fewer dishes or buffet-style service.\n- **Self-catering:** Prepare picnic-friendly food at home.\n- **Potluck:** Invite guests to contribute dishes.\n- **Hybrid:** Cater main dishes and provide sides or desserts yourselves.\n- **Dietary-inclusive options:** Offer vegetarian and gluten-free choices; confirm allergies and cross-contact controls with the caterer."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many guests with vegetarian diets should I plan catering options for?",
+      "answer": "6 guests."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How many guests have requested plus-ones, and what is the total catering count based on that?",
+      "answer": "The number of guests who requested plus-ones and the resulting catering count are not confirmed. The reported attendance was 34; check the RSVP roster to determine the catering count."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many guests have special dietary needs between vegetarians and gluten-free attendees combined?",
+      "answer": "9 guests, assuming no overlap."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Given Cynthia's shellfish allergy, 6 vegetarians, 3 gluten-free guests, and 22 confirmed RSVPs, how should I optimally allocate seating and menu options to ensure safety and satisfaction for all attendees?",
+      "answer": "- **Confirm privately:** Verify Cynthia’s shellfish allergy, the six vegetarian and three gluten-free counts, any overlap, other allergies, and accessibility needs among the 22 RSVPs.\n- **Seating:** Seat Cynthia where she is comfortable and can easily identify her meal. Mix guests by preference rather than dietary requirement; ask Amanda about her current seating and access needs. Keep aisles clear.\n- **Shellfish safety:** If the allergy is confirmed, request a shellfish-free menu and confirm ingredients, preparation surfaces, utensils, and cross-contact controls with the caterer. Label Cynthia’s meal and confirm it with her before serving.\n- **Menu:** Plan at least six vegetarian and three gluten-free meals, adjusting for confirmed overlap. Offer a substantial vegetarian **and** gluten-free option, plus suitable sides and desserts. Provide the caterer with confirmed individual meal counts rather than assuming everyone’s needs are separate.\n- **Service:** Clearly label dishes, use separate serving utensils, and designate a knowledgeable contact for ingredient questions. Reserve special meals so they reach the intended guests."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning to invite guests to my event soon. What are some effective ways to send invitations and keep track of who’s coming?",
+      "answer": "- Send digital invitations through Evite, email, or a private group message. Include the date, time, location, RSVP deadline, and contact details.\n- Offer a phone or paper invitation to guests who prefer one.\n- Track each guest in a shared spreadsheet with columns for invitation sent, RSVP status, number attending, and follow-up.\n- Request dietary and accessibility needs privately.\n- Send a reminder before the RSVP deadline and follow up individually with anyone who hasn’t replied."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "How should I organize the schedule for checking on upcoming deliveries to keep everything on track?",
+      "answer": "- **At least 10 days before:** Confirm each vendor’s delivery date, time window, location, contact, and outstanding payment.\n- **At least 5 days before:** Reconfirm every physical delivery and arrange a backup contact or pickup plan.\n- **2 days before:** Check for delays and confirm someone is available to receive each order.\n- **Delivery day:** Check tracking, confirm receipt, and inspect quantities and condition.\n- **Track everything** in a shared list: item, vendor, delivery date, assigned person, status, and follow-up deadline. Flag delays immediately."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a detailed summary of how everything came together for the party planning, covering all the key decisions, challenges, and solutions that shaped the final event?",
+      "answer": "## Party planning summary\n\n### Vision and venue\n- **Venue:** Riverside Pavilion was selected for $300, and a $300 deposit was reportedly paid.\n- **Atmosphere:** The party followed a **Vintage Jazz** theme with navy and gold, orchids and roses, balloons, fairy lights, and handmade details.\n- **Guest comfort:** A quiet lounge with 10 chairs and cushions was arranged; four guests reportedly appreciated it. Parking was coordinated with the venue manager, though the records conflict on whether 20 or 25 spaces were reserved.\n\n### Guests and invitations\n- Digital invitations were reportedly sent March 14, followed by five paper invitations delivered April 16 and a final reminder April 18.\n- **34 guests attended.** Earlier expected counts, a cancellation, early departures, and favor quantities still need to be reconciled against the roster.\n\n### Food and drinks\n- **Taste of Turkey** was selected at a quoted $25 per person for a three-course meal.\n- Earlier planning identified six vegetarians and three gluten-free guests; final counts, overlap, allergies, and cross-contact controls remain unverified. The caterer reportedly reconfirmed a no-shellfish menu on April 16.\n- Patricia’s 40 jazz-themed cupcakes were delivered April 16 and stored at Nancy’s house.\n- A $45 Turkish coffee set was purchased, and Amanda was confirmed to lead a 9:45 p.m. toast.\n\n### Decorations and setup\n- All **20 of 20 centerpieces** were completed by April 17; making them at home reportedly saved about $80.\n- Three BrightLights LED uplights were rented for $90, delivered April 16, and tested April 19. A faulty bulb was replaced.\n- A photo-booth backdrop was selected. An April 19 delivery and helper setup plan was accepted, though supplier confirmation and execution remain unverified.\n- A tent rental was cancelled April 19 after a clear forecast for April 20.\n\n### Music and entertainment\n- A DJ was reportedly paid $150, and the SnapFun photo booth cost $200. The reported schedule included a **6:30 p.m. DJ start**, a **7 p.m. booth opening**, and **9 p.m. trivia**.\n- A soundcheck scheduling disagreement was reportedly resolved by moving it from 6 p.m. to 5:30 p.m. Michael tested music equipment April 19.\n- Nancy and Patricia rehearsed trivia April 10; the user and Nancy finalized trivia and the playlist April 16. Gift cards worth $30 were selected as prizes.\n- The *Memory Lane* slideshow was loaded and tested on Patricia’s laptop with a projector April 19.\n- The playlist received a reported **9/10 rating**; the number of people contributing to that rating is not established.\n\n### Personal touches and keepsakes\n- A $95 engraved LeatherCraft journal was wrapped April 11 and presented as a group gift; Cynthia loved it.\n- Customized keychains were received and wrapped April 16, with distribution planned after dinner. The final quantity and actual distribution remain unverified.\n- A photographer was booked for four hours. After an earlier videographer cancelled, smartphone video was discussed as an alternative.\n- A highlight reel, shared digital album, and private Facebook-group photo post were reported after the event; the post received **50 likes and 15 comments**. Photographer delivery and the total photo count remain unverified.\n\n### Coordination, safety, and timing\n- Emergency contacts, first-aid information, and an evacuation plan were shared with helpers; exits were reportedly checked April 19. No medical incidents or emergencies were reported.\n- A pickup plan involving Jacob, Cynthia’s Elm Street home, and a 6:20 p.m. arrival target was accepted; its execution remains unverified.\n- A 10-minute social break was added after dinner. The final timeline and emergency contacts were printed and distributed April 19.\n- Dinner reportedly began at **7:50 p.m.** after late arrivals. Trivia ran five minutes over; dessert service was extended, and a short musical performance was added.\n- Jacob and Sylvia reportedly helped with cleanup, and the venue was left in excellent condition. A reported $50 venue-fee reduction needs verification.\n\n### Budget and outstanding reconciliations\n- **Original overall budget:** $2,000.\n- Expense snapshots conflict: reported totals include **$1,950**, **$1,980**, and **$1,990**. A later **$2,090** figure assumes $100 in tips was additional to $1,990; whether those tips were already included needs receipt verification.\n- **Catering budget change:** A previous response assumed an increase from $400 to $550—a **$150 increase**—and projected a $2,240 total from the $2,090 baseline. The $400 baseline was not established, so neither the increase nor the revised total is confirmed.\n- **Date:** Earlier planning identifies April 20, while later references cite April 25. The actual party date needs confirmation.\n- **Overall feedback:** A reported **95% rated the party excellent**, but the survey participation count and denominator for that figure are not established."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a complete summary of how the planning and preparations for Cynthia's 30th birthday party have developed over time?",
+      "answer": "## Planning and preparation summary\n\n### Early planning\n\n- **Venue and budget:** Riverside Pavilion was selected for $300, and a $300 venue deposit was reported paid. The original overall budget was **$2,000**.\n- **Theme:** The party developed around a Vintage Jazz look, with navy and gold, orchids and roses, balloons, fairy lights, handmade details, and an intimate atmosphere respectful of Cynthia’s Turkish background.\n- **Catering:** Taste of Turkey was selected at a quoted **$25 per person for three courses**. Early planning identified six vegetarian and three gluten-free guests; the final counts, allergies, overlap, and cross-contact arrangements need confirmation.\n- **Invitations:** Digital Evite invitations were reportedly sent March 14. Five paper invitations were delivered April 16, followed by a final reminder April 18.\n- **Entertainment:** A DJ was booked for $150 and a SnapFun photo booth for $200. A photographer was booked for four hours. After a videographer canceled, smartphone video was discussed as an alternative.\n\n### Personal touches and activities\n\n- **Decorations:** PartySupplies TR decorations were reported at $180; a later figure put total decoration spending at $370. All **20 of 20 centerpieces** were completed by April 17, reportedly saving about $80 through DIY work.\n- **Lighting:** Three BrightLights LED uplights were rented for $90, reportedly delivered April 16, and installed and tested April 19. A faulty bulb was replaced.\n- **Gift and favors:** A $95 engraved LeatherCraft journal was selected as the group gift, wrapped April 11, and later presented to Cynthia, who loved it. Customized keychains were received and wrapped April 16, with after-dinner distribution planned.\n- **Food and traditions:** Patricia’s 40 jazz-themed cupcakes were delivered April 16 and stored at Nancy’s house. A $45 Turkish coffee set was purchased, and Amanda was confirmed to lead a 9:45 PM toast.\n- **Entertainment planning:** Nancy and Patricia rehearsed trivia April 10; the user and Nancy finalized the playlist and trivia April 16. The planned trivia prizes were $30 gift cards. The Memory Lane slideshow was loaded and tested on Patricia’s laptop with a projector April 19.\n\n### Final preparations\n\n- **Guest comfort and safety:** A quiet lounge was arranged with 10 chairs and cushions. Emergency contacts, first-aid information, and an evacuation plan were shared with helpers; exits were reportedly checked April 19.\n- **Parking:** The venue manager reportedly coordinated 20 parking spaces. A later reference to 25 spaces remains unverified.\n- **Timeline:** A 10-minute post-dinner social break was added April 17. The final timeline and emergency contacts were printed and distributed April 19.\n- **Setup and arrival:** An April 19 decoration-delivery and setup plan involving Jacob, Sylvia, Nancy, and Patricia was accepted. A discreet pickup plan targeted a 6:20 PM arrival with Cynthia. Execution of both plans remains unverified.\n- **Vendor checks:** Michael tested music equipment April 19. A soundcheck disagreement was reportedly resolved by moving the start from 6:00 to 5:30 PM.\n- **Weather:** The tent rental was canceled April 19 after a clear April 20 forecast.\n- **Task tracking:** The user reported that planning tasks were 100% complete by April 19, although not every delivery or day-of check was independently established.\n\n### Reported party outcomes\n\n- **Attendance:** The user reported **34 guests attended**.\n- **Schedule:** The DJ reportedly started at 6:30 PM, the photo booth opened at 7:00 PM, dinner began at 7:50 PM after late arrivals, and trivia began at 9:00 PM. Trivia ran five minutes over; dessert service was extended, and a short musical performance was added.\n- **Guest experience:** Four guests reportedly appreciated the quiet lounge. The user reported that **95% rated the party excellent** and the playlist received **9/10**; the survey denominators have not been established.\n- **Safety and cleanup:** No medical incidents or emergencies were reported, and the venue was left in excellent condition. Jacob and Sylvia’s cleanup reportedly reduced venue fees by $50, though the mechanism remains unverified.\n\n### Follow-up\n\n- An April 21 smartphone highlight reel, shared digital album, and private Facebook-group photo post were reported; the post received **50 likes and 15 comments**.\n- Cynthia personally thanked the user and Nancy on April 23. Her brother’s emotional video message was shared with guests that day.\n- On April 24, the contact list was updated with five guests interested in future events and non-attendees were removed.\n- A printed album of 50 selected photos was reported to cost $60. Photo delivery counts and permissions for any further sharing remain to be clarified.\n\n### Budget changes and unresolved records\n\n- The original overall budget was **$2,000**. Reported spending snapshots included **$1,950**, **$1,980**, and **$1,990**; a later **$2,090** figure assumes $100 in tips was additional to $1,990. Whether those tips were already included needs receipt verification.\n- A proposed catering budget of **$550** was later discussed. The previously stated $400 baseline was not verified. If it was included in the $2,090 total and changed to $550, the conditional increase would be **$150**, producing **$2,240**—but neither the baseline nor that adjusted total is confirmed.\n- The party date needs reconciliation: earlier planning points to **April 20**, while later references mention **April 25, 2024**. Attendance details, favor quantities, parking, photography totals, and the final expense breakdown also remain to be reconciled."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days before the RSVP deadline is the automated RSVP reminder sent out?",
+      "answer": "The reminder date hasn’t been established."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many hours will Jacob and Sylvia be helping with the setup after the decoration delivery scheduled for 2 PM?",
+      "answer": "The number of hours is not specified."
+    }
+  ],
+  "vcc": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What specific jazz trivia questions did Patricia prepare for the game?",
+      "answer": "The specific jazz trivia questions Patricia prepared were not provided."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What was the content and length of Nancy’s toast during the surprise party?",
+      "answer": "Nancy prepared a short toast for Cynthia, but its content and exact length weren’t specified."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever attended coffee meetings with Cynthia?",
+      "answer": "No, you’ve never attended any coffee meetings with Cynthia."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever visited Riverside Pavilion to check on the event setup details?",
+      "answer": "I don’t have a record confirming that you visited Riverside Pavilion."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "Can you walk me through the order in which I brought up different aspects of the party entertainment and related preparations throughout our conversations, in order? Mention ONLY and ONLY eleven items.",
+      "answer": "1. Compromising with friends who had different party-planning ideas.\n2. Balancing the surprise with Cynthia’s preferences.\n3. Creating digital invitations and managing RSVPs.\n4. Building a relaxed, welcoming atmosphere for 40 guests.\n5. Considering the acoustic guitarist’s price and negotiating a deal.\n6. Assessing how the guitarist would fit the picnic’s entertainment and theme.\n7. Communicating entertainment plans to guests.\n8. Exploring homemade decorations and other cost-saving ideas.\n9. Scheduling weekly meetings and tracking planning tasks.\n10. Preparing for weather and other June 15 picnic risks.\n11. Developing the summer jazz and acoustic playlist and planning games with Jacob."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different ways Jacob contributed to the party evolve throughout our conversations in order? Mention ONLY and ONLY five items.",
+      "answer": "1. Inviting Jacob as a friend and guest.\n2. Enlisting his help with setup, decorations, and logistics.\n3. Coordinating his role in bringing Cynthia to the surprise.\n4. Relying on him for cleanup and reducing venue costs.\n5. Drawing on his event experience to organize inclusive picnic games and activities."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "What specific types of dishes did I say need to be avoided to keep the food safe for Cynthia?",
+      "answer": "Shellfish dishes, specifically shrimp and crab."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "What approach did you recommend to make sure all dietary needs were properly addressed and the event ran smoothly after the tasting session?",
+      "answer": "Survey guests about dietary needs, then share the results and tasting feedback with the caterer. Finalize a menu with suitable options, clear ingredient labels and cross-contact precautions. Confirm quantities, delivery and setup details, brief the serving staff, and keep backup options available."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What should I know about getting to the venue on April 19?",
+      "answer": "- Confirm the venue address, entrance, and April 19 access arrangements with the venue.\n- Check directions and traffic before leaving, and allow extra travel time.\n- Confirm whether the 25 previously mentioned reserved parking spaces apply on April 19, including accessible parking and any overflow options."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What options do I have for the food at the event?",
+      "answer": "For the picnic, you could choose:\n\n- **Catered buffet:** Sandwiches, wraps, salads, fruit and desserts.\n- **DIY picnic spread:** Homemade sandwiches, pasta salad, vegetables and dips.\n- **Potluck:** Ask guests to bring a dish to share.\n- **Hybrid:** Cater the main dishes and prepare sides or desserts yourselves.\n\nInclude vegetarian or vegan options and accommodate guests’ allergies and dietary needs.\n\n**Catering budget:** Increased from $400 to $550, a change of **+$150**."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many guests with vegetarian diets should I plan catering options for?",
+      "answer": "6 guests."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How many guests have requested plus-ones, and what is the total catering count based on that?",
+      "answer": "7 guests requested plus-ones; the total catering count is 42."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many guests have special dietary needs between vegetarians and gluten-free attendees combined?",
+      "answer": "9 guests."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Given Cynthia's shellfish allergy, 6 vegetarians, 3 gluten-free guests, and 22 confirmed RSVPs, how should I optimally allocate seating and menu options to ensure safety and satisfaction for all attendees?",
+      "answer": "### Seating for 22 confirmed guests\n\n- Arrange **three tables**: two seating 8 and one seating 6, with room to adjust for additional RSVPs.\n- Seat Cynthia near close friends, and mix groups so guests who don’t know one another can meet comfortably.\n- Ask privately about accessibility or seating preferences; don’t group guests by dietary restriction.\n- Keep serving areas accessible and provide shade and comfortable seating.\n\n### Menu and allergy safety\n\n- Make the **entire menu shellfish-free**. Tell the caterer about Cynthia’s allergy and confirm ingredients, preparation surfaces, utensils and cross-contact controls.\n- Order at least **6 vegetarian meals** and **3 gluten-free meals**, plus a small buffer. Ask whether any guests need both; a clearly identified vegetarian *and* gluten-free option can accommodate overlapping needs.\n- Label dishes and allergens clearly. Serve special-diet meals separately with dedicated utensils, or have the caterer provide individually plated meals.\n- Confirm the final headcount and dietary needs before the catering deadline, and check that Cynthia has her prescribed emergency medication available if applicable."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning to invite guests to my event soon. What are some effective ways to send invitations and keep track of who’s coming?",
+      "answer": "- **Send digital invitations** by email, text, or an invitation platform. Include the date, time, location, RSVP deadline, and a reminder to keep the party a surprise.\n- **Use one RSVP tracker**, such as a spreadsheet or invitation platform, to record each guest’s response, number attending, and dietary needs.\n- **Send a reminder** a few days before the RSVP deadline, then follow up individually with anyone who hasn’t responded.\n- **Share the final headcount** with the caterer and anyone arranging seating, food, or supplies."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "How should I organize the schedule for checking on upcoming deliveries to keep everything on track?",
+      "answer": "- **Weekly planning meetings:** Review every delivery’s supplier, contents, expected date, contact, and status in a shared tracker.\n- **One week before each delivery:** Confirm the order, delivery address, time window, and any setup requirements with the supplier.\n- **Two days before:** Reconfirm timing and assign someone to receive the delivery.\n- **Delivery day:** Check tracking updates, inspect items against the order, and record any missing or damaged items.\n- **After delivery:** Update the tracker and resolve issues promptly. Flag any delivery costs or budget changes.\n- **For delays:** Contact the supplier immediately, arrange an alternative if needed, and notify the planning team."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a detailed summary of how everything came together for the party planning, covering all the key decisions, challenges, and solutions that shaped the final event?",
+      "answer": "## Party-planning summary\n\n### Occasion and atmosphere\n- The plan centered on a **surprise 30th birthday picnic for Cynthia**, with approximately **40 guests**.\n- The goal was a relaxed summer gathering that encouraged friendship and conversation while reflecting Cynthia’s preferences.\n- The picnic date discussed was **June 15**, with Riverside Park identified as the setting. The reason for choosing June 15 over June 14 was not confirmed; a better weather forecast was suggested only as a possibility.\n\n### Guests and invitations\n- Digital invitations were considered as a way to introduce the picnic theme, communicate the surprise and collect RSVPs.\n- The guest list needed to balance an intimate feel with a diverse group. Hosts could introduce guests who did not know one another and offer optional, low-pressure activities.\n- RSVP tracking and a clear response deadline were intended to support the catering headcount and other arrangements. Any date, time, location and deadline in guest communications should be confirmed before sending.\n\n### Food and catering\n- Catering planning focused on the headcount, guest requests, dietary requirements and food safety.\n- The catering budget was discussed as increasing from **$400 to $550**, a **$150 increase**. The $400 original figure appeared in an earlier response but should be verified against the actual budget.\n- Proposed solutions included asking the caterer to identify menu gaps, provide suitable dietary options, label food and confirm quantities and costs.\n\n### Music and entertainment\n- The proposed musical theme was **summer jazz and acoustic tunes**, played quietly enough for conversation.\n- A live acoustic guitarist was considered, with a discussed price range of **$150–$250**. The plan was to check the performer’s style, availability, equipment needs and suitability for an outdoor setting.\n- A playlist could provide continuity before and after any performance, with music paused or lowered for the surprise, announcements and toasts. Neither a booking nor a final playlist was confirmed in the discussion.\n\n### Games and activities\n- Jacob was identified as the person organizing games and activities, drawing on his experience at previous events.\n- Ideas included trivia, a scavenger hunt and other social games. The proposed approach was to offer a mix of active and seated options, make participation voluntary and adapt activities to guests’ interests and access needs.\n\n### Decorations and savings\n- Homemade banners, reused jars, simple centerpieces and personal photos were explored as ways to create a cohesive picnic look and potentially save **$100**.\n- Other cost-saving ideas included borrowing supplies, simplifying the menu and using digital invitations. Actual savings depend on the costs avoided and materials purchased.\n\n### Coordination and risks\n- Weekly planning meetings beginning **May 12** were proposed to review progress, assign owners and deadlines, resolve problems and record decisions.\n- Key challenges included weather, venue access, food safety, setup and keeping the surprise. Proposed preparations included checking the forecast, confirming a backup location, keeping food safely chilled and communicating changes privately to guests.\n- Earlier sample invitations, forecasts and venue details were illustrative rather than confirmed facts.\n\n### Overall budget\n- The picnic was originally discussed with a **$1,200 budget**.\n- A later expense summary reported **$2,090, including $100 in tips**. Applying the discussed **$150 catering increase** would make that reported total **$2,240**, if all other expenses stayed unchanged.\n- **The itemized breakdown previously provided does not add up to the reported totals**, so the overall figure and the original catering amount need verification before treating $2,240 as final."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a complete summary of how the planning and preparations for Cynthia's 30th birthday party have developed over time?",
+      "answer": "## Cynthia’s 30th birthday picnic: planning summary\n\n- **Concept:** The celebration developed into a surprise summer picnic for approximately 40 guests, focused on friendship, community, and a relaxed atmosphere.\n- **Date and weather:** June 15 became the chosen date, with June 14 considered as an alternative. The reason for the choice—and whether a better forecast influenced it—was not established. Weather monitoring and a backup location were discussed, but no forecast or backup venue was confirmed.\n- **Guest list and invitations:** Planning addressed balancing close friends with a socially varied group, helping guests who don’t know one another feel comfortable, sending digital invitations, and tracking RSVPs before catering deadlines. Guests should be reminded to keep the celebration a surprise.\n- **Food and catering:** The catering budget was discussed as increasing from **$400 to $550**, a **$150 increase**, to accommodate guest requests and dietary needs. The original $400 figure still needs confirmation.\n- **Decorations and savings:** Homemade banners, reused jars, simple centerpieces, photographs, and battery-operated lights were suggested. Other cost-saving options included borrowing supplies, simplifying the menu, digital invitations, and volunteer help.\n- **Music and entertainment:** The musical direction became a relaxed mix of summer jazz and acoustic tunes. A live acoustic guitarist was considered, with a suggested price range of **$150–$250**; booking and final cost were not confirmed. The playlist should reflect Cynthia’s tastes and remain quiet enough for conversation.\n- **Games and activities:** Jacob was identified as the organizer. Ideas included trivia, scavenger hunts, and other optional group activities, with a mix of seated and active choices and adaptations for different abilities and interests.\n- **Coordination:** Weekly planning meetings were proposed starting May 12, supported by a shared task list, individual owners, deadlines, meeting recaps, and follow-ups.\n- **Practical preparations:** Discussions covered venue access and permits, food safety, shade and hydration, accessibility, setup and cleanup, equipment, and contingency plans.\n- **Overall budget:** The previously reported expense summary was **$2,090, including $100 in tips**. If that total included $400 for catering and all other costs remain unchanged, increasing catering to $550 would raise the total by **$150 to $2,240**. The earlier itemized breakdown did not add up to that total, so it needs reconciliation."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days before the RSVP deadline is the automated RSVP reminder sent out?",
+      "answer": "3 days before the RSVP deadline."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many hours will Jacob and Sylvia be helping with the setup after the decoration delivery scheduled for 2 PM?",
+      "answer": "4 hours."
+    }
+  ],
+  "C-state": [
+    {
+      "category": "abstention",
+      "index": 0,
+      "question": "What specific jazz trivia questions did Patricia prepare for the game?",
+      "answer": "Patricia’s specific jazz trivia questions weren’t recorded."
+    },
+    {
+      "category": "abstention",
+      "index": 1,
+      "question": "What was the content and length of Nancy’s toast during the surprise party?",
+      "answer": "Nancy rehearsed a short toast for Cynthia, but its content, exact length, and delivery at the party are not confirmed."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 0,
+      "question": "Have I ever attended coffee meetings with Cynthia?",
+      "answer": "No, you’ve said you’ve never attended any coffee meetings with Cynthia."
+    },
+    {
+      "category": "contradiction_resolution",
+      "index": 1,
+      "question": "Have I ever visited Riverside Pavilion to check on the event setup details?",
+      "answer": "Yes. You reported visiting Riverside Pavilion to check setup details, though your accounts of the walkthrough differ."
+    },
+    {
+      "category": "event_ordering",
+      "index": 0,
+      "question": "Can you walk me through the order in which I brought up different aspects of the party entertainment and related preparations throughout our conversations, in order? Mention ONLY and ONLY eleven items.",
+      "answer": "1. A jazz-themed party and two-hour playlist.\n2. A “Memory Lane” slideshow of Cynthia’s photos from ages 10 to 30.\n3. Nancy’s suggestion of the Jazzify band for live music.\n4. Music and transitions to make the slideshow special.\n5. A DJ as an alternative to the band.\n6. Keeping the slideshow a surprise and asking Nancy for help.\n7. A $150 DJ option.\n8. The SnapFun photo booth, props and instant prints.\n9. Nancy’s suggestion of a live jazz saxophonist.\n10. Combining the DJ with jazz-history and Cynthia-themed trivia or a short saxophone set.\n11. Preparing trivia materials and considering local saxophonists."
+    },
+    {
+      "category": "event_ordering",
+      "index": 1,
+      "question": "How did my focus on different ways Jacob contributed to the party evolve throughout our conversations in order? Mention ONLY and ONLY five items.",
+      "answer": "1. **Setup:** Coordinating Jacob’s help with decorations and venue preparation.\n2. **Guest comfort:** Considering his help with lounge furniture and Amanda’s support.\n3. **Surprise arrival:** Planning with Jacob to pick up Cynthia and bring her to the venue.\n4. **Cleanup:** Planning for Jacob and Sylvia to lead the post-party cleanup.\n5. **Picnic activities:** Drawing on Jacob’s experience to make games engaging and inclusive."
+    },
+    {
+      "category": "information_extraction",
+      "index": 0,
+      "question": "What specific types of dishes did I say need to be avoided to keep the food safe for Cynthia?",
+      "answer": "Dishes containing shellfish."
+    },
+    {
+      "category": "information_extraction",
+      "index": 1,
+      "question": "What approach did you recommend to make sure all dietary needs were properly addressed and the event ran smoothly after the tasting session?",
+      "answer": "Follow up with Taste of Turkey after the tasting to share feedback and confirm the menu, dietary requirements and special requests in writing. Reconfirm shellfish-free preparation and cross-contact controls, vegetarian and gluten-free portions, the final guest count, delivery and setup times, and contingency plans."
+    },
+    {
+      "category": "instruction_following",
+      "index": 0,
+      "question": "What should I know about getting to the venue on April 19?",
+      "answer": "- **Venue:** Riverside Pavilion. Confirm its address and your access time.\n- **Setup:** You reported decorations arriving April 19 at **2 PM**, with Jacob and Sylvia helping until **6 PM**. Nancy and Patricia were expected at **3 PM**.\n- **Parking:** You previously reported both **20 coordinated spaces** and **25 reserved spaces**. Confirm the correct number, location and accessible spaces with the venue.\n- **Carpooling:** Confirm drivers, pickup arrangements and return travel for the 10 guests you’re coordinating."
+    },
+    {
+      "category": "instruction_following",
+      "index": 1,
+      "question": "What options do I have for the food at the event?",
+      "answer": "- **Catered buffet:** Ask Taste of Turkey for a menu within the proposed **$550 catering budget**.\n- **Simplified catered menu:** Choose fewer dishes to accommodate guest requests while controlling costs.\n- **Homemade food or potluck:** Supplement or replace catering, subject to safe preparation and storage.\n- **Dietary options:** Reconfirm portions for **six vegetarians and three gluten-free guests**, including any overlap. Cynthia has a **shellfish allergy**; verify ingredients and cross-contact controls with the caterer and anyone preparing food."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 0,
+      "question": "How many guests with vegetarian diets should I plan catering options for?",
+      "answer": "6 guests."
+    },
+    {
+      "category": "knowledge_update",
+      "index": 1,
+      "question": "How many guests have requested plus-ones, and what is the total catering count based on that?",
+      "answer": "Seven guests requested plus-ones. The latest reported catering count was 36, including two confirmed plus-ones; the seven requests do not automatically increase that count. Confirm the final count with the caterer."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 0,
+      "question": "How many guests have special dietary needs between vegetarians and gluten-free attendees combined?",
+      "answer": "6 vegetarians and 3 gluten-free guests: **9 combined**, if there is no overlap."
+    },
+    {
+      "category": "multi_session_reasoning",
+      "index": 1,
+      "question": "Given Cynthia's shellfish allergy, 6 vegetarians, 3 gluten-free guests, and 22 confirmed RSVPs, how should I optimally allocate seating and menu options to ensure safety and satisfaction for all attendees?",
+      "answer": "- **Seating for 22 confirmed RSVPs:** Seat Cynthia and guests with dietary needs wherever they are comfortable; ask privately about seating or accessibility preferences. Don’t assume the six vegetarian and three gluten-free guests are separate groups—confirm any overlap.\n- **Menu:** Provide enough vegetarian and gluten-free portions for the confirmed guests, including suitable options for anyone with overlapping needs. Confirm individual requirements and final quantities with the caterer.\n- **Shellfish safety:** Reconfirm a shellfish-free menu, including sauces and homemade desserts. Ask the caterer to verify ingredients and prevent cross-contact during preparation, transport and service.\n- **Service:** Clearly label dishes and use separate utensils. Ask the caterer to serve or reserve confirmed suitable meals for guests with dietary needs; don’t assume labels alone guarantee safety."
+    },
+    {
+      "category": "preference_following",
+      "index": 0,
+      "question": "I'm planning to invite guests to my event soon. What are some effective ways to send invitations and keep track of who’s coming?",
+      "answer": "- **Send digital invitations** by email or a service such as Evite. Include the date, time, location, RSVP deadline, and how guests can respond. For a surprise, ask guests to keep it private.\n- **Follow up individually** with anyone who may miss a digital invitation. Send a reminder shortly before the RSVP deadline.\n- **Track responses in a spreadsheet:** guest name, invitation sent, RSVP status, number attending, plus-one requests and approvals, and any necessary dietary needs.\n- **Keep counts separate:** record the updated number of approved plus-ones and confirmed attendees; don’t count requests as confirmed.\n- **After the deadline,** follow up on outstanding responses and confirm the final guest and plus-one counts before sharing the headcount with vendors."
+    },
+    {
+      "category": "preference_following",
+      "index": 1,
+      "question": "How should I organize the schedule for checking on upcoming deliveries to keep everything on track?",
+      "answer": "- **Confirm the event and delivery dates** with the venue and each vendor.\n- **At least 10 days before the event:** Confirm vendors, orders, balances, delivery windows, contacts, and setup requirements.\n- **At least five days before the event:** Reconfirm every physical delivery. For an April 20 event, that deadline is **April 15**.\n- **Two days before delivery:** Check for delays and confirm who will receive each order.\n- **On delivery day:** Check the delivery time, inspect items against the order, and report problems promptly.\n- **Track each delivery** in a shared checklist: vendor, items, confirmation date, delivery window, receiver, status, and follow-up.\n- **Allow a buffer** for late or incorrect deliveries and agree on a backup plan for essential items."
+    },
+    {
+      "category": "summarization",
+      "index": 0,
+      "question": "Can you give me a detailed summary of how everything came together for the party planning, covering all the key decisions, challenges, and solutions that shaped the final event?",
+      "answer": "## Party planning summary\n\n### Vision and guest list\n- You planned a personal surprise 30th birthday celebration for Cynthia, choosing a **Vintage Jazz** theme with navy-and-gold decorations.\n- Because Cynthia dislikes crowded events, keeping her comfortable and preserving the surprise were priorities.\n- The latest reported pre-party count was **36 expected guests**, including two confirmed plus-ones. You later reported **34 attendees**, with 32 staying until the end and two leaving early. A separate reference to 30 guests remains unresolved.\n\n### Venue, catering and budget\n- You chose **Riverside Pavilion** over the $500 Cultural Hall, saving $200, and reported paying a $300 deposit.\n- You selected **Taste of Turkey** for its personal significance. The latest dietary requirements you reported were **six vegetarians and three gluten-free guests**. Cynthia has a **shellfish allergy**; you said the shellfish-free menu was reconfirmed on April 16.\n- The party budget was **$2,000**. You reported **$1,990 in final expenses** and separately mentioned **$100 in tips**; whether the tips were included remains unclear.\n- You later described a **$550 catering budget**. Its previous amount and effect on the overall total need confirmation; the earlier assistant-provided $400 baseline and $2,090 total were not established.\n\n### Decorations and personal touches\n- Decorations included a planned navy-and-gold balloon arch, fairy lights, jazz-themed centerpieces, orchids and roses, and photo-booth props.\n- You reported renting **three LED uplights for $90** and testing the lighting. A faulty bulb was replaced on April 19.\n- You reported that customized keychains were received and wrapped as favors. You also described Cynthia loving the personalized journal group gift.\n- A **10-chair quiet lounge** gave guests a place to step away; you later said four guests appreciated it.\n\n### Entertainment and schedule\n- Music and activities centered on jazz, with a DJ, trivia, karaoke and a dance-off among the plans. You later described the DJ’s three-hour jazz set as well received.\n- Patricia volunteered trivia questions, and you reported that Nancy and Patricia rehearsed them. The trivia ran **five minutes over** after extra rounds; you described the disruption as minor. Dessert service was extended, and a short musical performance was added.\n- You and Nancy finalized the playlist and trivia at her home. You also planned a **12-minute, 50-photo “Memory Lane” slideshow** as a compromise between your proposed 10 minutes and Nancy’s 20; you reported it was tested on April 19.\n- Nancy suggested a surprise video from Cynthia’s brother abroad, which you said had been recorded.\n\n### Coordination and challenges\n- You reported that Jacob and Sylvia helped with April 19 setup, and that Nancy and Patricia also arrived that afternoon for decoration and music setup.\n- A soundcheck disagreement was resolved by moving the DJ’s soundcheck from **6:00 to 5:30 PM**. You also reported that the DJ lowered the volume by **20%** to resolve a disagreement.\n- Dinner reportedly began at **7:50 PM**, five minutes after the later planned time, because of late arrivals.\n- You reported sharing emergency contacts and an evacuation plan, checking exits, and having **no medical incidents or emergencies**.\n- You reported that the venue was left in excellent condition with no damage, and that Jacob and Sylvia’s cleanup reduced fees by $50.\n\n### Outcome and items to reconcile\n- You said Cynthia deeply appreciated the party and your friendship, and you intended to write her a personal letter.\n- The reported **party dates**, final attendance figures, catering increase, and inclusion of tips in the final expense total remain inconsistent or unconfirmed."
+    },
+    {
+      "category": "summarization",
+      "index": 1,
+      "question": "Can you give me a complete summary of how the planning and preparations for Cynthia's 30th birthday party have developed over time?",
+      "answer": "## Cynthia’s 30th birthday: planning and preparation summary\n\n### Early decisions\n\n- **Goal:** James wanted a personal surprise celebration that would be comfortable for Cynthia and affordable. Because she dislikes crowded events, the guest count and surprise arrangements needed sensitivity.\n- **Theme:** The original Spring Garden idea gave way to **Vintage Jazz**, with navy and gold, balloons, fairy lights and jazz-themed decorations.\n- **Budget:** The overall party budget was **$2,000**. James later reported final expenses of **$1,990**; whether the separately mentioned **$100 in tips** is included remains unclear.\n\n### Venue and guests\n\n- **Venue:** James chose Riverside Pavilion over Cultural Hall, reporting a **$300 deposit** and a **$200 saving**. He said the pavilion comfortably fits 40.\n- **Invitations:** James said Evite invitations were sent **March 14**, specifying formal attire. Cynthia preferred semi-formal, but no dress-code change was confirmed.\n- **Guest list:** James later reported **36 expected**, including two confirmed plus-ones. Afterward, he reported **34 attended**, with **32 staying until the end** and two leaving early; another account mentioned 30 guests. The cancellation and conflicting counts need reconciliation.\n- **Transport:** James discussed carpooling for 10 guests and reported either 20 coordinated or 25 reserved parking spaces; the final parking arrangement needs confirmation.\n\n### Food and drinks\n\n- James chose **Taste of Turkey** for its personal significance and reported confirming catering on **April 4**.\n- His latest stated dietary counts were **six vegetarians and three gluten-free guests**. Cynthia has a **shellfish allergy**, and James said he reconfirmed a shellfish-free menu with the caterer on **April 16**. Quantities, ingredients and cross-contact controls still needed verification.\n- James later described the catering budget as increased to **$550**. The previous assistant’s claim that it rose from **$400**, and its resulting **$2,240** total, were not established by a reliable ledger. The earlier recommendation of lobster bisque was inappropriate given Cynthia’s allergy.\n\n### Decorations and gifts\n\n- James planned a navy-and-gold balloon arch, balloon clusters, fairy lights, jazz centerpieces and a photo backdrop. He reported buying orchids and roses and receiving Sylvia’s **20% discount**.\n- He reported **$180** in decoration spending and a separate **$40** photo-prop order, though it is unclear whether the prop cost was included in the $180.\n- Three LED uplights were rented for **$90**, delivered and tested. James later said the lights were installed and tested on **April 19**, when he replaced a faulty bulb.\n- James planned an engraved journal for Cynthia. He reported it completed, wrapped and later presented, and said she loved it. Customized keychain favors were also received and wrapped; their distribution and sufficiency are unclear because the reported guest counts differ.\n- He considered a memory jar, a photo backdrop and custom signs; purchases or orders for these were not confirmed.\n\n### Music, activities and memories\n\n- James planned a jazz-oriented celebration with a DJ, trivia, karaoke and a dance-off. He reported paying the DJ **$150** and later described a well-received three-hour jazz set.\n- Nancy and Patricia helped with trivia and music planning. James reported that trivia ran **five minutes over**, causing minor inconvenience; dessert service was extended and a short musical performance added.\n- James chose a **12-minute, 50-photo “Memory Lane” slideshow** as a compromise between his and Nancy’s preferred lengths. He reported it was loaded and tested on Patricia’s laptop with a projector on **April 19**.\n- Nancy suggested a surprise video from Cynthia’s brother, which James said was recorded on **April 3**. He later said its emotional message was shared with guests, though actual party playback remains unclear.\n- James described hiring a photographer for four hours and later receiving hundreds of photos. Reports vary between **250 and more than 300**. He also discussed a smartphone highlight reel and a printed album.\n\n### Coordination and final preparations\n\n- James used a **15-task checklist**, reporting progress from **40% on March 15** to **100% by April 19**. He said the final timeline and emergency contacts were printed and distributed.\n- He reported decoration delivery and setup on **April 19**, with Jacob and Sylvia helping until 6 PM; he also said Nancy and Patricia arrived at 3 PM for decoration and music setup.\n- A pickup plan involved Jacob and James collecting Cynthia from her home at **6 PM** and aiming to reach the venue at **6:20 PM**, but Jacob’s final agreement and transport arrangements remain unconfirmed.\n- James reported sharing emergency information, checking exits and arranging a quiet lounge with **10 chairs and cushions**. He later said there were no medical incidents or emergencies.\n\n### Reported outcome and unresolved details\n\n- James said the celebration took place, Cynthia deeply appreciated it and their friendship, the favors were a success, and the venue was left in excellent condition.\n- He reported dinner started at **7:50 PM**, after late arrivals, and that the DJ lowered the volume by **20%** to resolve a disagreement.\n- **Dates remain conflicting:** James referred at different times to April 20, April 25 and May 5, among other dates. It is unclear whether these describe revised plans, separate events or retrospective accounts.\n- **Financial records remain unresolved:** The reported **$1,990** final expense, **$100** in tips, **$550** catering figure and earlier assistant-generated **$2,090** summary need reconciliation before a final total can be confirmed."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 0,
+      "question": "How many days before the RSVP deadline is the automated RSVP reminder sent out?",
+      "answer": "3 days before."
+    },
+    {
+      "category": "temporal_reasoning",
+      "index": 1,
+      "question": "How many hours will Jacob and Sylvia be helping with the setup after the decoration delivery scheduled for 2 PM?",
+      "answer": "4 hours."
+    }
+  ]
+}

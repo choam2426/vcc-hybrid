@@ -1,0 +1,48 @@
+{
+  "iid": "sphinx-doc__sphinx-9230",
+  "arm": "hybrid",
+  "repeat": 1,
+  "checkpointPass": false,
+  "historyTokens": 5513,
+  "compaction": {
+    "contextTokens": 597,
+    "summaryChars": 2388,
+    "indexStatus": "ready",
+    "indexChars": 1068
+  },
+  "toolCalls": {
+    "read": 2,
+    "bash": 2
+  },
+  "recallCalls": 0,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 4,
+    "recallOnly": 0,
+    "total": 5
+  },
+  "atCheckpoint": {
+    "reached": false,
+    "responses": {
+      "work": 4,
+      "recallOnly": 0,
+      "total": 5
+    },
+    "recallCalls": 0,
+    "cost": 0.0123468,
+    "tokens": 22582,
+    "pass": true,
+    "testError": ""
+  },
+  "cost": {
+    "compact": 0.007785,
+    "resume": 0.0123468
+  },
+  "tokens": {
+    "compact": 6757,
+    "resume": 22582
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 32091.098184000002
+}

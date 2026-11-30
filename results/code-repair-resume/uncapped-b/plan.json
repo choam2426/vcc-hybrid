@@ -1,0 +1,66 @@
+{
+  "provider": "openai",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "arms": [
+    "full",
+    "pi",
+    "vcc",
+    "hybrid"
+  ],
+  "instances": [
+    "pallets__flask-5014",
+    "psf__requests-5414",
+    "psf__requests-6028",
+    "pytest-dev__pytest-10081",
+    "pytest-dev__pytest-10356",
+    "pytest-dev__pytest-5631",
+    "pytest-dev__pytest-5787",
+    "pytest-dev__pytest-7432",
+    "pytest-dev__pytest-7490",
+    "pytest-dev__pytest-7571",
+    "pytest-dev__pytest-8399",
+    "pytest-dev__pytest-5840",
+    "pytest-dev__pytest-6197",
+    "pytest-dev__pytest-6202",
+    "pytest-dev__pytest-7205",
+    "pytest-dev__pytest-7521",
+    "pytest-dev__pytest-7982",
+    "sympy__sympy-12419",
+    "sympy__sympy-12481",
+    "sympy__sympy-12489",
+    "sympy__sympy-13091",
+    "sympy__sympy-13480",
+    "sympy__sympy-13551",
+    "pydata__xarray-3677",
+    "pydata__xarray-4629",
+    "pydata__xarray-6721",
+    "pylint-dev__pylint-4970",
+    "pylint-dev__pylint-6903",
+    "pylint-dev__pylint-7080",
+    "sphinx-doc__sphinx-9230",
+    "sphinx-doc__sphinx-9591"
+  ],
+  "repeats": 3,
+  "checkpointWork": 8,
+  "safetyLimit": 50,
+  "stateBudgetTokens": 8000,
+  "timeoutMs": 1800000,
+  "resumePrompt": "继续完成任务：确保修复生效并通过相关测试。",
+  "dataRevision": "ff20521e6a2293ba74317efb076f0c338ca5fb6b",
+  "pricingUsdPerMillion": {
+    "input": 1,
+    "output": 5,
+    "cacheRead": 0.05,
+    "cacheWrite": 1.25,
+    "tiers": [
+      {
+        "inputTokensAbove": 272000,
+        "input": 2,
+        "output": 7.5,
+        "cacheRead": 0.1,
+        "cacheWrite": 2.5
+      }
+    ]
+  }
+}

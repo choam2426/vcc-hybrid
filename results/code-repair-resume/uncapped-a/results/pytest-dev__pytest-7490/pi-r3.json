@@ -1,0 +1,47 @@
+{
+  "iid": "pytest-dev__pytest-7490",
+  "arm": "pi",
+  "repeat": 3,
+  "checkpointPass": false,
+  "historyTokens": 11763,
+  "compaction": {
+    "contextTokens": 464,
+    "summaryChars": 1854
+  },
+  "toolCalls": {
+    "read": 2,
+    "edit": 2,
+    "bash": 5
+  },
+  "recallCalls": 0,
+  "endReason": "no-tool",
+  "responses": {
+    "work": 9,
+    "recallOnly": 0,
+    "total": 10
+  },
+  "atCheckpoint": {
+    "reached": true,
+    "responses": {
+      "work": 8,
+      "recallOnly": 0,
+      "total": 8
+    },
+    "recallCalls": 0,
+    "cost": 0.0121652,
+    "tokens": 37166,
+    "pass": false,
+    "testError": "=================== short test summary info ============================\nFAILED test_dynamic_xfail_set_during_runtest_failed.py::test_this - assert 0\n============================== 1 failed in 0.02s ===============================\n=========================== short test summary info ============================\nFAILED testing/test_skipping.py::TestXFail::test_dynamic_xfail_set_during_runtest_failed\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.11s\n"
+  },
+  "cost": {
+    "compact": 0.0048254,
+    "resume": 0.0141462
+  },
+  "tokens": {
+    "compact": 10091,
+    "resume": 49931
+  },
+  "pass": true,
+  "testError": "",
+  "elapsedMs": 78304.027749
+}

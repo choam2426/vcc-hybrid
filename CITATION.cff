@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this extension or its benchmark results, please cite this release."
+title: vcc-hybrid
+version: 0.1.0
+authors:
+  - name: choam2426
+repository-code: https://github.com/choam2426/vcc-hybrid
+license: MIT
+references:
+  - type: article
+    title: "Beyond a Million Tokens: Benchmarking and Enhancing Long-Term Memory in LLMs"
+    authors:
+      - family-names: Tavakoli
+        given-names: Mohammad
+      - family-names: Salemi
+        given-names: Alireza
+      - family-names: Ye
+        given-names: Carrie
+      - family-names: Abdalla
+        given-names: Mohamed
+      - family-names: Zamani
+        given-names: Hamed
+      - family-names: Mitchell
+        given-names: J Ross
+    url: https://arxiv.org/abs/2510.27246
+  - type: software
+    title: CompactBench
+    authors:
+      - name: CompactBench contributors
+    repository-code: https://github.com/compactbench/compactbench
+  - type: software
+    title: "Compact-Bench: Measuring What Context Compaction Costs Long-Horizon Coding Agents"
+    authors:
+      - name: Compact-Bench contributors
+    repository-code: https://github.com/cai-jianfeng/compact-bench
+  - type: software
+    title: pi-vcc
+    authors:
+      - name: sting8k
+    repository-code: https://github.com/sting8k/pi-vcc
+  - type: software
+    title: Pi
+    authors:
+      - family-names: Zechner
+        given-names: Mario
+    repository-code: https://github.com/earendil-works/pi
