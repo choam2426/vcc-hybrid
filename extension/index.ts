@@ -166,7 +166,7 @@ function describeState(record: StateRecord | undefined | null): string {
   if (!record) return "none yet";
   const size = record.text ? `${record.text.split("\n").length} lines, ~${formatTokens(Math.ceil(record.text.length / 4))} tok` : "empty";
   const status = record.status === "failed" ? `not updated (${record.reason}); kept ${size}` : `${record.status} (${size})`;
-  return record.fallbackModel ? `${status}; switched to session model ${record.fallbackModel} after a model limit` : status;
+  return record.fallback ? `${status}; switched to session model ${record.fallback.model} (${record.fallback.reason})` : status;
 }
 
 function firstLines(text: string, count: number): string {

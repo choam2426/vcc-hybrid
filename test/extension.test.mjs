@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DEFAULT_COMPACTION_SETTINGS, SessionManager } from "@earendil-works/pi-coding-agent";
-import { appendTurns, assistant, jiti, model, registry, session, user } from "./helpers.mjs";
+import { appendTurns, assistant, jiti, model, registry, session, usage, user } from "./helpers.mjs";
 
 const { default: vccHybrid } = await jiti.import("../extension/index.ts");
 
@@ -118,22 +118,29 @@ describe("compaction", () => {
       ["mini", "low"], ["mini", "low"], ["mini", "low"], ["writer", "medium"],
     ]);
     assert.equal(compaction.details.hybridMemory.text, "- recovered");
-    assert.equal(compaction.details.hybridMemory.fallbackModel, "test/writer");
-    assert.match(notes[0].message, /switched to session model test\/writer after a model limit/);
+    assert.deepEqual(compaction.details.hybridMemory.fallback, { model: "test/writer", reason: "rate-limit" });
+    assert.match(notes[0].message, /switched to session model test\/writer \(rate-limit\)/);
   });
 
-  it("does not switch to the session model for an unrelated provider error", async () => {
-    const { manager } = session(4);
-    const mini = model({ id: "mini" });
-    const reg = registry(() => { throw new Error("403 invalid credentials"); }, { models: [mini] });
-    const { handlers } = load({ settings: { vccHybrid: { model: "test/mini" } } });
-    const { ctx } = context(manager, reg);
-    const { compaction } = await handlers.session_before_compact(compactEvent(manager), ctx);
+  for (const [name, failure, reason] of [
+    ["overload", () => ({ role: "assistant", stopReason: "error", errorMessage: "503 Service Unavailable", content: [], usage: usage(0, 0) }), "provider-error"],
+    ["network failure", () => { throw new Error("ECONNRESET"); }, "provider-error"],
+    ["expired credentials", () => { throw new Error("401 invalid credential"); }, "provider-error"],
+    ["truncated output", () => ({ role: "assistant", stopReason: "length", content: [], usage: usage(100, 10) }), "model-response"],
+  ]) {
+    it(`switches to the session model on ${name}`, async () => {
+      const { manager } = session(4);
+      const mini = model({ id: "mini" });
+      const reg = registry((call) => call.model === mini ? failure() : "- recovered", { models: [mini] });
+      const { handlers } = load({ settings: { vccHybrid: { model: "test/mini" } } });
+      const { ctx } = context(manager, reg);
+      const { compaction } = await handlers.session_before_compact(compactEvent(manager), ctx);
 
-    assert.deepEqual(reg.calls.map(({ model }) => model.id), ["mini"]);
-    assert.equal(compaction.details.hybridMemory.status, "failed");
-    assert.equal(compaction.details.hybridMemory.fallbackModel, undefined);
-  });
+      assert.deepEqual(reg.calls.map(({ model }) => model.id), ["mini", "writer"]);
+      assert.equal(compaction.details.hybridMemory.text, "- recovered");
+      assert.deepEqual(compaction.details.hybridMemory.fallback, { model: "test/writer", reason });
+    });
+  }
 
   it("compacts without a state index when the state model cannot be used", async () => {
     const { manager } = session(4);
@@ -178,7 +185,7 @@ describe("compaction", () => {
     const result = await handlers.session_before_compact(compactEvent(manager), ctx);
     assert.equal(result.compaction.details.hybridMemory.status, "failed");
     assert.equal(notes[0].level, "warning");
-    assert.match(notes[0].message, /not updated \(generation-error\)/);
+    assert.match(notes[0].message, /not updated \(provider-error\)/);
   });
 
   it("falls back to Pi's compaction when the summary throws", async () => {

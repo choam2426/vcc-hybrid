@@ -129,7 +129,7 @@
 }
 ```
 
-`main`에서는 지정 모델의 사용량 한도가 소진되거나 재시도 후에도 429가 계속되면, 이번 압축의 남은 작업을 현재 세션의 모델과 사고 수준으로 이어서 처리합니다. 지정한 모델과 세션 모델이 같으면 전환하지 않습니다.
+`main`에서는 지정한 모델로 상태 기록을 끝내지 못하면, 이번 압축의 남은 부분을 현재 세션의 모델과 사고 수준으로 이어서 처리합니다. 사용량 한도, 공급자·네트워크 오류, 시간 초과, 쓸 수 없는 응답, 문맥 한도가 여기에 해당합니다. 사용자가 취소했거나 설정이 잘못됐거나 두 모델이 같으면 전환하지 않습니다.
 
 [최근 대화를 압축하지 않고 남기는 양](docs/method.md#recent-conversation-left-uncompacted)은 Pi의 `compaction.keepRecentTokens`에 비례합니다. 모델별 설정도 따릅니다. 상태 기록은 압축 중에 쓰므로 작성이 끝날 때까지 기다립니다. [압축 한 번에 일어나는 일](docs/method.md#one-compaction) · [실패 처리](docs/method.md#failure-handling-and-notifications) · [설계와 한계](docs/method.md#implementation-and-trade-offs)
 

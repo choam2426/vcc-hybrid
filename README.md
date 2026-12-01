@@ -129,7 +129,7 @@ The writer uses the current session's model and thinking level unless you overri
 }
 ```
 
-On `main`, if the configured model runs out of quota or still returns HTTP 429 after retries, the writer switches to the current session model and thinking level for the rest of that compaction. It does not retry the same model as a fallback.
+On `main`, if the configured writer cannot finish, the extension uses the current session model and thinking level for the rest of that compaction. This covers quota limits, provider or network errors, timeouts, unusable responses, and context limits. It does not switch on cancellation, invalid settings, or when both models are the same.
 
 The [amount of recent conversation left uncompacted](docs/method.md#recent-conversation-left-uncompacted) scales with Pi's `compaction.keepRecentTokens`, including model-specific settings. Index writing runs during compaction, not in the background. See [one compaction](docs/method.md#one-compaction), [failure handling](docs/method.md#failure-handling-and-notifications) and [trade-offs](docs/method.md#implementation-and-trade-offs).
 
