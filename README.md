@@ -108,9 +108,9 @@ Choose one installation source:
 
 | Source | What you get | Command |
 |---|---|---|
-| npm | Latest stable release (currently 0.1.0) | `pi install npm:vcc-hybrid` |
+| npm | Latest stable release | `pi install npm:vcc-hybrid` |
 | Git | Development version from `main` | `pi install git:github.com/choam2426/vcc-hybrid@main` |
-| Git | Stable release pinned to a tag, without npm | `pi install git:github.com/choam2426/vcc-hybrid@v0.1.0` |
+| Git | Stable release pinned to a tag, without npm | `pi install git:github.com/choam2426/vcc-hybrid@v0.1.1` |
 
 Remove the existing installation before switching between sources.
 

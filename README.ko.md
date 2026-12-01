@@ -108,9 +108,9 @@
 
 | 경로 | 설치되는 버전 | 명령 |
 |---|---|---|
-| npm | 최신 안정판(현재 0.1.0) | `pi install npm:vcc-hybrid` |
+| npm | 최신 안정판 | `pi install npm:vcc-hybrid` |
 | Git | `main`의 최신 개발판 | `pi install git:github.com/choam2426/vcc-hybrid@main` |
-| Git | npm 없이 안정판 태그에 고정 | `pi install git:github.com/choam2426/vcc-hybrid@v0.1.0` |
+| Git | npm 없이 안정판 태그에 고정 | `pi install git:github.com/choam2426/vcc-hybrid@v0.1.1` |
 
 경로를 바꿀 때는 먼저 기존 설치를 제거합니다.
 
