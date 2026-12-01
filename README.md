@@ -123,6 +123,8 @@ The writer uses the current session's model and thinking level unless you overri
 }
 ```
 
+If the configured writer cannot finish, the extension switches once to the current session model and thinking level. The session model receives the current index and the unfinished messages, so the provider and cost can change. The compaction notice shows the model and reason for the switch.
+
 The [amount of recent conversation left uncompacted](docs/method.md#recent-conversation-left-uncompacted) scales with Pi's `compaction.keepRecentTokens`, including model-specific settings. Index writing runs during compaction, not in the background. See [one compaction](docs/method.md#one-compaction), [failure handling](docs/method.md#failure-handling-and-notifications) and [trade-offs](docs/method.md#implementation-and-trade-offs).
 
 ## Check locally

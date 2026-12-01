@@ -1,6 +1,6 @@
 import { setTimeout as wait } from "node:timers/promises";
 import type { AgentMessage } from "@earendil-works/pi-agent-core";
-import type { Api, Context, Model, ThinkingLevel, Usage } from "@earendil-works/pi-ai";
+import type { Api, AssistantMessage, Context, Model, ThinkingLevel, Usage } from "@earendil-works/pi-ai";
 import {
   sessionEntryToContextMessages,
   type CompactionEntry,
@@ -38,12 +38,17 @@ export const stateIndexPrompt = [
 const focusInstruction =
   "The user asked this compaction to keep focus on what the focus field describes. Rank subjects related to it higher, without dropping unrelated standing decisions or constraints.";
 
-export type StateFailure = "rate-limit" | "model-response" | "timeout" | "context-limit" | "generation-error";
+type ModelLimit = "rate-limit" | "quota-exhausted";
+type WriterFailure = ModelLimit | "provider-error" | "model-response" | "timeout" | "context-limit";
+export type StateFailure = WriterFailure | "generation-error";
 
-export type StateRecord =
+type WriterSwitch = { model: string; reason: WriterFailure };
+
+export type StateRecord = (
   | { status: "ready"; text: string; coveredThrough: string }
   | { status: "empty"; text?: string; coveredThrough: string }
-  | { status: "failed"; reason: StateFailure; text?: string; coveredThrough?: string };
+  | { status: "failed"; reason: StateFailure; text?: string; coveredThrough?: string }
+) & { fallback?: WriterSwitch };
 
 export type HybridDetails<Base> = Base & { hybridMemory: StateRecord };
 
@@ -59,7 +64,7 @@ export interface StateWriter {
 export type WriterProblem = "no-session-model" | "invalid-settings" | "invalid-model" | "invalid-thinking" | "unknown-model" | "no-auth";
 
 export type WriterResolution =
-  | { ok: true; writer: StateWriter; source: "session" | "setting" }
+  | { ok: true; writer: StateWriter; source: "session" | "setting"; fallback?: StateWriter }
   | { ok: false; problem: WriterProblem; setting?: string };
 
 interface CompactedMessage {
@@ -86,7 +91,7 @@ interface Chunk {
 }
 
 class StateError extends Error {
-  constructor(readonly reason: StateFailure) {
+  constructor(readonly reason: WriterFailure) {
     super(reason);
   }
 }
@@ -105,14 +110,14 @@ export function resolveWriter(
     return { ok: false, problem: "invalid-thinking", setting: describeSetting(thinking) };
   }
   const level = (thinking as ThinkingLevel | "off" | undefined) ?? ctx.thinkingLevel;
-  const writer = (model: Model<Api>): StateWriter => ({
+  const writer = (model: Model<Api>, effort: ThinkingLevel | "off" | undefined): StateWriter => ({
     model,
-    reasoning: model.reasoning && level && level !== "off" ? level : undefined,
+    reasoning: model.reasoning && effort && effort !== "off" ? effort : undefined,
     modelRegistry: ctx.modelRegistry,
     retry,
   });
   if (name === undefined) {
-    return ctx.model ? { ok: true, writer: writer(ctx.model), source: "session" } : { ok: false, problem: "no-session-model" };
+    return ctx.model ? { ok: true, writer: writer(ctx.model, level), source: "session" } : { ok: false, problem: "no-session-model" };
   }
   const setting = describeSetting(name);
   const slash = typeof name === "string" ? name.indexOf("/") : -1;
@@ -122,7 +127,12 @@ export function resolveWriter(
   const model = ctx.modelRegistry.find(name.slice(0, slash), name.slice(slash + 1));
   if (!model) return { ok: false, problem: "unknown-model", setting };
   if (!ctx.modelRegistry.hasConfiguredAuth(model)) return { ok: false, problem: "no-auth", setting };
-  return { ok: true, writer: writer(model), source: "setting" };
+  const fallback = ctx.model && modelKey(ctx.model) !== modelKey(model) ? writer(ctx.model, ctx.thinkingLevel) : undefined;
+  return { ok: true, writer: writer(model, level), source: "setting", ...(fallback ? { fallback } : {}) };
+}
+
+function modelKey(model: Model<Api>): string {
+  return `${model.provider}/${model.id}`;
 }
 
 function describeSetting(value: unknown): string {
@@ -160,6 +170,7 @@ export async function addState<Base>(
   input: { branchEntries: SessionEntry[]; session: SessionView; focus?: string },
   writer: StateWriter,
   signal: AbortSignal,
+  fallback?: StateWriter,
 ): Promise<CompactionResult<HybridDetails<Base>> & { details: HybridDetails<Base> }> {
   const previous = latestState(input.branchEntries);
   let text = previous?.text ?? "";
@@ -170,13 +181,27 @@ export async function addState<Base>(
     usage = addUsage(usage, next);
   };
   let failure: StateFailure | undefined;
+  let switched: WriterSwitch | undefined;
+  let activeWriter = writer;
   try {
     const queue = uncovered(input.branchEntries, input.session, base.firstKeptEntryId, committed.coveredThrough)
       .flatMap(({ id, messages }) => messages.map((message, at) => ({ id, completesEntry: at === messages.length - 1, message })));
     let chunk: Chunk = { pieces: [], position: 0, offset: 0 };
     while (chunk.position < queue.length) {
-      chunk = nextChunk(queue, chunk, roomFor(text, input.focus, writer.model));
-      const answer = await requestState(writer, request(text, chunk.pieces.map((piece) => piece.message), input.focus), signal, spend);
+      let answer: string;
+      try {
+        signal.throwIfAborted();
+        const pending = nextChunk(queue, chunk, roomFor(text, input.focus, activeWriter.model));
+        const context = request(text, pending.pieces.map((piece) => piece.message), input.focus);
+        answer = await requestState(activeWriter, context, signal, spend);
+        chunk = pending;
+      } catch (error) {
+        signal.throwIfAborted();
+        if (!fallback || switched || !(error instanceof StateError)) throw error;
+        activeWriter = fallback;
+        switched = { model: modelKey(fallback.model), reason: error.reason };
+        continue;
+      }
       if (answer.trim() && answer.trim() !== "NONE") {
         text = fitToBudget(answer, BUDGET_TOKENS);
         status = "ready";
@@ -199,7 +224,7 @@ export async function addState<Base>(
   return {
     ...base,
     ...(usage ? { usage } : {}),
-    details: { ...(base.details as Base), hybridMemory },
+    details: { ...(base.details as Base), hybridMemory: { ...hybridMemory, ...(switched ? { fallback: switched } : {}) } },
   };
 }
 
@@ -322,8 +347,14 @@ export function fitToBudget(text: string, budgetTokens: number): string {
   return text.slice(0, lineEnd > 0 ? lineEnd : limit);
 }
 
-function isRateLimit(message: unknown): boolean {
-  return /\b429\b|rate.limit|too many requests/i.test(message instanceof Error ? message.message : String(message ?? ""));
+function modelLimit(error: unknown): ModelLimit | undefined {
+  const message = error instanceof Error ? error.message : String(error ?? "");
+  if (/insufficient_quota|quota exceeded|out of (?:budget|extra usage)|billing_hard_limit_reached|usage.limit.reached|usage_not_included|usage.limit.exceeded|reached [^.\n]{0,80}\busage limit\b|(?:Go|Free)UsageLimitError|"code"\s*:\s*"?1308\b/i.test(message)) {
+    return "quota-exhausted";
+  }
+  if (/\b429\b|rate.limit|too many requests/i.test(message) ||
+      (typeof error === "object" && error !== null && "status" in error && error.status === 429)) return "rate-limit";
+  return undefined;
 }
 
 async function requestState(
@@ -337,24 +368,16 @@ async function requestState(
     for (let attempt = 0; ; attempt++) {
       requestSignal.throwIfAborted();
       try {
-        const stream = writer.modelRegistry.streamSimple(writer.model, context, {
-          ...writer.retry,
-          ...(writer.reasoning ? { reasoning: writer.reasoning } : {}),
-          signal: requestSignal,
-          cacheRetention: "none",
-        });
-        const result = await untilAborted(stream.result(), requestSignal);
+        const result = await writerResponse(writer, context, requestSignal);
         spend(result.usage);
-        if (result.stopReason === "error" && isRateLimit(result.errorMessage)) throw new StateError("rate-limit");
+        if (result.stopReason === "error") throw new StateError(modelLimit(result.errorMessage) ?? "provider-error");
         if (result.stopReason !== "stop" || result.content.some((part) => part.type === "toolCall")) {
           throw new StateError("model-response");
         }
         return result.content.flatMap((part) => (part.type === "text" ? [part.text] : [])).join("");
       } catch (error) {
         requestSignal.throwIfAborted();
-        const rateLimited = error instanceof StateError ? error.reason === "rate-limit" : isRateLimit(error);
-        if (!rateLimited) throw error;
-        if (attempt >= MAX_RATE_LIMIT_RETRIES) throw new StateError("rate-limit");
+        if (!(error instanceof StateError) || error.reason !== "rate-limit" || attempt >= MAX_RATE_LIMIT_RETRIES) throw error;
         await wait(1000 * 2 ** attempt, undefined, { signal: requestSignal });
       }
     }
@@ -362,6 +385,21 @@ async function requestState(
     signal.throwIfAborted();
     if (requestSignal.aborted) throw new StateError("timeout");
     throw error;
+  }
+}
+
+async function writerResponse(writer: StateWriter, context: Context, signal: AbortSignal): Promise<AssistantMessage> {
+  try {
+    const stream = writer.modelRegistry.streamSimple(writer.model, context, {
+      ...writer.retry,
+      ...(writer.reasoning ? { reasoning: writer.reasoning } : {}),
+      signal,
+      cacheRetention: "none",
+    });
+    return await untilAborted(stream.result(), signal);
+  } catch (error) {
+    signal.throwIfAborted();
+    throw new StateError(modelLimit(error) ?? "provider-error");
   }
 }
 

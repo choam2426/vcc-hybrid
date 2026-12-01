@@ -13,7 +13,7 @@ const loneSurrogate = /[�-�](?![�-�])|(?<![�-�])[�-�]/;
 
 async function compact(manager, firstKeptEntryId, reg, options = {}) {
   const branch = manager.getBranch();
-  const result = await addState(base(firstKeptEntryId), { branchEntries: branch, session: manager, focus: options.focus }, writer(reg, options.writer), options.signal ?? signal());
+  const result = await addState(base(firstKeptEntryId), { branchEntries: branch, session: manager, focus: options.focus }, writer(reg, options.writer), options.signal ?? signal(), options.fallback);
   compactInto(manager, result);
   return result;
 }
@@ -137,7 +137,7 @@ describe("addState", () => {
     });
     const failed = await compact(manager, keepFrom, failing, { writer: writerModel });
     assert.equal(failing.calls.length, 3);
-    assert.deepEqual(failed.details.hybridMemory, { status: "failed", reason: "generation-error", text: "- whole messages", coveredThrough: ids[1] });
+    assert.deepEqual(failed.details.hybridMemory, { status: "failed", reason: "provider-error", text: "- whole messages", coveredThrough: ids[1] });
 
     const later = appendTurns(manager, 2, 1);
     const reg = registry(() => "- done");
@@ -245,7 +245,7 @@ describe("addState", () => {
     });
     const result = await compact(manager, keepFrom, reg, { writer: { model: model({ contextWindow }) } });
     assert.equal(reg.calls.length, 2);
-    assert.deepEqual(result.details.hybridMemory, { status: "failed", reason: "generation-error", text: "- part 1", coveredThrough: bigIds[0] });
+    assert.deepEqual(result.details.hybridMemory, { status: "failed", reason: "provider-error", text: "- part 1", coveredThrough: bigIds[0] });
   });
 
   it("adds the focus to the request and the prompt", async () => {
@@ -287,14 +287,93 @@ describe("addState", () => {
     assert.deepEqual(failed.details.hybridMemory, { status: "failed", reason: "rate-limit", text: "- ok", coveredThrough: ids[1] });
   });
 
-  it("throws when the compaction is aborted", async () => {
+  it("switches immediately on quota exhaustion and fits the pending work to the fallback window", async () => {
+    const { manager, ids } = session(1);
+    const big = "x".repeat(4000);
+    manager.appendMessage(user(big));
+    const longId = manager.appendMessage(user(big));
+    const keepFrom = appendTurns(manager, 1, 1)[0];
+    const primary = model({ id: "primary", contextWindow: windowFor(6000) });
+    const next = model({ id: "session", contextWindow: windowFor(2600) });
+    const reg = registry(({ model }, call) => {
+      if (call === 1) return "- covered";
+      if (model === primary) return { role: "assistant", stopReason: "error", errorMessage: "Claude quota exceeded — rate limit", content: [], usage: usage(10, 0) };
+      return "- recovered";
+    });
+    const result = await compact(manager, keepFrom, reg, { writer: { model: primary }, fallback: writer(reg, { model: next }) });
+
+    assert.deepEqual(reg.calls.map(({ model }) => model.id), ["primary", "primary", "session", "session"]);
+    assert.deepEqual(reg.calls[0].input.newlyCompacted.map(({ ref }) => ref), [0, 1, 2]);
+    const resumed = reg.calls.slice(2);
+    assert.equal(resumed[0].input.index, "- covered");
+    assert.equal(resumed.flatMap(refsOf).join(""), big);
+    assert.ok(resumed.every(({ input }) => input.newlyCompacted[0].ref === ids.length + 1));
+    assert.deepEqual(result.details.hybridMemory, { status: "ready", text: "- recovered", coveredThrough: longId, fallback: { model: "test/session", reason: "quota-exhausted" } });
+    assert.equal(result.usage.input, 310);
+  });
+
+  it("preserves the previous record if the fallback also reaches its limit", async () => {
+    const { manager, ids } = session(2);
+    await compact(manager, ids[2], registry(() => "- previous"));
+    const keepFrom = appendTurns(manager, 2, 1)[0];
+    const reg = registry(() => { throw new Error("insufficient_quota"); });
+    const result = await compact(manager, keepFrom, reg, { fallback: writer(reg, { model: model({ id: "session" }) }) });
+
+    assert.deepEqual(reg.calls.map(({ model }) => model.id), ["writer", "session"]);
+    assert.deepEqual(result.details.hybridMemory, {
+      status: "failed", reason: "quota-exhausted", text: "- previous", coveredThrough: ids[1],
+      fallback: { model: "test/session", reason: "quota-exhausted" },
+    });
+  });
+
+  it("switches if the configured model cannot fit even one piece", async () => {
+    const { manager, ids } = session(2);
+    const reg = registry(() => "- recovered");
+    const result = await compact(manager, ids[2], reg, {
+      writer: { model: model({ contextWindow: 16_384 }) },
+      fallback: writer(reg, { model: model({ id: "session" }) }),
+    });
+
+    assert.deepEqual(reg.calls.map(({ model }) => model.id), ["session"]);
+    assert.deepEqual(result.details.hybridMemory.fallback, { model: "test/session", reason: "context-limit" });
+  });
+
+  it("switches when the configured model's deadline expires even if the provider ignores it", async (t) => {
+    const { manager, ids } = session(2);
+    const deadline = new AbortController();
+    t.mock.method(AbortSignal, "timeout", () => deadline.signal, { times: 1 });
+    const reg = registry(({ model }) => {
+      if (model.id === "session") return "- recovered";
+      deadline.abort(new DOMException("Request deadline expired", "TimeoutError"));
+      return new Promise(() => {});
+    });
+    const result = await compact(manager, ids[2], reg, { fallback: writer(reg, { model: model({ id: "session" }) }) });
+
+    assert.deepEqual(reg.calls.map(({ model }) => model.id), ["writer", "session"]);
+    assert.deepEqual(result.details.hybridMemory.fallback, { model: "test/session", reason: "timeout" });
+  });
+
+  it("does not switch after an internal error before a writer request", async () => {
+    const { manager } = session(2);
+    const reg = registry(() => "- unexpected");
+    const result = await compact(manager, "unknown-boundary", reg, { fallback: writer(reg, { model: model({ id: "session" }) }) });
+
+    assert.equal(reg.calls.length, 0);
+    assert.deepEqual(result.details.hybridMemory, { status: "failed", reason: "generation-error" });
+  });
+
+  it("throws on user cancellation without invoking the fallback", async () => {
     const { manager, ids } = session(2);
     const controller = new AbortController();
     const reg = registry(() => {
       controller.abort(new Error("user aborted"));
-      return "- x";
+      throw new Error("network failure");
     });
-    await assert.rejects(compact(manager, ids[2], reg, { signal: controller.signal }), /user aborted/);
+    await assert.rejects(compact(manager, ids[2], reg, {
+      signal: controller.signal,
+      fallback: writer(reg, { model: model({ id: "session" }) }),
+    }), /user aborted/);
+    assert.deepEqual(reg.calls.map(({ model }) => model.id), ["writer"]);
   });
 });
 
@@ -342,6 +421,14 @@ describe("resolveWriter", () => {
     assert.equal(r.ok && r.source, "setting");
     assert.equal(r.writer.model, other);
     assert.equal(r.writer.reasoning, undefined);
+    assert.equal(r.fallback.model, sessionModel);
+    assert.equal(r.fallback.reasoning, "high");
+  });
+
+  it("does not fall back to the same model, even when selected with a different effort", () => {
+    const r = resolveWriter({ model: "test/session", thinking: "low" }, ctx({ model: { ...sessionModel } }), {});
+    assert.equal(r.writer.reasoning, "low");
+    assert.equal(r.fallback, undefined);
   });
 
   it("turns reasoning off when thinking is off", () => {

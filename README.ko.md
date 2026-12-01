@@ -123,6 +123,8 @@ pi install npm:vcc-hybrid
 }
 ```
 
+지정한 모델이 상태 기록을 끝내지 못하면 현재 세션의 모델과 사고 수준으로 한 번 전환합니다. 지금까지 쓴 상태 기록과 아직 처리하지 않은 메시지를 세션 모델에 보내므로, 공급자와 비용이 달라질 수 있습니다. 압축 알림에서 전환한 모델과 이유를 확인할 수 있습니다.
+
 [최근 대화를 압축하지 않고 남기는 양](docs/method.md#recent-conversation-left-uncompacted)은 Pi의 `compaction.keepRecentTokens`에 비례합니다. 모델별 설정도 따릅니다. 상태 기록은 압축 중에 쓰므로 작성이 끝날 때까지 기다립니다. [압축 한 번에 일어나는 일](docs/method.md#one-compaction) · [실패 처리](docs/method.md#failure-handling-and-notifications) · [설계와 한계](docs/method.md#implementation-and-trade-offs)
 
 ## 로컬에서 확인하기

@@ -26,7 +26,9 @@ Use `/vcc-hybrid state` to inspect the index and `/vcc-hybrid recall <query>` to
 
 By default the writer uses the current session model and thinking level, as in the benchmarks. Set `vccHybrid.model` (`provider/model`) or `vccHybrid.thinking` (a Pi thinking level) in global or project `settings.json` to override them. A malformed setting, unknown model or missing authentication is reported, not silently replaced with the session default. Only `timeoutMs`, `maxRetries` and `maxRetryDelayMs` from Pi's `retry.provider` settings are forwarded.
 
-A request has a 600-second timeout and allows two retries on HTTP 429. Waiting ends on timeout or cancellation even if the provider ignores the abort signal. Writer usage, including usage from failed responses, counts toward Pi's compaction cost.
+A request has a 600-second timeout and allows two retries on transient HTTP 429 errors. If the configured writer cannot fit the input or finish a request, it switches once to the session model and its thinking level, provided it is a different model. This covers provider errors, quota exhaustion, timeouts and unusable responses. It does not switch on cancellation, invalid settings or internal extension errors.
+
+The session model receives the current index and the unfinished messages, re-batched to fit its window. The model and reason appear in the compaction notice and `/vcc-hybrid state`. The provider and cost can change: usage from both models, including failed responses, counts toward Pi's compaction cost. Waiting ends on timeout or cancellation even if the provider ignores the abort signal.
 
 When the writer's window is smaller than the session's, or failed updates have accumulated, the writer can process several consecutive batches. For the input estimate, subtract 16K output tokens from `contextWindow`, divide by 1.15, then allow for the system prompt and an 8K index. A single oversized message is split into pieces with the same source number. The writer advances the coverage marker only after the last piece of a message. If not even one piece fits, the update fails with `context-limit`.
 
@@ -38,6 +40,7 @@ When the writer's window is smaller than the session's, or failed updates have a
 | Nothing or too little to compact | On overflow or retry, defer to Pi; otherwise warn and cancel. |
 | User aborts | Cancel compaction. |
 | Writer model cannot be resolved | Compact with the `pi-vcc` summary only and warn. |
+| Configured writer cannot fit the input or finish a request | Continue with the session model if different. |
 | Index update fails | Keep the previous index and coverage marker and warn. For a multi-batch update, retain the completed progress. |
 | Compaction succeeds | Report retained turns, index status and size. |
 | `/pi-vcc` is registered separately | Warn at session start. Uninstall the separate package. |
