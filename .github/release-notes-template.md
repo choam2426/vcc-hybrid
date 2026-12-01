@@ -11,7 +11,7 @@
 ## Install in Pi
 
 ```sh
-pi install git:github.com/choam2426/vcc-hybrid@<tag>
+pi install npm:vcc-hybrid@<version>
 ```
 
 <Include any required migration or compatibility steps here.>

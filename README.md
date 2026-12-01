@@ -105,7 +105,7 @@ The hybrid outscored Pi default on 31 of 35 conversations. It outscored `pi-vcc`
 The method is available as a Pi extension. If `pi-vcc` is installed, remove it first. With both installed, the extension warns at startup.
 
 ```sh
-pi install git:github.com/choam2426/vcc-hybrid
+pi install npm:vcc-hybrid
 ```
 
 - Automatic compaction and `/compact` write a summary and state index. `/compact keep:N` leaves the last N user turns uncompacted; for example, `/compact keep:2` leaves two.

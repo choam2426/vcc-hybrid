@@ -105,7 +105,7 @@
 이 방법을 Pi 확장으로 제공합니다. `pi-vcc`를 쓰고 있다면 먼저 지웁니다. 둘 다 설치하면 세션을 시작할 때 경고가 뜹니다.
 
 ```sh
-pi install git:github.com/choam2426/vcc-hybrid
+pi install npm:vcc-hybrid
 ```
 
 - 자동 압축과 `/compact`는 요약과 상태 기록을 남깁니다. `/compact keep:N`은 최근 사용자 턴 N개를 압축하지 않고 남깁니다. 예를 들어 `/compact keep:2`는 두 턴을 남깁니다.
