@@ -4,6 +4,12 @@
   "description": "Compaction for Pi that keeps a rewritten state index next to the pi-vcc summary",
   "license": "MIT",
   "repository": "github:choam2426/vcc-hybrid",
+  "files": [
+    "extension/",
+    "README.md",
+    "README.ko.md",
+    "LICENSE"
+  ],
   "keywords": [
     "pi-package"
   ],
