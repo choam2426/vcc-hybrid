@@ -36,14 +36,14 @@
 ![배포일을 월요일로 미룬 결정은 상태 기록에 남고, 당시 발언은 412번 메시지에서 조회할 수 있습니다.](docs/charts/how-it-works-ko-dark.svg)
 
 1. 오래된 대화를 규칙으로 요약합니다. 모델을 부르지 않습니다. 최근 대화는 압축하지 않고 남깁니다.
-2. 모델이 이전 상태 기록과 이번에 압축되는 원문을 읽고 기록 전체를 다시 씁니다. 기록은 32,000자(약 8K 토큰)를 기준으로 제한합니다.
+2. 모델이 이전 상태 기록과 이번에 압축되는 원문을 읽고 32,000자(약 8K 토큰) 안에서 다시 씁니다. Git 개발판은 최근 대화를 참고해 무엇을 먼저 남길지 정하고, 작업을 이어 가는 데 필요한 정보를 원문 근거와 함께 남깁니다.
 3. 답할 때 모델은 규칙 요약, 상태 기록, 최근 대화를 함께 봅니다. 답에 필요한 정보가 빠졌다면 원문을 확인합니다. 메시지 번호를 알면 그 번호로 조회하고, 모르면 내용으로 검색합니다.
 
 자세한 내용은 [방법 문서](docs/method.md)에 있습니다.
 
 ## 결과
 
-모든 측정은 Pi에서 했습니다. 비교 대상은 Pi 기본 요약과 `pi-vcc`이고, Claude Code나 Codex의 압축과는 비교하지 않았습니다. 세 벤치는 서로 다른 능력을 측정하므로 점수를 합산하지 않습니다. [측정 기준](docs/evaluation.md)
+모든 측정은 Pi에서 v0.1.0의 상태 기록 프롬프트로 했습니다. 최근 대화를 우선순위 판단에 쓰는 Git 개발판의 성능은 이 수치에 반영되지 않습니다. 비교 대상은 Pi 기본 요약과 `pi-vcc`이고, Claude Code나 Codex의 압축과는 비교하지 않았습니다. 세 벤치는 서로 다른 능력을 측정하므로 점수를 합산하지 않습니다. [측정 기준](docs/evaluation.md)
 
 ### CompactBench Practice
 
@@ -104,9 +104,15 @@
 
 이 방법을 Pi 확장으로 제공합니다. `pi-vcc`를 쓰고 있다면 먼저 지웁니다. 둘 다 설치하면 세션을 시작할 때 경고가 뜹니다.
 
-```sh
-pi install npm:vcc-hybrid
-```
+설치 경로는 하나를 고릅니다.
+
+| 경로 | 설치되는 버전 | 명령 |
+|---|---|---|
+| npm | 최신 안정판(현재 0.1.0) | `pi install npm:vcc-hybrid` |
+| Git | `main`의 최신 개발판 | `pi install git:github.com/choam2426/vcc-hybrid@main` |
+| Git | npm 없이 안정판 태그에 고정 | `pi install git:github.com/choam2426/vcc-hybrid@v0.1.0` |
+
+경로를 바꿀 때는 먼저 기존 설치를 제거합니다.
 
 - 자동 압축과 `/compact`는 요약과 상태 기록을 남깁니다. `/compact keep:N`은 최근 사용자 턴 N개를 압축하지 않고 남깁니다. 예를 들어 `/compact keep:2`는 두 턴을 남깁니다.
 - `/compact 배포 제약을 중심으로`처럼 뒤에 글을 쓰면 상태 기록이 그 내용에 중점을 둡니다.
@@ -122,6 +128,8 @@ pi install npm:vcc-hybrid
   }
 }
 ```
+
+`main`에서는 지정 모델의 사용량 한도가 소진되거나 재시도 후에도 429가 계속되면, 이번 압축의 남은 작업을 현재 세션의 모델과 사고 수준으로 이어서 처리합니다. 지정한 모델과 세션 모델이 같으면 전환하지 않습니다.
 
 [최근 대화를 압축하지 않고 남기는 양](docs/method.md#recent-conversation-left-uncompacted)은 Pi의 `compaction.keepRecentTokens`에 비례합니다. 모델별 설정도 따릅니다. 상태 기록은 압축 중에 쓰므로 작성이 끝날 때까지 기다립니다. [압축 한 번에 일어나는 일](docs/method.md#one-compaction) · [실패 처리](docs/method.md#failure-handling-and-notifications) · [설계와 한계](docs/method.md#implementation-and-trade-offs)
 
@@ -150,4 +158,5 @@ mise exec -- npm run bench:practice -- --dry-run
 - [CompactBench](https://github.com/compactbench/compactbench): [Practice 데이터](https://huggingface.co/datasets/compactbench/compactbench)와 [채점 방법](https://compactbench.com/methodology/).
 - [Compact-Bench](https://github.com/cai-jianfeng/compact-bench): [코드 수리 재개 연구](https://arxiv.org/abs/2610.31710)와 [데이터](https://huggingface.co/datasets/caijanfeng/compact-bench). 과제는 [SWE-bench](https://github.com/SWE-bench/SWE-bench)에서 가져왔습니다.
 - [BEAM](https://github.com/mohammadtavakoli78/BEAM): [Beyond a Million Tokens: Benchmarking and Enhancing Long-Term Memory in LLMs](https://arxiv.org/abs/2510.27246).
+- [You don’t need long context](https://arxiv.org/abs/2611.05306): [부록 A](https://arxiv.org/html/2611.05306v1#A1)는 실행 기록을 요약하는 것보다 다음 작업에 필요한 사실을 골라 남기는 것이 압축에 유용하다고 설명합니다.
 - [인용 정보](CITATION.cff).

@@ -13,7 +13,7 @@ const loneSurrogate = /[�-�](?![�-�])|(?<![�-�])[�-�]/;
 
 async function compact(manager, firstKeptEntryId, reg, options = {}) {
   const branch = manager.getBranch();
-  const result = await addState(base(firstKeptEntryId), { branchEntries: branch, session: manager, focus: options.focus }, writer(reg, options.writer), options.signal ?? signal());
+  const result = await addState(base(firstKeptEntryId), { branchEntries: branch, session: manager, focus: options.focus }, writer(reg, options.writer), options.signal ?? signal(), options.fallback);
   compactInto(manager, result);
   return result;
 }
@@ -31,6 +31,10 @@ describe("addState", () => {
       index: "",
       indexTokens: 0,
       budgetTokens: 8000,
+      currentWork: [
+        { ref: 4, role: "user", text: "turn 2 question about subject2" },
+        { ref: 5, role: "assistant", text: "turn 2 answer about subject2" },
+      ],
       newlyCompacted: [
         { ref: 0, role: "user", text: "turn 0 question about subject0" },
         { ref: 1, role: "assistant", text: "turn 0 answer about subject0" },
@@ -41,6 +45,68 @@ describe("addState", () => {
     assert.deepEqual(result.details.hybridMemory, { status: "ready", text: "- subject0 — decided (#0)", coveredThrough: ids[3] });
     assert.equal(result.details.compactor, "vcc-hybrid");
     assert.deepEqual(result.usage, usage(100, 10));
+  });
+
+  it("has no separate current work when the whole conversation is compacted", async () => {
+    const { manager, ids } = session(2);
+    const reg = registry(() => "- x");
+    const result = await compact(manager, "", reg);
+
+    assert.equal("currentWork" in reg.calls[0].input, false);
+    assert.deepEqual(reg.calls[0].input.newlyCompacted.map(({ ref }) => ref), [0, 1, 2, 3]);
+    assert.equal(result.details.hybridMemory.coveredThrough, ids.at(-1));
+  });
+
+  it("prefers the last user message and latest replies within the serialized current work budget", async () => {
+    const { manager } = session(1);
+    const keepFrom = manager.appendMessage(user("older retained request"));
+    manager.appendMessage(assistant("older retained reply"));
+    const latestRequest = "current request";
+    manager.appendMessage(user(latestRequest));
+    const longReply = '😀"\\\n'.repeat(12_000);
+    manager.appendMessage(assistant(longReply));
+    const reg = registry(() => "- x");
+    await compact(manager, keepFrom, reg);
+
+    const [{ input: { currentWork } }] = reg.calls;
+    assert.deepEqual(currentWork.map(({ ref }) => ref), [4, 5]);
+    assert.deepEqual(currentWork[0], { ref: 4, role: "user", text: latestRequest });
+    assert.equal(currentWork[1].excerpt, "start");
+    assert.ok(longReply.startsWith(currentWork[1].text) && currentWork[1].text.length < longReply.length);
+    assert.ok(!loneSurrogate.test(currentWork[1].text));
+    assert.ok(JSON.stringify(currentWork).length + ',"currentWork":'.length <= 24_000);
+  });
+
+  it("caps an oversized latest user message without losing the compacted evidence", async () => {
+    const { manager, ids } = session(1);
+    const longRequest = '😀"\\\n'.repeat(12_000);
+    const keepFrom = manager.appendMessage(user(longRequest));
+    const reg = registry(() => "- x");
+    const result = await compact(manager, keepFrom, reg);
+
+    const [{ input: { currentWork, newlyCompacted } }] = reg.calls;
+    assert.equal(currentWork.length, 1);
+    assert.equal(currentWork[0].excerpt, "start");
+    assert.ok(longRequest.startsWith(currentWork[0].text) && currentWork[0].text.length < longRequest.length);
+    assert.ok(!loneSurrogate.test(currentWork[0].text));
+    assert.ok(JSON.stringify(currentWork).length + ',"currentWork":'.length <= 24_000);
+    assert.deepEqual(newlyCompacted.map(({ ref }) => ref), [0, 1]);
+    assert.equal(result.details.hybridMemory.coveredThrough, ids[1]);
+  });
+
+  it("takes current work from the active branch after context edits", async () => {
+    const { manager, ids } = session(3);
+    manager.branch(ids[3]);
+    manager.appendMessage(user("alternate request"));
+    manager.appendContextEdit(ids[2], { content: "replaced request" });
+    manager.appendContextEdit(ids[3], null);
+    const reg = registry(() => "- x");
+    await compact(manager, ids[2], reg);
+
+    assert.deepEqual(reg.calls[0].input.currentWork, [
+      { ref: 2, role: "user", text: "replaced request" },
+      { ref: 6, role: "user", text: "alternate request" },
+    ]);
   });
 
   it("records an empty index when the model answers NONE", async () => {
@@ -96,6 +162,11 @@ describe("addState", () => {
     const result = await compact(manager, keepFrom, reg, { writer: { model: model({ contextWindow }) } });
 
     assert.equal(reg.calls.length, 2);
+    const requestLimit = Math.floor((contextWindow - 16_384) * 4 / 1.15);
+    for (const { context, input } of reg.calls) {
+      assert.deepEqual(input.currentWork.map(({ text }) => text), ["turn 4 question about subject4", "turn 4 answer about subject4"]);
+      assert.ok(context.systemPrompt.length + context.messages[0].content.length <= requestLimit);
+    }
     assert.deepEqual(reg.calls.map((call) => call.input.index), ["", "- part 1"]);
     assert.deepEqual(reg.calls.map((call) => call.input.newlyCompacted.length), [ids.length + 1, 1]);
     const sent = reg.calls.flatMap(refsOf);
@@ -287,6 +358,42 @@ describe("addState", () => {
     assert.deepEqual(failed.details.hybridMemory, { status: "failed", reason: "rate-limit", text: "- ok", coveredThrough: ids[1] });
   });
 
+  it("switches immediately on quota exhaustion and fits the pending work to the fallback window", async () => {
+    const { manager, ids } = session(1);
+    const big = "x".repeat(4000);
+    manager.appendMessage(user(big));
+    const longId = manager.appendMessage(user(big));
+    const keepFrom = appendTurns(manager, 1, 1)[0];
+    const primary = model({ id: "primary", contextWindow: windowFor(6000) });
+    const next = model({ id: "session", contextWindow: windowFor(2600) });
+    const reg = registry(({ model }, call) => {
+      if (call === 1) return "- covered";
+      if (model === primary) return { role: "assistant", stopReason: "error", errorMessage: "Claude quota exceeded — rate limit", content: [], usage: usage(10, 0) };
+      return "- recovered";
+    });
+    const result = await compact(manager, keepFrom, reg, { writer: { model: primary }, fallback: writer(reg, { model: next }) });
+
+    assert.deepEqual(reg.calls.map(({ model }) => model.id), ["primary", "primary", "session", "session"]);
+    assert.deepEqual(reg.calls[0].input.newlyCompacted.map(({ ref }) => ref), [0, 1, 2]);
+    const resumed = reg.calls.slice(2);
+    assert.equal(resumed[0].input.index, "- covered");
+    assert.equal(resumed.flatMap(refsOf).join(""), big);
+    assert.ok(resumed.every(({ input }) => input.newlyCompacted[0].ref === ids.length + 1));
+    assert.deepEqual(result.details.hybridMemory, { status: "ready", text: "- recovered", coveredThrough: longId, fallbackModel: "test/session" });
+    assert.equal(result.usage.input, 310);
+  });
+
+  it("preserves the previous record if the fallback also reaches its limit", async () => {
+    const { manager, ids } = session(2);
+    await compact(manager, ids[2], registry(() => "- previous"));
+    const keepFrom = appendTurns(manager, 2, 1)[0];
+    const reg = registry(() => { throw new Error("insufficient_quota"); });
+    const result = await compact(manager, keepFrom, reg, { fallback: writer(reg, { model: model({ id: "session" }) }) });
+
+    assert.deepEqual(reg.calls.map(({ model }) => model.id), ["writer", "session"]);
+    assert.deepEqual(result.details.hybridMemory, { status: "failed", reason: "quota-exhausted", text: "- previous", coveredThrough: ids[1], fallbackModel: "test/session" });
+  });
+
   it("throws when the compaction is aborted", async () => {
     const { manager, ids } = session(2);
     const controller = new AbortController();
@@ -342,6 +449,14 @@ describe("resolveWriter", () => {
     assert.equal(r.ok && r.source, "setting");
     assert.equal(r.writer.model, other);
     assert.equal(r.writer.reasoning, undefined);
+    assert.equal(r.fallback.model, sessionModel);
+    assert.equal(r.fallback.reasoning, "high");
+  });
+
+  it("does not fall back to the same model, even when selected with a different effort", () => {
+    const r = resolveWriter({ model: "test/session", thinking: "low" }, ctx({ model: { ...sessionModel } }), {});
+    assert.equal(r.writer.reasoning, "low");
+    assert.equal(r.fallback, undefined);
   });
 
   it("turns reasoning off when thinking is off", () => {

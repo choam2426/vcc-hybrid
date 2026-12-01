@@ -112,6 +112,7 @@ async function compact(
       { branchEntries: event.branchEntries, session: ctx.sessionManager, focus: args.followUpPrompt || undefined },
       writer.writer,
       event.signal,
+      writer.fallback,
     );
     const record = compaction.details.hybridMemory;
     notify(ctx, `vcc-hybrid: ${turns}; state index ${describeState(record)}.`, record.status === "failed" ? "warning" : "info");
@@ -164,7 +165,8 @@ function checkSetup(pi: ExtensionAPI, ctx: ExtensionContext): void {
 function describeState(record: StateRecord | undefined | null): string {
   if (!record) return "none yet";
   const size = record.text ? `${record.text.split("\n").length} lines, ~${formatTokens(Math.ceil(record.text.length / 4))} tok` : "empty";
-  return record.status === "failed" ? `not updated (${record.reason}); kept ${size}` : `${record.status} (${size})`;
+  const status = record.status === "failed" ? `not updated (${record.reason}); kept ${size}` : `${record.status} (${size})`;
+  return record.fallbackModel ? `${status}; switched to session model ${record.fallbackModel} after a model limit` : status;
 }
 
 function firstLines(text: string, count: number): string {

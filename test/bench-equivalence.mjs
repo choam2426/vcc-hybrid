@@ -1,8 +1,3 @@
-// Replays stored bench sessions through the extension and checks that it does
-// what the measured bench setup did: the pi-vcc summary and boundary, the state
-// index request and record, the context the answer model sees, and recall
-// results and the recall tool definition. The only allowed difference is the
-// tool name (vcc_recall -> vcc_hybrid_recall).
 import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
@@ -10,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { createJiti } from "jiti";
 import { buildSessionProjection, DEFAULT_COMPACTION_SETTINGS, getLatestCompactionEntry } from "@earendil-works/pi-coding-agent";
-import { stateIndexPrompt as benchStatePrompt, withHybridCompaction, withMemoryIndex } from "../bench/hybrid-compaction.mjs";
+import { withHybridCompaction, withMemoryIndex } from "../bench/hybrid-compaction.mjs";
 import { evidenceStateGuidance } from "../bench/pi-baseline.mjs";
 
 const { values, positionals } = parseArgs({
@@ -179,8 +174,10 @@ async function checkCompactions(file, entries) {
     const contexts = [];
     const withMemory = await state.addState(ours.compaction, { branchEntries: branch, session: view }, fakeWriter(answer, contexts), event.signal);
     check(where, "one state request", contexts.length === 1, String(contexts.length));
-    check(where, "system prompt equals bench", contexts[0]?.systemPrompt === benchStatePrompt);
-    check(where, "state input equals bench", contexts[0]?.messages[0].content === JSON.stringify(benchInput));
+    const { currentWork, ...evidenceInput } = JSON.parse(contexts[0]?.messages[0].content ?? "{}");
+    check(where, "compacted evidence input equals bench", JSON.stringify(evidenceInput) === JSON.stringify(benchInput));
+    const compactedRefs = new Set(evidenceInput.newlyCompacted?.map(({ ref }) => ref));
+    check(where, "current work does not overlap compacted evidence", !currentWork?.some(({ ref }) => compactedRefs.has(ref)));
     check(where, "state text equals stored", withMemory.details.hybridMemory.text === storedMemory.text);
 
     const branchWith = [...branch, { ...stored, details: withMemory.details }];

@@ -103,6 +103,38 @@ describe("compaction", () => {
     assert.equal(reg.calls[0].model, mini);
   });
 
+  it("switches to the session model and effort after the configured model's 429 retries", async () => {
+    const { manager } = session(4);
+    const mini = model({ id: "mini", provider: "other" });
+    const reg = registry((call) => {
+      if (call.model === mini) throw new Error("429 Too Many Requests");
+      return "- recovered";
+    }, { models: [mini] });
+    const { handlers } = load({ settings: { vccHybrid: { model: "other/mini", thinking: "low" } } });
+    const { ctx, notes } = context(manager, reg);
+    const { compaction } = await handlers.session_before_compact(compactEvent(manager), ctx);
+
+    assert.deepEqual(reg.calls.map(({ model, options }) => [model.id, options.reasoning]), [
+      ["mini", "low"], ["mini", "low"], ["mini", "low"], ["writer", "medium"],
+    ]);
+    assert.equal(compaction.details.hybridMemory.text, "- recovered");
+    assert.equal(compaction.details.hybridMemory.fallbackModel, "test/writer");
+    assert.match(notes[0].message, /switched to session model test\/writer after a model limit/);
+  });
+
+  it("does not switch to the session model for an unrelated provider error", async () => {
+    const { manager } = session(4);
+    const mini = model({ id: "mini" });
+    const reg = registry(() => { throw new Error("403 invalid credentials"); }, { models: [mini] });
+    const { handlers } = load({ settings: { vccHybrid: { model: "test/mini" } } });
+    const { ctx } = context(manager, reg);
+    const { compaction } = await handlers.session_before_compact(compactEvent(manager), ctx);
+
+    assert.deepEqual(reg.calls.map(({ model }) => model.id), ["mini"]);
+    assert.equal(compaction.details.hybridMemory.status, "failed");
+    assert.equal(compaction.details.hybridMemory.fallbackModel, undefined);
+  });
+
   it("compacts without a state index when the state model cannot be used", async () => {
     const { manager } = session(4);
     const reg = registry(() => "- x");

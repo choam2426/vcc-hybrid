@@ -36,14 +36,14 @@ Asked "When is the release?" after compaction, the model can answer from this li
 ![The state index records the new Monday release date. Message 412 gives the original wording.](docs/charts/how-it-works-dark.svg)
 
 1. Older messages are summarized by rule, without a model call. Recent conversation is left uncompacted.
-2. A model reads the previous index and the messages compacted this time, and rewrites the whole index with a budget of 32,000 characters (about 8K tokens).
+2. A model reads the previous index and the messages compacted this time, and rewrites the whole index within 32,000 characters (about 8K tokens). The Git development version uses recent conversation to decide what to prioritize and preserves grounded information needed to resume work.
 3. When answering, the model sees the rule-based summary, the index and the recent conversation. If a missing detail could change the answer, it opens a cited message or searches the source.
 
 See the [method](docs/method.md) for details.
 
 ## Results
 
-All measurements were made in Pi, against Pi's default summary and `pi-vcc`. We did not compare with Claude Code's or Codex's compaction. The three benchmarks measure different things; their scores should not be combined. See the [evaluation design](docs/evaluation.md).
+All measurements were made in Pi with the state-index prompt shipped in v0.1.0, against Pi's default summary and `pi-vcc`. They do not measure the Git development version's use of recent conversation to prioritize the index. We did not compare with Claude Code's or Codex's compaction. The three benchmarks measure different things; their scores should not be combined. See the [evaluation design](docs/evaluation.md).
 
 ### CompactBench Practice
 
@@ -104,9 +104,15 @@ The hybrid outscored Pi default on 31 of 35 conversations. It outscored `pi-vcc`
 
 The method is available as a Pi extension. If `pi-vcc` is installed, remove it first. With both installed, the extension warns at startup.
 
-```sh
-pi install npm:vcc-hybrid
-```
+Choose one installation source:
+
+| Source | What you get | Command |
+|---|---|---|
+| npm | Latest stable release (currently 0.1.0) | `pi install npm:vcc-hybrid` |
+| Git | Development version from `main` | `pi install git:github.com/choam2426/vcc-hybrid@main` |
+| Git | Stable release pinned to a tag, without npm | `pi install git:github.com/choam2426/vcc-hybrid@v0.1.0` |
+
+Remove the existing installation before switching between sources.
 
 - Automatic compaction and `/compact` write a summary and state index. `/compact keep:N` leaves the last N user turns uncompacted; for example, `/compact keep:2` leaves two.
 - Text after `/compact`, such as `/compact focus on the deployment constraints`, tells the writer what to emphasize in the index.
@@ -122,6 +128,8 @@ The writer uses the current session's model and thinking level unless you overri
   }
 }
 ```
+
+On `main`, if the configured model runs out of quota or still returns HTTP 429 after retries, the writer switches to the current session model and thinking level for the rest of that compaction. It does not retry the same model as a fallback.
 
 The [amount of recent conversation left uncompacted](docs/method.md#recent-conversation-left-uncompacted) scales with Pi's `compaction.keepRecentTokens`, including model-specific settings. Index writing runs during compaction, not in the background. See [one compaction](docs/method.md#one-compaction), [failure handling](docs/method.md#failure-handling-and-notifications) and [trade-offs](docs/method.md#implementation-and-trade-offs).
 
@@ -150,4 +158,5 @@ The code is [MIT](LICENSE). [extension/vcc/](extension/vcc/) derives from `pi-vc
 - [CompactBench](https://github.com/compactbench/compactbench): [Practice dataset](https://huggingface.co/datasets/compactbench/compactbench) and [scoring methodology](https://compactbench.com/methodology/).
 - [Compact-Bench](https://github.com/cai-jianfeng/compact-bench): [task-preservation study](https://arxiv.org/abs/2610.31710) and [dataset](https://huggingface.co/datasets/caijanfeng/compact-bench), with tasks derived from [SWE-bench](https://github.com/SWE-bench/SWE-bench).
 - [BEAM](https://github.com/mohammadtavakoli78/BEAM): [Beyond a Million Tokens: Benchmarking and Enhancing Long-Term Memory in LLMs](https://arxiv.org/abs/2510.27246).
+- [You don’t need long context](https://arxiv.org/abs/2611.05306): [Appendix A](https://arxiv.org/html/2611.05306v1#A1) describes compaction as selecting what the next stretch of work needs, rather than summarizing the execution trace.
 - [Citation metadata](CITATION.cff).
