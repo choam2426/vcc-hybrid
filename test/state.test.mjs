@@ -1,16 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { appendTurns, assistant, base, compactInto, jiti, model, registry, session, usage, user, writer } from "./helpers.mjs";
+import { appendTurns, base, compactInto, jiti, model, registry, session, usage, user, writer } from "./helpers.mjs";
 
 const state = await jiti.import("../extension/state.ts");
 const { addState, latestState, resolveWriter, withState, stateIndexPrompt, STATE_HEADING } = state;
 
 const signal = () => new AbortController().signal;
 const refsOf = (call) => call.input.newlyCompacted.map((m) => m.text);
-// A writer context that leaves about `chars` characters for the request input.
-const windowFor = (chars) => 16_384 + Math.ceil((stateIndexPrompt.length + chars) * 1.15 / 4);
-const loneSurrogate = /[�-�](?![�-�])|(?<![�-�])[�-�]/;
-
 async function compact(manager, firstKeptEntryId, reg, options = {}) {
   const branch = manager.getBranch();
   const result = await addState(base(firstKeptEntryId), { branchEntries: branch, session: manager, focus: options.focus }, writer(reg, options.writer), options.signal ?? signal(), options.fallback);
@@ -90,111 +86,32 @@ describe("addState", () => {
     ]);
   });
 
-  it("sends the complete tail even when it takes more than half of the request", async () => {
-    const { manager } = session(2);
-    const keepFrom = manager.appendMessage({ role: "user", content: "x".repeat(4000), timestamp: 1 });
-    const reg = registry(() => "- subject0 — decided (#0)");
-    await compact(manager, keepFrom, reg, { writer: { model: model({ contextWindow: windowFor(6000) }) } });
-
-    assert.equal(reg.calls.length, 1);
-    assert.equal(reg.calls[0].input.newlyCompacted.length, 4);
-    assert.equal(reg.calls[0].input.retained[0].text, "x".repeat(4000));
-    const small = registry(() => "- done");
-    const { manager: narrow } = session(2);
-    const boundary = narrow.appendMessage(user("x".repeat(4000)));
-    const result = await compact(narrow, boundary, small, { writer: { model: model({ contextWindow: windowFor(3000) }) } });
-    assert.equal(result.details.hybridMemory.status, "ready");
-    assert.equal(small.calls[0].input.retained, undefined);
-  });
-
-  it("splits messages that do not fit the writer's context and updates the index per part", async () => {
-    const { manager, ids } = session(4);
-    const big = "x".repeat(4000);
-    const bigIds = [manager.appendMessage({ role: "user", content: big, timestamp: 1 }), manager.appendMessage({ role: "user", content: big, timestamp: 1 })];
-    const keepFrom = appendTurns(manager, 4, 1)[0];
-    const contextWindow = windowFor(6000);
-    const reg = registry((_call, n) => `- part ${n}`);
-    const result = await compact(manager, keepFrom, reg, { writer: { model: model({ contextWindow }) } });
-
-    assert.equal(reg.calls.length, 2);
-    assert.deepEqual(reg.calls.map((call) => call.input.index), ["", "- part 1"]);
-    assert.deepEqual(reg.calls.map((call) => call.input.newlyCompacted.length), [ids.length + 1, 1]);
-    assert.deepEqual(reg.calls.map((call) => call.input.retained?.map((m) => m.ref)), Array(2).fill([ids.length + 2, ids.length + 3]));
-    const sent = reg.calls.flatMap(refsOf);
-    assert.deepEqual(sent.slice(-2), [big, big]);
-    assert.deepEqual(reg.calls.flatMap((call) => call.input.newlyCompacted.map((m) => m.ref)), [...Array(ids.length + 2).keys()]);
-    assert.deepEqual(result.details.hybridMemory, { status: "ready", text: "- part 2", coveredThrough: bigIds[1] });
-    assert.equal(result.usage.input, 200);
-  });
-
-  it("sends a message longer than the writer's context in its own requests, and covers it only after the last part", async () => {
-    const { manager, ids } = session(1);
-    const long = Array.from({ length: 3000 }, (_, i) => `line ${i} "quoted"
-`).join("") + "END-MARKER";
-    const longId = manager.appendMessage({ role: "user", content: long, timestamp: 1 });
-    const keepFrom = appendTurns(manager, 1, 1)[0];
-    const writerModel = { model: model({ contextWindow: windowFor(10_000) }) };
-
-    const reg = registry((_call, n) => `- part ${n}`);
-    const result = await compact(manager, keepFrom, reg, { writer: writerModel });
-    assert.deepEqual(reg.calls[0].input.newlyCompacted.map((m) => m.ref), [0, 1]);
-    const parts = reg.calls.slice(1).map((call) => call.input.newlyCompacted);
-    assert.ok(parts.length > 2, String(parts.length));
-    assert.ok(parts.every((sent) => sent.length === 1 && sent[0].ref === 2));
-    assert.equal(parts.map((sent) => sent[0].text).join(""), long);
-    assert.equal(result.details.hybridMemory.coveredThrough, longId);
-  });
-
-  it("keeps the index and covered point of the last whole message when a later part fails", async () => {
-    const { manager, ids } = session(1);
-    const long = Array.from({ length: 3000 }, (_, i) => `line ${i} "quoted"
-`).join("");
-    manager.appendMessage({ role: "user", content: long, timestamp: 1 });
-    const keepFrom = appendTurns(manager, 1, 1)[0];
-    const writerModel = { model: model({ contextWindow: windowFor(10_000) }) };
-    const failing = registry((_call, n) => {
-      if (n === 1) return "- whole messages";
-      if (n === 2) return "- first part";
-      throw new Error("boom");
-    });
-    const failed = await compact(manager, keepFrom, failing, { writer: writerModel });
-    assert.equal(failing.calls.length, 3);
-    assert.deepEqual(failed.details.hybridMemory, { status: "failed", reason: "provider-error", text: "- whole messages", coveredThrough: ids[1] });
-
-    const later = appendTurns(manager, 2, 1);
+  it("sends all compacted and retained text together in one request", async () => {
+    const { manager } = session(1);
+    const old = "x".repeat(80_000);
+    const recent = "y".repeat(60_000);
+    const last = manager.appendMessage(user(old));
+    const boundary = manager.appendMessage(user(recent));
     const reg = registry(() => "- done");
-    await compact(manager, later[0], reg, { writer: writerModel });
-    assert.equal(reg.calls[0].input.index, "- whole messages");
-    assert.equal(reg.calls[0].input.newlyCompacted[0].ref, 2);
-    assert.ok(long.startsWith(reg.calls[0].input.newlyCompacted[0].text));
-  });
-
-  it("cuts parts at code points, and fails as context-limit only when not even one fits", async () => {
-    const text = "a😀\"b".repeat(20);
-    const statuses = new Set();
-    for (let contextWindow = windowFor(-200); contextWindow < windowFor(400); contextWindow++) {
-      const { manager } = session(0);
-      manager.appendMessage(user(text));
-      manager.appendMessage(assistant("ok"));
-      const keepFrom = appendTurns(manager, 1, 1)[0];
-      const reg = registry(() => "- x");
-      const result = await compact(manager, keepFrom, reg, { writer: { model: model({ contextWindow }) } });
-      const record = result.details.hybridMemory;
-      statuses.add(record.status === "failed" ? record.reason : record.status);
-      if (record.status !== "ready") continue;
-      const sent = reg.calls.flatMap((call) => call.input.newlyCompacted).filter((m) => m.ref === 0).map((m) => m.text);
-      assert.equal(sent.join(""), text);
-      assert.ok(sent.every((part) => !loneSurrogate.test(part)), JSON.stringify(sent));
-    }
-    assert.deepEqual([...statuses].sort(), ["context-limit", "ready"]);
-  });
-
-  it("fits a short exchange into a 32K writer in one request", async () => {
-    const { manager, ids } = session(2);
-    const reg = registry(() => "- x");
-    const result = await compact(manager, ids[2], reg, { writer: { model: model({ contextWindow: 32_768 }) } });
+    const result = await compact(manager, boundary, reg, { writer: { model: model({ contextWindow: 32_768 }) } });
     assert.equal(reg.calls.length, 1);
-    assert.equal(result.details.hybridMemory.status, "ready");
+    assert.equal(reg.calls[0].input.newlyCompacted.at(-1).text, old);
+    assert.equal(reg.calls[0].input.retained[0].text, recent);
+    assert.equal(result.details.hybridMemory.coveredThrough, last);
+  });
+
+  it("includes model-visible retained handoffs and shell output", async () => {
+    const { manager } = session(1);
+    const boundary = manager.appendCustomMessageEntry("handoff", "resume here", false);
+    for (const excludeFromContext of [false, true]) {
+      manager.appendMessage({ role: "bashExecution", command: "echo ok", output: excludeFromContext ? "hidden-output" : "visible-output", exitCode: 0, cancelled: false, truncated: false, excludeFromContext, timestamp: 1 });
+    }
+    const reg = registry(() => "- done");
+    await compact(manager, boundary, reg);
+    const texts = reg.calls[0].input.retained.map(m => m.text);
+    assert.equal(texts.length, 2);
+    assert.equal(texts[0], "resume here");
+    assert.match(texts[1], /visible-output/);
   });
 
   it("applies Pi's context edits when it catches up on messages from before a failed record", async () => {
@@ -221,21 +138,6 @@ describe("addState", () => {
     await assert.rejects(compact(manager, ids[2], reg, { signal: controller.signal }), /user aborted/);
   });
 
-  it("adds up usage across requests, keeping the optional splits", async () => {
-    const { manager } = session(1);
-    const big = "x".repeat(4000);
-    manager.appendMessage(user(big));
-    manager.appendMessage(user(big));
-    const keepFrom = appendTurns(manager, 1, 1)[0];
-    const detailed = { ...usage(100, 10), reasoning: 4, cacheWrite1h: 2, cost: { ...usage(100, 10).cost, totalFromProvider: true } };
-    const reg = registry(() => ({ role: "assistant", stopReason: "stop", content: [{ type: "text", text: "- x" }], usage: detailed }));
-    const result = await compact(manager, keepFrom, reg, { writer: { model: model({ contextWindow: windowFor(6000) }) } });
-    assert.equal(reg.calls.length, 2);
-    assert.equal(result.usage.reasoning, 8);
-    assert.equal(result.usage.cacheWrite1h, 4);
-    assert.equal(result.usage.cost.totalFromProvider, true);
-  });
-
   it("does not leave a provider's late rejection unhandled after an abort", async () => {
     const { manager, ids } = session(2);
     const controller = new AbortController();
@@ -253,21 +155,6 @@ describe("addState", () => {
     } finally {
       process.off("unhandledRejection", onUnhandled);
     }
-  });
-
-  it("records what the parts before a failed part covered", async () => {
-    const { manager } = session(1);
-    const big = "x".repeat(4000);
-    const bigIds = [1, 2, 3].map(() => manager.appendMessage({ role: "user", content: big, timestamp: 1 }));
-    const keepFrom = appendTurns(manager, 1, 1)[0];
-    const contextWindow = windowFor(6000);
-    const reg = registry((_call, n) => {
-      if (n === 1) return "- part 1";
-      throw new Error("boom");
-    });
-    const result = await compact(manager, keepFrom, reg, { writer: { model: model({ contextWindow }) } });
-    assert.equal(reg.calls.length, 2);
-    assert.deepEqual(result.details.hybridMemory, { status: "failed", reason: "provider-error", text: "- part 1", coveredThrough: bigIds[0] });
   });
 
   it("adds the focus to the request and the prompt", async () => {
@@ -309,29 +196,16 @@ describe("addState", () => {
     assert.deepEqual(failed.details.hybridMemory, { status: "failed", reason: "rate-limit", text: "- ok", coveredThrough: ids[1] });
   });
 
-  it("switches immediately on quota exhaustion and fits the pending work to the fallback window", async () => {
-    const { manager, ids } = session(1);
-    const big = "x".repeat(4000);
-    manager.appendMessage(user(big));
-    const longId = manager.appendMessage(user(big));
-    const keepFrom = appendTurns(manager, 1, 1)[0];
-    const primary = model({ id: "primary", contextWindow: windowFor(6000) });
-    const next = model({ id: "session", contextWindow: windowFor(2600) });
-    const reg = registry(({ model }, call) => {
-      if (call === 1) return "- covered";
-      if (model === primary) return { role: "assistant", stopReason: "error", errorMessage: "Claude quota exceeded — rate limit", content: [], usage: usage(10, 0) };
-      return "- recovered";
-    });
-    const result = await compact(manager, keepFrom, reg, { writer: { model: primary }, fallback: writer(reg, { model: next }) });
-
-    assert.deepEqual(reg.calls.map(({ model }) => model.id), ["primary", "primary", "session", "session"]);
-    assert.deepEqual(reg.calls[0].input.newlyCompacted.map(({ ref }) => ref), [0, 1, 2]);
-    const resumed = reg.calls.slice(2);
-    assert.equal(resumed[0].input.index, "- covered");
-    assert.equal(resumed.flatMap(refsOf).join(""), big);
-    assert.ok(resumed.every(({ input }) => input.newlyCompacted[0].ref === ids.length + 1));
-    assert.deepEqual(result.details.hybridMemory, { status: "ready", text: "- recovered", coveredThrough: longId, fallback: { model: "test/session", reason: "quota-exhausted" } });
-    assert.equal(result.usage.input, 310);
+  it("retries the same complete input on the fallback and counts both attempts", async () => {
+    const { manager, ids } = session(2);
+    const reg = registry((_call, n) => n === 1
+      ? { role: "assistant", stopReason: "error", errorMessage: "quota exceeded", content: [], usage: usage(10, 0) }
+      : "- recovered");
+    const result = await compact(manager, ids[2], reg, { fallback: writer(reg, { model: model({ id: "session" }) }) });
+    assert.deepEqual(reg.calls.map(({ model }) => model.id), ["writer", "session"]);
+    assert.deepEqual(reg.calls[1].input, reg.calls[0].input);
+    assert.equal(result.details.hybridMemory.text, "- recovered");
+    assert.equal(result.usage.input, 110);
   });
 
   it("preserves the previous record if the fallback also reaches its limit", async () => {
@@ -346,18 +220,6 @@ describe("addState", () => {
       status: "failed", reason: "quota-exhausted", text: "- previous", coveredThrough: ids[1],
       fallback: { model: "test/session", reason: "quota-exhausted" },
     });
-  });
-
-  it("switches if the configured model cannot fit even one piece", async () => {
-    const { manager, ids } = session(2);
-    const reg = registry(() => "- recovered");
-    const result = await compact(manager, ids[2], reg, {
-      writer: { model: model({ contextWindow: 16_384 }) },
-      fallback: writer(reg, { model: model({ id: "session" }) }),
-    });
-
-    assert.deepEqual(reg.calls.map(({ model }) => model.id), ["session"]);
-    assert.deepEqual(result.details.hybridMemory.fallback, { model: "test/session", reason: "context-limit" });
   });
 
   it("switches when the configured model's deadline expires even if the provider ignores it", async (t) => {

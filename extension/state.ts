@@ -2,6 +2,7 @@ import { setTimeout as wait } from "node:timers/promises";
 import type { AgentMessage } from "@earendil-works/pi-agent-core";
 import type { Api, AssistantMessage, Context, Model, ThinkingLevel, Usage } from "@earendil-works/pi-ai";
 import {
+  convertToLlm,
   sessionEntryToContextMessages,
   type CompactionEntry,
   type CompactionResult,
@@ -19,8 +20,6 @@ const BUDGET_TOKENS = 8000;
 const CHARS_PER_TOKEN = 4;
 const REQUEST_TIMEOUT_MS = 600_000;
 const MAX_RATE_LIMIT_RETRIES = 2;
-const OUTPUT_ALLOWANCE_TOKENS = 16_384;
-const INPUT_ESTIMATE_MARGIN = 1.15;
 const THINKING_LEVELS: readonly unknown[] = ["off", "minimal", "low", "medium", "high", "xhigh", "max"];
 
 export const stateIndexPrompt = [
@@ -74,22 +73,7 @@ interface CompactedMessage {
   text: string;
 }
 
-interface Pending {
-  id: string;
-  messages: CompactedMessage[];
-}
-
-interface Queued {
-  id: string;
-  completesEntry: boolean;
-  message: CompactedMessage;
-}
-
-interface Chunk {
-  pieces: Queued[];
-  position: number;
-  offset: number;
-}
+type RetainedMessage = Omit<CompactedMessage, "ref"> & { ref?: number };
 
 class StateError extends Error {
   constructor(readonly reason: WriterFailure) {
@@ -176,57 +160,37 @@ export async function addState<Base>(
   const previous = latestState(input.branchEntries);
   let text = previous?.text ?? "";
   let status: "ready" | "empty" = text ? "ready" : "empty";
-  let committed = { text, status, coveredThrough: previous?.coveredThrough };
+  let coveredThrough = previous?.coveredThrough;
   let usage: Usage | undefined;
   const spend = (next: Usage) => {
     usage = addUsage(usage, next);
   };
   let failure: StateFailure | undefined;
   let switched: WriterSwitch | undefined;
-  let activeWriter = writer;
   try {
-    const { leaving, retained } = uncovered(input.branchEntries, input.session, base.firstKeptEntryId, committed.coveredThrough);
-    const queue = leaving.flatMap(({ id, messages }) => messages.map((message, at) => ({ id, completesEntry: at === messages.length - 1, message })));
-    const retainedSize = retained.length ? JSON.stringify(retained).length + ',"retained":'.length : 0;
-    let chunk: Chunk = { pieces: [], position: 0, offset: 0 };
-    while (chunk.position < queue.length) {
+    const { leaving, retained } = uncovered(input.branchEntries, input.session, base.firstKeptEntryId, coveredThrough);
+    if (leaving.length) {
+      signal.throwIfAborted();
+      const context = request(text, leaving, input.focus, retained);
       let answer: string;
       try {
-        signal.throwIfAborted();
-        const room = roomFor(text, input.focus, activeWriter.model);
-        let tail = retained;
-        let pending: Chunk;
-        try {
-          pending = nextChunk(queue, chunk, room - retainedSize);
-        } catch (error) {
-          if (!retainedSize || !(error instanceof StateError) || error.reason !== "context-limit") throw error;
-          tail = [];
-          pending = nextChunk(queue, chunk, room);
-        }
-        const context = request(text, pending.pieces.map((piece) => piece.message), input.focus, tail);
-        answer = await requestState(activeWriter, context, signal, spend);
-        chunk = pending;
+        answer = await requestState(writer, context, signal, spend);
       } catch (error) {
         signal.throwIfAborted();
-        if (!fallback || switched || !(error instanceof StateError)) throw error;
-        activeWriter = fallback;
+        if (!fallback || !(error instanceof StateError)) throw error;
         switched = { model: modelKey(fallback.model), reason: error.reason };
-        continue;
+        answer = await requestState(fallback, context, signal, spend);
       }
       if (answer.trim() && answer.trim() !== "NONE") {
         text = fitToBudget(answer, BUDGET_TOKENS);
         status = "ready";
       }
-      const last = chunk.pieces.at(-1)!;
-      if (last.completesEntry) committed = { text, status, coveredThrough: last.id };
     }
-    committed = { text, status, coveredThrough: lastCompactedId(input.branchEntries, base.firstKeptEntryId) ?? committed.coveredThrough };
+    coveredThrough = lastCompactedId(input.branchEntries, base.firstKeptEntryId) ?? coveredThrough;
   } catch (error) {
     signal.throwIfAborted();
     failure = error instanceof StateError ? error.reason : "generation-error";
   }
-  ({ text, status } = committed);
-  const { coveredThrough } = committed;
   const hybridMemory: StateRecord = failure
     ? { status: "failed", reason: failure, ...(text ? { text } : {}), ...(coveredThrough ? { coveredThrough } : {}) }
     : status === "ready"
@@ -239,7 +203,7 @@ export async function addState<Base>(
   };
 }
 
-function request(index: string, newlyCompacted: CompactedMessage[], focus: string | undefined, retained: CompactedMessage[] = []): Context {
+function request(index: string, newlyCompacted: CompactedMessage[], focus: string | undefined, retained: RetainedMessage[]): Context {
   const input = {
     index,
     indexTokens: Math.ceil(index.length / CHARS_PER_TOKEN),
@@ -259,7 +223,7 @@ function uncovered(
   session: SessionView,
   firstKeptEntryId: string,
   coveredThrough: string | undefined,
-): { leaving: Pending[]; retained: CompactedMessage[] } {
+): { leaving: CompactedMessage[]; retained: RetainedMessage[] } {
   const boundary = firstKeptEntryId ? branchEntries.findIndex(({ id }) => id === firstKeptEntryId) : branchEntries.length;
   if (boundary < 0) throw new Error("Compaction boundary is not on the active branch");
   const covered = coveredThrough ? branchEntries.findIndex(({ id }) => id === coveredThrough) : -1;
@@ -280,11 +244,15 @@ function uncovered(
     });
   };
   return {
-    leaving: branchEntries.slice(covered + 1, boundary).flatMap((entry) => {
-      const messages = read(entry);
-      return messages.length > 0 ? [{ id: entry.id, messages }] : [];
+    leaving: branchEntries.slice(covered + 1, boundary).flatMap(read),
+    retained: branchEntries.slice(boundary).flatMap((entry): RetainedMessage[] => {
+      const messages = (projected.get(entry.id) ?? []).filter((m) => m.role !== "compactionSummary");
+      return convertToLlm(messages).flatMap((m) => {
+        if (m.role === "system") return [];
+        const text = messageText(m);
+        return text.trim() ? [{ ref: refs.get(entry.id), role: m.role, text }] : [];
+      });
     }),
-    retained: branchEntries.slice(boundary).flatMap(read),
   };
 }
 
@@ -309,53 +277,6 @@ function messageText(message: { content: unknown }): string {
     if (part.type === "toolCall") return [JSON.stringify({ toolCall: part.name, args: part.arguments })];
     return [];
   }).join("\n");
-}
-
-function roomFor(index: string, focus: string | undefined, model: Model<Api>): number {
-  const limit = Math.floor(((model.contextWindow - OUTPUT_ALLOWANCE_TOKENS) * CHARS_PER_TOKEN) / INPUT_ESTIMATE_MARGIN);
-  const empty = request(index, [], focus);
-  return limit - empty.systemPrompt!.length - (empty.messages[0].content as string).length;
-}
-
-/**
- * The messages from `previous` that fit `room` characters of serialized input.
- * A message that does not fit whole starts its own request and is cut at a code point.
- */
-function nextChunk(queue: readonly Queued[], previous: Chunk, room: number): Chunk {
-  let { position, offset } = previous;
-  const pieces: Queued[] = [];
-  let size = 0;
-  while (position < queue.length) {
-    const item = queue[position];
-    const rest = item.message.text.slice(offset);
-    const whole = { ...item.message, text: rest };
-    const wholeSize = JSON.stringify(whole).length + 1;
-    if (size + wholeSize <= room) {
-      pieces.push({ ...item, message: whole });
-      size += wholeSize;
-      position++;
-      offset = 0;
-      continue;
-    }
-    if (pieces.length > 0) break;
-    const length = fittingPrefix(rest, room - JSON.stringify({ ...item.message, text: "" }).length - 1);
-    if (length === 0) throw new StateError("context-limit");
-    pieces.push({ ...item, completesEntry: false, message: { ...item.message, text: rest.slice(0, length) } });
-    offset += length;
-    break;
-  }
-  return { pieces, position, offset };
-}
-
-function fittingPrefix(text: string, room: number): number {
-  let size = 0;
-  let length = 0;
-  for (const char of text) {
-    size += JSON.stringify(char).length - 2;
-    if (size > room) break;
-    length += char.length;
-  }
-  return length;
 }
 
 export function fitToBudget(text: string, budgetTokens: number): string {
