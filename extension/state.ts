@@ -32,7 +32,7 @@ export const stateIndexPrompt = [
   "When newlyCompacted changes a subject the index already has, rewrite that line to the new state and keep the reference that shows what it was before. Copy every line that newlyCompacted does not affect exactly as it is, except when shortening to fit the budget.",
   "Order lines by how much losing them would hurt: standing decisions, constraints and user preferences first, then facts that resuming the work or answering about earlier parts would be hard to recover, then other subjects.",
   'The index has a budget of budgetTokens tokens, about four characters per token; indexTokens is its current size. When the new index would exceed the budget, shorten the lowest lines to subject and references only ("- Subject (#123)"), then drop lines from the bottom. Text beyond the budget is cut off from the end, so keep the least important lines last.',
-  "Use only message numbers that appear in the current index or in newlyCompacted.",
+  "When present, retained is the full recent conversation that stays after your index. Use it to select earlier details worth preserving. Ground each line and its citations in the current index or newlyCompacted; retained carries later outcomes in its own words.",
   "Return plain text only, one line per subject, with no heading or code fence. If the current index is empty and there is nothing to record, return NONE.",
 ].join(" ");
 
@@ -185,15 +185,25 @@ export async function addState<Base>(
   let switched: WriterSwitch | undefined;
   let activeWriter = writer;
   try {
-    const queue = uncovered(input.branchEntries, input.session, base.firstKeptEntryId, committed.coveredThrough)
-      .flatMap(({ id, messages }) => messages.map((message, at) => ({ id, completesEntry: at === messages.length - 1, message })));
+    const { leaving, retained } = uncovered(input.branchEntries, input.session, base.firstKeptEntryId, committed.coveredThrough);
+    const queue = leaving.flatMap(({ id, messages }) => messages.map((message, at) => ({ id, completesEntry: at === messages.length - 1, message })));
+    const retainedSize = retained.length ? JSON.stringify(retained).length + ',"retained":'.length : 0;
     let chunk: Chunk = { pieces: [], position: 0, offset: 0 };
     while (chunk.position < queue.length) {
       let answer: string;
       try {
         signal.throwIfAborted();
-        const pending = nextChunk(queue, chunk, roomFor(text, input.focus, activeWriter.model));
-        const context = request(text, pending.pieces.map((piece) => piece.message), input.focus);
+        const room = roomFor(text, input.focus, activeWriter.model);
+        let tail = retained;
+        let pending: Chunk;
+        try {
+          pending = nextChunk(queue, chunk, room - retainedSize);
+        } catch (error) {
+          if (!retainedSize || !(error instanceof StateError) || error.reason !== "context-limit") throw error;
+          tail = [];
+          pending = nextChunk(queue, chunk, room);
+        }
+        const context = request(text, pending.pieces.map((piece) => piece.message), input.focus, tail);
         answer = await requestState(activeWriter, context, signal, spend);
         chunk = pending;
       } catch (error) {
@@ -229,13 +239,14 @@ export async function addState<Base>(
   };
 }
 
-function request(index: string, newlyCompacted: CompactedMessage[], focus: string | undefined): Context {
+function request(index: string, newlyCompacted: CompactedMessage[], focus: string | undefined, retained: CompactedMessage[] = []): Context {
   const input = {
     index,
     indexTokens: Math.ceil(index.length / CHARS_PER_TOKEN),
     budgetTokens: BUDGET_TOKENS,
     ...(focus ? { focus } : {}),
     newlyCompacted,
+    ...(retained.length ? { retained } : {}),
   };
   return {
     systemPrompt: focus ? `${stateIndexPrompt} ${focusInstruction}` : stateIndexPrompt,
@@ -248,7 +259,7 @@ function uncovered(
   session: SessionView,
   firstKeptEntryId: string,
   coveredThrough: string | undefined,
-): Pending[] {
+): { leaving: Pending[]; retained: CompactedMessage[] } {
   const boundary = firstKeptEntryId ? branchEntries.findIndex(({ id }) => id === firstKeptEntryId) : branchEntries.length;
   if (boundary < 0) throw new Error("Compaction boundary is not on the active branch");
   const covered = coveredThrough ? branchEntries.findIndex(({ id }) => id === coveredThrough) : -1;
@@ -258,17 +269,23 @@ function uncovered(
   );
   const edits = new Map<string, ContextEditEntry>();
   for (const entry of branchEntries) if (entry.type === "context_edit") edits.set(entry.targetId, entry);
-  return branchEntries.slice(covered + 1, boundary).flatMap((entry) => {
+  const read = (entry: SessionEntry): CompactedMessage[] => {
     if (entry.type !== "message") return [];
     const ref = refs.get(entry.id);
-    if (ref === undefined) throw new Error("Compacted message has no recall reference");
-    const messages = (projected.get(entry.id) ?? withEdit(entry, edits.get(entry.id))).flatMap((message) => {
+    if (ref === undefined) throw new Error("Message has no recall reference");
+    return (projected.get(entry.id) ?? withEdit(entry, edits.get(entry.id))).flatMap((message) => {
       if (message.role !== "user" && message.role !== "assistant" && message.role !== "toolResult") return [];
       const text = messageText(message);
       return text.trim() ? [{ ref, role: message.role, text }] : [];
     });
-    return messages.length > 0 ? [{ id: entry.id, messages }] : [];
-  });
+  };
+  return {
+    leaving: branchEntries.slice(covered + 1, boundary).flatMap((entry) => {
+      const messages = read(entry);
+      return messages.length > 0 ? [{ id: entry.id, messages }] : [];
+    }),
+    retained: branchEntries.slice(boundary).flatMap(read),
+  };
 }
 
 function withEdit(entry: SessionEntry, edit: ContextEditEntry | undefined): AgentMessage[] {

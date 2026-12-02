@@ -19,7 +19,7 @@ async function compact(manager, firstKeptEntryId, reg, options = {}) {
 }
 
 describe("addState", () => {
-  it("sends every message before the boundary with its recall number, and records the answer", async () => {
+  it("sends the messages before the boundary and the retained ones after it with their recall numbers, and records the answer", async () => {
     const { manager, ids } = session(3);
     const reg = registry(() => "- subject0 — decided (#0)");
     const result = await compact(manager, ids[4], reg);
@@ -36,6 +36,10 @@ describe("addState", () => {
         { ref: 1, role: "assistant", text: "turn 0 answer about subject0" },
         { ref: 2, role: "user", text: "turn 1 question about subject1" },
         { ref: 3, role: "assistant", text: "turn 1 answer about subject1" },
+      ],
+      retained: [
+        { ref: 4, role: "user", text: "turn 2 question about subject2" },
+        { ref: 5, role: "assistant", text: "turn 2 answer about subject2" },
       ],
     });
     assert.deepEqual(result.details.hybridMemory, { status: "ready", text: "- subject0 — decided (#0)", coveredThrough: ids[3] });
@@ -86,6 +90,23 @@ describe("addState", () => {
     ]);
   });
 
+  it("sends the complete tail even when it takes more than half of the request", async () => {
+    const { manager } = session(2);
+    const keepFrom = manager.appendMessage({ role: "user", content: "x".repeat(4000), timestamp: 1 });
+    const reg = registry(() => "- subject0 — decided (#0)");
+    await compact(manager, keepFrom, reg, { writer: { model: model({ contextWindow: windowFor(6000) }) } });
+
+    assert.equal(reg.calls.length, 1);
+    assert.equal(reg.calls[0].input.newlyCompacted.length, 4);
+    assert.equal(reg.calls[0].input.retained[0].text, "x".repeat(4000));
+    const small = registry(() => "- done");
+    const { manager: narrow } = session(2);
+    const boundary = narrow.appendMessage(user("x".repeat(4000)));
+    const result = await compact(narrow, boundary, small, { writer: { model: model({ contextWindow: windowFor(3000) }) } });
+    assert.equal(result.details.hybridMemory.status, "ready");
+    assert.equal(small.calls[0].input.retained, undefined);
+  });
+
   it("splits messages that do not fit the writer's context and updates the index per part", async () => {
     const { manager, ids } = session(4);
     const big = "x".repeat(4000);
@@ -98,6 +119,7 @@ describe("addState", () => {
     assert.equal(reg.calls.length, 2);
     assert.deepEqual(reg.calls.map((call) => call.input.index), ["", "- part 1"]);
     assert.deepEqual(reg.calls.map((call) => call.input.newlyCompacted.length), [ids.length + 1, 1]);
+    assert.deepEqual(reg.calls.map((call) => call.input.retained?.map((m) => m.ref)), Array(2).fill([ids.length + 2, ids.length + 3]));
     const sent = reg.calls.flatMap(refsOf);
     assert.deepEqual(sent.slice(-2), [big, big]);
     assert.deepEqual(reg.calls.flatMap((call) => call.input.newlyCompacted.map((m) => m.ref)), [...Array(ids.length + 2).keys()]);

@@ -36,14 +36,14 @@ Asked "When is the release?" after compaction, the model can answer from this li
 ![The state index records the new Monday release date. Message 412 gives the original wording.](docs/charts/how-it-works-dark.svg)
 
 1. Older messages are summarized by rule, without a model call. Recent conversation is left uncompacted.
-2. A model reads the previous index and the messages compacted this time, and rewrites the whole index within 32,000 characters (about 8K tokens). The Git development version also records grounded information needed to resume work: objectives, verified changes, dead ends and plans.
+2. A model reads the previous index and the messages compacted this time, and rewrites the whole index within 32,000 characters (about 8K tokens). It uses the full retained conversation as context for choosing what to preserve. The index itself covers only the conversation through the compaction boundary.
 3. When answering, the model sees the rule-based summary, the index and the recent conversation. If a missing detail could change the answer, it opens a cited message or searches the source.
 
 See the [method](docs/method.md) for details.
 
 ## Results
 
-All measurements were made in Pi with the state-index prompt shipped in v0.1.0, against Pi's default summary and `pi-vcc`. They do not measure the Git development version's revised prompt. We did not compare with Claude Code's or Codex's compaction. The three benchmarks measure different things; their scores should not be combined. See the [evaluation design](docs/evaluation.md).
+All measurements were made in Pi with the state-index prompt shipped in v0.1.0, against Pi's default summary and `pi-vcc`. We did not compare with Claude Code's or Codex's compaction. The three benchmarks measure different things; their scores should not be combined. See the [evaluation design](docs/evaluation.md).
 
 ### CompactBench Practice
 
