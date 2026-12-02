@@ -33,6 +33,16 @@ references:
     authors:
       - name: Compact-Bench contributors
     repository-code: https://github.com/cai-jianfeng/compact-bench
+  - type: article
+    title: "View-oriented Conversation Compiler for Agent Trace Analysis"
+    authors:
+      - family-names: Zhang
+        given-names: Lvmin
+      - family-names: Agrawala
+        given-names: Maneesh
+    year: 2026
+    url: https://arxiv.org/abs/2603.29678
+    repository-code: https://github.com/lllyasviel/VCC
   - type: software
     title: pi-vcc
     authors:

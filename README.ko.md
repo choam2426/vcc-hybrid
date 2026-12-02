@@ -153,7 +153,7 @@ mise exec -- npm run bench:practice -- --dry-run
 
 ## 감사와 참고 자료
 
-- [VCC](https://github.com/lllyasviel/VCC)(View-oriented Conversation Compiler)는 `pi-vcc`가 바탕으로 삼은 규칙 기반 방식입니다.
+- [VCC](https://github.com/lllyasviel/VCC)(View-oriented Conversation Compiler)는 `pi-vcc`가 바탕으로 삼은 규칙 기반 방식입니다. 논문: [View-oriented Conversation Compiler for Agent Trace Analysis](https://arxiv.org/abs/2603.29678).
 - [pi-vcc](https://github.com/sting8k/pi-vcc)의 규칙 기반 요약과 조회 방식을 따릅니다. [Pi](https://github.com/earendil-works/pi)는 에이전트와 압축 API를 제공합니다.
 - [CompactBench](https://github.com/compactbench/compactbench): [Practice 데이터](https://huggingface.co/datasets/compactbench/compactbench)와 [채점 방법](https://compactbench.com/methodology/).
 - [Compact-Bench](https://github.com/cai-jianfeng/compact-bench): [코드 수리 재개 연구](https://arxiv.org/abs/2610.31710)와 [데이터](https://huggingface.co/datasets/caijanfeng/compact-bench). 과제는 [SWE-bench](https://github.com/SWE-bench/SWE-bench)에서 가져왔습니다.

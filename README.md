@@ -153,7 +153,7 @@ The code is [MIT](LICENSE). [extension/vcc/](extension/vcc/) derives from `pi-vc
 
 ## Acknowledgments and references
 
-- [VCC](https://github.com/lllyasviel/VCC) (View-oriented Conversation Compiler) is the rule-based approach `pi-vcc` builds on.
+- [VCC](https://github.com/lllyasviel/VCC) (View-oriented Conversation Compiler) is the rule-based approach `pi-vcc` builds on: [View-oriented Conversation Compiler for Agent Trace Analysis](https://arxiv.org/abs/2603.29678).
 - [pi-vcc](https://github.com/sting8k/pi-vcc) supplies the rule-based summary and recall design; [Pi](https://github.com/earendil-works/pi) supplies the agent and compaction API.
 - [CompactBench](https://github.com/compactbench/compactbench): [Practice dataset](https://huggingface.co/datasets/compactbench/compactbench) and [scoring methodology](https://compactbench.com/methodology/).
 - [Compact-Bench](https://github.com/cai-jianfeng/compact-bench): [task-preservation study](https://arxiv.org/abs/2610.31710) and [dataset](https://huggingface.co/datasets/caijanfeng/compact-bench), with tasks derived from [SWE-bench](https://github.com/SWE-bench/SWE-bench).
