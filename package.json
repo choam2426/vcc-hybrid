@@ -1,6 +1,6 @@
 {
   "name": "vcc-hybrid",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Compaction for Pi that keeps a rewritten state index next to the pi-vcc summary",
   "license": "MIT",
   "repository": "github:choam2426/vcc-hybrid",
