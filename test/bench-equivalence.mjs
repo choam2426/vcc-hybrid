@@ -174,10 +174,7 @@ async function checkCompactions(file, entries) {
     const contexts = [];
     const withMemory = await state.addState(ours.compaction, { branchEntries: branch, session: view }, fakeWriter(answer, contexts), event.signal);
     check(where, "one state request", contexts.length === 1, String(contexts.length));
-    const { currentWork, ...evidenceInput } = JSON.parse(contexts[0]?.messages[0].content ?? "{}");
-    check(where, "compacted evidence input equals bench", JSON.stringify(evidenceInput) === JSON.stringify(benchInput));
-    const compactedRefs = new Set(evidenceInput.newlyCompacted?.map(({ ref }) => ref));
-    check(where, "current work does not overlap compacted evidence", !currentWork?.some(({ ref }) => compactedRefs.has(ref)));
+    check(where, "state input equals bench", contexts[0]?.messages[0].content === JSON.stringify(benchInput));
     check(where, "state text equals stored", withMemory.details.hybridMemory.text === storedMemory.text);
 
     const branchWith = [...branch, { ...stored, details: withMemory.details }];
