@@ -2,9 +2,9 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { parseArgs } from "node:util";
+import { isDeepStrictEqual, parseArgs } from "node:util";
 import { createJiti } from "jiti";
-import { buildSessionProjection, DEFAULT_COMPACTION_SETTINGS, getLatestCompactionEntry } from "@earendil-works/pi-coding-agent";
+import { buildSessionProjection, convertToLlm, DEFAULT_COMPACTION_SETTINGS, getLatestCompactionEntry } from "@earendil-works/pi-coding-agent";
 import { withHybridCompaction, withMemoryIndex } from "../bench/hybrid-compaction.mjs";
 import { evidenceStateGuidance } from "../bench/pi-baseline.mjs";
 
@@ -27,6 +27,7 @@ process.env.PI_VCC_CONFIG_PATH = join(scratch, "pi-vcc.json");
 const piDist = dirname(fileURLToPath(import.meta.resolve("@earendil-works/pi-coding-agent")));
 const { prepareCompaction } = await import(pathToFileURL(join(piDist, "core/compaction/compaction.js")).href);
 const jiti = createJiti(import.meta.url);
+const { buildGlobalIndexById } = await jiti.import("@sting8k/pi-vcc/src/core/global-indices.ts");
 const { registerBeforeCompactHook } = await jiti.import("@sting8k/pi-vcc/src/hooks/before-compact.ts");
 const { registerRecallTool: registerStockRecall } = await jiti.import("@sting8k/pi-vcc/src/tools/recall.ts");
 const { vccCompact } = await jiti.import("../extension/vcc/compact.ts");
@@ -99,6 +100,26 @@ function sessionView(entries, branch, file) {
     getSessionFile: () => file,
     buildSessionProjection: () => buildSessionProjection(branch),
   };
+}
+
+function expectedRetained(entries, branch, firstKeptEntryId) {
+  if (!firstKeptEntryId) return [];
+  const start = branch.findIndex(({ id }) => id === firstKeptEntryId);
+  if (start < 0) throw new Error("Stored retention boundary is not on the replay branch");
+  const kept = new Set(branch.slice(start).map(({ id }) => id));
+  const refs = buildGlobalIndexById(entries);
+  return buildSessionProjection(branch).entries.filter(({ sourceEntry }) => kept.has(sourceEntry.id)).flatMap(({ sourceEntry, messages }) => {
+    const ref = refs.get(sourceEntry.id);
+    return convertToLlm(messages.filter((m) => m.role !== "compactionSummary")).flatMap(({ role, content }) => {
+      if (role === "system") return [];
+      const text = typeof content === "string" ? content : content.flatMap((p) => {
+        if (p.type === "text") return [p.text];
+        if (p.type === "toolCall") return [JSON.stringify({ toolCall: p.name, args: p.arguments })];
+        return [];
+      }).join("\n");
+      return text.trim() ? [{ ...(ref === undefined ? {} : { ref }), role, text }] : [];
+    });
+  });
 }
 
 function fakeWriter(answer, captured) {
@@ -174,7 +195,12 @@ async function checkCompactions(file, entries) {
     const contexts = [];
     const withMemory = await state.addState(ours.compaction, { branchEntries: branch, session: view }, fakeWriter(answer, contexts), event.signal);
     check(where, "one state request", contexts.length === 1, String(contexts.length));
-    check(where, "state input equals bench", contexts[0]?.messages[0].content === JSON.stringify(benchInput));
+    if (contexts.length === 1) {
+      const { retained, ...shared } = JSON.parse(contexts[0].messages[0].content);
+      check(where, "shared state input equals bench", isDeepStrictEqual(shared, benchInput));
+      const expected = expectedRetained(before, branch, stored.firstKeptEntryId);
+      check(where, "retained input equals visible text after stored boundary", isDeepStrictEqual(retained, expected.length ? expected : undefined));
+    }
     check(where, "state text equals stored", withMemory.details.hybridMemory.text === storedMemory.text);
 
     const branchWith = [...branch, { ...stored, details: withMemory.details }];
