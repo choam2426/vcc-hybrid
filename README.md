@@ -36,7 +36,7 @@ Asked "When is the release?" after compaction, the model can answer from this li
 ![The state index records the new Monday release date. Message 412 gives the original wording.](docs/charts/how-it-works-dark.svg)
 
 1. Older messages are summarized by rule, without a model call. Recent conversation is left uncompacted.
-2. A model reads the previous index and the messages compacted this time, and rewrites the whole index within 32,000 characters (about 8K tokens). It uses the full retained conversation as context for choosing what to preserve. The index itself covers only the conversation through the compaction boundary.
+2. A model reads the previous index and the messages compacted this time, and rewrites the whole index within 32,000 characters (about 8K tokens). It also reads the full retained conversation, so the index records the latest state of each subject and keeps the earlier details the recent work relies on.
 3. When answering, the model sees the rule-based summary, the index and the recent conversation. If a missing detail could change the answer, it opens a cited message or searches the source.
 
 See the [method](docs/method.md) for details.
