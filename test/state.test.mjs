@@ -295,7 +295,7 @@ describe("addState with the live conversation", () => {
 
     const { messages } = reg.calls[0].context;
     assert.equal(messages.filter((m) => typeof m.content !== "string" && m.content.some((part) => part.text?.startsWith(`${STATE_HEADING}\n- first (#0)`))).length, 1);
-    assert.match(messages.at(-1).content, /The current index is the earlier message that starts with \[Evidence Index\]/);
+    assert.match(messages.at(-1).content, /The current index is the earlier message that starts with \[State Index\]/);
     assert.doesNotMatch(messages.at(-1).content, /removed before any index covered them/);
   });
 

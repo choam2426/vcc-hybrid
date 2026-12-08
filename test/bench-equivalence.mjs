@@ -206,7 +206,9 @@ async function checkCompactions(file, entries) {
     const branchWith = [...branch, { ...stored, details: withMemory.details }];
     const messages = [{ role: "compactionSummary", summary: ours.compaction.summary, timestamp: 1 }, { role: "user", content: "next", timestamp: 2 }];
     const benchMessages = withMemoryIndex(messages, getLatestCompactionEntry([...branch, stored]));
-    check(where, "context equals bench", JSON.stringify(state.withState(messages, branchWith)) === JSON.stringify(benchMessages));
+    // The bench adapter keeps the v0.1.0 heading; only the heading differs.
+    const ourMessages = JSON.stringify(state.withState(messages, branchWith)).replace(JSON.stringify(state.STATE_HEADING).slice(1, -1), "[Evidence Index]");
+    check(where, "context equals bench", ourMessages === JSON.stringify(benchMessages));
   }
 }
 

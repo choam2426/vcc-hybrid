@@ -355,7 +355,7 @@ describe("writing ahead", () => {
     assert.deepEqual([record.written.ahead, record.written.request, record.asOf], [true, "live", 7]);
     manager.appendCompaction(compaction.summary, compaction.firstKeptEntryId, compaction.tokensBefore, compaction.details, true);
     const sent = handlers.context({ type: "context", messages: manager.buildSessionContext().messages }, ctx).messages;
-    assert.match(sent.find((m) => m.customType === "vcc-hybrid-memory-index").content, /^\[Evidence Index\] \(as of #7; later messages are newer\)\n- subject0/);
+    assert.match(sent.find((m) => m.customType === "vcc-hybrid-memory-index").content, /^\[State Index\] \(as of #7; later messages are newer\)\n- subject0/);
     assert.deepEqual(compaction.usage, usage(100, 10));
     assert.match(compaction.summary, /subject3/);
     assert.doesNotMatch(compaction.summary, /subject4/);
@@ -501,7 +501,7 @@ describe("context", () => {
     const { messages: out } = handlers.context({ messages }, ctx);
     const at = out.findIndex((m) => m.role === "compactionSummary");
     assert.equal(out[at + 1].customType, "vcc-hybrid-memory-index");
-    assert.equal(out[at + 1].content, "[Evidence Index]\n- latest");
+    assert.equal(out[at + 1].content, "[State Index]\n- latest");
   });
 });
 

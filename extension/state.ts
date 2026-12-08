@@ -17,7 +17,7 @@ import { buildGlobalIndexById } from "./vcc/core/global-indices";
 import { extendsPayload } from "./payload";
 import { checkCitations, isNumberBlock, resolveQuotes } from "./refs";
 
-export const STATE_HEADING = "[Evidence Index]";
+export const STATE_HEADING = "[State Index]";
 export const STATE_MESSAGE_TYPE = "vcc-hybrid-memory-index";
 const BUDGET_TOKENS = 8000;
 const CHARS_PER_TOKEN = 4;
