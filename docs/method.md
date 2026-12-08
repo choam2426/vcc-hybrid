@@ -25,7 +25,6 @@ The extension rebuilds this request from the saved session. Before it is sent, t
 
 **The separate request.** The writer receives a system prompt and one JSON message: the previous index, the messages newly covered by this compaction, and the full conversation that stays, each with its number. It does not see the rule-based summary. This request is sent uncached. It is used when:
 
-- `vccHybrid.model` selects a model other than the session's;
 - the context overflowed, or fewer than 24K tokens of the context window are free;
 - `images.blockImages` is set, so the agent's requests differ from the saved conversation;
 - the live request did not extend the agent's last request, failed, or was answered with a tool call.
@@ -46,13 +45,13 @@ Use `/vcc-hybrid state` to inspect the index and `/vcc-hybrid recall <query>` to
 
 `#N` refers to a message's ordinal in the session file. Pi copies only the active branch to a fork, which can change ordinals when other branches exist. At fork startup the extension records the original ordinals in a `vcc-hybrid-refs` entry **only if they changed**. Compaction and recall both use this mapping, and new messages count from the next number in the original file. A fork made before the extension was installed does not have this mapping.
 
-## Writer settings and limits
+## Writer model and limits
 
-By default the writer uses the current session model and thinking level, as in the benchmarks. Set `vccHybrid.model` (`provider/model`) or `vccHybrid.thinking` (a Pi thinking level) in global or project `settings.json` to override them; the writer then always gets the separate request. A malformed setting, unknown model or missing authentication is reported, not silently replaced with the session default. Only `timeoutMs`, `maxRetries` and `maxRetryDelayMs` from Pi's `retry.provider` settings are forwarded.
+The writer is the session model at the session's thinking level, as in the benchmarks. Another model could not read the session's prompt cache, so there is no setting for it. The `vccHybrid.model` and `vccHybrid.thinking` settings of v0.1 are not read; the extension warns at session start when they are present. Only `timeoutMs`, `maxRetries` and `maxRetryDelayMs` from Pi's `retry.provider` settings are forwarded.
 
-A request has a 600-second timeout and allows two retries on transient HTTP 429 errors. If a configured model cannot fit the input or finish its request, the writer switches once to the session model and its thinking level, provided it is a different model. Provider failures (including runtime authentication errors), timeouts, and unusable responses all qualify. Invalid settings, cancellation and internal extension errors do not. The session model receives the same complete input. The compaction notice and `/vcc-hybrid state` show the model and the reason for the switch. Writer usage across both models, including failed responses, counts toward Pi's compaction cost. Waiting ends on timeout or cancellation even if the provider ignores the abort signal.
+A request has a 600-second timeout and allows two retries on transient HTTP 429 errors. Writer usage, including failed responses, counts toward Pi's compaction cost. Waiting ends on timeout or cancellation even if the provider ignores the abort signal.
 
-The writer model is expected to accept the previous index, the newly compacted messages and the retained conversation together.
+The writer does not see the agent's reasoning, only what was said and done.
 
 ## Failure handling and notifications
 
@@ -61,24 +60,44 @@ The writer model is expected to accept the previous index, the newly compacted m
 | Summary generation throws | Warn and let Pi perform its default compaction. |
 | Nothing or too little to compact | On overflow or retry, defer to Pi; otherwise warn and cancel. |
 | User aborts | Cancel compaction. |
-| Writer model cannot be resolved | Compact with the `pi-vcc` summary only and warn. |
-| Configured writer cannot fit the input or finish its request | Continue with the session model if different. |
+| No session model is selected | Compact with the `pi-vcc` summary only and warn. |
 | Live-conversation request cannot be used or fails | Send the separate request, and record the reason. |
 | Index update fails | Keep the previous index and coverage marker and warn. |
 | Compaction succeeds | Report retained turns, index status and size, and removed citations if any. |
 | `vcc_hybrid_recall` is not an active tool, as in a subagent with a tool allowlist | Leave the recall note out of the summary. |
 | `/pi-vcc` is registered separately | Warn at session start. Uninstall the separate package. |
-| Invalid `vccHybrid` settings | Warn at session start. |
+| `vccHybrid` settings are present | Warn at session start that they are not used. |
 
 ## Implementation and trade-offs
 
 The [benchmark adapter](../bench/hybrid-compaction.mjs) wraps the `pi-vcc` extension at runtime. The [installable extension](../extension/index.ts) is a separate implementation: it does not modify another installed extension or depend on `@sting8k/pi-vcc` at runtime. Its [vendored code](../extension/vcc/) derives from `pi-vcc` 0.12.0 ([MIT notice](../extension/vcc/LICENSE)) and supplies the boundary, summary and recall (`vccCompact`, `registerRecallTool`, `runRecallCommand`, `parseKeepAndPrompt`). It does not supply `pi-vcc`'s configuration, `/tree` summaries, resume automation, statistics or debug logging. [state.ts](../extension/state.ts) owns writer selection, prompts, storage and context insertion. The entry point owns commands, notifications and failure policy.
 
-Writing the index is synchronous: the first answer after compaction sees the new state, at the expense of latency. In BEAM, which used the separate request, the writer input had a median of 112K tokens and a maximum of 283K; median output was 7.2K tokens and median writer time was 132 seconds. Changing the writer changes the measured configuration. Upstream `pi-vcc` changes are not picked up automatically.
+The index is normally written ahead, so compaction waits only for a write that is still running or for one that could not be done ahead. An index written ahead describes the conversation up to the message it read; the messages after it stay in the context. In BEAM, which used the separate request at compaction, the writer input had a median of 112K tokens and a maximum of 283K; median output was 7.2K tokens and median writer time was 132 seconds. The benchmarks have not been re-run with the live-conversation request or with writing ahead. Upstream `pi-vcc` changes are not picked up automatically.
+
+## Provider notes
+
+The live-conversation request behaves differently by provider.
+
+| Provider | Ahead-of-time request while the agent works | Cache |
+|---|---|---|
+| Anthropic (direct) | Independent request with `disableContinuation: true`, so the session's thread state is untouched | Read up to the previous turn |
+| OpenAI Codex | Same `sessionId`, so the same `prompt_cache_key`. Whether a concurrent request shares the session websocket is not verified | Expected |
+| `pi-claude-bridge` | Sent without `sessionId`: the bridge then imports the conversation into a new Claude Code session and leaves the running query alone. With the session id, the instruction would be delivered into the running query | Little while the agent works; read when idle with the session id |
+
+Measured with the writer running at compaction:
+
+- **Request equality.** [test/e2e/live-request.mjs](../test/e2e/live-request.mjs) runs Pi against a local stand-in for the Anthropic Messages endpoint. The writer's request had the same system prompt, tools and other fields as the agent's last request, and its messages began with that request's messages, at a manual compaction and at four compactions inside one run. It passes on Pi 1.6.0 and 1.8.0. Cache reads against the real Anthropic and OpenAI endpoints are not measured.
+- **`pi-claude-bridge`, idle, with the session id** (Sonnet, manual `/compact`): 4.1 seconds; 11.2K of 13.0K input tokens read from cache. The next turn answered from the summary and index.
+- **`pi-claude-bridge`, working, without the session id** (Sonnet, three compactions inside one six-command run): 4.5–5.4 seconds each; 0–3.4K of about 16K input tokens read from cache. The agent finished the run correctly. Each write leaves one Claude Code session file, as each compaction already does.
+
+Measured with the index written ahead:
+
+- **Stand-in endpoint.** The same test runs a third session with a 40K window. Four compactions each used an index written ahead and kept everything after the last message the index read. It passes on Pi 1.6.0 and 1.8.0.
+- **`pi-claude-bridge`, working** (Sonnet, twelve-command runs that compact at 50–80K tokens; nine runs, 19 compactions): every compaction used an index written ahead. Writes took 4.3–9.4 seconds. All but two read 3.4–11.2K tokens from cache, and most wrote 22.8–55.4K to it. Six runs finished all twelve commands. Three ended early, after their second compaction, with a reply that announced the next command without calling it. One of five runs of the earlier `main` (`e70c5c5`, the writer at compaction) on the same task ended early in the same way. The cause is not found, and these counts do not show whether writing ahead makes it more likely.
 
 ## Verification
 
-- **Unit tests** (`npm test`): [state tests](../test/state.test.mjs) use in-memory Pi sessions and a fake model to check writer selection, request shape, coverage after failure and context edits, focus, budget, splitting (including partial failures), 429 retries, usage, cancellation and context insertion. [Extension tests](../test/extension.test.mjs) check failure handling and notifications, settings and retry options, hooks, command and tool registration, exclusion of recall's own calls and source numbers after forking a branched session.
+- **Unit tests** (`npm test`): [state tests](../test/state.test.mjs) use in-memory Pi sessions and a fake model to check the writer's model, request shape, coverage after failure and context edits, focus, budget, splitting (including partial failures), 429 retries, usage, cancellation and context insertion. [Extension tests](../test/extension.test.mjs) check failure handling and notifications, settings and retry options, hooks, command and tool registration, exclusion of recall's own calls and source numbers after forking a branched session.
 - **Request equality** (`node test/e2e/live-request.mjs`): runs Pi against a local stand-in for the Anthropic Messages endpoint, without credentials. It checks that the writer's live-conversation request has the agent's system prompt, tools and other fields and begins with the agent's messages, at a manual compaction and at compactions inside a run, and that the run continues afterwards. Set `PI_CLI_PATH` to check another Pi install. It is not part of `npm test`.
 - **Bench equivalence**: [test/bench-equivalence.mjs](../test/bench-equivalence.mjs) replays branches immediately before stored compactions. It compares summary, boundary and details with the stored compaction, and the shared writer input, index format and answer context with the bench adapter using a fake model. Both use the separate request. It checks the extension-only `retained` field separately against the model-visible conversation text from the stored boundary onward. It also compares the tool definition and search, range, expansion and file-list results with `pi-vcc`. The current writer prompt is outside the equivalence check. The original session files are **not distributed**; the published result JSON cannot run this check.
 - **Real-model end-to-end tests**: the [RPC harness](../test/e2e/) stages an installable package in an isolated Pi configuration. It disables skills, context files, prompt templates and MCP and sets a 45K-token compaction threshold. Runs use temporary working directories; scenario assertions and transcripts (including the index at each compaction) are both reviewed. The 11 scenarios cover compaction during a repository repair, changed requirements, standing instructions, contradictions, recalling details absent from the index, facts never mentioned, reopening a session, forking, automatic and manual compaction, long tool output and aborting compaction. The repair must actually compact during work. Terra passed 11/11; DeepSeek Flash and Claude Sonnet each passed scenarios 1, 2, 3 and 5 (4/4). Repeat checks passed for Terra 1, 7, 8 and 11 and Sonnet 1. These are recorded results, not tests invoked by `npm test`.

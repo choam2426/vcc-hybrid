@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { appendTurns, base, compactInto, jiti, model, registry, session, usage, user, writer } from "./helpers.mjs";
 
 const state = await jiti.import("../extension/state.ts");
-const { addState, latestState, resolveWriter, withState, stateIndexPrompt, STATE_HEADING } = state;
+const { addState, latestState, sessionWriter, withState, stateIndexPrompt, STATE_HEADING } = state;
 
 const signal = () => new AbortController().signal;
 /** The stored record without the write timing, which differs per run. */
@@ -14,7 +14,7 @@ const memory = (result) => {
 const refsOf = (call) => call.input.newlyCompacted.map((m) => m.text);
 async function compact(manager, firstKeptEntryId, reg, options = {}) {
   const branch = manager.getBranch();
-  const result = await addState(base(firstKeptEntryId), { branchEntries: branch, session: manager, focus: options.focus }, writer(reg, options.writer), options.signal ?? signal(), options.fallback);
+  const result = await addState(base(firstKeptEntryId), { branchEntries: branch, session: manager, focus: options.focus }, writer(reg, options.writer), options.signal ?? signal());
   compactInto(manager, result);
   return result;
 }
@@ -221,68 +221,49 @@ describe("addState", () => {
     assert.deepEqual(memory(failed), { status: "failed", reason: "rate-limit", text: "- ok", coveredThrough: ids[1] });
   });
 
-  it("retries the same complete input on the fallback and counts both attempts", async () => {
-    const { manager, ids } = session(2);
-    const reg = registry((_call, n) => n === 1
-      ? { role: "assistant", stopReason: "error", errorMessage: "quota exceeded", content: [], usage: usage(10, 0) }
-      : "- recovered");
-    const result = await compact(manager, ids[2], reg, { fallback: writer(reg, { model: model({ id: "session" }) }) });
-    assert.deepEqual(reg.calls.map(({ model }) => model.id), ["writer", "session"]);
-    assert.deepEqual(reg.calls[1].input, reg.calls[0].input);
-    assert.equal(result.details.hybridMemory.text, "- recovered");
-    assert.equal(result.usage.input, 110);
-  });
-
-  it("preserves the previous record if the fallback also reaches its limit", async () => {
+  it("keeps the previous record when the writer reaches its limit", async () => {
     const { manager, ids } = session(2);
     await compact(manager, ids[2], registry(() => "- previous"));
     const keepFrom = appendTurns(manager, 2, 1)[0];
     const reg = registry(() => { throw new Error("insufficient_quota"); });
-    const result = await compact(manager, keepFrom, reg, { fallback: writer(reg, { model: model({ id: "session" }) }) });
+    const result = await compact(manager, keepFrom, reg);
 
-    assert.deepEqual(reg.calls.map(({ model }) => model.id), ["writer", "session"]);
-    assert.deepEqual(memory(result), {
-      status: "failed", reason: "quota-exhausted", text: "- previous", coveredThrough: ids[1],
-      fallback: { model: "test/session", reason: "quota-exhausted" },
-    });
+    assert.equal(reg.calls.length, 1);
+    assert.deepEqual(memory(result), { status: "failed", reason: "quota-exhausted", text: "- previous", coveredThrough: ids[1] });
   });
 
-  it("switches when the configured model's deadline expires even if the provider ignores it", async (t) => {
+  it("gives up when the deadline expires even if the provider ignores it", async (t) => {
     const { manager, ids } = session(2);
     const deadline = new AbortController();
     t.mock.method(AbortSignal, "timeout", () => deadline.signal, { times: 1 });
-    const reg = registry(({ model }) => {
-      if (model.id === "session") return "- recovered";
+    const reg = registry(() => {
       deadline.abort(new DOMException("Request deadline expired", "TimeoutError"));
       return new Promise(() => {});
     });
-    const result = await compact(manager, ids[2], reg, { fallback: writer(reg, { model: model({ id: "session" }) }) });
+    const result = await compact(manager, ids[2], reg);
 
-    assert.deepEqual(reg.calls.map(({ model }) => model.id), ["writer", "session"]);
-    assert.deepEqual(result.details.hybridMemory.fallback, { model: "test/session", reason: "timeout" });
+    assert.equal(reg.calls.length, 1);
+    assert.equal(result.details.hybridMemory.reason, "timeout");
   });
 
-  it("does not switch after an internal error before a writer request", async () => {
+  it("sends nothing after an internal error before a writer request", async () => {
     const { manager } = session(2);
     const reg = registry(() => "- unexpected");
-    const result = await compact(manager, "unknown-boundary", reg, { fallback: writer(reg, { model: model({ id: "session" }) }) });
+    const result = await compact(manager, "unknown-boundary", reg);
 
     assert.equal(reg.calls.length, 0);
     assert.deepEqual(memory(result), { status: "failed", reason: "generation-error" });
   });
 
-  it("throws on user cancellation without invoking the fallback", async () => {
+  it("throws on user cancellation", async () => {
     const { manager, ids } = session(2);
     const controller = new AbortController();
     const reg = registry(() => {
       controller.abort(new Error("user aborted"));
       throw new Error("network failure");
     });
-    await assert.rejects(compact(manager, ids[2], reg, {
-      signal: controller.signal,
-      fallback: writer(reg, { model: model({ id: "session" }) }),
-    }), /user aborted/);
-    assert.deepEqual(reg.calls.map(({ model }) => model.id), ["writer"]);
+    await assert.rejects(compact(manager, ids[2], reg, { signal: controller.signal }), /user aborted/);
+    assert.equal(reg.calls.length, 1);
   });
 });
 
@@ -401,46 +382,23 @@ describe("withState", () => {
   });
 });
 
-describe("resolveWriter", () => {
+describe("sessionWriter", () => {
   const sessionModel = model({ id: "session" });
-  const other = model({ id: "mini", reasoning: false });
-  const ctx = (overrides = {}) => ({ model: sessionModel, thinkingLevel: "high", modelRegistry: registry(() => "", { models: [sessionModel, other] }), ...overrides });
+  const ctx = (overrides = {}) => ({ model: sessionModel, thinkingLevel: "high", modelRegistry: registry(() => ""), ...overrides });
 
-  it("uses the session model and thinking level by default", () => {
-    const r = resolveWriter({}, ctx(), {});
-    assert.equal(r.ok && r.source, "session");
-    assert.equal(r.writer.model, sessionModel);
-    assert.equal(r.writer.reasoning, "high");
+  it("uses the session model and thinking level", () => {
+    const writer = sessionWriter(ctx(), { maxRetries: 1 });
+    assert.equal(writer.model, sessionModel);
+    assert.equal(writer.reasoning, "high");
+    assert.deepEqual(writer.retry, { maxRetries: 1 });
   });
 
-  it("uses the configured model, without reasoning on a model that has none", () => {
-    const r = resolveWriter({ model: "test/mini", thinking: "low" }, ctx(), {});
-    assert.equal(r.ok && r.source, "setting");
-    assert.equal(r.writer.model, other);
-    assert.equal(r.writer.reasoning, undefined);
-    assert.equal(r.fallback.model, sessionModel);
-    assert.equal(r.fallback.reasoning, "high");
+  it("leaves reasoning out when thinking is off or the model has none", () => {
+    assert.equal(sessionWriter(ctx({ thinkingLevel: "off" }), {}).reasoning, undefined);
+    assert.equal(sessionWriter(ctx({ model: model({ id: "mini", reasoning: false }) }), {}).reasoning, undefined);
   });
 
-  it("does not fall back to the same model, even when selected with a different effort", () => {
-    const r = resolveWriter({ model: "test/session", thinking: "low" }, ctx({ model: { ...sessionModel } }), {});
-    assert.equal(r.writer.reasoning, "low");
-    assert.equal(r.fallback, undefined);
-  });
-
-  it("turns reasoning off when thinking is off", () => {
-    assert.equal(resolveWriter({ thinking: "off" }, ctx(), {}).writer.reasoning, undefined);
-  });
-
-  it("reports why a writer cannot be chosen", () => {
-    assert.deepEqual(resolveWriter({}, ctx({ model: undefined }), {}), { ok: false, problem: "no-session-model" });
-    assert.deepEqual(resolveWriter({ model: "mini" }, ctx(), {}), { ok: false, problem: "invalid-model", setting: '"mini"' });
-    assert.deepEqual(resolveWriter({ model: 42 }, ctx(), {}), { ok: false, problem: "invalid-model", setting: "42" });
-    assert.deepEqual(resolveWriter({ model: { apiKey: "SECRET" } }, ctx(), {}), { ok: false, problem: "invalid-model", setting: "an object" });
-    assert.deepEqual(resolveWriter({ thinking: "medum" }, ctx(), {}), { ok: false, problem: "invalid-thinking", setting: '"medum"' });
-    assert.deepEqual(resolveWriter("test/mini", ctx(), {}), { ok: false, problem: "invalid-settings", setting: '"test/mini"' });
-    assert.deepEqual(resolveWriter({ model: "test/none" }, ctx(), {}), { ok: false, problem: "unknown-model", setting: '"test/none"' });
-    const noAuth = ctx({ modelRegistry: registry(() => "", { models: [other], auth: () => false }) });
-    assert.deepEqual(resolveWriter({ model: "test/mini" }, noAuth, {}), { ok: false, problem: "no-auth", setting: '"test/mini"' });
+  it("has no writer without a session model", () => {
+    assert.equal(sessionWriter(ctx({ model: undefined }), {}), undefined);
   });
 });

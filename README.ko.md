@@ -118,20 +118,9 @@
 - `/compact 배포 제약을 중심으로`처럼 뒤에 글을 쓰면 상태 기록이 그 내용에 중점을 둡니다.
 - `/vcc-hybrid state`로 현재 상태 기록을 봅니다. `/vcc-hybrid recall <검색어>`로 압축된 원문을 찾습니다. 모델은 `vcc_hybrid_recall` 도구를 씁니다.
 
-상태 기록에는 현재 세션의 모델과 사고 수준을 씁니다. 바꾸려면 전역 또는 프로젝트 `settings.json`에 지정합니다.
+`main`에서는 상태 기록을 현재 세션의 모델과 사고 수준으로 쓰고, 압축 임계치에 가까워지면 미리 백그라운드에서 쓰기 시작합니다. v0.1의 `vccHybrid.model`, `vccHybrid.thinking` 설정은 더 이상 읽지 않습니다.
 
-```json
-{
-  "vccHybrid": {
-    "model": "openai/gpt-6.1-terra",
-    "thinking": "low"
-  }
-}
-```
-
-`main`에서는 지정한 모델로 상태 기록을 끝내지 못하면, 이번 압축의 남은 부분을 현재 세션의 모델과 사고 수준으로 이어서 처리합니다. 사용량 한도, 공급자·네트워크 오류, 시간 초과, 쓸 수 없는 응답, 문맥 한도가 여기에 해당합니다. 사용자가 취소했거나 설정이 잘못됐거나 두 모델이 같으면 전환하지 않습니다.
-
-[최근 대화를 압축하지 않고 남기는 양](docs/method.md#recent-conversation-left-uncompacted)은 Pi의 `compaction.keepRecentTokens`에 비례합니다. 모델별 설정도 따릅니다. 상태 기록은 압축 중에 쓰므로 작성이 끝날 때까지 기다립니다. [압축 한 번에 일어나는 일](docs/method.md#one-compaction) · [실패 처리](docs/method.md#failure-handling-and-notifications) · [설계와 한계](docs/method.md#implementation-and-trade-offs)
+[최근 대화를 압축하지 않고 남기는 양](docs/method.md#recent-conversation-left-uncompacted)은 Pi의 `compaction.keepRecentTokens`에 비례합니다. 모델별 설정도 따릅니다. 압축 시점에 상태 기록 작성이 아직 끝나지 않았으면 끝날 때까지 기다립니다. [압축 한 번에 일어나는 일](docs/method.md#one-compaction) · [실패 처리](docs/method.md#failure-handling-and-notifications) · [설계와 한계](docs/method.md#implementation-and-trade-offs)
 
 ## 로컬에서 확인하기
 

@@ -118,20 +118,9 @@ Remove the existing installation before switching between sources.
 - Text after `/compact`, such as `/compact focus on the deployment constraints`, tells the writer what to emphasize in the index.
 - `/vcc-hybrid state` shows the index. `/vcc-hybrid recall <query>` searches compacted messages; the model uses `vcc_hybrid_recall`.
 
-The writer uses the current session's model and thinking level unless you override them in global or project `settings.json`:
+On `main`, the writer uses the current session's model and thinking level, and starts in the background shortly before the compaction threshold. The `vccHybrid.model` and `vccHybrid.thinking` settings of v0.1 are no longer read.
 
-```json
-{
-  "vccHybrid": {
-    "model": "openai/gpt-6.1-terra",
-    "thinking": "low"
-  }
-}
-```
-
-On `main`, if the configured writer cannot finish, the extension uses the current session model and thinking level for the rest of that compaction. This covers quota limits, provider or network errors, timeouts, unusable responses, and context limits. It does not switch on cancellation, invalid settings, or when both models are the same.
-
-The [amount of recent conversation left uncompacted](docs/method.md#recent-conversation-left-uncompacted) scales with Pi's `compaction.keepRecentTokens`, including model-specific settings. Index writing runs during compaction, not in the background. See [one compaction](docs/method.md#one-compaction), [failure handling](docs/method.md#failure-handling-and-notifications) and [trade-offs](docs/method.md#implementation-and-trade-offs).
+The [amount of recent conversation left uncompacted](docs/method.md#recent-conversation-left-uncompacted) scales with Pi's `compaction.keepRecentTokens`, including model-specific settings. Compaction waits for an index write that is still running. See [one compaction](docs/method.md#one-compaction), [failure handling](docs/method.md#failure-handling-and-notifications) and [trade-offs](docs/method.md#implementation-and-trade-offs).
 
 ## Check locally
 

@@ -23,7 +23,6 @@ const BUDGET_TOKENS = 8000;
 const CHARS_PER_TOKEN = 4;
 const REQUEST_TIMEOUT_MS = 600_000;
 const MAX_RATE_LIMIT_RETRIES = 2;
-const THINKING_LEVELS: readonly unknown[] = ["off", "minimal", "low", "medium", "high", "xhigh", "max"];
 
 const LINE_RULE =
   'Each line records what is established about one subject as of the latest message you receive, followed by the message numbers that establish it: "- Subject — current state (#123, #456)". Lead with the exact name or identifier of the subject. Distinguish approved decisions from proposals, observations from hypotheses, and tests run from checks still planned, and attribute external claims to their source. Do not invent conclusions.';
@@ -80,7 +79,7 @@ type ModelLimit = "rate-limit" | "quota-exhausted";
 type WriterFailure = ModelLimit | "provider-error" | "model-response" | "timeout" | "context-limit" | "prefix-differs";
 
 /** Why the writer could not read the live conversation and received the separate request instead. */
-export type SeparateReason = "configured-model" | "overflow" | "no-room" | "images-blocked";
+export type SeparateReason = "overflow" | "no-room" | "images-blocked";
 
 /** What the live-conversation request needs to repeat the agent's own requests. */
 export interface LiveRequest {
@@ -90,16 +89,14 @@ export interface LiveRequest {
 }
 export type StateFailure = WriterFailure | "generation-error";
 
-type WriterSwitch = { model: string; reason: WriterFailure };
-
 export type StateRecord = (
   | { status: "ready"; text: string; coveredThrough: string; asOf?: number }
   | { status: "empty"; text?: string; coveredThrough: string }
   | { status: "failed"; reason: StateFailure; text?: string; coveredThrough?: string }
-) & { fallback?: WriterSwitch; written?: WriteRecord };
+) & { written?: WriteRecord };
 
 /**
- * One index write: the model that answered last, the time all requests took,
+ * One index write: the model that answered, the time all requests took,
  * which request the answer came from, why the live conversation was not used
  * or did not answer, whether the index was written ahead of the compaction
  * or why not, and what the citation check changed.
@@ -126,12 +123,6 @@ export interface StateWriter {
   retry: { timeoutMs?: number; maxRetries?: number; maxRetryDelayMs?: number };
 }
 
-export type WriterProblem = "no-session-model" | "invalid-settings" | "invalid-model" | "invalid-thinking" | "unknown-model" | "no-auth";
-
-export type WriterResolution =
-  | { ok: true; writer: StateWriter; source: "session" | "setting"; fallback?: StateWriter }
-  | { ok: false; problem: WriterProblem; setting?: string };
-
 interface CompactedMessage {
   ref: number;
   role: "user" | "assistant" | "toolResult";
@@ -146,49 +137,18 @@ class StateError extends Error {
   }
 }
 
-/** `settings` is the raw `vccHybrid` value from Pi's settings.json. */
-export function resolveWriter(
-  settings: unknown,
+/** The writer is the session model at the session's thinking level, so its request can repeat the agent's. */
+export function sessionWriter(
   ctx: Pick<ExtensionContext, "model" | "modelRegistry" | "thinkingLevel">,
   retry: StateWriter["retry"],
-): WriterResolution {
-  if (settings !== undefined && (settings === null || typeof settings !== "object" || Array.isArray(settings))) {
-    return { ok: false, problem: "invalid-settings", setting: describeSetting(settings) };
-  }
-  const { model: name, thinking } = (settings ?? {}) as { model?: unknown; thinking?: unknown };
-  if (thinking !== undefined && !THINKING_LEVELS.includes(thinking)) {
-    return { ok: false, problem: "invalid-thinking", setting: describeSetting(thinking) };
-  }
-  const level = (thinking as ThinkingLevel | "off" | undefined) ?? ctx.thinkingLevel;
-  const writer = (model: Model<Api>, effort: ThinkingLevel | "off" | undefined): StateWriter => ({
-    model,
-    reasoning: model.reasoning && effort && effort !== "off" ? effort : undefined,
-    modelRegistry: ctx.modelRegistry,
-    retry,
-  });
-  if (name === undefined) {
-    return ctx.model ? { ok: true, writer: writer(ctx.model, level), source: "session" } : { ok: false, problem: "no-session-model" };
-  }
-  const setting = describeSetting(name);
-  const slash = typeof name === "string" ? name.indexOf("/") : -1;
-  if (typeof name !== "string" || slash <= 0 || slash === name.length - 1) {
-    return { ok: false, problem: "invalid-model", setting };
-  }
-  const model = ctx.modelRegistry.find(name.slice(0, slash), name.slice(slash + 1));
-  if (!model) return { ok: false, problem: "unknown-model", setting };
-  if (!ctx.modelRegistry.hasConfiguredAuth(model)) return { ok: false, problem: "no-auth", setting };
-  const fallback = ctx.model && modelKey(ctx.model) !== modelKey(model) ? writer(ctx.model, ctx.thinkingLevel) : undefined;
-  return { ok: true, writer: writer(model, level), source: "setting", ...(fallback ? { fallback } : {}) };
+): StateWriter | undefined {
+  const { model, thinkingLevel: level } = ctx;
+  if (!model) return undefined;
+  return { model, reasoning: model.reasoning && level && level !== "off" ? level : undefined, modelRegistry: ctx.modelRegistry, retry };
 }
 
 function modelKey(model: Model<Api>): string {
   return `${model.provider}/${model.id}`;
-}
-
-function describeSetting(value: unknown): string {
-  if (Array.isArray(value)) return "an array";
-  if (value !== null && typeof value === "object") return "an object";
-  return JSON.stringify(value) ?? String(value);
 }
 
 export function latestState(branch: readonly SessionEntry[]): StateRecord | undefined {
@@ -236,7 +196,6 @@ export async function addState<Base>(
   },
   writer: StateWriter,
   signal: AbortSignal,
-  fallback?: StateWriter,
 ): Promise<CompactionResult<HybridDetails<Base>> & { details: HybridDetails<Base> }> {
   const previous = latestState(input.branchEntries);
   let text = previous?.text ?? "";
@@ -247,7 +206,6 @@ export async function addState<Base>(
     usage = addUsage(usage, next);
   };
   let failure: StateFailure | undefined;
-  let switched: WriterSwitch | undefined;
   let written: WriteRecord | undefined;
   try {
     const { leaving, retained, missing, boundary } = uncovered(input.branchEntries, input.session, base.firstKeptEntryId, coveredThrough);
@@ -275,16 +233,7 @@ export async function addState<Base>(
           }
         }
         if (answer === undefined) {
-          const context = request(text, leaving, input.focus, retained);
-          try {
-            answer = await requestState(writer, context, signal, spend);
-          } catch (error) {
-            signal.throwIfAborted();
-            if (!fallback || !(error instanceof StateError)) throw error;
-            switched = { model: modelKey(fallback.model), reason: error.reason };
-            written.model = switched.model;
-            answer = await requestState(fallback, context, signal, spend);
-          }
+          answer = await requestState(writer, request(text, leaving, input.focus, retained), signal, spend);
         }
       } finally {
         written.ms = Date.now() - started;
@@ -313,7 +262,7 @@ export async function addState<Base>(
   return {
     ...base,
     ...(usage ? { usage } : {}),
-    details: { ...(base.details as Base), hybridMemory: { ...hybridMemory, ...(switched ? { fallback: switched } : {}), ...(written ? { written } : {}) } },
+    details: { ...(base.details as Base), hybridMemory: { ...hybridMemory, ...(written ? { written } : {}) } },
   };
 }
 

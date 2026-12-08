@@ -18,14 +18,12 @@ import { withNumber } from "./refs";
 import {
   addState,
   latestState,
-  resolveWriter,
+  sessionWriter,
   withState,
   type LiveRequest,
   type SeparateReason,
   type StateRecord,
   type StateWriter,
-  type WriterProblem,
-  type WriterResolution,
 } from "./state";
 
 const COMMAND = "vcc-hybrid";
@@ -62,15 +60,6 @@ const BUILT_IN_APIS: ReadonlySet<string> = new Set([
 const CANCEL_MESSAGES: Record<OwnCutCancelReason, string> = {
   no_live_messages: "vcc-hybrid: nothing to compact.",
   too_few_live_messages: "vcc-hybrid: too few messages to compact.",
-};
-
-const WRITER_PROBLEMS: Record<WriterProblem, (setting?: string) => string> = {
-  "no-session-model": () => "no session model is selected",
-  "invalid-settings": (setting) => `vccHybrid ${setting} is not an object`,
-  "invalid-model": (setting) => `vccHybrid.model ${setting} is not a "provider/model" string`,
-  "invalid-thinking": (setting) => `vccHybrid.thinking ${setting} is not one of off, minimal, low, medium, high, xhigh, max`,
-  "unknown-model": (setting) => `vccHybrid.model ${setting} is not a known model`,
-  "no-auth": (setting) => `vccHybrid.model ${setting} has no configured credentials`,
 };
 
 export default function vccHybrid(pi: ExtensionAPI): void {
@@ -136,52 +125,46 @@ function writeAhead(pi: ExtensionAPI, ctx: ExtensionContext, ahead: AheadWriter,
   const tokens = ctx.getContextUsage()?.tokens;
   if (tokens == null || tokens < aheadStartTokens(ctx.model.contextWindow, reserveTokens)) return;
   const writer = writerFor(pi, ctx);
-  if (!writer.ok) return;
+  if (!writer) return;
   const branchEntries = ctx.sessionManager.getBranch();
   const through = branchEntries.at(-1)?.id;
   if (!through) return;
-  const request = liveRequest(pi, ctx, writer.source, lastPayload, { tokens, working: true });
+  const request = liveRequest(pi, ctx, writer.model, lastPayload, { tokens, working: true });
   ahead.start(through, async (signal) => {
     const written = await addState(
       // Nothing is compacted yet: the index covers the whole conversation so far.
       { summary: "", firstKeptEntryId: "", tokensBefore: tokens, details: {} },
       { branchEntries, session: ctx.sessionManager, ahead: true, ...request },
-      writer.writer,
+      writer,
       signal,
-      writer.fallback,
     );
     return { record: written.details.hybridMemory, ...(written.usage ? { usage: written.usage } : {}) };
   });
 }
 
-function writerSettings(pi: ExtensionAPI): unknown {
-  return (pi.getSettings() as { vccHybrid?: unknown }).vccHybrid;
-}
-
-function writerFor(pi: ExtensionAPI, ctx: ExtensionContext): WriterResolution {
+function writerFor(pi: ExtensionAPI, ctx: ExtensionContext): StateWriter | undefined {
   const { timeoutMs, maxRetries, maxRetryDelayMs } = pi.getSettings().retry?.provider ?? {};
   const retry: StateWriter["retry"] = {
     ...(timeoutMs === undefined ? {} : { timeoutMs }),
     ...(maxRetries === undefined ? {} : { maxRetries }),
     ...(maxRetryDelayMs === undefined ? {} : { maxRetryDelayMs }),
   };
-  return resolveWriter(writerSettings(pi), ctx, retry);
+  return sessionWriter(ctx, retry);
 }
 
 /** The live-conversation request for a context of `tokens`, or why the writer gets the separate request. */
 function liveRequest(
   pi: ExtensionAPI,
   ctx: ExtensionContext,
-  source: "session" | "setting",
+  model: StateWriter["model"],
   lastPayload: unknown,
   context: { tokens: number; working: boolean; overflow?: boolean },
 ): { live: LiveRequest } | { separate: SeparateReason } {
   const settings = pi.getSettings();
-  if (source === "setting" || !ctx.model) return { separate: "configured-model" };
   if (context.overflow) return { separate: "overflow" };
   if (settings.images?.blockImages) return { separate: "images-blocked" };
-  if (ctx.model.contextWindow - context.tokens < LIVE_ROOM_TOKENS) return { separate: "no-room" };
-  const sessionId = !context.working || BUILT_IN_APIS.has(ctx.model.api) ? ctx.sessionManager.getSessionId() : undefined;
+  if (model.contextWindow - context.tokens < LIVE_ROOM_TOKENS) return { separate: "no-room" };
+  const sessionId = !context.working || BUILT_IN_APIS.has(model.api) ? ctx.sessionManager.getSessionId() : undefined;
   return {
     live: {
       lastPayload,
@@ -238,8 +221,8 @@ async function compact(
     };
   }
   const writer = writerFor(pi, ctx);
-  if (!writer.ok) {
-    notify(ctx, `vcc-hybrid: ${turns}; state index skipped: ${WRITER_PROBLEMS[writer.problem](writer.setting)}.`, "warning");
+  if (!writer) {
+    notify(ctx, `vcc-hybrid: ${turns}; state index skipped: no session model is selected.`, "warning");
     return { compaction: vcc.compaction };
   }
   try {
@@ -249,16 +232,15 @@ async function compact(
         branchEntries: event.branchEntries,
         session: ctx.sessionManager,
         focus: args.followUpPrompt || undefined,
-        ...liveRequest(pi, ctx, writer.source, lastPayload, {
+        ...liveRequest(pi, ctx, writer.model, lastPayload, {
           tokens: event.preparation.tokensBefore,
           working: !ctx.isIdle(),
           overflow: event.reason === "overflow",
         }),
         notAhead: written as AheadMiss,
       },
-      writer.writer,
+      writer,
       event.signal,
-      writer.fallback,
     );
     const record = compaction.details.hybridMemory;
     notify(ctx, `vcc-hybrid: ${turns}; state index ${describeState(record)}.`, record.status === "failed" ? "warning" : "info");
@@ -302,9 +284,8 @@ function checkSetup(pi: ExtensionAPI, ctx: ExtensionContext): void {
   if (pi.getCommands().some((command) => command.source === "extension" && /^pi-vcc(:\d+)?$/.test(command.name))) {
     notify(ctx, "vcc-hybrid: pi-vcc is also installed. Both handle compaction; remove pi-vcc.", "warning");
   }
-  if (writerSettings(pi) !== undefined) {
-    const writer = writerFor(pi, ctx);
-    if (!writer.ok && writer.problem !== "no-session-model") notify(ctx, `vcc-hybrid: ${WRITER_PROBLEMS[writer.problem](writer.setting)}; compaction will skip the state index.`, "warning");
+  if ((pi.getSettings() as { vccHybrid?: unknown }).vccHybrid !== undefined) {
+    notify(ctx, "vcc-hybrid: the vccHybrid settings are no longer used; the session model writes the state index. Remove them from settings.json.", "warning");
   }
 }
 
@@ -312,9 +293,8 @@ function describeState(record: StateRecord | undefined | null): string {
   if (!record) return "none yet";
   const size = record.text ? `${record.text.split("\n").length} lines, ~${formatTokens(Math.ceil(record.text.length / 4))} tok` : "empty";
   const status = record.status === "failed" ? `not updated (${record.reason}); kept ${size}` : `${record.status} (${size})`;
-  const switched = record.fallback ? `; switched to session model ${record.fallback.model} (${record.fallback.reason})` : "";
   const dropped = record.written?.dropped ? `; ${record.written.dropped} citations to unknown messages removed` : "";
-  return status + (record.written?.ahead ? ", written ahead" : "") + switched + dropped;
+  return status + (record.written?.ahead ? ", written ahead" : "") + dropped;
 }
 
 function firstLines(text: string, count: number): string {
