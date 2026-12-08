@@ -18,6 +18,8 @@ import {
   latestState,
   resolveWriter,
   withState,
+  type LiveRequest,
+  type SeparateReason,
   type StateRecord,
   type StateWriter,
   type WriterProblem,
@@ -30,6 +32,30 @@ const SUBCOMMANDS = [
   { value: "state", label: "state", description: "Show the current state index" },
   { value: "recall", label: "recall", description: "Search earlier parts of this session" },
 ];
+
+/**
+ * Context the live-conversation request needs left in the window: the index
+ * (8K), the instruction, the model's reasoning and Pi's own safety margin.
+ */
+const LIVE_ROOM_TOKENS = 24_000;
+
+/**
+ * Pi's own transports. They use the session id only for cache routing, so a
+ * second request can carry it while the agent works. A provider registered by
+ * an extension may tie the id to the request in progress.
+ */
+const BUILT_IN_APIS: ReadonlySet<string> = new Set([
+  "openai-completions",
+  "mistral-conversations",
+  "openai-responses",
+  "azure-openai-responses",
+  "openai-codex-responses",
+  "anthropic-messages",
+  "bedrock-converse-stream",
+  "google-generative-ai",
+  "google-vertex",
+  "pi-messages",
+]);
 
 const CANCEL_MESSAGES: Record<OwnCutCancelReason, string> = {
   no_live_messages: "vcc-hybrid: nothing to compact.",
@@ -71,7 +97,19 @@ export default function vccHybrid(pi: ExtensionAPI): void {
     return message ? { message } : undefined;
   });
   pi.on("context", (event, ctx) => ({ messages: withState(event.messages, ctx.sessionManager.getBranch()) }));
-  pi.on("session_before_compact", (event, ctx) => compact(pi, event, ctx));
+  // The agent's last request, to check that the writer's request repeats it.
+  // It stops being the start of the next request when the context is rebuilt.
+  let lastPayload: unknown;
+  pi.on("before_provider_request", (event) => {
+    lastPayload = event.payload;
+  });
+  pi.on("session_compact", () => {
+    lastPayload = undefined;
+  });
+  pi.on("model_select", () => {
+    lastPayload = undefined;
+  });
+  pi.on("session_before_compact", (event, ctx) => compact(pi, event, ctx, lastPayload));
 }
 
 function writerSettings(pi: ExtensionAPI): unknown {
@@ -88,10 +126,37 @@ function writerFor(pi: ExtensionAPI, ctx: ExtensionContext): WriterResolution {
   return resolveWriter(writerSettings(pi), ctx, retry);
 }
 
+/** The live-conversation request for this compaction, or why the writer gets the separate request. */
+function liveRequest(
+  pi: ExtensionAPI,
+  event: SessionBeforeCompactEvent,
+  ctx: ExtensionContext,
+  source: "session" | "setting",
+  lastPayload: unknown,
+): { live: LiveRequest } | { separate: SeparateReason } {
+  const settings = pi.getSettings();
+  if (source === "setting" || !ctx.model) return { separate: "configured-model" };
+  if (event.reason === "overflow") return { separate: "overflow" };
+  if (settings.images?.blockImages) return { separate: "images-blocked" };
+  if (ctx.model.contextWindow - event.preparation.tokensBefore < LIVE_ROOM_TOKENS) return { separate: "no-room" };
+  const sessionId = ctx.isIdle() || BUILT_IN_APIS.has(ctx.model.api) ? ctx.sessionManager.getSessionId() : undefined;
+  return {
+    live: {
+      lastPayload,
+      options: {
+        ...(sessionId ? { sessionId } : {}),
+        ...(settings.transport ? { transport: settings.transport } : {}),
+        ...(settings.thinkingBudgets ? { thinkingBudgets: settings.thinkingBudgets } : {}),
+      },
+    },
+  };
+}
+
 async function compact(
   pi: ExtensionAPI,
   event: SessionBeforeCompactEvent,
   ctx: ExtensionContext,
+  lastPayload: unknown,
 ): Promise<SessionBeforeCompactResult | undefined> {
   const args = parseKeepAndPrompt(event.customInstructions);
   let vcc: ReturnType<typeof vccCompact>;
@@ -116,7 +181,12 @@ async function compact(
   try {
     const compaction = await addState(
       vcc.compaction,
-      { branchEntries: event.branchEntries, session: ctx.sessionManager, focus: args.followUpPrompt || undefined },
+      {
+        branchEntries: event.branchEntries,
+        session: ctx.sessionManager,
+        focus: args.followUpPrompt || undefined,
+        ...liveRequest(pi, event, ctx, writer.source, lastPayload),
+      },
       writer.writer,
       event.signal,
       writer.fallback,

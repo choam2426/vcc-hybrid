@@ -68,10 +68,16 @@ export function registry(reply, { models = [], auth = () => true } = {}) {
     find: (provider, id) => models.find((m) => m.provider === provider && m.id === id),
     hasConfiguredAuth: (m) => auth(m),
     streamSimple: (m, context, options) => {
-      const call = { model: m, context, options, input: JSON.parse(context.messages[0].content) };
+      // The separate request is one JSON message; the live request ends with the instruction text.
+      const last = context.messages.at(-1).content;
+      const live = context.messages.length > 1 || !last.startsWith("{");
+      const call = { model: m, context, options, live, input: live ? undefined : JSON.parse(last) };
       calls.push(call);
       return {
         result: async () => {
+          // A provider reports its request body before sending; aborting there stops the request.
+          await options?.onPayload?.({ messages: context.messages.map(({ role, content }) => ({ role, content })) });
+          options?.signal?.throwIfAborted();
           const answer = await reply(call, calls.length);
           if (typeof answer !== "string") return answer;
           return { role: "assistant", stopReason: "stop", content: [{ type: "text", text: answer }], usage: usage(100, 10) };

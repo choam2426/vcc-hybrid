@@ -33,7 +33,10 @@ Messages saved before this version have no block. For those, the writer quotes a
 The request repeats what the agent would send next: the same system prompt, tool definitions and messages, with the session model and thinking level. One user message is appended. It carries the instructions, the previous index, and which message numbers are leaving the context. Nothing in it is saved to the session; the index is stored with the compaction entry as today.
 
 - Tools stay declared, because removing them changes the prefix. The instruction forbids tool calls, and a response that contains one is discarded.
-- The extension rebuilds the request from the session projection. Before sending, it compares the rebuilt prefix with the last request the agent actually sent (seen in `before_provider_request`). If they differ, another extension is rewriting requests, and the writer uses the separate request below.
+- The extension rebuilds the request from the session projection. Before sending, it compares the rebuilt prefix with the last request the agent actually sent (seen in `before_provider_request`). If they differ, another extension is rewriting requests, and the writer uses the separate request below. A provider that does not report its requests, such as `pi-claude-bridge`, is not checked.
+- The request needs 24K tokens left in the context window: 8K for the index, the rest for the instruction, the model's reasoning and Pi's safety margin. With less, the writer uses the separate request. So does a session with `images.blockImages`, where the agent's requests differ from the saved conversation.
+- The request carries the session id, so the provider routes it to the session's cache, with `disableContinuation` so it does not advance the session's server-side thread. While the agent is working, a provider registered by an extension gets no session id: it may deliver a request with that id into the run in progress.
+- A message without a number is cited by quoting four to ten of its words, `(#12, "words copied from it")`. Code replaces the quotation with the number of the message that contains it and drops one that no message contains.
 - `vccHybrid.model` and `vccHybrid.thinking` are removed, with the switch to the session model on failure. A different model cannot read the session's cache.
 
 ### 3. The index is written ahead of compaction
@@ -55,7 +58,7 @@ Manual `/compact` writes at compaction with the live-conversation request when t
 
 ### 5. What a compaction records
 
-`details.hybridMemory` gains the writer model, the write duration, whether the index was written ahead, and the reason when it was not. These are the numbers needed to tune the 30K margin.
+`details.hybridMemory.written` holds the writer model, the write duration, which request answered (`live` or `separate`) and the reason when the live conversation was not used or did not answer. Step 3 adds whether the index was written ahead. These are the numbers needed to tune the 30K margin.
 
 ## Provider notes
 
@@ -63,14 +66,18 @@ Manual `/compact` writes at compaction with the live-conversation request when t
 |---|---|---|
 | Anthropic (direct) | Independent request with `disableContinuation: true`, so the session's thread state is untouched | Read up to the previous turn |
 | OpenAI Codex | Same `sessionId`, so the same `prompt_cache_key`. Whether a concurrent request shares the session websocket is not verified | Expected |
-| `pi-claude-bridge` | Sent without `sessionId`: the bridge then imports the conversation into a new Claude Code session and leaves the running query alone. With the session id, the instruction would be delivered into the running query | Not expected while the agent works; expected when idle with the session id |
+| `pi-claude-bridge` | Sent without `sessionId`: the bridge then imports the conversation into a new Claude Code session and leaves the running query alone. With the session id, the instruction would be delivered into the running query | Little while the agent works; read when idle with the session id |
 
-The bridge behavior comes from reading its source and has not been measured.
+Measured after step 2, with the writer running at compaction:
+
+- **Request equality.** [test/e2e/live-request.mjs](../../test/e2e/live-request.mjs) runs Pi against a local stand-in for the Anthropic Messages endpoint. The writer's request had the same system prompt, tools and other fields as the agent's last request, and its messages began with that request's messages, at a manual compaction and at four compactions inside one run. It passes on Pi 1.6.0 and 1.8.0. Cache reads against the real Anthropic and OpenAI endpoints are not measured.
+- **`pi-claude-bridge`, idle, with the session id** (Sonnet, manual `/compact`): 4.1 seconds; 11.2K of 13.0K input tokens read from cache. The next turn answered from the summary and index.
+- **`pi-claude-bridge`, working, without the session id** (Sonnet, three compactions inside one six-command run): 4.5–5.4 seconds each; 0–3.4K of about 16K input tokens read from cache. The agent finished the run correctly. Each write leaves one Claude Code session file, as each compaction already does.
 
 ## Steps
 
 1. **Done.** Message numbers and citation checks. The summary's recall note is omitted when `vcc_hybrid_recall` is not an active tool. Writer model and duration are recorded. Quotes for unnumbered messages come with step 2, where the writer first reads messages without a `ref` field.
-2. The live-conversation request, used at compaction, with the prefix check.
+2. **Done.** The live-conversation request, used at compaction, with the prefix check and quotations for unnumbered messages. Until step 4, a session with `vccHybrid.model` set keeps the separate request.
 3. Writing ahead at `turn_end`, waiting at compaction, and keeping everything after `#K`.
 4. Remove the `vccHybrid` settings; fold this document into method.md and the READMEs.
 

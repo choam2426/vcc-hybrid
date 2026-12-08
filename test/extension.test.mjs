@@ -37,6 +37,7 @@ function context(manager, reg, overrides = {}) {
       model: model(),
       thinkingLevel: "medium",
       modelRegistry: reg,
+      isIdle: () => true,
       ...overrides,
     },
   };
@@ -67,8 +68,11 @@ describe("compaction", () => {
     assert.match(result.compaction.summary, /vcc_hybrid_recall/);
     assert.equal(result.compaction.details.compactor, "vcc-hybrid");
     assert.equal(result.compaction.details.hybridMemory.status, "ready");
-    assert.equal(reg.calls[0].input.focus, "next is deployment");
+    assert.equal(reg.calls.length, 1);
+    assert.equal(reg.calls[0].live, true);
+    assert.match(reg.calls[0].context.messages.at(-1).content, /keep focus on: next is deployment/);
     assert.equal(reg.calls[0].options.reasoning, "medium");
+    assert.equal(result.compaction.details.hybridMemory.written.request, "live");
     assert.equal(notes.length, 1);
     assert.equal(notes[0].level, "info");
     assert.match(notes[0].message, /kept 1\/6 turns.*state index ready/);
@@ -184,8 +188,93 @@ describe("compaction", () => {
     const { handlers } = load({ settings: { retry: { provider: { maxRetries: 1, timeoutMs: 5000, headers: { x: "y" }, env: { K: "v" } } } } });
     const { ctx } = context(manager, reg);
     await handlers.session_before_compact(compactEvent(manager), ctx);
-    const { signal: _s, ...options } = reg.calls[0].options;
-    assert.deepEqual(options, { maxRetries: 1, timeoutMs: 5000, reasoning: "medium", cacheRetention: "none" });
+    const { signal: _s, onPayload: _p, ...options } = reg.calls[0].options;
+    assert.deepEqual(options, { maxRetries: 1, timeoutMs: 5000, reasoning: "medium", sessionId: manager.getSessionId(), disableContinuation: true });
+  });
+
+  it("sends the agent's transport and thinking budgets with the live conversation", async () => {
+    const { manager } = session(4);
+    const reg = registry(() => "- x");
+    const { handlers } = load({ settings: { transport: "sse", thinkingBudgets: { medium: 4000 } } });
+    await handlers.session_before_compact(compactEvent(manager), context(manager, reg).ctx);
+    assert.equal(reg.calls[0].options.transport, "sse");
+    assert.deepEqual(reg.calls[0].options.thinkingBudgets, { medium: 4000 });
+  });
+
+  it("leaves the session id out while the agent works, unless the transport is Pi's own", async () => {
+    const compactWith = async (overrides) => {
+      const { manager } = session(4);
+      const reg = registry(() => "- x");
+      await load().handlers.session_before_compact(compactEvent(manager), context(manager, reg, overrides).ctx);
+      return [reg.calls[0].options.sessionId, manager.getSessionId()];
+    };
+    const [extensionProvider] = await compactWith({ isIdle: () => false });
+    assert.equal(extensionProvider, undefined);
+    const [builtIn, id] = await compactWith({ isIdle: () => false, model: model({ api: "anthropic-messages" }) });
+    assert.equal(builtIn, id);
+  });
+
+  for (const [name, event, reason] of [
+    ["the context overflowed", { reason: "overflow" }, "overflow"],
+    ["the window has no room left for it", { preparation: { tokensBefore: 380_000, previousSummary: undefined, fileOps: fileOps(), settings: DEFAULT_COMPACTION_SETTINGS } }, "no-room"],
+  ]) {
+    it(`sends the separate request when ${name}`, async () => {
+      const { manager } = session(4);
+      const reg = registry(() => "- x");
+      const { compaction } = await load().handlers.session_before_compact(compactEvent(manager, event), context(manager, reg).ctx);
+
+      assert.equal(reg.calls.length, 1);
+      assert.equal(reg.calls[0].live, false);
+      assert.equal(reg.calls[0].options.cacheRetention, "none");
+      assert.equal(reg.calls[0].options.sessionId, undefined);
+      assert.deepEqual([compaction.details.hybridMemory.written.request, compaction.details.hybridMemory.written.reason], ["separate", reason]);
+    });
+  }
+
+  it("sends the separate request when images are blocked, because the agent's requests then differ from the session", async () => {
+    const { manager } = session(4);
+    const reg = registry(() => "- x");
+    const { compaction } = await load({ settings: { images: { blockImages: true } } }).handlers.session_before_compact(compactEvent(manager), context(manager, reg).ctx);
+    assert.equal(reg.calls[0].live, false);
+    assert.equal(compaction.details.hybridMemory.written.reason, "images-blocked");
+  });
+
+  it("sends the live conversation when it repeats the agent's last request", async () => {
+    const { manager } = session(4);
+    const reg = registry(() => "- x");
+    const { handlers } = load();
+    const { ctx } = context(manager, reg);
+    handlers.before_provider_request({ type: "before_provider_request", payload: { messages: [{ role: "user", content: "turn 0 question about subject0" }] } }, ctx);
+    const { compaction } = await handlers.session_before_compact(compactEvent(manager), ctx);
+
+    assert.deepEqual(reg.calls.map((call) => call.live), [true]);
+    assert.equal(compaction.details.hybridMemory.written.request, "live");
+  });
+
+  it("sends the separate request when another extension rewrote the agent's last request", async () => {
+    const { manager } = session(4);
+    const reg = registry(() => "- x");
+    const { handlers } = load();
+    const { ctx } = context(manager, reg);
+    handlers.before_provider_request({ type: "before_provider_request", payload: { messages: [{ role: "user", content: "It is 09:41. turn 0 question about subject0" }] } }, ctx);
+    const { compaction } = await handlers.session_before_compact(compactEvent(manager), ctx);
+
+    assert.deepEqual(reg.calls.map((call) => call.live), [true, false]);
+    assert.deepEqual([compaction.details.hybridMemory.written.request, compaction.details.hybridMemory.written.reason], ["separate", "prefix-differs"]);
+    assert.equal(compaction.details.hybridMemory.text, "- x");
+  });
+
+  it("forgets the agent's last request once the context is compacted or the model changes", async () => {
+    for (const event of ["session_compact", "model_select"]) {
+      const { manager } = session(4);
+      const reg = registry(() => "- x");
+      const { handlers } = load();
+      const { ctx } = context(manager, reg);
+      handlers.before_provider_request({ type: "before_provider_request", payload: { messages: [{ role: "user", content: "from before" }] } }, ctx);
+      handlers[event]({ type: event }, ctx);
+      await handlers.session_before_compact(compactEvent(manager), ctx);
+      assert.deepEqual(reg.calls.map((call) => call.live), [true], event);
+    }
   });
 
   it("keeps the previous index and warns when the state request fails", async () => {

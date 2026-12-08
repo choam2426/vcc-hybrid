@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 import { RpcClient } from "@earendil-works/pi-coding-agent";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-export const cliPath = join(dirname(fileURLToPath(import.meta.resolve("@earendil-works/pi-coding-agent"))), "cli.js");
+/** The Pi under test: the pinned development dependency, or another install named by PI_CLI_PATH. */
+export const cliPath = process.env.PI_CLI_PATH ?? join(dirname(fileURLToPath(import.meta.resolve("@earendil-works/pi-coding-agent"))), "cli.js");
 
 /** The bench's own OpenAI login, kept apart from the user's Pi so token refreshes do not collide. */
 const benchAuthPath = join(root, ".bench", "pi", "auth.json");

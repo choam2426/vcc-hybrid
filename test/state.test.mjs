@@ -286,6 +286,94 @@ describe("addState", () => {
   });
 });
 
+describe("addState with the live conversation", () => {
+  const live = (manager, firstKeptEntryId, reg, abort = signal()) =>
+    addState(base(firstKeptEntryId), { branchEntries: manager.getBranch(), session: manager, live: { options: {} } }, writer(reg), abort);
+
+  it("sends the conversation as the agent would, then one instruction naming the first message that stays", async () => {
+    const { manager, ids } = session(3);
+    const reg = registry(() => "- subject0 — decided (#0)");
+    const result = await live(manager, ids[4], reg);
+
+    const { messages, systemPrompt } = reg.calls[0].context;
+    assert.equal(systemPrompt, undefined);
+    assert.deepEqual(messages.slice(0, -1).map((m) => m.role), ["user", "assistant", "user", "assistant", "user", "assistant"]);
+    assert.equal(messages.at(-1).role, "user");
+    assert.match(messages.at(-1).content, /Messages numbered below #4 are being removed; #4 and later stay/);
+    assert.match(messages.at(-1).content, /There is no index yet/);
+    assert.deepEqual(memory(result), { status: "ready", text: "- subject0 — decided (#0)", coveredThrough: ids[3] });
+    assert.equal(result.details.hybridMemory.written.request, "live");
+  });
+
+  it("points at the current index, which is already in the conversation", async () => {
+    const { manager, ids } = session(2);
+    compactInto(manager, await live(manager, ids[2], registry(() => "- first (#0)")));
+    const later = appendTurns(manager, 2, 2);
+    const reg = registry(() => "- first (#0)\n- second (#4)");
+    await live(manager, later[2], reg);
+
+    const { messages } = reg.calls[0].context;
+    assert.equal(messages.filter((m) => typeof m.content !== "string" && m.content.some((part) => part.text?.startsWith(`${STATE_HEADING}\n- first (#0)`))).length, 1);
+    assert.match(messages.at(-1).content, /The current index is the earlier message that starts with \[Evidence Index\]/);
+    assert.doesNotMatch(messages.at(-1).content, /removed before any index covered them/);
+  });
+
+  it("says so when every message leaves", async () => {
+    const { manager } = session(2);
+    const reg = registry(() => "- x");
+    await live(manager, "", reg);
+    assert.match(reg.calls[0].context.messages.at(-1).content, /Every message before this one is being removed/);
+  });
+
+  it("adds the messages that left the context before any index covered them", async () => {
+    const { manager, ids } = session(3);
+    manager.appendCompaction("summary by Pi", ids[4], 1000, undefined, false);
+    const later = appendTurns(manager, 3, 2);
+    const reg = registry(() => "- x");
+    await live(manager, later[2], reg);
+
+    const [, json] = reg.calls[0].context.messages.at(-1).content.match(/removed before any index covered them\..*?: (\[.*\])\n/);
+    assert.deepEqual(JSON.parse(json).map(({ ref, role }) => [ref, role]), [[0, "user"], [1, "assistant"], [2, "user"], [3, "assistant"]]);
+  });
+
+  it("turns a quotation into the number of the message it was copied from", async () => {
+    const { manager, ids } = session(3);
+    const reg = registry(() => '- subject1 — answered (#2, "turn 1  answer about subject1")\n- subject9 ("never said")');
+    const result = await live(manager, ids[4], reg);
+
+    assert.equal(result.details.hybridMemory.text, "- subject1 — answered (#2, #3)\n- subject9");
+    assert.equal(result.details.hybridMemory.written.dropped, 1);
+  });
+
+  it("falls back to the separate request when the model calls a tool, and records why", async () => {
+    const { manager, ids } = session(3);
+    const toolCall = { role: "assistant", stopReason: "toolUse", content: [{ type: "toolCall", id: "c", name: "bash", arguments: {} }], usage: usage(50, 5) };
+    const reg = registry((call) => (call.live ? toolCall : "- recovered"));
+    const result = await live(manager, ids[4], reg);
+
+    assert.deepEqual(reg.calls.map((call) => call.live), [true, false]);
+    assert.equal(reg.calls[1].input.newlyCompacted.length, 4);
+    assert.deepEqual(result.details.hybridMemory.written.reason, "model-response");
+    assert.equal(result.details.hybridMemory.text, "- recovered");
+    assert.deepEqual([result.usage.input, result.usage.output], [150, 15]);
+  });
+
+  it("aborts its request when it is done, so a provider that paused on a tool call lets go", async () => {
+    const { manager, ids } = session(3);
+    const reg = registry(() => "- x");
+    await live(manager, ids[4], reg);
+    assert.equal(reg.calls[0].options.signal.aborted, true);
+  });
+
+  it("throws on user cancellation without sending the separate request", async () => {
+    const { manager, ids } = session(3);
+    const controller = new AbortController();
+    const reg = registry(() => { controller.abort(); return new Promise(() => {}); });
+    await assert.rejects(live(manager, ids[4], reg, controller.signal), { name: "AbortError" });
+    assert.equal(reg.calls.length, 1);
+  });
+});
+
 describe("withState", () => {
   const messages = [
     { role: "compactionSummary", summary: "s", timestamp: 5 },

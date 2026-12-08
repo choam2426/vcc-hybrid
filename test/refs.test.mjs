@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { jiti, user } from "./helpers.mjs";
 
-const { checkCitations, withNumber } = await jiti.import("../extension/refs.ts");
+const { checkCitations, resolveQuotes, withNumber } = await jiti.import("../extension/refs.ts");
 
 const upTo = (max) => (n) => n <= max;
 
@@ -21,6 +21,26 @@ describe("withNumber", () => {
 
   it("does not number assistant messages", () => {
     assert.equal(withNumber({ role: "assistant", content: [{ type: "text", text: "a" }] }, 1), undefined);
+  });
+});
+
+describe("resolveQuotes", () => {
+  const find = (quote) => ({ "the plan is approved": 8, "ran npm test, all green": 11 })[quote];
+
+  it("replaces a quotation with the number of the message it comes from", () => {
+    assert.deepEqual(resolveQuotes('- Plan — approved (#7, "the plan is approved")\n- Tests ("ran npm test, all green")', find), {
+      text: "- Plan — approved (#7, #8)\n- Tests (#11)",
+      dropped: 0,
+    });
+  });
+
+  it("removes a quotation no message contains, and the list when nothing is left", () => {
+    assert.deepEqual(resolveQuotes('- Plan (#7, "never said")\n- Tests ("never said")', find), { text: "- Plan (#7)\n- Tests", dropped: 2 });
+  });
+
+  it("leaves quotations outside citation lists alone", () => {
+    const text = '- Error — "ran npm test, all green" was printed (#11)\n- Flag (default "off")';
+    assert.deepEqual(resolveQuotes(text, find), { text, dropped: 0 });
   });
 });
 

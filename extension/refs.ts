@@ -35,6 +35,32 @@ export interface CitationReport {
 const ITEM = String.raw`#?\d+(?:\s*[~–-]\s*#?\d+)?`;
 const GROUP = new RegExp(String.raw`\s*\(\s*(?:refs?\s+)?${ITEM}(?:\s*,\s*${ITEM})*\s*\)`, "gi");
 
+const QUOTE = String.raw`"[^"\n]{2,300}"`;
+const QUOTED_GROUP = new RegExp(String.raw`\s*\(\s*(?:refs?\s+)?(?:${QUOTE}|${ITEM})(?:\s*,\s*(?:${QUOTE}|${ITEM}))*\s*\)`, "gi");
+
+/**
+ * Replaces each quotation in a citation list, `(#12, "words from a message")`,
+ * with the number of the message `find` returns for it. A quotation no message
+ * contains is removed, and a list left empty is dropped.
+ */
+export function resolveQuotes(index: string, find: (quote: string) => number | undefined): { text: string; dropped: number } {
+  let dropped = 0;
+  const text = index.replace(QUOTED_GROUP, (group) => {
+    if (!group.includes('"')) return group;
+    const kept: string[] = [];
+    for (const item of group.match(new RegExp(`${QUOTE}|${ITEM}`, "g")) ?? []) {
+      if (!item.startsWith('"')) kept.push(item);
+      else {
+        const number = find(item.slice(1, -1));
+        if (number === undefined) dropped++;
+        else kept.push(`#${number}`);
+      }
+    }
+    return kept.length ? `${group.match(/^\s*/)![0]}(${kept.join(", ")})` : "";
+  });
+  return { text, dropped };
+}
+
 /**
  * Rewrites every parenthesized citation list to `(#1, #4~#6)` and removes the
  * numbers that are not messages of the session. Only lists made of nothing but
