@@ -1,0 +1,81 @@
+# Design: writing the index from the live conversation, ahead of compaction
+
+This is the target design for the state-index writer. [method.md](../method.md) describes what `main` does today. When all four steps below have landed, this file is merged into method.md and removed.
+
+## Why change
+
+Seven compactions in real sessions (three main sessions, four worker subagents; Opus through `pi-claude-bridge`, 272K window) all succeeded, and none broke the work that followed. They showed three costs:
+
+- **Citations drift.** About 4 of 70 sampled lines cited the wrong message: a tool call where the result was meant, a file line number, and ranges as wide as `#471~#521`. One index wrote `(refs 151~184)` on every line, copying the `ref` field name of the writer's JSON input.
+- **Every compaction re-sends the conversation uncached.** The writer is a separate request holding 200–250K tokens of JSON, with `cacheRetention: "none"`.
+- **The agent waits.** 20–64 seconds in these sessions; the BEAM median was 132 seconds.
+
+Codex, Claude Code and at least eight Pi extensions summarize by repeating the live request and appending one instruction, which reads the provider's prompt cache. None of them keeps pointers to source messages. This design does both.
+
+## The design
+
+### 1. Message numbers are in the conversation
+
+When Pi saves a user or tool-result message (`message_end`, before persistence), the extension appends one text block `[#N]` to it. `N` is the number recall already uses: the message's ordinal in the session file. The block is written once and never edited, so the cached prefix does not change. Editing an already-sent message would lose the cache, and some Claude models reject the request.
+
+Assistant messages get no block; their content carries provider signatures. A statement made by the assistant is cited through the numbered message next to it.
+
+The writer cites the numbers it sees. Code then checks every citation:
+
+- a number that is not a message in the conversation is dropped;
+- `ref N` and `refs N` are rewritten to `#N`;
+- a tool result and the call that produced it count as one citation target;
+- a range wider than 5 messages is reported in the compaction record.
+
+Messages saved before this version have no block. For those, the writer quotes a few words verbatim and code resolves the quote to a number; an unresolved quote is dropped.
+
+### 2. The writer request is the live conversation plus one user message
+
+The request repeats what the agent would send next: the same system prompt, tool definitions and messages, with the session model and thinking level. One user message is appended. It carries the instructions, the previous index, and which message numbers are leaving the context. Nothing in it is saved to the session; the index is stored with the compaction entry as today.
+
+- Tools stay declared, because removing them changes the prefix. The instruction forbids tool calls, and a response that contains one is discarded.
+- The extension rebuilds the request from the session projection. Before sending, it compares the rebuilt prefix with the last request the agent actually sent (seen in `before_provider_request`). If they differ, another extension is rewriting requests, and the writer uses the separate request below.
+- `vccHybrid.model` and `vccHybrid.thinking` are removed, with the switch to the session model on failure. A different model cannot read the session's cache.
+
+### 3. The index is written ahead of compaction
+
+After each assistant response and its tool results are saved (`turn_end`), the extension checks the context size. When it is within **30K tokens of the compaction threshold** (or 15% of the context window, if that is smaller), it starts the writer in the background on the conversation as it stands, through message `#K`. The agent keeps working. Main sessions and subagents take the same path: six of the seven observed compactions happened between tool calls, and a subagent's only idle moment is the end of its task.
+
+- When compaction arrives and the writer is still running, compaction waits for it. Cancelling compaction cancels the wait; the 600-second limit applies.
+- Compaction keeps everything after `#K` verbatim, so whatever the index does not cover is still in context. If that tail exceeds the retention ceiling (62.5K at Pi's default `keepRecentTokens`), the existing rule cuts it and the next index picks up the gap through `coveredThrough`.
+- There is no second write before compaction.
+- A failed background write is retried once at the next `turn_end`.
+
+In the observed sessions the last 30K tokens before compaction took 106 seconds or more to accumulate, longer than every measured write. A response grew the context by 1.3K at the median, 8.4K at the 90th percentile and 37.5K at most.
+
+### 4. Without a finished index
+
+Compaction can arrive with no index written ahead: one large tool result jumped past the threshold, the context overflowed, the prefix check failed, or both background attempts failed. Then the writer runs at compaction as a separate request, as it does today, with the session model. If that fails too, the previous index is kept and a warning is shown.
+
+Manual `/compact` writes at compaction with the live-conversation request when there is room for it, otherwise with the separate request.
+
+### 5. What a compaction records
+
+`details.hybridMemory` gains the writer model, the write duration, whether the index was written ahead, and the reason when it was not. These are the numbers needed to tune the 30K margin.
+
+## Provider notes
+
+| Provider | Ahead-of-time request while the agent works | Cache |
+|---|---|---|
+| Anthropic (direct) | Independent request with `disableContinuation: true`, so the session's thread state is untouched | Read up to the previous turn |
+| OpenAI Codex | Same `sessionId`, so the same `prompt_cache_key`. Whether a concurrent request shares the session websocket is not verified | Expected |
+| `pi-claude-bridge` | Sent without `sessionId`: the bridge then imports the conversation into a new Claude Code session and leaves the running query alone. With the session id, the instruction would be delivered into the running query | Not expected while the agent works; expected when idle with the session id |
+
+The bridge behavior comes from reading its source and has not been measured.
+
+## Steps
+
+1. Message numbers and citation checks. The summary's recall note is omitted when `vcc_hybrid_recall` is not an active tool. Writer model and duration are recorded.
+2. The live-conversation request, used at compaction, with the prefix check.
+3. Writing ahead at `turn_end`, waiting at compaction, and keeping everything after `#K`.
+4. Remove the `vccHybrid` settings; fold this document into method.md and the READMEs.
+
+## Not in this design
+
+- Showing the agent's reasoning to the writer.
+- Re-running the benchmarks. The published numbers use the v0.1.0 prompt and stay labelled as such; what to measure for this design is decided after step 4.
