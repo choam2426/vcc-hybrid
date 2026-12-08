@@ -81,18 +81,20 @@ The live-conversation request behaves differently by provider.
 | Provider | Ahead-of-time request while the agent works | Cache |
 |---|---|---|
 | Anthropic (direct) | Independent request with `disableContinuation: true`, so the session's thread state is untouched | Read up to the previous turn |
-| OpenAI Codex | Same `sessionId`, so the same `prompt_cache_key`. Whether a concurrent request shares the session websocket is not verified | Expected |
+| OpenAI (`openai-responses`) | Independent request with the same `sessionId`, so the same `prompt_cache_key` | Read, as measured below |
+| OpenAI Codex (`openai-codex-responses`) | Same `sessionId`. Whether a concurrent request shares the session websocket is not verified | Not measured |
 | `pi-claude-bridge` | Sent without `sessionId`: the bridge then imports the conversation into a new Claude Code session and leaves the running query alone. With the session id, the instruction would be delivered into the running query | Little while the agent works; read when idle with the session id |
 
 Measured with the writer running at compaction:
 
-- **Request equality.** [test/e2e/live-request.mjs](../test/e2e/live-request.mjs) runs Pi against a local stand-in for the Anthropic Messages endpoint. The writer's request had the same system prompt, tools and other fields as the agent's last request, and its messages began with that request's messages, at a manual compaction and at four compactions inside one run. It passes on Pi 1.6.0 and 1.8.0. Cache reads against the real Anthropic and OpenAI endpoints are not measured.
+- **Request equality.** [test/e2e/live-request.mjs](../test/e2e/live-request.mjs) runs Pi against a local stand-in for the Anthropic Messages endpoint. The writer's request had the same system prompt, tools and other fields as the agent's last request, and its messages began with that request's messages, at a manual compaction and at four compactions inside one run. It passes on Pi 1.6.0 and 1.8.0. Cache reads against the real Anthropic endpoint are not measured.
 - **`pi-claude-bridge`, idle, with the session id** (Sonnet, manual `/compact`): 4.1 seconds; 11.2K of 13.0K input tokens read from cache. The next turn answered from the summary and index.
 - **`pi-claude-bridge`, working, without the session id** (Sonnet, three compactions inside one six-command run): 4.5–5.4 seconds each; 0–3.4K of about 16K input tokens read from cache. The agent finished the run correctly. Each write leaves one Claude Code session file, as each compaction already does.
 
 Measured with the index written ahead:
 
 - **Stand-in endpoint.** The same test runs a third session with a 40K window. Four compactions each used an index written ahead and kept everything after the last message the index read. It passes on Pi 1.6.0 and 1.8.0.
+- **OpenAI, working** (`openai-responses`; six runs of GPT-6.1 Terra and one of GPT-6 Luna on the same twelve-command task, compacting at 50K tokens; 14 compactions): every compaction used an index written ahead, from the live-conversation request, and every run finished all twelve commands. Writes took 3.2–7.9 seconds and read 72–98% of their input from cache. The agent's own requests kept reading the cache while a write ran.
 - **`pi-claude-bridge`, working** (Sonnet, twelve-command runs that compact at 50–80K tokens; nine runs, 19 compactions): every compaction used an index written ahead. Writes took 4.3–9.4 seconds. All but two read 3.4–11.2K tokens from cache, and most wrote 22.8–55.4K to it. Six runs finished all twelve commands. Three ended early, after a compaction, with a reply that announced the next command without calling it. One of five runs of the earlier `main` (`e70c5c5`, the writer at compaction) ended early in the same way. The cause is in how `pi-claude-bridge` 0.13.2 continues a run after a compaction, not in the index: it starts a new Claude Code query that resumes a rewritten transcript, and Claude Code 2.1.321 sometimes sends that query's first request before it has received the tools and Pi's system prompt. In 51 captured queries, 9 of the 45 that resumed a transcript went out without Pi's system prompt and one of those also without tools, which ended its run; none of the 6 that started from a prompt did. A write sent this way cannot read the session's cache.
 
 ## Verification
