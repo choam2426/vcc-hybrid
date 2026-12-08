@@ -47,6 +47,8 @@ After each assistant response and its tool results are saved (`turn_end`), the e
 - Compaction keeps everything after `#K` verbatim, so whatever the index does not cover is still in context. If that tail exceeds the retention ceiling (62.5K at Pi's default `keepRecentTokens`), the existing rule cuts it and the next index picks up the gap through `coveredThrough`.
 - There is no second write before compaction.
 - A failed background write is retried once at the next `turn_end`.
+- The instruction tells the writer that work goes on while it writes: it records progress as of `#K` and leaves out what to do next unless the user stated it. The index is then shown under `[Evidence Index] (as of #K; later messages are newer)`, because the retained messages may have moved past what a line says.
+- An index written ahead is not used when `/compact` is given a focus, or when the branch has changed since the write started (another compaction, or a branch that no longer contains `#K`). Starting a session, compacting and shutting down discard it.
 
 In the observed sessions the last 30K tokens before compaction took 106 seconds or more to accumulate, longer than every measured write. A response grew the context by 1.3K at the median, 8.4K at the 90th percentile and 37.5K at most.
 
@@ -58,7 +60,7 @@ Manual `/compact` writes at compaction with the live-conversation request when t
 
 ### 5. What a compaction records
 
-`details.hybridMemory.written` holds the writer model, the write duration, which request answered (`live` or `separate`) and the reason when the live conversation was not used or did not answer. Step 3 adds whether the index was written ahead. These are the numbers needed to tune the 30K margin.
+`details.hybridMemory.written` holds the writer model, the write duration, which request answered (`live` or `separate`) and the reason when the live conversation was not used or did not answer. It also holds whether the index was written ahead (`ahead`), and otherwise why not (`notAhead`: `not-started`, `failed`, `focus` or `stale`). These are the numbers needed to tune the 30K margin.
 
 ## Provider notes
 
@@ -74,11 +76,16 @@ Measured after step 2, with the writer running at compaction:
 - **`pi-claude-bridge`, idle, with the session id** (Sonnet, manual `/compact`): 4.1 seconds; 11.2K of 13.0K input tokens read from cache. The next turn answered from the summary and index.
 - **`pi-claude-bridge`, working, without the session id** (Sonnet, three compactions inside one six-command run): 4.5–5.4 seconds each; 0–3.4K of about 16K input tokens read from cache. The agent finished the run correctly. Each write leaves one Claude Code session file, as each compaction already does.
 
+Measured after step 3, with the index written ahead:
+
+- **Stand-in endpoint.** The same test runs a third session with a 40K window. Four compactions each used an index written ahead and kept everything after the last message the index read. It passes on Pi 1.6.0 and 1.8.0.
+- **`pi-claude-bridge`, working** (Sonnet, twelve-command runs that compact at 50–80K tokens, five runs): every compaction used an index written ahead. Writes took 5.4–9.4 seconds and read 3.4–11.2K tokens from cache while writing 22.8–55.4K to it. Three runs finished all twelve commands. Two ended early, after their second compaction, with a reply that announced the next command without calling it. One of two runs of the previous version (`e70c5c5`) on the same task ended early in the same way, so this is not shown to come from writing ahead; the cause is not found.
+
 ## Steps
 
 1. **Done.** Message numbers and citation checks. The summary's recall note is omitted when `vcc_hybrid_recall` is not an active tool. Writer model and duration are recorded. Quotes for unnumbered messages come with step 2, where the writer first reads messages without a `ref` field.
 2. **Done.** The live-conversation request, used at compaction, with the prefix check and quotations for unnumbered messages. Until step 4, a session with `vccHybrid.model` set keeps the separate request.
-3. Writing ahead at `turn_end`, waiting at compaction, and keeping everything after `#K`.
+3. **Done.** Writing ahead at `turn_end`, waiting at compaction, and keeping everything after `#K`.
 4. Remove the `vccHybrid` settings; fold this document into method.md and the READMEs.
 
 ## Not in this design

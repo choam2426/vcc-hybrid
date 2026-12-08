@@ -11,6 +11,12 @@
 
 The latest usable index comes from a `vcc-hybrid` compaction with `details.hybridMemory` on the branch. Its `coveredThrough` marker identifies the start of the next update; the end is just before the new compaction boundary. A failed write or a compaction handled by Pi need not leave a permanent gap. For messages no longer projected by Pi, the writer applies the branch's `context_edit` entries so removed or replaced content stays that way.
 
+## Writing the index ahead of compaction
+
+After each assistant response and its tool results are saved, the extension checks the context size. Within 30K tokens of Pi's compaction threshold (or 15% of the context window, if that is smaller) it starts the writer in the background on the conversation as it stands, with the live-conversation request. The agent keeps working. When compaction arrives it takes that index, waiting if the write is still running, and keeps every message after the last one the index read, unless that exceeds the retention ceiling below. The index is then shown under `[Evidence Index] (as of #N; later messages are newer)`.
+
+A failed background write is retried once. The writer runs at compaction instead when no index was written ahead, when both attempts failed, when `/compact` is given a focus, or when the branch changed after the write started. `details.hybridMemory.written` records `ahead`, or the reason as `notAhead`.
+
 ## The writer's request
 
 **The live conversation.** The request repeats what the agent would send next (the same system prompt, tools and messages, with the session model and thinking level) and adds one user message with the instructions. The previous index is already in that conversation. The instruction names the first message number that stays in the context, and includes as text any messages that left the context before an index covered them. Because the request starts like the agent's own, the provider can read the session's prompt cache. Nothing from the request is saved to the session.

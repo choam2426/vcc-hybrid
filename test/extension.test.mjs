@@ -38,6 +38,7 @@ function context(manager, reg, overrides = {}) {
       thinkingLevel: "medium",
       modelRegistry: reg,
       isIdle: () => true,
+      getContextUsage: () => ({ tokens: 50_000, contextWindow: 400_000, percent: 12.5 }),
       ...overrides,
     },
   };
@@ -326,6 +327,166 @@ describe("compaction", () => {
     const { ctx, notes } = context(manager, registry(() => "- x"), { hasUI: false });
     await handlers.session_before_compact(compactEvent(manager), ctx);
     assert.equal(notes.length, 0);
+  });
+});
+
+describe("writing ahead", () => {
+  // The test model has a 400K window: the threshold is 383,616 and the writer starts at 353,616.
+  const at = (tokens) => ({ getContextUsage: () => ({ tokens, contextWindow: 400_000, percent: 0 }), isIdle: () => false });
+  const turnEnd = (outcome = "completed") => ({ type: "turn_end", outcome });
+  const settle = () => new Promise((resolve) => setImmediate(resolve));
+  const nearThreshold = { preparation: { tokensBefore: 384_000, previousSummary: undefined, fileOps: fileOps(), settings: DEFAULT_COMPACTION_SETTINGS }, reason: "threshold" };
+
+  it("does not write while the context is far from the threshold, or after a turn that did not complete", async () => {
+    const { manager } = session(4);
+    const reg = registry(() => "- x");
+    const { handlers } = load();
+    handlers.turn_end(turnEnd(), context(manager, reg, at(353_000)).ctx);
+    handlers.turn_end(turnEnd("aborted"), context(manager, reg, at(360_000)).ctx);
+    await settle();
+    assert.equal(reg.calls.length, 0);
+  });
+
+  it("does not write when auto-compaction is off, and follows the model's own reserve", async () => {
+    const { manager } = session(4);
+    const reg = registry(() => "- x");
+    load({ settings: { compaction: { enabled: false } } }).handlers.turn_end(turnEnd(), context(manager, reg, at(360_000)).ctx);
+    load({ settings: { compaction: { modelOverrides: { "test/writer": { reserveTokens: 1000 } } } } }).handlers.turn_end(turnEnd(), context(manager, reg, at(360_000)).ctx);
+    await settle();
+    assert.equal(reg.calls.length, 0);
+
+    load({ settings: { compaction: { reserveTokens: 100_000 } } }).handlers.turn_end(turnEnd(), context(manager, reg, at(270_000)).ctx);
+    await settle();
+    assert.equal(reg.calls.length, 1);
+  });
+
+  it("writes the index once near the threshold, and the compaction uses it and keeps what came after", async () => {
+    const { manager, ids } = session(4);
+    const reg = registry(() => "- subject0 — decided (#0)");
+    const { handlers } = load();
+    handlers.turn_end(turnEnd(), context(manager, reg, at(354_000)).ctx);
+    await settle();
+    assert.equal(reg.calls.length, 1);
+    assert.equal(reg.calls[0].live, true);
+    assert.match(reg.calls[0].context.messages.at(-1).content, /The work goes on while you write/);
+    assert.equal(reg.calls[0].options.sessionId, undefined);
+
+    // On its own the cut would keep only the last turn, which is over the 5K minimum.
+    const after = appendTurns(manager, 4, 1);
+    manager.appendMessage(user(`last question ${"word ".repeat(6000)}`));
+    manager.appendMessage(assistant("last answer"));
+    handlers.turn_end(turnEnd(), context(manager, reg, at(370_000)).ctx);
+    const { ctx, notes } = context(manager, reg);
+    const { compaction } = await handlers.session_before_compact(compactEvent(manager, nearThreshold), ctx);
+
+    assert.equal(reg.calls.length, 1);
+    assert.equal(compaction.firstKeptEntryId, after[0]);
+    const record = compaction.details.hybridMemory;
+    assert.deepEqual([record.status, record.text, record.coveredThrough], ["ready", "- subject0 — decided (#0)", ids[7]]);
+    assert.deepEqual([record.written.ahead, record.written.request, record.asOf], [true, "live", 7]);
+    manager.appendCompaction(compaction.summary, compaction.firstKeptEntryId, compaction.tokensBefore, compaction.details, true);
+    const sent = handlers.context({ type: "context", messages: manager.buildSessionContext().messages }, ctx).messages;
+    assert.match(sent.find((m) => m.customType === "vcc-hybrid-memory-index").content, /^\[Evidence Index\] \(as of #7; later messages are newer\)\n- subject0/);
+    assert.deepEqual(compaction.usage, usage(100, 10));
+    assert.match(compaction.summary, /subject3/);
+    assert.doesNotMatch(compaction.summary, /subject4/);
+    assert.match(notes[0].message, /state index ready \(1 lines, ~\d+ tok\), written ahead/);
+  });
+
+  it("makes the compaction wait for a write that is still running", async () => {
+    const { manager } = session(4);
+    let finish;
+    const reg = registry(() => new Promise((resolve) => { finish = resolve; }));
+    const { handlers } = load();
+    handlers.turn_end(turnEnd(), context(manager, reg, at(354_000)).ctx);
+    let result;
+    const compacting = handlers.session_before_compact(compactEvent(manager, nearThreshold), context(manager, reg).ctx).then((r) => { result = r; });
+    await settle();
+    await settle();
+    assert.equal(result, undefined);
+
+    finish("- late");
+    await compacting;
+    assert.equal(result.compaction.details.hybridMemory.text, "- late");
+    assert.equal(reg.calls.length, 1);
+  });
+
+  it("cancels the compaction when the user aborts during that wait", async () => {
+    const { manager } = session(4);
+    const reg = registry(() => new Promise(() => {}));
+    const { handlers } = load();
+    handlers.turn_end(turnEnd(), context(manager, reg, at(354_000)).ctx);
+    const controller = new AbortController();
+    const compacting = handlers.session_before_compact(compactEvent(manager, { ...nearThreshold, signal: controller.signal }), context(manager, reg).ctx);
+    await settle();
+    controller.abort();
+    assert.deepEqual(await compacting, { cancel: true });
+  });
+
+  it("cuts by the usual rule when what came after the index exceeds the retention ceiling", async () => {
+    const { manager } = session(4);
+    const reg = registry(() => "- x");
+    const { handlers } = load();
+    handlers.turn_end(turnEnd(), context(manager, reg, at(354_000)).ctx);
+    await settle();
+    const big = [];
+    for (let i = 0; i < 4; i++) {
+      big.push(manager.appendMessage(user(`later question ${i} ${"word ".repeat(40_000)}`)));
+      manager.appendMessage(assistant(`later answer ${i}`));
+    }
+    const { compaction } = await handlers.session_before_compact(compactEvent(manager, nearThreshold), context(manager, reg).ctx);
+
+    assert.notEqual(compaction.firstKeptEntryId, big[0]);
+    assert.equal(compaction.details.hybridMemory.written.ahead, true);
+    assert.equal(reg.calls.length, 1);
+  });
+
+  it("writes at the compaction when the user gives it a focus", async () => {
+    const { manager } = session(4);
+    const reg = registry(() => "- x");
+    const { handlers } = load();
+    handlers.turn_end(turnEnd(), context(manager, reg, at(354_000)).ctx);
+    await settle();
+    const { compaction } = await handlers.session_before_compact(compactEvent(manager, { customInstructions: "the deployment" }), context(manager, reg).ctx);
+
+    assert.equal(reg.calls.length, 2);
+    assert.match(reg.calls[1].context.messages.at(-1).content, /keep focus on: the deployment/);
+    assert.deepEqual([compaction.details.hybridMemory.written.ahead, compaction.details.hybridMemory.written.notAhead], [undefined, "focus"]);
+  });
+
+  it("retries a failed write once at the next turn, then leaves it to the compaction", async () => {
+    const { manager } = session(4);
+    const reg = registry(() => { throw new Error("503 Service Unavailable"); });
+    const { handlers } = load();
+    for (let turn = 0; turn < 3; turn++) {
+      handlers.turn_end(turnEnd(), context(manager, reg, at(354_000)).ctx);
+      await settle();
+      await settle();
+    }
+    // Each attempt sends the live conversation, then the separate request.
+    assert.deepEqual(reg.calls.map((call) => call.live), [true, false, true, false]);
+
+    const working = registry(() => "- recovered");
+    const { compaction } = await handlers.session_before_compact(compactEvent(manager), context(manager, working).ctx);
+    assert.deepEqual([compaction.details.hybridMemory.text, compaction.details.hybridMemory.written.notAhead], ["- recovered", "failed"]);
+  });
+
+  it("records that nothing was written ahead when the threshold arrived first", async () => {
+    const { manager } = session(4);
+    const { compaction } = await load().handlers.session_before_compact(compactEvent(manager), context(manager, registry(() => "- x")).ctx);
+    assert.equal(compaction.details.hybridMemory.written.notAhead, "not-started");
+  });
+
+  it("starts over after a compaction", async () => {
+    const { manager } = session(4);
+    const reg = registry(() => "- x");
+    const { handlers } = load();
+    handlers.turn_end(turnEnd(), context(manager, reg, at(354_000)).ctx);
+    await settle();
+    handlers.session_compact({ type: "session_compact" }, context(manager, reg).ctx);
+    handlers.turn_end(turnEnd(), context(manager, reg, at(354_000)).ctx);
+    await settle();
+    assert.equal(reg.calls.length, 2);
   });
 });
 

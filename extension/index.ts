@@ -5,7 +5,9 @@ import type {
   SessionBeforeCompactEvent,
   SessionBeforeCompactResult,
 } from "@earendil-works/pi-coding-agent";
+import { DEFAULT_COMPACTION_SETTINGS } from "@earendil-works/pi-coding-agent";
 import { Box, Text } from "@earendil-works/pi-tui";
+import { aheadStartTokens, AheadWriter, type AheadMiss } from "./ahead";
 import { runRecallCommand } from "./vcc/commands/recall";
 import { vccCompact, type OwnCutCancelReason } from "./vcc/compact";
 import { parseKeepAndPrompt } from "./vcc/core/compact-args";
@@ -88,10 +90,13 @@ export default function vccHybrid(pi: ExtensionAPI): void {
     if (record?.text) box.addChild(new Text(expanded ? record.text : theme.fg("dim", firstLines(record.text, 5))));
     return box;
   });
+  const ahead = new AheadWriter();
   pi.on("session_start", (event, ctx) => {
+    ahead.reset();
     if (event.reason === "fork" && event.previousSessionFile) keepForkedRefs(pi, ctx, event.previousSessionFile);
     checkSetup(pi, ctx);
   });
+  pi.on("session_shutdown", () => ahead.reset());
   pi.on("message_end", (event, ctx) => {
     const message = withNumber(event.message, nextMessageNumber(ctx.sessionManager.getEntries()));
     return message ? { message } : undefined;
@@ -105,11 +110,48 @@ export default function vccHybrid(pi: ExtensionAPI): void {
   });
   pi.on("session_compact", () => {
     lastPayload = undefined;
+    ahead.reset();
   });
   pi.on("model_select", () => {
     lastPayload = undefined;
   });
-  pi.on("session_before_compact", (event, ctx) => compact(pi, event, ctx, lastPayload));
+  pi.on("turn_end", (event, ctx) => {
+    if (event.outcome === "completed") writeAhead(pi, ctx, ahead, lastPayload);
+  });
+  pi.on("session_before_compact", (event, ctx) => compact(pi, event, ctx, ahead, lastPayload));
+}
+
+/**
+ * Starts writing the index in the background once the context is close to the
+ * compaction threshold. The agent does not wait for it; the compaction does.
+ */
+function writeAhead(pi: ExtensionAPI, ctx: ExtensionContext, ahead: AheadWriter, lastPayload: unknown): void {
+  if (!ahead.canStart || !ctx.model) return;
+  const { compaction } = pi.getSettings();
+  if (compaction?.enabled === false) return;
+  const reserveTokens =
+    compaction?.modelOverrides?.[`${ctx.model.provider}/${ctx.model.id}`]?.reserveTokens ??
+    compaction?.reserveTokens ??
+    DEFAULT_COMPACTION_SETTINGS.reserveTokens;
+  const tokens = ctx.getContextUsage()?.tokens;
+  if (tokens == null || tokens < aheadStartTokens(ctx.model.contextWindow, reserveTokens)) return;
+  const writer = writerFor(pi, ctx);
+  if (!writer.ok) return;
+  const branchEntries = ctx.sessionManager.getBranch();
+  const through = branchEntries.at(-1)?.id;
+  if (!through) return;
+  const request = liveRequest(pi, ctx, writer.source, lastPayload, { tokens, working: true });
+  ahead.start(through, async (signal) => {
+    const written = await addState(
+      // Nothing is compacted yet: the index covers the whole conversation so far.
+      { summary: "", firstKeptEntryId: "", tokensBefore: tokens, details: {} },
+      { branchEntries, session: ctx.sessionManager, ahead: true, ...request },
+      writer.writer,
+      signal,
+      writer.fallback,
+    );
+    return { record: written.details.hybridMemory, ...(written.usage ? { usage: written.usage } : {}) };
+  });
 }
 
 function writerSettings(pi: ExtensionAPI): unknown {
@@ -126,20 +168,20 @@ function writerFor(pi: ExtensionAPI, ctx: ExtensionContext): WriterResolution {
   return resolveWriter(writerSettings(pi), ctx, retry);
 }
 
-/** The live-conversation request for this compaction, or why the writer gets the separate request. */
+/** The live-conversation request for a context of `tokens`, or why the writer gets the separate request. */
 function liveRequest(
   pi: ExtensionAPI,
-  event: SessionBeforeCompactEvent,
   ctx: ExtensionContext,
   source: "session" | "setting",
   lastPayload: unknown,
+  context: { tokens: number; working: boolean; overflow?: boolean },
 ): { live: LiveRequest } | { separate: SeparateReason } {
   const settings = pi.getSettings();
   if (source === "setting" || !ctx.model) return { separate: "configured-model" };
-  if (event.reason === "overflow") return { separate: "overflow" };
+  if (context.overflow) return { separate: "overflow" };
   if (settings.images?.blockImages) return { separate: "images-blocked" };
-  if (ctx.model.contextWindow - event.preparation.tokensBefore < LIVE_ROOM_TOKENS) return { separate: "no-room" };
-  const sessionId = ctx.isIdle() || BUILT_IN_APIS.has(ctx.model.api) ? ctx.sessionManager.getSessionId() : undefined;
+  if (ctx.model.contextWindow - context.tokens < LIVE_ROOM_TOKENS) return { separate: "no-room" };
+  const sessionId = !context.working || BUILT_IN_APIS.has(ctx.model.api) ? ctx.sessionManager.getSessionId() : undefined;
   return {
     live: {
       lastPayload,
@@ -156,12 +198,22 @@ async function compact(
   pi: ExtensionAPI,
   event: SessionBeforeCompactEvent,
   ctx: ExtensionContext,
+  ahead: AheadWriter,
   lastPayload: unknown,
 ): Promise<SessionBeforeCompactResult | undefined> {
   const args = parseKeepAndPrompt(event.customInstructions);
+  let written: Awaited<ReturnType<AheadWriter["take"]>>;
+  try {
+    written = await ahead.take(event.branchEntries, Boolean(args.followUpPrompt), event.signal);
+  } catch (error) {
+    if (event.signal.aborted) return { cancel: true };
+    throw error;
+  }
+  const index = typeof written === "string" ? undefined : written;
+  const uncoveredFrom = index && event.branchEntries[event.branchEntries.findIndex(({ id }) => id === index.through) + 1]?.id;
   let vcc: ReturnType<typeof vccCompact>;
   try {
-    vcc = vccCompact(event, ctx.sessionManager, args);
+    vcc = vccCompact(event, ctx.sessionManager, { ...args, ...(uncoveredFrom ? { keepFrom: uncoveredFrom } : {}) });
   } catch (error) {
     notify(ctx, `vcc-hybrid: summary failed (${errorText(error)}); using Pi's default compaction.`, "warning");
     return undefined;
@@ -173,6 +225,18 @@ async function compact(
   }
   if (!pi.getActiveTools().includes(RECALL_TOOL_NAME)) vcc.compaction.summary = stripRecallNote(vcc.compaction.summary);
   const turns = `kept ${vcc.stats.keptUserTurns}/${vcc.stats.totalUserTurns} turns, ~${formatTokens(vcc.stats.keptTokensEst)} tok`;
+  if (index) {
+    const asOf = index.record.coveredThrough ? buildGlobalIndexById(ctx.sessionManager.getEntries()).get(index.record.coveredThrough) : undefined;
+    const record: StateRecord = {
+      ...index.record,
+      ...(index.record.status === "ready" && asOf !== undefined ? { asOf } : {}),
+      ...(index.record.written ? { written: { ...index.record.written, ahead: true } } : {}),
+    };
+    notify(ctx, `vcc-hybrid: ${turns}; state index ${describeState(record)}.`, "info");
+    return {
+      compaction: { ...vcc.compaction, ...(index.usage ? { usage: index.usage } : {}), details: { ...vcc.compaction.details, hybridMemory: record } },
+    };
+  }
   const writer = writerFor(pi, ctx);
   if (!writer.ok) {
     notify(ctx, `vcc-hybrid: ${turns}; state index skipped: ${WRITER_PROBLEMS[writer.problem](writer.setting)}.`, "warning");
@@ -185,7 +249,12 @@ async function compact(
         branchEntries: event.branchEntries,
         session: ctx.sessionManager,
         focus: args.followUpPrompt || undefined,
-        ...liveRequest(pi, event, ctx, writer.source, lastPayload),
+        ...liveRequest(pi, ctx, writer.source, lastPayload, {
+          tokens: event.preparation.tokensBefore,
+          working: !ctx.isIdle(),
+          overflow: event.reason === "overflow",
+        }),
+        notAhead: written as AheadMiss,
       },
       writer.writer,
       event.signal,
@@ -245,7 +314,7 @@ function describeState(record: StateRecord | undefined | null): string {
   const status = record.status === "failed" ? `not updated (${record.reason}); kept ${size}` : `${record.status} (${size})`;
   const switched = record.fallback ? `; switched to session model ${record.fallback.model} (${record.fallback.reason})` : "";
   const dropped = record.written?.dropped ? `; ${record.written.dropped} citations to unknown messages removed` : "";
-  return status + switched + dropped;
+  return status + (record.written?.ahead ? ", written ahead" : "") + switched + dropped;
 }
 
 function firstLines(text: string, count: number): string {

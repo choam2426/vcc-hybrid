@@ -8,7 +8,7 @@ import type { ParsedCompactionArgs } from "./core/compact-args";
 import { calibrateCharsPerToken, estimateMessageContentChars, estimateMessageContentTokens, estimateTokensFromChars } from "./core/token-estimate";
 import type { VccHybridCompactionDetails } from "./details";
 
-export type BudgetCutKind = "no_anchor" | "oversized_tail";
+export type BudgetCutKind = "no_anchor" | "oversized_tail" | "uncovered";
 export const OVERSIZED_TAIL_FACTOR = 2.5;
 
 const normalizeKeepUserTurns = (keepUserTurns: number): number => {
@@ -248,6 +248,47 @@ export const applyTailBudget = (
   return budgetResult(idx, "oversized_tail");
 };
 
+/**
+ * Moves the cut back to `keepFrom`, the first entry that an index written
+ * ahead of this compaction has not read, so that everything the index does
+ * not cover stays in the context. The cut is left alone when it is already
+ * there or earlier, and when the tail from `keepFrom` exceeds the retention
+ * ceiling; the next index then covers what was cut.
+ */
+export const keepUncovered = (
+  branchEntries: any[],
+  cut: OwnCutResult,
+  keepFrom: string,
+  opts: { maxTokens: number; charsPerToken?: number },
+): OwnCutResult => {
+  if (!cut.ok) return cut;
+  const from = branchEntries.findIndex((e: any) => e.id === keepFrom);
+  if (from < 0) return cut;
+  const uncovered = new Set(branchEntries.slice(from).map((e: any) => e.id));
+  const live = collectLiveMessages(branchEntries);
+  const idx = live.findIndex((m) => uncovered.has(m.entry.id));
+  const ownIdx = cut.compactAll ? live.length : cut.messages.length;
+  if (idx <= 0 || idx >= ownIdx || live[idx].message.role === "toolResult") return cut;
+  let tailTokens = 0;
+  for (let i = idx; i < live.length; i++) {
+    tailTokens += estimateMessageContentTokens(live[i].message.content, opts.charsPerToken);
+  }
+  if (tailTokens > opts.maxTokens * OVERSIZED_TAIL_FACTOR) return cut;
+  if (!prefixHasRenderableContent(live.slice(0, idx), [])) return cut;
+  return {
+    ok: true,
+    messages: live.slice(0, idx).map((m) => m.message),
+    selectedIds: live.slice(0, idx).map((m) => m.entry.id),
+    firstKeptEntryId: live[idx].entry.id,
+    compactAll: false,
+    keptUserTurns: live.slice(idx).filter((m) => m.message.role === "user").length,
+    totalUserTurns: live.filter((m) => m.message.role === "user").length,
+    requestedKeepUserTurns: cut.requestedKeepUserTurns,
+    keepFallbackToCompactAll: false,
+    budgetCut: "uncovered",
+  };
+};
+
 // ── smart keep-tail: boost default keep when tail is small ──
 
 export const MIN_SMART_TAIL_TOKENS = 5_000;
@@ -362,7 +403,7 @@ export type VccCompaction =
 export function vccCompact(
   event: Pick<SessionBeforeCompactEvent, "preparation" | "branchEntries" | "reason" | "willRetry">,
   sessionManager: ExtensionContext["sessionManager"],
-  keep: Pick<ParsedCompactionArgs, "keepUserTurns" | "keepUserTurnsExplicit">,
+  keep: Pick<ParsedCompactionArgs, "keepUserTurns" | "keepUserTurnsExplicit"> & { keepFrom?: string },
 ): VccCompaction {
   const { preparation, reason, willRetry } = event;
   const branchEntries = event.branchEntries as any[];
@@ -395,6 +436,7 @@ export function vccCompact(
   let ownCut = buildOwnCut(branchEntries, smartKeep.keepUserTurns);
   if (ownCut.ok && !keep.keepUserTurnsExplicit) {
     ownCut = applyTailBudget(branchEntries, ownCut, { maxTokens: tail.maxTokens, charsPerToken: tokenEstimate.charsPerToken });
+    if (keep.keepFrom) ownCut = keepUncovered(branchEntries, ownCut, keep.keepFrom, { maxTokens: tail.maxTokens, charsPerToken: tokenEstimate.charsPerToken });
   }
   if (!ownCut.ok) return { ok: false, reason: ownCut.reason };
 
