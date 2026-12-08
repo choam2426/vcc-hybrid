@@ -112,6 +112,13 @@ export const buildGlobalIndexById = (entries: readonly any[]): Map<string, numbe
   return b.map();
 };
 
+/** The number the next message appended to these entries will get. */
+export const nextMessageNumber = (entries: readonly any[]): number => {
+  const b = createGlobalIndexBuilder(findInheritedRefs(entries));
+  for (const entry of entries) b.add(entry);
+  return b.next();
+};
+
 /**
  * Build the same map by streaming a session JSONL file. Malformed lines are
  * skipped silently (load-messages already skips them). Returns undefined when

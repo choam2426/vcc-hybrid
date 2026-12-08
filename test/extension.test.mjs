@@ -8,7 +8,7 @@ import { appendTurns, assistant, jiti, model, registry, session, usage, user } f
 
 const { default: vccHybrid } = await jiti.import("../extension/index.ts");
 
-function load({ settings = {}, commands = [] } = {}) {
+function load({ settings = {}, commands = [], activeTools } = {}) {
   const handlers = {};
   const tools = {};
   const registered = {};
@@ -20,6 +20,7 @@ function load({ settings = {}, commands = [] } = {}) {
     registerEntryRenderer: () => {},
     getSettings: () => settings,
     getCommands: () => commands,
+    getActiveTools: () => activeTools ?? Object.keys(tools),
     appendEntry: (type, data) => appended.push({ type, data }),
   });
   return { handlers, tools, commands: registered, appended };
@@ -71,6 +72,16 @@ describe("compaction", () => {
     assert.equal(notes.length, 1);
     assert.equal(notes[0].level, "info");
     assert.match(notes[0].message, /kept 1\/6 turns.*state index ready/);
+  });
+
+  it("leaves the recall note out of the summary when the recall tool is not active", async () => {
+    const { manager } = session(6);
+    const { handlers } = load({ activeTools: ["read", "bash"] });
+    const { ctx } = context(manager, registry(() => "- subject0 (#0)"));
+    const result = await handlers.session_before_compact(compactEvent(manager, { customInstructions: "keep:1" }), ctx);
+
+    assert.doesNotMatch(result.compaction.summary, /vcc_hybrid_recall/);
+    assert.match(result.compaction.summary, /subject0/);
   });
 
   it("scales the kept tail with Pi's keepRecentTokens", async () => {
@@ -226,6 +237,36 @@ describe("compaction", () => {
     const { ctx, notes } = context(manager, registry(() => "- x"), { hasUI: false });
     await handlers.session_before_compact(compactEvent(manager), ctx);
     assert.equal(notes.length, 0);
+  });
+});
+
+describe("message numbers", () => {
+  it("numbers user and tool-result messages with the number recall will give them", () => {
+    const { manager } = session(2);
+    const { handlers } = load();
+    const { ctx } = context(manager, registry(() => ""));
+
+    const numbered = handlers.message_end({ type: "message_end", message: user("next question") }, ctx);
+    assert.deepEqual(numbered.message.content, [{ type: "text", text: "next question" }, { type: "text", text: "[#4]" }]);
+    manager.appendMessage(numbered.message);
+    manager.appendMessage(assistant("calling a tool"));
+    const result = { role: "toolResult", toolCallId: "c", toolName: "read", content: [{ type: "text", text: "output" }], isError: false, timestamp: 1 };
+    assert.equal(handlers.message_end({ type: "message_end", message: result }, ctx).message.content.at(-1).text, "[#6]");
+    assert.equal(handlers.message_end({ type: "message_end", message: assistant("answer") }, ctx), undefined);
+  });
+
+  it("keeps the numbers out of the summary", async () => {
+    const { manager } = session(1);
+    const { handlers } = load();
+    const { ctx } = context(manager, registry(() => "- done"));
+    for (let i = 0; i < 4; i++) {
+      manager.appendMessage(handlers.message_end({ type: "message_end", message: user(`numbered question ${i}`) }, ctx).message);
+      manager.appendMessage(assistant(`numbered answer ${i}`));
+    }
+    const result = await handlers.session_before_compact(compactEvent(manager, { customInstructions: "keep:1" }), ctx);
+
+    assert.match(result.compaction.summary, /numbered question 0/);
+    assert.doesNotMatch(result.compaction.summary, /\[#\d+\]/);
   });
 });
 

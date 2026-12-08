@@ -311,5 +311,5 @@ const RECALL_NOTE_RE = new RegExp(
  * match this replaced never found the wrapped note, so each compaction kept
  * the old note inside the brief and stacked one more; this also cleans those.
  */
-const stripRecallNote = (text: string): string =>
+export const stripRecallNote = (text: string): string =>
   text.replace(RECALL_NOTE_RE, "\n\n").trimEnd();

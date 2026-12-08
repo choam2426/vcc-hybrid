@@ -9,8 +9,10 @@ import { Box, Text } from "@earendil-works/pi-tui";
 import { runRecallCommand } from "./vcc/commands/recall";
 import { vccCompact, type OwnCutCancelReason } from "./vcc/compact";
 import { parseKeepAndPrompt } from "./vcc/core/compact-args";
-import { buildGlobalIndexById, INHERITED_REFS_TYPE, loadGlobalNumbering, type InheritedRefs } from "./vcc/core/global-indices";
-import { registerRecallTool } from "./vcc/tools/recall";
+import { buildGlobalIndexById, INHERITED_REFS_TYPE, loadGlobalNumbering, nextMessageNumber, type InheritedRefs } from "./vcc/core/global-indices";
+import { stripRecallNote } from "./vcc/core/summarize";
+import { RECALL_TOOL_NAME, registerRecallTool } from "./vcc/tools/recall";
+import { withNumber } from "./refs";
 import {
   addState,
   latestState,
@@ -64,6 +66,10 @@ export default function vccHybrid(pi: ExtensionAPI): void {
     if (event.reason === "fork" && event.previousSessionFile) keepForkedRefs(pi, ctx, event.previousSessionFile);
     checkSetup(pi, ctx);
   });
+  pi.on("message_end", (event, ctx) => {
+    const message = withNumber(event.message, nextMessageNumber(ctx.sessionManager.getEntries()));
+    return message ? { message } : undefined;
+  });
   pi.on("context", (event, ctx) => ({ messages: withState(event.messages, ctx.sessionManager.getBranch()) }));
   pi.on("session_before_compact", (event, ctx) => compact(pi, event, ctx));
 }
@@ -100,6 +106,7 @@ async function compact(
     notify(ctx, CANCEL_MESSAGES[vcc.reason], "warning");
     return { cancel: true };
   }
+  if (!pi.getActiveTools().includes(RECALL_TOOL_NAME)) vcc.compaction.summary = stripRecallNote(vcc.compaction.summary);
   const turns = `kept ${vcc.stats.keptUserTurns}/${vcc.stats.totalUserTurns} turns, ~${formatTokens(vcc.stats.keptTokensEst)} tok`;
   const writer = writerFor(pi, ctx);
   if (!writer.ok) {
@@ -166,7 +173,9 @@ function describeState(record: StateRecord | undefined | null): string {
   if (!record) return "none yet";
   const size = record.text ? `${record.text.split("\n").length} lines, ~${formatTokens(Math.ceil(record.text.length / 4))} tok` : "empty";
   const status = record.status === "failed" ? `not updated (${record.reason}); kept ${size}` : `${record.status} (${size})`;
-  return record.fallback ? `${status}; switched to session model ${record.fallback.model} (${record.fallback.reason})` : status;
+  const switched = record.fallback ? `; switched to session model ${record.fallback.model} (${record.fallback.reason})` : "";
+  const dropped = record.written?.dropped ? `; ${record.written.dropped} citations to unknown messages removed` : "";
+  return status + switched + dropped;
 }
 
 function firstLines(text: string, count: number): string {

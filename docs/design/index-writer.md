@@ -24,8 +24,7 @@ The writer cites the numbers it sees. Code then checks every citation:
 
 - a number that is not a message in the conversation is dropped;
 - `ref N` and `refs N` are rewritten to `#N`;
-- a tool result and the call that produced it count as one citation target;
-- a range wider than 5 messages is reported in the compaction record.
+- ranges wider than 5 messages are counted in the compaction record.
 
 Messages saved before this version have no block. For those, the writer quotes a few words verbatim and code resolves the quote to a number; an unresolved quote is dropped.
 
@@ -70,7 +69,7 @@ The bridge behavior comes from reading its source and has not been measured.
 
 ## Steps
 
-1. Message numbers and citation checks. The summary's recall note is omitted when `vcc_hybrid_recall` is not an active tool. Writer model and duration are recorded.
+1. **Done.** Message numbers and citation checks. The summary's recall note is omitted when `vcc_hybrid_recall` is not an active tool. Writer model and duration are recorded. Quotes for unnumbered messages come with step 2, where the writer first reads messages without a `ref` field.
 2. The live-conversation request, used at compaction, with the prefix check.
 3. Writing ahead at `turn_end`, waiting at compaction, and keeping everything after `#K`.
 4. Remove the `vccHybrid` settings; fold this document into method.md and the READMEs.

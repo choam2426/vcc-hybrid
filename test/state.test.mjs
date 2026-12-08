@@ -6,6 +6,11 @@ const state = await jiti.import("../extension/state.ts");
 const { addState, latestState, resolveWriter, withState, stateIndexPrompt, STATE_HEADING } = state;
 
 const signal = () => new AbortController().signal;
+/** The stored record without the write timing, which differs per run. */
+const memory = (result) => {
+  const { written, ...record } = result.details.hybridMemory;
+  return record;
+};
 const refsOf = (call) => call.input.newlyCompacted.map((m) => m.text);
 async function compact(manager, firstKeptEntryId, reg, options = {}) {
   const branch = manager.getBranch();
@@ -38,7 +43,7 @@ describe("addState", () => {
         { ref: 5, role: "assistant", text: "turn 2 answer about subject2" },
       ],
     });
-    assert.deepEqual(result.details.hybridMemory, { status: "ready", text: "- subject0 — decided (#0)", coveredThrough: ids[3] });
+    assert.deepEqual(memory(result), { status: "ready", text: "- subject0 — decided (#0)", coveredThrough: ids[3] });
     assert.equal(result.details.compactor, "vcc-hybrid");
     assert.deepEqual(result.usage, usage(100, 10));
   });
@@ -46,7 +51,7 @@ describe("addState", () => {
   it("records an empty index when the model answers NONE", async () => {
     const { manager, ids } = session(2);
     const result = await compact(manager, ids[2], registry(() => "NONE"));
-    assert.deepEqual(result.details.hybridMemory, { status: "empty", coveredThrough: ids[1] });
+    assert.deepEqual(memory(result), { status: "empty", coveredThrough: ids[1] });
   });
 
   it("sends only messages after what the previous index covered, with the previous index", async () => {
@@ -63,7 +68,7 @@ describe("addState", () => {
       "turn 2 question about subject2",
       "turn 2 answer about subject2",
     ]);
-    assert.deepEqual(result.details.hybridMemory, { status: "ready", text: "- second", coveredThrough: later[1] });
+    assert.deepEqual(memory(result), { status: "ready", text: "- second", coveredThrough: later[1] });
   });
 
   it("keeps the previous index when a request fails, and covers the missed messages next time", async () => {
@@ -71,7 +76,7 @@ describe("addState", () => {
     await compact(manager, ids[2], registry(() => "- first"));
     const missed = appendTurns(manager, 2, 1);
     const failed = await compact(manager, missed[0], registry(() => ({ role: "assistant", stopReason: "length", content: [], usage: usage(1, 1) })));
-    assert.deepEqual(failed.details.hybridMemory, { status: "failed", reason: "model-response", text: "- first", coveredThrough: ids[1] });
+    assert.deepEqual(memory(failed), { status: "failed", reason: "model-response", text: "- first", coveredThrough: ids[1] });
     assert.deepEqual(failed.usage, usage(1, 1));
 
     const later = appendTurns(manager, 3, 1);
@@ -84,6 +89,26 @@ describe("addState", () => {
       "turn 2 question about subject2",
       "turn 2 answer about subject2",
     ]);
+  });
+
+  it("removes citations to numbers that are not messages, and records the write", async () => {
+    const { manager, ids } = session(3);
+    const result = await compact(manager, ids[4], registry(() => "- subject0 — decided (#0, #41)\n- subject1 (refs 2~3)"));
+    const { written, text } = result.details.hybridMemory;
+
+    assert.equal(text, "- subject0 — decided (#0)\n- subject1 (#2~#3)");
+    assert.equal(written.model, "test/writer");
+    assert.equal(written.dropped, 1);
+    assert.equal(typeof written.ms, "number");
+  });
+
+  it("leaves message numbers out of the text it sends", async () => {
+    const { manager } = session(1);
+    manager.appendMessage({ role: "user", content: [{ type: "text", text: "numbered question" }, { type: "text", text: "[#2]" }], timestamp: 1 });
+    const boundary = manager.appendMessage(user("last"));
+    const reg = registry(() => "- done");
+    await compact(manager, boundary, reg);
+    assert.equal(reg.calls[0].input.newlyCompacted[2].text, "numbered question");
   });
 
   it("sends all compacted and retained text together in one request", async () => {
@@ -193,7 +218,7 @@ describe("addState", () => {
     const limited = registry(() => { throw new Error("rate limit exceeded"); });
     const failed = await compact(manager, more[0], limited);
     assert.equal(limited.calls.length, 3);
-    assert.deepEqual(failed.details.hybridMemory, { status: "failed", reason: "rate-limit", text: "- ok", coveredThrough: ids[1] });
+    assert.deepEqual(memory(failed), { status: "failed", reason: "rate-limit", text: "- ok", coveredThrough: ids[1] });
   });
 
   it("retries the same complete input on the fallback and counts both attempts", async () => {
@@ -216,7 +241,7 @@ describe("addState", () => {
     const result = await compact(manager, keepFrom, reg, { fallback: writer(reg, { model: model({ id: "session" }) }) });
 
     assert.deepEqual(reg.calls.map(({ model }) => model.id), ["writer", "session"]);
-    assert.deepEqual(result.details.hybridMemory, {
+    assert.deepEqual(memory(result), {
       status: "failed", reason: "quota-exhausted", text: "- previous", coveredThrough: ids[1],
       fallback: { model: "test/session", reason: "quota-exhausted" },
     });
@@ -243,7 +268,7 @@ describe("addState", () => {
     const result = await compact(manager, "unknown-boundary", reg, { fallback: writer(reg, { model: model({ id: "session" }) }) });
 
     assert.equal(reg.calls.length, 0);
-    assert.deepEqual(result.details.hybridMemory, { status: "failed", reason: "generation-error" });
+    assert.deepEqual(memory(result), { status: "failed", reason: "generation-error" });
   });
 
   it("throws on user cancellation without invoking the fallback", async () => {

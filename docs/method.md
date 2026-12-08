@@ -6,7 +6,8 @@
 
 1. The compactor selects the boundary and summarizes the older messages without calling a model. Smart tail retention is on; it does not exclude any message type or track commands.
 2. The writer reads the previous index and the source messages newly covered by this compaction. It does **not** see the rule-based summary. It rewrites the index, one line per topic, with source message numbers (`#N`) and a 32,000-character budget (about 8K tokens). The writer also reads the full retained conversation, in the same request. Each line states its subject as of the latest message the writer receives and may cite retained messages; the retained conversation also guides which earlier details to keep. It preserves standing decisions and constraints, plus objectives, verified changes and dead ends when supported by the sources, and records a plan as what was planned at the cited message. Text after `/compact` other than `keep:N` becomes the writer's focus.
-3. Pi stores the result with the compaction entry. On the current branch the extension inserts the latest index as a hidden `[Evidence Index]` message immediately after the summary. The model can use both before deciding whether to recall the source.
+3. Code checks the citations. A parenthesized list made only of message numbers is rewritten to `(#1, #4~#6)`, including lists written as `(refs 1, 4~6)`. Numbers that are not messages of the session are removed, and a list left empty is dropped. Numbers elsewhere in a line are not touched.
+4. Pi stores the result with the compaction entry. `details.hybridMemory.written` records the model that answered, the time the requests took, and how many citations were removed or span more than five messages. On the current branch the extension inserts the latest index as a hidden `[Evidence Index]` message immediately after the summary. The model can use both before deciding whether to recall the source.
 
 The latest usable index comes from a `vcc-hybrid` compaction with `details.hybridMemory` on the branch. Its `coveredThrough` marker identifies the start of the next update; the end is just before the new compaction boundary. A failed write or a compaction handled by Pi need not leave a permanent gap. For messages no longer projected by Pi, the writer applies the branch's `context_edit` entries so removed or replaced content stays that way.
 
@@ -15,6 +16,10 @@ The latest usable index comes from a `vcc-hybrid` compaction with `details.hybri
 The extension normally retains whole user turns. Its thresholds scale with Pi's `compaction.keepRecentTokens`, including model overrides. If the last user turn is no larger than one quarter of that setting, the compactor adds turns up to five quarters. If the retained turns exceed 2.5 times that upper threshold, it cuts back to the upper threshold. At Pi's default of 20K tokens, these thresholds are **5K, 25K and 62.5K**. Because it keeps whole turns, the retained part can exceed `keepRecentTokens`. An explicit `/compact keep:N` retains the last N user turns without this automatic adjustment.
 
 Pi checks its own `keepRecentTokens` boundary *before* dispatching manual `/compact`. If even the previously retained turns plus subsequent messages are too short, Pi never calls the extension. It reports “Already compacted” if the last entry was a compaction, otherwise “Nothing to compact”.
+
+## Message numbers in the conversation
+
+When Pi saves a user or tool-result message, the extension appends its recall number as a text block of its own, `[#N]`. The agent can pass that number to `vcc_hybrid_recall`. The block is written once, before the message is first sent, so it never changes text a provider has cached. Assistant messages are not numbered because their content carries provider signatures. Messages saved before this version have no block. The summary, recall output and the writer's input leave the block out; they carry the number separately.
 
 ## Recall and forks
 
@@ -40,7 +45,8 @@ The writer model is expected to accept the previous index, the newly compacted m
 | Writer model cannot be resolved | Compact with the `pi-vcc` summary only and warn. |
 | Configured writer cannot fit the input or finish its request | Continue with the session model if different. |
 | Index update fails | Keep the previous index and coverage marker and warn. |
-| Compaction succeeds | Report retained turns, index status and size. |
+| Compaction succeeds | Report retained turns, index status and size, and removed citations if any. |
+| `vcc_hybrid_recall` is not an active tool, as in a subagent with a tool allowlist | Leave the recall note out of the summary. |
 | `/pi-vcc` is registered separately | Warn at session start. Uninstall the separate package. |
 | Invalid `vccHybrid` settings | Warn at session start. |
 

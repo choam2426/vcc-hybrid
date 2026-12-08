@@ -5,6 +5,8 @@ import { invalidExpandIndices, openRecallView, runRecall, type RecallPagingHints
 
 export { invalidExpandIndices };
 
+export const RECALL_TOOL_NAME = "vcc_hybrid_recall";
+
 const TOOL_PAGING_HINTS: RecallPagingHints = {
   outOfRange: (_query, _scope, totalPages, truncated) => truncated
     ? `Use a page between 1 and ${totalPages}.`
@@ -17,7 +19,7 @@ const TOOL_PAGING_HINTS: RecallPagingHints = {
 
 export const registerRecallTool = (pi: ExtensionAPI) => {
   pi.registerTool({
-    name: "vcc_hybrid_recall",
+    name: RECALL_TOOL_NAME,
     label: "VCC Hybrid Recall",
     description: [
       "For each question, use the evidence already in view. If it settles the answer, do not look it up again. If a missing detail could change the answer and a known #N is likely to contain it, expand that entry. Otherwise, search specifically for the missing or conflicting evidence that could change the answer.",

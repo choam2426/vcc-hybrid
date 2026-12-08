@@ -13,6 +13,7 @@ import {
 } from "@earendil-works/pi-coding-agent";
 import type { VccHybridCompactionDetails } from "./vcc/details";
 import { buildGlobalIndexById } from "./vcc/core/global-indices";
+import { checkCitations, isNumberBlock } from "./refs";
 
 export const STATE_HEADING = "[Evidence Index]";
 export const STATE_MESSAGE_TYPE = "vcc-hybrid-memory-index";
@@ -48,7 +49,15 @@ export type StateRecord = (
   | { status: "ready"; text: string; coveredThrough: string }
   | { status: "empty"; text?: string; coveredThrough: string }
   | { status: "failed"; reason: StateFailure; text?: string; coveredThrough?: string }
-) & { fallback?: WriterSwitch };
+) & { fallback?: WriterSwitch; written?: WriteRecord };
+
+/** One index write: the model that answered last, the time all requests took, and what the citation check changed. */
+export interface WriteRecord {
+  model: string;
+  ms: number;
+  dropped?: number;
+  wide?: number;
+}
 
 export type HybridDetails<Base> = Base & { hybridMemory: StateRecord };
 
@@ -167,22 +176,34 @@ export async function addState<Base>(
   };
   let failure: StateFailure | undefined;
   let switched: WriterSwitch | undefined;
+  let written: WriteRecord | undefined;
   try {
     const { leaving, retained } = uncovered(input.branchEntries, input.session, base.firstKeptEntryId, coveredThrough);
     if (leaving.length) {
       signal.throwIfAborted();
       const context = request(text, leaving, input.focus, retained);
+      const started = Date.now();
+      written = { model: modelKey(writer.model), ms: 0 };
       let answer: string;
       try {
-        answer = await requestState(writer, context, signal, spend);
-      } catch (error) {
-        signal.throwIfAborted();
-        if (!fallback || !(error instanceof StateError)) throw error;
-        switched = { model: modelKey(fallback.model), reason: error.reason };
-        answer = await requestState(fallback, context, signal, spend);
+        try {
+          answer = await requestState(writer, context, signal, spend);
+        } catch (error) {
+          signal.throwIfAborted();
+          if (!fallback || !(error instanceof StateError)) throw error;
+          switched = { model: modelKey(fallback.model), reason: error.reason };
+          written.model = switched.model;
+          answer = await requestState(fallback, context, signal, spend);
+        }
+      } finally {
+        written.ms = Date.now() - started;
       }
       if (answer.trim() && answer.trim() !== "NONE") {
-        text = fitToBudget(answer, BUDGET_TOKENS);
+        const numbers = new Set(buildGlobalIndexById(input.session.getEntries()).values());
+        const checked = checkCitations(answer, (number) => numbers.has(number));
+        if (checked.dropped) written.dropped = checked.dropped;
+        if (checked.wide) written.wide = checked.wide;
+        text = fitToBudget(checked.text, BUDGET_TOKENS);
         status = "ready";
       }
     }
@@ -199,7 +220,7 @@ export async function addState<Base>(
   return {
     ...base,
     ...(usage ? { usage } : {}),
-    details: { ...(base.details as Base), hybridMemory: { ...hybridMemory, ...(switched ? { fallback: switched } : {}) } },
+    details: { ...(base.details as Base), hybridMemory: { ...hybridMemory, ...(switched ? { fallback: switched } : {}), ...(written ? { written } : {}) } },
   };
 }
 
@@ -273,7 +294,7 @@ function messageText(message: { content: unknown }): string {
   if (typeof message.content === "string") return message.content;
   if (!Array.isArray(message.content)) return "";
   return (message.content as { type: string; text?: string; name?: string; arguments?: unknown }[]).flatMap((part) => {
-    if (part.type === "text") return [part.text ?? ""];
+    if (part.type === "text") return isNumberBlock(part) ? [] : [part.text ?? ""];
     if (part.type === "toolCall") return [JSON.stringify({ toolCall: part.name, args: part.arguments })];
     return [];
   }).join("\n");

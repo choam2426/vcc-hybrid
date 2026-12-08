@@ -1,4 +1,5 @@
 import type { Message } from "@earendil-works/pi-ai";
+import { isNumberBlock } from "../../refs";
 import { PATH_KEYS } from "./tool-args";
 
 export const clip = (text: string, max = 200): string => {
@@ -43,6 +44,7 @@ export const textParts = (content: Message["content"]): string[] => {
   if (typeof content === "string") return [content];
   return content
     .filter((part) => part.type === "text")
+    .filter((part) => !isNumberBlock(part))
     .map((part) => part.text);
 };
 
