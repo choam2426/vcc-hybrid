@@ -17,9 +17,11 @@ import { RECALL_TOOL_NAME, registerRecallTool } from "./vcc/tools/recall";
 import { withNumber } from "./refs";
 import {
   addState,
+  addUsage,
   latestState,
   sessionWriter,
   withState,
+  writeIndex,
   type LiveRequest,
   type SeparateReason,
   type StateRecord,
@@ -87,6 +89,8 @@ export default function vccHybrid(pi: ExtensionAPI): void {
   });
   pi.on("session_shutdown", () => ahead.reset());
   pi.on("message_end", (event, ctx) => {
+    const { role } = event.message;
+    if (role !== "user" && role !== "toolResult") return undefined;
     const message = withNumber(event.message, nextMessageNumber(ctx.sessionManager.getEntries()));
     return message ? { message } : undefined;
   });
@@ -97,15 +101,18 @@ export default function vccHybrid(pi: ExtensionAPI): void {
   pi.on("before_provider_request", (event) => {
     lastPayload = event.payload;
   });
-  pi.on("session_compact", () => {
+  // An index written ahead belongs to one context, one branch and one model's window.
+  const startOver = () => {
     lastPayload = undefined;
     ahead.reset();
-  });
-  pi.on("model_select", () => {
-    lastPayload = undefined;
-  });
+  };
+  pi.on("session_compact", startOver);
+  pi.on("session_tree", startOver);
+  pi.on("model_select", startOver);
   pi.on("turn_end", (event, ctx) => {
-    if (event.outcome === "completed") writeAhead(pi, ctx, ahead, lastPayload);
+    // Pi drops a reply cut off at the output limit and compacts before it retries.
+    const cutOff = (event.message as { stopReason?: string }).stopReason === "length";
+    if (event.outcome === "completed" && !cutOff) writeAhead(pi, ctx, ahead, lastPayload);
   });
   pi.on("session_before_compact", (event, ctx) => compact(pi, event, ctx, ahead, lastPayload));
 }
@@ -113,6 +120,8 @@ export default function vccHybrid(pi: ExtensionAPI): void {
 /**
  * Starts writing the index in the background once the context is close to the
  * compaction threshold. The agent does not wait for it; the compaction does.
+ * Without the live-conversation request nothing is written ahead, and the
+ * compaction writes the index itself.
  */
 function writeAhead(pi: ExtensionAPI, ctx: ExtensionContext, ahead: AheadWriter, lastPayload: unknown): void {
   if (!ahead.canStart || !ctx.model) return;
@@ -130,16 +139,8 @@ function writeAhead(pi: ExtensionAPI, ctx: ExtensionContext, ahead: AheadWriter,
   const through = branchEntries.at(-1)?.id;
   if (!through) return;
   const request = liveRequest(pi, ctx, writer.model, lastPayload, { tokens, working: true });
-  ahead.start(through, async (signal) => {
-    const written = await addState(
-      // Nothing is compacted yet: the index covers the whole conversation so far.
-      { summary: "", firstKeptEntryId: "", tokensBefore: tokens, details: {} },
-      { branchEntries, session: ctx.sessionManager, ahead: true, ...request },
-      writer,
-      signal,
-    );
-    return { record: written.details.hybridMemory, ...(written.usage ? { usage: written.usage } : {}) };
-  });
+  if (!("live" in request)) return;
+  ahead.start(through, (signal) => writeIndex({ branchEntries, session: ctx.sessionManager, live: request.live }, writer, signal));
 }
 
 function writerFor(pi: ExtensionAPI, ctx: ExtensionContext): StateWriter | undefined {
@@ -185,18 +186,22 @@ async function compact(
   lastPayload: unknown,
 ): Promise<SessionBeforeCompactResult | undefined> {
   const args = parseKeepAndPrompt(event.customInstructions);
-  let written: Awaited<ReturnType<AheadWriter["take"]>>;
+  const { branchEntries } = event;
+  let taken: Awaited<ReturnType<AheadWriter["take"]>>;
   try {
-    written = await ahead.take(event.branchEntries, Boolean(args.followUpPrompt), event.signal);
+    taken = await ahead.take(branchEntries, Boolean(args.followUpPrompt), event.signal);
   } catch (error) {
     if (event.signal.aborted) return { cancel: true };
     throw error;
   }
-  const index = typeof written === "string" ? undefined : written;
-  const uncoveredFrom = index && event.branchEntries[event.branchEntries.findIndex(({ id }) => id === index.through) + 1]?.id;
+  let index = "index" in taken ? taken.index : undefined;
+  let miss: AheadMiss | undefined = "miss" in taken ? taken.miss : undefined;
+  const read = index ? branchEntries.findIndex(({ id }) => id === index!.through) : -1;
+  // After an overflow the cut follows the usual rule: keeping every unread message could overflow again.
+  const keepFrom = index && event.reason !== "overflow" ? branchEntries[read + 1]?.id : undefined;
   let vcc: ReturnType<typeof vccCompact>;
   try {
-    vcc = vccCompact(event, ctx.sessionManager, { ...args, ...(uncoveredFrom ? { keepFrom: uncoveredFrom } : {}) });
+    vcc = vccCompact(event, ctx.sessionManager, { ...args, ...(keepFrom ? { keepFrom } : {}) });
   } catch (error) {
     notify(ctx, `vcc-hybrid: summary failed (${errorText(error)}); using Pi's default compaction.`, "warning");
     return undefined;
@@ -209,15 +214,18 @@ async function compact(
   if (!pi.getActiveTools().includes(RECALL_TOOL_NAME)) vcc.compaction.summary = stripRecallNote(vcc.compaction.summary);
   const turns = `kept ${vcc.stats.keptUserTurns}/${vcc.stats.totalUserTurns} turns, ~${formatTokens(vcc.stats.keptTokensEst)} tok`;
   if (index) {
-    const asOf = index.record.coveredThrough ? buildGlobalIndexById(ctx.sessionManager.getEntries()).get(index.record.coveredThrough) : undefined;
-    const record: StateRecord = {
-      ...index.record,
-      ...(index.record.status === "ready" && asOf !== undefined ? { asOf } : {}),
-      ...(index.record.written ? { written: { ...index.record.written, ahead: true } } : {}),
-    };
-    notify(ctx, `vcc-hybrid: ${turns}; state index ${describeState(record)}.`, "info");
+    // The index stands in for the removed messages only if it has read them all.
+    const kept = branchEntries.findIndex(({ id }) => id === vcc.compaction.firstKeptEntryId);
+    const unread = branchEntries.slice(read + 1, kept < 0 ? branchEntries.length : kept);
+    if (unread.some((entry) => entry.type === "message")) {
+      index = undefined;
+      miss = "not-kept";
+    }
+  }
+  if (index) {
+    notify(ctx, `vcc-hybrid: ${turns}; state index ${describeState(index.record)}.`, "info");
     return {
-      compaction: { ...vcc.compaction, ...(index.usage ? { usage: index.usage } : {}), details: { ...vcc.compaction.details, hybridMemory: record } },
+      compaction: { ...vcc.compaction, ...(taken.usage ? { usage: taken.usage } : {}), details: { ...vcc.compaction.details, hybridMemory: index.record } },
     };
   }
   const writer = writerFor(pi, ctx);
@@ -229,7 +237,7 @@ async function compact(
     const compaction = await addState(
       vcc.compaction,
       {
-        branchEntries: event.branchEntries,
+        branchEntries,
         session: ctx.sessionManager,
         focus: args.followUpPrompt || undefined,
         ...liveRequest(pi, ctx, writer.model, lastPayload, {
@@ -237,14 +245,16 @@ async function compact(
           working: !ctx.isIdle(),
           overflow: event.reason === "overflow",
         }),
-        notAhead: written as AheadMiss,
+        ...(miss ? { notAhead: miss } : {}),
       },
       writer,
       event.signal,
     );
     const record = compaction.details.hybridMemory;
     notify(ctx, `vcc-hybrid: ${turns}; state index ${describeState(record)}.`, record.status === "failed" ? "warning" : "info");
-    return { compaction };
+    // Writes ahead that this compaction did not use were still paid for.
+    const usage = addUsage(taken.usage, compaction.usage);
+    return { compaction: { ...compaction, ...(usage ? { usage } : {}) } };
   } catch (error) {
     if (event.signal.aborted) return { cancel: true };
     throw error;

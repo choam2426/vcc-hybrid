@@ -251,15 +251,14 @@ export const applyTailBudget = (
 /**
  * Moves the cut back to `keepFrom`, the first entry that an index written
  * ahead of this compaction has not read, so that everything the index does
- * not cover stays in the context. The cut is left alone when it is already
- * there or earlier, and when the tail from `keepFrom` exceeds the retention
- * ceiling; the next index then covers what was cut.
+ * not cover stays in the context, however large that is. The cut is left
+ * alone when it is already there or earlier, and when it cannot be there: the
+ * first message is a tool result, or nothing would be compacted.
  */
 export const keepUncovered = (
   branchEntries: any[],
   cut: OwnCutResult,
   keepFrom: string,
-  opts: { maxTokens: number; charsPerToken?: number },
 ): OwnCutResult => {
   if (!cut.ok) return cut;
   const from = branchEntries.findIndex((e: any) => e.id === keepFrom);
@@ -269,11 +268,6 @@ export const keepUncovered = (
   const idx = live.findIndex((m) => uncovered.has(m.entry.id));
   const ownIdx = cut.compactAll ? live.length : cut.messages.length;
   if (idx <= 0 || idx >= ownIdx || live[idx].message.role === "toolResult") return cut;
-  let tailTokens = 0;
-  for (let i = idx; i < live.length; i++) {
-    tailTokens += estimateMessageContentTokens(live[i].message.content, opts.charsPerToken);
-  }
-  if (tailTokens > opts.maxTokens * OVERSIZED_TAIL_FACTOR) return cut;
   if (!prefixHasRenderableContent(live.slice(0, idx), [])) return cut;
   return {
     ok: true,
@@ -436,7 +430,7 @@ export function vccCompact(
   let ownCut = buildOwnCut(branchEntries, smartKeep.keepUserTurns);
   if (ownCut.ok && !keep.keepUserTurnsExplicit) {
     ownCut = applyTailBudget(branchEntries, ownCut, { maxTokens: tail.maxTokens, charsPerToken: tokenEstimate.charsPerToken });
-    if (keep.keepFrom) ownCut = keepUncovered(branchEntries, ownCut, keep.keepFrom, { maxTokens: tail.maxTokens, charsPerToken: tokenEstimate.charsPerToken });
+    if (keep.keepFrom) ownCut = keepUncovered(branchEntries, ownCut, keep.keepFrom);
   }
   if (!ownCut.ok) return { ok: false, reason: ownCut.reason };
 

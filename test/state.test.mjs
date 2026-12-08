@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { appendTurns, base, compactInto, jiti, model, registry, session, usage, user, writer } from "./helpers.mjs";
 
 const state = await jiti.import("../extension/state.ts");
-const { addState, latestState, sessionWriter, withState, stateIndexPrompt, STATE_HEADING } = state;
+const { addState, latestState, sessionWriter, withState, writeIndex, stateIndexPrompt, STATE_HEADING } = state;
 
 const signal = () => new AbortController().signal;
 /** The stored record without the write timing, which differs per run. */
@@ -11,7 +11,7 @@ const memory = (result) => {
   const { written, ...record } = result.details.hybridMemory;
   return record;
 };
-const refsOf = (call) => call.input.newlyCompacted.map((m) => m.text);
+const textsOf = (call) => call.input.newlyCompacted.map((m) => m.text);
 async function compact(manager, firstKeptEntryId, reg, options = {}) {
   const branch = manager.getBranch();
   const result = await addState(base(firstKeptEntryId), { branchEntries: branch, session: manager, focus: options.focus }, writer(reg, options.writer), options.signal ?? signal());
@@ -62,7 +62,7 @@ describe("addState", () => {
     const result = await compact(manager, later[2], reg);
 
     assert.equal(reg.calls[0].input.index, "- first");
-    assert.deepEqual(refsOf(reg.calls[0]), [
+    assert.deepEqual(textsOf(reg.calls[0]), [
       "turn 1 question about subject1",
       "turn 1 answer about subject1",
       "turn 2 question about subject2",
@@ -83,7 +83,7 @@ describe("addState", () => {
     const reg = registry(() => "- third");
     await compact(manager, later[0], reg);
     assert.equal(reg.calls[0].input.index, "- first");
-    assert.deepEqual(refsOf(reg.calls[0]), [
+    assert.deepEqual(textsOf(reg.calls[0]), [
       "turn 1 question about subject1",
       "turn 1 answer about subject1",
       "turn 2 question about subject2",
@@ -147,7 +147,7 @@ describe("addState", () => {
     const later = appendTurns(manager, 3, 1);
     const reg = registry(() => "- x");
     await compact(manager, later[0], reg);
-    const sent = refsOf(reg.calls[0]);
+    const sent = textsOf(reg.calls[0]);
     assert.ok(!sent.includes("turn 0 answer about subject0"), JSON.stringify(sent));
     assert.ok(sent.includes("edited answer"), JSON.stringify(sent));
     assert.ok(!sent.includes("turn 1 answer about subject1"), JSON.stringify(sent));
@@ -199,6 +199,34 @@ describe("addState", () => {
     const text = result.details.hybridMemory.text;
     assert.ok(text.length <= 32_000);
     assert.ok(text.split("\n").every((l) => l === line));
+  });
+
+  it("does not take an answer without an index line for an index, and reads those messages again next time", async () => {
+    for (const answer of ["Understood. I will run the tests next.", "", "NONE\nNothing changed."]) {
+      const { manager, ids } = session(2);
+      await compact(manager, ids[2], registry(() => "- first"));
+      const missed = appendTurns(manager, 2, 1);
+      const failed = await compact(manager, missed[0], registry(() => answer));
+      assert.deepEqual(memory(failed), { status: "failed", reason: "model-response", text: "- first", coveredThrough: ids[1] }, answer);
+
+      const reg = registry(() => "- first\n- second");
+      await compact(manager, appendTurns(manager, 3, 1)[0], reg);
+      assert.equal(textsOf(reg.calls[0]).length, 4);
+    }
+  });
+
+  it("keeps the index and moves on when the model answers NONE to an index that exists", async () => {
+    const { manager, ids } = session(2);
+    await compact(manager, ids[2], registry(() => "- first"));
+    const next = appendTurns(manager, 2, 1);
+    const result = await compact(manager, next[0], registry(() => "NONE"));
+    assert.deepEqual(memory(result), { status: "ready", text: "- first", coveredThrough: ids[3] });
+  });
+
+  it("leaves out what the model wrote before the first index line, such as the heading it saw", async () => {
+    const { manager, ids } = session(2);
+    const result = await compact(manager, ids[2], registry(() => "[State Index] (as of #3; later messages are newer)\n- a (#0)\n- b (#1)"));
+    assert.equal(result.details.hybridMemory.text, "- a (#0)\n- b (#1)");
   });
 
   it("fails as model-response when the model calls a tool", async () => {
@@ -339,6 +367,29 @@ describe("addState with the live conversation", () => {
     assert.deepEqual([result.usage.input, result.usage.output], [150, 15]);
   });
 
+  it("falls back to the separate request when the model goes on with the task instead of writing the index", async () => {
+    const { manager, ids } = session(3);
+    const reg = registry((call) => (call.live ? "Next I will run the tests." : "- recovered"));
+    const result = await live(manager, ids[4], reg);
+
+    assert.deepEqual(reg.calls.map((call) => call.live), [true, false]);
+    assert.deepEqual([result.details.hybridMemory.text, result.details.hybridMemory.written.reason], ["- recovered", "model-response"]);
+  });
+
+  it("does not send the separate request after a timeout, which would wait as long again", async (t) => {
+    const { manager, ids } = session(3);
+    const deadline = new AbortController();
+    t.mock.method(AbortSignal, "timeout", () => deadline.signal, { times: 1 });
+    const reg = registry(() => {
+      deadline.abort(new DOMException("Request deadline expired", "TimeoutError"));
+      return new Promise(() => {});
+    });
+    const result = await live(manager, ids[4], reg);
+
+    assert.equal(reg.calls.length, 1);
+    assert.equal(result.details.hybridMemory.reason, "timeout");
+  });
+
   it("aborts its request when it is done, so a provider that paused on a tool call lets go", async () => {
     const { manager, ids } = session(3);
     const reg = registry(() => "- x");
@@ -352,6 +403,55 @@ describe("addState with the live conversation", () => {
     const reg = registry(() => { controller.abort(); return new Promise(() => {}); });
     await assert.rejects(live(manager, ids[4], reg, controller.signal), { name: "AbortError" });
     assert.equal(reg.calls.length, 1);
+  });
+});
+
+describe("writeIndex ahead of the compaction", () => {
+  const ahead = (manager, reg, input = { live: { options: {} } }) =>
+    writeIndex({ branchEntries: manager.getBranch(), session: manager, ...input }, writer(reg), signal());
+
+  it("reads the whole conversation and records the last message it read", async () => {
+    const { manager, ids } = session(3);
+    const reg = registry(() => "- x (#5)");
+    const { record, usage: spent } = await ahead(manager, reg);
+
+    assert.match(reg.calls[0].context.messages.at(-1).content, /The work goes on while you write/);
+    const { written, ...rest } = record;
+    assert.deepEqual(rest, { status: "ready", text: "- x (#5)", coveredThrough: ids[5], asOf: 5 });
+    assert.deepEqual([written.request, written.ahead], ["live", true]);
+    assert.deepEqual(spent, usage(100, 10));
+  });
+
+  it("sends the live conversation only: the separate request would call these messages removed", async () => {
+    const { manager } = session(3);
+    const reg = registry(() => "Next I will run the tests.");
+    const { record } = await ahead(manager, reg);
+    assert.deepEqual(reg.calls.map((call) => call.live), [true]);
+    assert.deepEqual([record.status, record.reason, record.coveredThrough], ["failed", "model-response", undefined]);
+
+    const none = registry(() => "- x");
+    assert.equal((await ahead(manager, none, {})).record.status, "failed");
+    assert.equal(none.calls.length, 0);
+  });
+
+  it("keeps the as-of number while the same text is carried on, and drops it when a compaction writes", async () => {
+    const { manager, ids } = session(3);
+    const { record } = await ahead(manager, registry(() => "- x (#5)"));
+    compactInto(manager, { ...base(ids[4]), details: { compactor: "vcc-hybrid", hybridMemory: record } });
+
+    // The next compaction removes only messages the index has read, so nothing is written.
+    const idle = registry(() => "- unused");
+    const carried = await compact(manager, appendTurns(manager, 3, 1)[0], idle);
+    assert.equal(idle.calls.length, 0);
+    assert.deepEqual([carried.details.hybridMemory.status, carried.details.hybridMemory.asOf], ["ready", 5]);
+
+    const failed = await compact(manager, appendTurns(manager, 4, 1)[0], registry(() => { throw new Error("503 Service Unavailable"); }));
+    assert.deepEqual([failed.details.hybridMemory.status, failed.details.hybridMemory.asOf], ["failed", 5]);
+    const sent = withState([{ role: "compactionSummary", summary: "s", timestamp: 1 }], manager.getBranch());
+    assert.match(sent[1].content, /^\[State Index\] \(as of #5; later messages are newer\)\n- x/);
+
+    const written = await compact(manager, appendTurns(manager, 5, 1)[0], registry(() => "- x (#5)\n- y (#7)"));
+    assert.equal(written.details.hybridMemory.asOf, undefined);
   });
 });
 

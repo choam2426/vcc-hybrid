@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { jiti, session } from "./helpers.mjs";
+import { jiti, session, usage } from "./helpers.mjs";
 
 const { aheadStartTokens, AheadWriter } = await jiti.import("../extension/ahead.ts");
 
-const ready = (text = "- x") => ({ record: { status: "ready", text, coveredThrough: "id" } });
-const failed = () => ({ record: { status: "failed", reason: "provider-error" } });
+const ready = (text = "- x", spent) => ({ record: { status: "ready", text, coveredThrough: "id" }, ...(spent ? { usage: spent } : {}) });
+const failed = (spent) => ({ record: { status: "failed", reason: "provider-error" }, ...(spent ? { usage: spent } : {}) });
 const signal = () => new AbortController().signal;
 const settle = () => new Promise((resolve) => setImmediate(resolve));
 
@@ -22,7 +22,7 @@ describe("aheadStartTokens", () => {
 describe("AheadWriter", () => {
   it("has nothing before a write starts", async () => {
     const { manager } = session(2);
-    assert.equal(await new AheadWriter().take(manager.getBranch(), false, signal()), "not-started");
+    assert.deepEqual(await new AheadWriter().take(manager.getBranch(), false, signal()), { miss: "not-started" });
   });
 
   it("gives the finished index with the entry it was written through, and writes no second one", async () => {
@@ -32,7 +32,7 @@ describe("AheadWriter", () => {
     await settle();
 
     assert.equal(ahead.canStart, false);
-    assert.deepEqual(await ahead.take(manager.getBranch(), false, signal()), { ...ready(), through: ids[3] });
+    assert.deepEqual(await ahead.take(manager.getBranch(), false, signal()), { index: { ...ready(), through: ids[3] } });
   });
 
   it("makes a compaction wait for a write that is still running", async () => {
@@ -47,7 +47,7 @@ describe("AheadWriter", () => {
 
     finish(ready("- late"));
     await waiting;
-    assert.equal(taken.record.text, "- late");
+    assert.equal(taken.index.record.text, "- late");
   });
 
   it("stops waiting when the compaction is cancelled, and keeps the write", async () => {
@@ -61,7 +61,7 @@ describe("AheadWriter", () => {
     await assert.rejects(waiting, { name: "AbortError" });
 
     finish(ready());
-    assert.equal((await ahead.take(manager.getBranch(), false, signal())).record.text, "- x");
+    assert.equal((await ahead.take(manager.getBranch(), false, signal())).index.record.text, "- x");
   });
 
   it("tries once more after a failed write, then stops", async () => {
@@ -70,31 +70,57 @@ describe("AheadWriter", () => {
     ahead.start(ids[3], async () => failed());
     await settle();
     assert.equal(ahead.canStart, true);
-    assert.equal(await ahead.take(manager.getBranch(), false, signal()), "failed");
+    assert.deepEqual(await ahead.take(manager.getBranch(), false, signal()), { miss: "failed" });
 
     ahead.start(ids[3], async () => { throw new Error("network"); });
     await settle();
     assert.equal(ahead.canStart, false);
-    assert.equal(await ahead.take(manager.getBranch(), false, signal()), "failed");
+    assert.deepEqual(await ahead.take(manager.getBranch(), false, signal()), { miss: "failed" });
+  });
+
+  it("reports what every write since the last reset has spent, failed ones included", async () => {
+    const { manager, ids } = session(2);
+    const ahead = new AheadWriter();
+    ahead.start(ids[3], async () => failed(usage(1000, 5)));
+    await settle();
+    assert.deepEqual(await ahead.take(manager.getBranch(), false, signal()), { miss: "failed", usage: usage(1000, 5) });
+
+    ahead.start(ids[3], async () => ready("- x", usage(100, 10)));
+    const spent = (await ahead.take(manager.getBranch(), false, signal())).usage;
+    assert.deepEqual([spent.input, spent.output], [1100, 15]);
+
+    ahead.reset();
+    assert.deepEqual(await ahead.take(manager.getBranch(), false, signal()), { miss: "not-started" });
+  });
+
+  it("does not count a write that finishes after a reset", async () => {
+    const { manager, ids } = session(2);
+    const ahead = new AheadWriter();
+    let finish;
+    ahead.start(ids[3], () => new Promise((resolve) => { finish = resolve; }));
+    ahead.reset();
+    finish(ready("- old", usage(1000, 5)));
+    await settle();
+    assert.deepEqual(await ahead.take(manager.getBranch(), false, signal()), { miss: "not-started" });
   });
 
   it("does not use an index written for another branch or before a compaction", async () => {
     const { manager, ids } = session(2);
     const ahead = new AheadWriter();
     ahead.start("elsewhere", async () => ready());
-    assert.equal(await ahead.take(manager.getBranch(), false, signal()), "stale");
+    assert.deepEqual(await ahead.take(manager.getBranch(), false, signal()), { miss: "stale" });
 
     ahead.reset();
     ahead.start(ids[1], async () => ready());
     manager.appendCompaction("summary", ids[2], 1000, undefined, false);
-    assert.equal(await ahead.take(manager.getBranch(), false, signal()), "stale");
+    assert.deepEqual(await ahead.take(manager.getBranch(), false, signal()), { miss: "stale" });
   });
 
   it("does not use it when the user gave the compaction a focus", async () => {
     const { manager, ids } = session(2);
     const ahead = new AheadWriter();
     ahead.start(ids[3], async () => ready());
-    assert.equal(await ahead.take(manager.getBranch(), true, signal()), "focus");
+    assert.deepEqual(await ahead.take(manager.getBranch(), true, signal()), { miss: "focus" });
   });
 
   it("stops the running write on reset and can start again", async () => {

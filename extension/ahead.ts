@@ -1,6 +1,6 @@
 import type { Usage } from "@earendil-works/pi-ai";
 import type { SessionEntry } from "@earendil-works/pi-coding-agent";
-import { untilAborted, type StateRecord } from "./state";
+import { addUsage, untilAborted, type IndexWrite, type StateRecord } from "./state";
 
 /** The writer starts this many tokens before the compaction threshold, or at this share of a small window. */
 const AHEAD_MARGIN_TOKENS = 30_000;
@@ -12,18 +12,21 @@ export function aheadStartTokens(contextWindow: number, reserveTokens: number): 
   return contextWindow - reserveTokens - Math.min(AHEAD_MARGIN_TOKENS, contextWindow * AHEAD_MARGIN_SHARE);
 }
 
-/** Why a compaction could not use an index written ahead of it. */
-export type AheadMiss = "not-started" | "failed" | "focus" | "stale";
+/**
+ * Why a compaction could not use an index written ahead of it. `not-kept` is
+ * decided by the compaction: it could not keep every message the index had
+ * not read.
+ */
+export type AheadMiss = "not-started" | "failed" | "focus" | "stale" | "not-kept";
 
-export interface AheadWrite {
+export interface AheadIndex {
   record: StateRecord;
-  usage?: Usage;
-}
-
-export interface AheadIndex extends AheadWrite {
   /** The last session entry the index has read. */
   through: string;
 }
+
+/** The index or why there is none, with what every write since the last reset has spent. */
+export type AheadResult = ({ index: AheadIndex } | { miss: AheadMiss }) & { usage?: Usage };
 
 /**
  * One index write that runs while the agent keeps working. A compaction takes
@@ -32,24 +35,29 @@ export interface AheadIndex extends AheadWrite {
  * success, nothing more is written until `reset`.
  */
 export class AheadWriter {
-  private current: { through: string; job: Promise<AheadWrite | undefined>; cancel: AbortController } | undefined;
+  private current: { through: string; job: Promise<StateRecord | undefined>; cancel: AbortController } | undefined;
   private failures = 0;
+  private spent: { usage?: Usage } = {};
 
   get canStart(): boolean {
     return !this.current && this.failures < MAX_FAILURES;
   }
 
   /** Runs `write` on the conversation as it stands, which ends at entry `through`. */
-  start(through: string, write: (signal: AbortSignal) => Promise<AheadWrite>): void {
+  start(through: string, write: (signal: AbortSignal) => Promise<IndexWrite>): void {
     const cancel = new AbortController();
+    const { spent } = this;
     const job = write(cancel.signal).then(
-      (written) => (written.record.status === "failed" ? undefined : written),
+      ({ record, usage }) => {
+        spent.usage = addUsage(spent.usage, usage);
+        return record.status === "failed" ? undefined : record;
+      },
       () => undefined,
     );
     const current = { through, job, cancel };
     this.current = current;
-    void job.then((written) => {
-      if (written || this.current !== current) return;
+    void job.then((record) => {
+      if (record || this.current !== current) return;
       this.current = undefined;
       this.failures++;
     });
@@ -60,14 +68,16 @@ export class AheadWriter {
    * with the signal's reason when `signal` aborts during the wait; the write
    * itself keeps running.
    */
-  async take(branchEntries: readonly SessionEntry[], hasFocus: boolean, signal: AbortSignal): Promise<AheadIndex | AheadMiss> {
-    const { current } = this;
-    if (!current) return this.failures ? "failed" : "not-started";
-    if (hasFocus) return "focus";
+  async take(branchEntries: readonly SessionEntry[], hasFocus: boolean, signal: AbortSignal): Promise<AheadResult> {
+    const { current, spent } = this;
+    const miss = (reason: AheadMiss): AheadResult => ({ miss: reason, ...(spent.usage ? { usage: spent.usage } : {}) });
+    if (!current) return miss(this.failures ? "failed" : "not-started");
+    if (hasFocus) return miss("focus");
     const at = branchEntries.findIndex(({ id }) => id === current.through);
-    if (at < 0 || branchEntries.slice(at + 1).some((entry) => entry.type === "compaction")) return "stale";
-    const written = await untilAborted(current.job, signal);
-    return written ? { ...written, through: current.through } : "failed";
+    if (at < 0 || branchEntries.slice(at + 1).some((entry) => entry.type === "compaction")) return miss("stale");
+    const record = await untilAborted(current.job, signal);
+    if (!record) return miss("failed");
+    return { index: { record, through: current.through }, ...(spent.usage ? { usage: spent.usage } : {}) };
   }
 
   /** Stops a running write and forgets the result, when the context it was written for is gone. */
@@ -75,5 +85,6 @@ export class AheadWriter {
     this.current?.cancel.abort();
     this.current = undefined;
     this.failures = 0;
+    this.spent = {};
   }
 }

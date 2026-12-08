@@ -61,12 +61,10 @@ export const model = (overrides = {}) => ({
  * A model registry whose streamSimple answers from `reply(context, call)`.
  * reply returns a string (text answer), an assistant-message object, or throws.
  */
-export function registry(reply, { models = [], auth = () => true } = {}) {
+export function registry(reply) {
   const calls = [];
   return {
     calls,
-    find: (provider, id) => models.find((m) => m.provider === provider && m.id === id),
-    hasConfiguredAuth: (m) => auth(m),
     streamSimple: (m, context, options) => {
       // The separate request is one JSON message; the live request ends with the instruction text.
       const last = context.messages.at(-1).content;

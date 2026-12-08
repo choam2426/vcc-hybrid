@@ -18,7 +18,7 @@ import { extendsPayload } from "./payload";
 import { checkCitations, isNumberBlock, resolveQuotes } from "./refs";
 
 export const STATE_HEADING = "[State Index]";
-export const STATE_MESSAGE_TYPE = "vcc-hybrid-memory-index";
+const STATE_MESSAGE_TYPE = "vcc-hybrid-memory-index";
 const BUDGET_TOKENS = 8000;
 const CHARS_PER_TOKEN = 4;
 const REQUEST_TIMEOUT_MS = 600_000;
@@ -51,7 +51,7 @@ const focusInstruction =
  * The instruction appended to the live conversation. `boundary` is the number
  * of the first message that stays, or undefined when every message leaves.
  */
-export function liveIndexPrompt(input: { index: string; boundary: number | undefined; missing: unknown[]; focus?: string; ahead?: boolean }): string {
+function liveIndexPrompt(input: { index: string; boundary: number | undefined; missing: unknown[]; focus?: string; ahead?: boolean }): string {
   const { index, boundary, missing, focus, ahead } = input;
   return [
     "[Context manager] This message is not from the user and is not part of the task. Older messages of this conversation are about to be removed from the context. A summary made by code replaces them, together with the state index you write in reply to this message. Stop the task here: do not call tools, do not continue the work, and reply with the index only. The next request may continue the work in progress or ask about anything earlier.",
@@ -76,7 +76,10 @@ export function liveIndexPrompt(input: { index: string; boundary: number | undef
 }
 
 type ModelLimit = "rate-limit" | "quota-exhausted";
-type WriterFailure = ModelLimit | "provider-error" | "model-response" | "timeout" | "context-limit" | "prefix-differs";
+type WriterFailure = ModelLimit | "provider-error" | "model-response" | "timeout" | "prefix-differs";
+
+/** After these the separate request would fail the same way, so it is not sent. */
+const FINAL_FAILURES: ReadonlySet<WriterFailure> = new Set(["timeout", "quota-exhausted"]);
 
 /** Why the writer could not read the live conversation and received the separate request instead. */
 export type SeparateReason = "overflow" | "no-room" | "images-blocked";
@@ -87,13 +90,19 @@ export interface LiveRequest {
   lastPayload?: unknown;
   options: Pick<SimpleStreamOptions, "sessionId" | "transport" | "thinkingBudgets">;
 }
-export type StateFailure = WriterFailure | "generation-error";
+type StateFailure = WriterFailure | "generation-error";
 
+/**
+ * `coveredThrough` is the last message the index has read. It moves only when
+ * a write answered, so the next write reads again what a failed one did not
+ * record. `asOf` is set while the text comes from a write ahead of its
+ * compaction: the number of the last message that write read.
+ */
 export type StateRecord = (
-  | { status: "ready"; text: string; coveredThrough: string; asOf?: number }
+  | { status: "ready"; text: string; coveredThrough: string }
   | { status: "empty"; text?: string; coveredThrough: string }
   | { status: "failed"; reason: StateFailure; text?: string; coveredThrough?: string }
-) & { written?: WriteRecord };
+) & { asOf?: number; written?: WriteRecord };
 
 /**
  * One index write: the model that answered, the time all requests took,
@@ -112,7 +121,7 @@ export interface WriteRecord {
   wide?: number;
 }
 
-export type HybridDetails<Base> = Base & { hybridMemory: StateRecord };
+type HybridDetails<Base> = Base & { hybridMemory: StateRecord };
 
 type SessionView = ExtensionContext["sessionManager"];
 
@@ -162,14 +171,13 @@ export function latestState(branch: readonly SessionEntry[]): StateRecord | unde
 }
 
 /**
- * `asOf` is set on an index written ahead of its compaction: the number of the
- * last message it read. Messages after it stayed in the context, and the
- * heading says so, because the index may describe a state they have changed.
+ * Messages after `asOf` stayed in the context when the index was written, and
+ * the heading says so, because the index may describe a state they have changed.
  */
 export function withState(messages: AgentMessage[], branch: readonly SessionEntry[]): AgentMessage[] {
   const record = latestState(branch);
   const text = record?.text;
-  const asOf = record?.status === "ready" && record.asOf !== undefined ? ` (as of #${record.asOf}; later messages are newer)` : "";
+  const asOf = record?.asOf !== undefined ? ` (as of #${record.asOf}; later messages are newer)` : "";
   const index = messages.findIndex((message) => message.role === "compactionSummary");
   if (!text || index < 0) return messages;
   const state: AgentMessage = {
@@ -182,25 +190,49 @@ export function withState(messages: AgentMessage[], branch: readonly SessionEntr
   return [...messages.slice(0, index + 1), state, ...messages.slice(index + 1)];
 }
 
+export interface IndexWrite {
+  record: StateRecord;
+  usage?: Usage;
+}
+
+export interface IndexInput {
+  branchEntries: SessionEntry[];
+  session: SessionView;
+  /**
+   * The first entry the compaction keeps, or "" when it keeps none. Left out
+   * for a write ahead of the compaction: nothing has left the context yet, and
+   * the index covers the whole conversation so far.
+   */
+  firstKeptEntryId?: string;
+  focus?: string;
+  live?: LiveRequest;
+  separate?: SeparateReason;
+  notAhead?: AheadMiss;
+}
+
+/** Writes the index for a compaction and adds it to the compaction's result. */
 export async function addState<Base>(
   base: CompactionResult<Base>,
-  input: {
-    branchEntries: SessionEntry[];
-    session: SessionView;
-    focus?: string;
-    live?: LiveRequest;
-    separate?: SeparateReason;
-    /** The write runs while the agent works, before the compaction that will use it. */
-    ahead?: boolean;
-    notAhead?: AheadMiss;
-  },
+  input: Omit<IndexInput, "firstKeptEntryId">,
   writer: StateWriter,
   signal: AbortSignal,
 ): Promise<CompactionResult<HybridDetails<Base>> & { details: HybridDetails<Base> }> {
+  const { record, usage } = await writeIndex({ ...input, firstKeptEntryId: base.firstKeptEntryId }, writer, signal);
+  return { ...base, ...(usage ? { usage } : {}), details: { ...(base.details as Base), hybridMemory: record } };
+}
+
+/**
+ * Rewrites the index to cover the messages before the boundary that it has
+ * not read. A write ahead of the compaction sends the live conversation only:
+ * the separate request would describe messages as leaving that are not.
+ */
+export async function writeIndex(input: IndexInput, writer: StateWriter, signal: AbortSignal): Promise<IndexWrite> {
+  const ahead = input.firstKeptEntryId === undefined;
+  const firstKeptEntryId = input.firstKeptEntryId ?? "";
   const previous = latestState(input.branchEntries);
   let text = previous?.text ?? "";
-  let status: "ready" | "empty" = text ? "ready" : "empty";
   let coveredThrough = previous?.coveredThrough;
+  let asOf = previous?.asOf;
   let usage: Usage | undefined;
   const spend = (next: Usage) => {
     usage = addUsage(usage, next);
@@ -208,62 +240,76 @@ export async function addState<Base>(
   let failure: StateFailure | undefined;
   let written: WriteRecord | undefined;
   try {
-    const { leaving, retained, missing, boundary } = uncovered(input.branchEntries, input.session, base.firstKeptEntryId, coveredThrough);
+    const { leaving, retained, missing, boundary } = uncovered(input.branchEntries, input.session, firstKeptEntryId, coveredThrough);
+    const refs = buildGlobalIndexById(input.session.getEntries());
     if (leaving.length) {
       signal.throwIfAborted();
+      if (ahead && !input.live) throw new Error("An index ahead of the compaction needs the live conversation");
       const started = Date.now();
       written = {
         model: modelKey(writer.model),
         ms: 0,
         request: "separate",
         ...(input.separate ? { reason: input.separate } : {}),
+        ...(ahead ? { ahead: true as const } : {}),
         ...(input.notAhead ? { notAhead: input.notAhead } : {}),
       };
-      let answer: string | undefined;
+      let lines: string | undefined;
       try {
         if (input.live) {
           try {
-            const prompt = liveIndexPrompt({ index: text, boundary, missing, focus: input.focus, ahead: input.ahead });
-            answer = await requestLive(writer, input.live, liveContext(input.session, input.branchEntries, prompt), signal, spend);
+            const prompt = liveIndexPrompt({ index: text, boundary, missing, focus: input.focus, ahead });
+            lines = indexLines(await requestLive(writer, input.live, liveContext(input.session, input.branchEntries, prompt), signal, spend));
             written.request = "live";
           } catch (error) {
             signal.throwIfAborted();
-            if (!(error instanceof StateError)) throw error;
+            if (!(error instanceof StateError) || ahead || FINAL_FAILURES.has(error.reason)) throw error;
             written.reason = error.reason;
           }
         }
-        if (answer === undefined) {
-          answer = await requestState(writer, request(text, leaving, input.focus, retained), signal, spend);
-        }
+        lines ??= indexLines(await requestState(writer, request(text, leaving, input.focus, retained), signal, spend));
       } finally {
         written.ms = Date.now() - started;
       }
-      if (answer.trim() && answer.trim() !== "NONE") {
-        const numbers = new Set(buildGlobalIndexById(input.session.getEntries()).values());
-        const quoted = resolveQuotes(answer, quoteFinder([...leaving, ...retained]));
+      if (lines) {
+        const numbers = new Set(refs.values());
+        const quoted = resolveQuotes(lines, quoteFinder([...leaving, ...retained]));
         const checked = checkCitations(quoted.text, (number) => numbers.has(number));
         checked.dropped += quoted.dropped;
         if (checked.dropped) written.dropped = checked.dropped;
         if (checked.wide) written.wide = checked.wide;
         text = fitToBudget(checked.text, BUDGET_TOKENS);
-        status = "ready";
       }
     }
-    coveredThrough = later(input.branchEntries, coveredThrough, lastCompactedId(input.branchEntries, base.firstKeptEntryId));
+    coveredThrough = later(input.branchEntries, coveredThrough, lastCompactedId(input.branchEntries, firstKeptEntryId));
+    if (written) asOf = ahead && coveredThrough ? refs.get(coveredThrough) : undefined;
   } catch (error) {
     signal.throwIfAborted();
     failure = error instanceof StateError ? error.reason : "generation-error";
   }
-  const hybridMemory: StateRecord = failure
+  const state: StateRecord = failure
     ? { status: "failed", reason: failure, ...(text ? { text } : {}), ...(coveredThrough ? { coveredThrough } : {}) }
-    : status === "ready"
-      ? { status, text, coveredThrough: coveredThrough ?? "" }
-      : { status, coveredThrough: coveredThrough ?? "" };
+    : text
+      ? { status: "ready", text, coveredThrough: coveredThrough ?? "" }
+      : { status: "empty", coveredThrough: coveredThrough ?? "" };
   return {
-    ...base,
+    record: { ...state, ...(text && asOf !== undefined ? { asOf } : {}), ...(written ? { written } : {}) },
     ...(usage ? { usage } : {}),
-    details: { ...(base.details as Base), hybridMemory: { ...hybridMemory, ...(written ? { written } : {}) } },
   };
+}
+
+/**
+ * The index lines of a writer's answer, or "" when it answered NONE. Lines
+ * before the first index line are left out: a model sometimes repeats the
+ * heading it saw in the context. An answer with no index line is not an index,
+ * for example one that went on with the task, and it must not replace one.
+ */
+function indexLines(answer: string): string {
+  const lines = answer.trim().split(/\r?\n/);
+  if (lines.length === 1 && lines[0] === "NONE") return "";
+  const first = lines.findIndex((line) => line.startsWith("- "));
+  if (first < 0) throw new StateError("model-response");
+  return lines.slice(first).join("\n");
 }
 
 function request(index: string, newlyCompacted: CompactedMessage[], focus: string | undefined, retained: RetainedMessage[]): Context {
@@ -374,7 +420,7 @@ function messageText(message: { content: unknown }): string {
   }).join("\n");
 }
 
-export function fitToBudget(text: string, budgetTokens: number): string {
+function fitToBudget(text: string, budgetTokens: number): string {
   const limit = budgetTokens * CHARS_PER_TOKEN;
   if (text.length <= limit) return text;
   const lineEnd = text.lastIndexOf("\n", limit);
@@ -487,8 +533,10 @@ export function untilAborted<T>(promise: Promise<T>, signal: AbortSignal): Promi
 }
 
 /** Same rule as Pi's combineUsage (core/usage-totals.js), which Pi does not export. */
-function addUsage(total: Usage | undefined, next: Usage): Usage {
-  if (!total) return next;
+export function addUsage(total: Usage | undefined, next: Usage): Usage;
+export function addUsage(total: Usage | undefined, next: Usage | undefined): Usage | undefined;
+export function addUsage(total: Usage | undefined, next: Usage | undefined): Usage | undefined {
+  if (!total || !next) return total ?? next;
   return {
     input: total.input + next.input,
     output: total.output + next.output,
