@@ -44,13 +44,13 @@ function evidence([title, older, decision, result, failed, index, constraint, st
     label(417,139,constraint)+label(417,173,status));
 }
 
-function capacity([title, history, , , margin, reserved]) {
+function capacity([title, history, , threshold, margin, reserved]) {
   const x = windowX;
   const segment = (lo,hi,color) => rect(x(lo),93,x(hi)-x(lo),30,color,color,0);
   const tick = (k,dx,value) => stroke(`M${x(k)} 87v6`,muted) + label(x(k)+dx,80,value,14,ink,true);
-  return panel(title,166,`${segment(0,226,blue)}${segment(226,256,orange)}${segment(256,272,"#c8d2d7")}
-${tick(0,0,"0")}${tick(226,-80,"#15 · ~226K")}${tick(256,-65,"#17 · ~256K")}${tick(272,-30,"272K")}
-${label(36,114,history,16,"white",true)}${label(x(226)+7,114,margin,13,"white",true)}
+  return panel(title,166,`<defs><pattern id="margin" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#edf0f2"/><path d="M-2 2l4-4 M0 8l8-8 M6 10l4-4" stroke="#b6c2ca"/></pattern></defs>${segment(0,226,muted)}${segment(226,256,"url(#margin)")}${segment(256,272,"#c8d2d7")}
+${tick(0,0,"0")}${tick(226,-156,"#15 · ~226K")}${tick(256,-155,threshold)}${tick(272,-30,"272K")}
+${label(36,114,history,16,"white",true)}${label(x(226)+7,114,margin,13,ink,true)}
 ${stroke(`M${x(264)} 124v13h-16`,muted)}${label(x(264)-116,153,reserved,15,muted)}`);
 }
 

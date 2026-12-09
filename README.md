@@ -26,6 +26,8 @@ Each line records **the last known state of one topic and the message that suppo
 
 ## How it works
 
+**Background compact writes the state index while the agent works.** Pi replaces older messages only at compaction.
+
 ### What the next turn sees
 
 Compaction replaces older conversation in the model's input, not in the session log. The conversation portion of the next request has three parts, in order:
@@ -40,9 +42,9 @@ Compaction replaces older conversation in the model's input, not in the session 
 
 ### When does background compact start?
 
-**Background compact prepares the state index while the agent works.** Pi replaces older messages only when it actually compacts the conversation. At the end of a completed turn, after its tool results are saved, it checks context usage. Pi's compaction threshold is the model's context window minus the reserved tokens. The writer can start one margin earlier: **30,000 tokens or 15% of the full window, whichever is smaller**.
+At the end of a completed turn, after its tool results are saved, the extension checks context usage. Pi's compaction threshold is the model's context window minus the reserved tokens. The writer can start one margin earlier: **30,000 tokens or 15% of the full window, whichever is smaller**.
 
-The writer sends the current conversation (including the previous index) to the session model at the session's thinking level, with one extra instruction: return the complete updated index. This is a separate call; its instruction and reply do not become conversation turns. The agent keeps working, so messages that arrive after the snapshot are not in that index.
+The writer sends the current conversation (including the previous index) to the session model at the session's thinking level, with one extra instruction: return the complete updated index. This is an extra request outside the conversation; its instruction and reply do not become conversation turns. The agent keeps working, so messages that arrive after the snapshot are not in that index.
 
 ![The writer can start around 226K, before the 256K compaction threshold in a 272K window.](docs/charts/compaction-threshold.svg)
 
@@ -70,7 +72,7 @@ To keep two recent user turns explicitly, use `/compact keep:2`. To emphasize a 
 
 ## Benchmark results (v0.1.0)
 
-All measurements were made in Pi with the state-index prompt shipped in v0.1.0, against Pi's default summary and `pi-vcc`. We did not compare with Claude Code's or Codex's compaction. The three benchmarks measure different things; their scores should not be combined. See the [evaluation design](docs/evaluation.md).
+All measurements were made in Pi with the state-index prompt shipped in v0.1.0, against Pi's default summary and `pi-vcc`. In these runs, the index was written at compaction; the reported times and costs were not measured with background compact. We did not compare with Claude Code's or Codex's compaction. The three benchmarks measure different things; their scores should not be combined. See the [evaluation design](docs/evaluation.md).
 
 ### CompactBench Practice
 
