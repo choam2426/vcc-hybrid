@@ -20,7 +20,7 @@ An agent is fixing a login error. The user asks it to **leave the database schem
 
 **Figure 1. One repair, before and after compaction (illustrative excerpts).** The dashed line marks the last message the index writer saw. To answer “Do the tests pass now?”, the agent uses **`12 passed` in #17**, not the older failure in the index. The schema constraint still applies. For the user's exact wording, the agent can open **#1** with `vcc_hybrid_recall`.
 
-The figure shows **write-ahead indexing** on the development branch (`main`). Near the compaction threshold, the session model reads the previous index and the current conversation, then rewrites the whole index while the agent keeps working. Compaction waits for a write in progress. If it uses that index, it keeps every later message verbatim; if there is no usable index, it writes one at compaction. The npm release (v0.1.1) writes at compaction.
+Near the compaction threshold, the session model reads the previous index and the current conversation, then rewrites the whole index while the agent keeps working. Compaction waits for a write in progress. If it uses that index, it keeps every later message verbatim; if there is no usable index, it writes one at compaction.
 
 To keep two recent user turns explicitly, use `/compact keep:2`. To emphasize a topic, use a prompt such as `/compact focus on deployment constraints`. See the [method](docs/method.md) for thresholds and failure handling.
 
