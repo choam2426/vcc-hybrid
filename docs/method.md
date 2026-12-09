@@ -11,19 +11,19 @@
 
 The latest usable index comes from a `vcc-hybrid` compaction with `details.hybridMemory` on the branch. Its `coveredThrough` marker identifies the start of the next update; the end is just before the new compaction boundary. A failed write or a compaction handled by Pi need not leave a permanent gap. For messages no longer projected by Pi, the writer applies the branch's `context_edit` entries so removed or replaced content stays that way.
 
-## Writing the index ahead of compaction
+## Background compact
 
-After each assistant response and its tool results are saved, the extension checks the context size. Within 30K tokens of Pi's compaction threshold (or 15% of the context window, if that is smaller) it starts the writer in the background on the conversation as it stands, with the live-conversation request. The agent keeps working. When compaction arrives it takes that index, waiting if the write is still running, and keeps every message after the last one the index read, however many there are. The index is then shown under `[State Index] (as of #N; later messages are newer)`.
+Background compact prepares the state index without replacing any messages in the active context. After each assistant response and its tool results are saved, the extension checks the context size. Within 30K tokens of Pi's compaction threshold (or 15% of the context window, if that is smaller) it starts the writer in the background on the conversation as it stands, with the live-conversation request. The agent keeps working. When compaction arrives it takes that index, waiting if the write is still running, and keeps every message after the last one the index read, however many there are. The index is then shown under `[State Index] (as of #N; later messages are newer)`.
 
-Nothing is written ahead when the live-conversation request cannot be used, or after a reply that the output limit cut off, which Pi drops before it compacts.
+Background compact does not start when the live-conversation request cannot be used, or after a reply that the output limit cut off, which Pi drops before it compacts.
 
 A failed background write is retried once, with the live-conversation request again. The writer runs at compaction instead when:
 
-- no index was written ahead, or both attempts failed;
+- background compact did not start, or both attempts failed;
 - `/compact` is given a focus;
 - the cut removes messages the index has not read, as `/compact keep:N` and an overflow can (`not-kept`).
 
-A model change, a move to another branch with `/tree` and a compaction each discard the index written ahead and stop a write that is running. `details.hybridMemory.written` records `ahead`, or the reason as `notAhead`.
+A model change, a move to another branch with `/tree` and a compaction each discard the index from background compact and stop a write that is running. `details.hybridMemory.written` records `ahead`, or the reason as `notAhead`.
 
 ## The writer's request
 
@@ -35,7 +35,7 @@ The extension rebuilds this request from the saved session. Before it is sent, t
 
 - the context overflowed, or fewer than 24K tokens of the context window are free;
 - `images.blockImages` is set, so the agent's requests differ from the saved conversation;
-- the live request did not extend the agent's last request, failed, or was answered with a tool call or with text that has no index line. It is not sent after a timeout or an exhausted quota, which it would meet again, and never for a write ahead of compaction, whose messages are not leaving yet.
+- the live request did not extend the agent's last request, failed, or was answered with a tool call or with text that has no index line. It is not sent after a timeout or an exhausted quota, which it would meet again, and never for background compact, whose messages are not leaving yet.
 
 ## Recent conversation left uncompacted
 
@@ -57,7 +57,7 @@ Use `/vcc-hybrid state` to inspect the index and `/vcc-hybrid recall <query>` to
 
 The writer is the session model at the session's thinking level, as in the benchmarks. Another model could not read the session's prompt cache, so there is no setting for it. The `vccHybrid.model` and `vccHybrid.thinking` settings of v0.1 are not read; the extension warns at session start when they are present. Only `timeoutMs`, `maxRetries` and `maxRetryDelayMs` from Pi's `retry.provider` settings are forwarded.
 
-A request has a 600-second timeout and allows two retries on transient HTTP 429 errors. Writer usage counts toward Pi's compaction cost, including failed responses and writes ahead that the compaction did not use.
+A request has a 600-second timeout and allows two retries on transient HTTP 429 errors. Writer usage counts toward Pi's compaction cost, including failed responses and background compact results that were not used.
 
 An answer is taken as an index only if it has a line that starts with `- `; what comes before the first such line is left out. `NONE` leaves the index as it is. Any other answer fails the write, so it cannot replace an index. The coverage marker moves only when a write answered, and the next write reads again what a failed one did not record. Waiting ends on timeout or cancellation even if the provider ignores the abort signal.
 
@@ -72,7 +72,7 @@ The writer does not see the agent's reasoning, only what was said and done.
 | User aborts | Cancel compaction. |
 | No session model is selected | Compact with the `pi-vcc` summary only and warn. |
 | Live-conversation request cannot be used or fails at compaction | Send the separate request, and record the reason. |
-| Live-conversation request cannot be used or fails ahead of compaction | Write nothing ahead; the compaction writes the index. |
+| Live-conversation request cannot be used or fails during background compact | If no retry succeeds, write the index at compaction. |
 | Index update fails | Keep the previous index and coverage marker and warn. |
 | Compaction succeeds | Report retained turns, index status and size, and removed citations if any. |
 | `vcc_hybrid_recall` is not an active tool, as in a subagent with a tool allowlist | Leave the recall note out of the summary. |
@@ -83,13 +83,13 @@ The writer does not see the agent's reasoning, only what was said and done.
 
 The [benchmark adapter](../bench/hybrid-compaction.mjs) wraps the `pi-vcc` extension at runtime. The [installable extension](../extension/index.ts) is a separate implementation: it does not modify another installed extension or depend on `@sting8k/pi-vcc` at runtime. Its [vendored code](../extension/vcc/) derives from `pi-vcc` 0.12.0 ([MIT notice](../extension/vcc/LICENSE)) and supplies the boundary, summary and recall (`vccCompact`, `registerRecallTool`, `runRecallCommand`, `parseKeepAndPrompt`). It does not supply `pi-vcc`'s configuration, `/tree` summaries, resume automation, statistics or debug logging. [state.ts](../extension/state.ts) owns writer selection, prompts, storage and context insertion. The entry point owns commands, notifications and failure policy.
 
-The index is normally written ahead, so compaction waits only for a write that is still running or for one that could not be done ahead. An index written ahead describes the conversation up to the message it read; the messages after it stay in the context. In BEAM, which used the separate request at compaction, the writer input had a median of 112K tokens and a maximum of 283K; median output was 7.2K tokens and median writer time was 132 seconds. The benchmarks have not been re-run with the live-conversation request or with writing ahead. Upstream `pi-vcc` changes are not picked up automatically.
+With background compact, a ready index needs no further model call at compaction. Otherwise compaction waits for the writer or generates the index itself. An index from background compact describes the conversation up to the message it read; the messages after it stay in the context. In BEAM, which used the separate request at compaction, the writer input had a median of 112K tokens and a maximum of 283K; median output was 7.2K tokens and median writer time was 132 seconds. The benchmarks have not been re-run with the live-conversation request or with background compact. Upstream `pi-vcc` changes are not picked up automatically.
 
 ## Provider notes
 
 The live-conversation request behaves differently by provider.
 
-| Provider | Ahead-of-time request while the agent works | Cache |
+| Provider | Background compact request | Cache |
 |---|---|---|
 | Anthropic (direct) | Independent request with `disableContinuation: true`, so the session's thread state is untouched | Read up to the previous turn |
 | OpenAI (`openai-responses`) | Independent request with the same `sessionId`, so the same `prompt_cache_key` | Read, as measured below |
@@ -102,15 +102,15 @@ Measured with the writer running at compaction:
 - **`pi-claude-bridge`, idle, with the session id** (Sonnet, manual `/compact`): 4.1 seconds; 11.2K of 13.0K input tokens read from cache. The next turn answered from the summary and index.
 - **`pi-claude-bridge`, working, without the session id** (Sonnet, three compactions inside one six-command run): 4.5–5.4 seconds each; 0–3.4K of about 16K input tokens read from cache. The agent finished the run correctly. Each write leaves one Claude Code session file, as each compaction already does.
 
-Measured with the index written ahead:
+Background compact measurements:
 
-- **Stand-in endpoint.** The same test runs a third session with a 40K window. Four compactions each used an index written ahead and kept everything after the last message the index read. It passes on Pi 1.6.0 and 1.8.0.
-- **OpenAI, working** (`openai-responses`; six runs of GPT-6.1 Terra and one of GPT-6 Luna on the same twelve-command task, compacting at 50K tokens; 14 compactions): every compaction used an index written ahead, from the live-conversation request, and every run finished all twelve commands. Writes took 3.2–7.9 seconds and read 72–98% of their input from cache. The agent's own requests kept reading the cache while a write ran.
-- **`pi-claude-bridge`, working** (Sonnet, twelve-command runs that compact at 50–80K tokens; nine runs, 19 compactions): every compaction used an index written ahead. Writes took 4.3–9.4 seconds. All but two read 3.4–11.2K tokens from cache, and most wrote 22.8–55.4K to it. Six runs finished all twelve commands. Three ended early, after a compaction, with a reply that announced the next command without calling it. One of five runs of the earlier `main` (`e70c5c5`, the writer at compaction) ended early in the same way. The cause is in how `pi-claude-bridge` 0.13.2 continues a run after a compaction, not in the index: it starts a new Claude Code query that resumes a rewritten transcript, and Claude Code 2.1.321 sometimes sends that query's first request before it has received the tools and Pi's system prompt. In 51 captured queries, 9 of the 45 that resumed a transcript went out without Pi's system prompt and one of those also without tools, which ended its run; none of the 6 that started from a prompt did. A write sent this way cannot read the session's cache. The bridge's `main` after 0.13.2 (commit `215d6f14`, not yet released) makes Claude Code wait for both: in eight runs on it (31 compactions, 72 captured queries) every query's first request carried the tools and Pi's system prompt, and every run finished all twelve commands. The cache reads did not change: each write read 11.2K tokens, the system prompt and tools, and wrote 23–45K, because the transcript the bridge rebuilds for the write renders tool results as one string where the agent's running query sends them as text blocks.
+- **Stand-in endpoint.** The same test runs a third session with a 40K window. Four compactions each used an index from background compact and kept everything after the last message the index read. It passes on Pi 1.6.0 and 1.8.0.
+- **OpenAI, working** (`openai-responses`; six runs of GPT-6.1 Terra and one of GPT-6 Luna on the same twelve-command task, compacting at 50K tokens; 14 compactions): every compaction used an index from background compact, from the live-conversation request, and every run finished all twelve commands. Writes took 3.2–7.9 seconds and read 72–98% of their input from cache. The agent's own requests kept reading the cache while a write ran.
+- **`pi-claude-bridge`, working** (Sonnet, twelve-command runs that compact at 50–80K tokens; nine runs, 19 compactions): every compaction used an index from background compact. Writes took 4.3–9.4 seconds. All but two read 3.4–11.2K tokens from cache, and most wrote 22.8–55.4K to it. Six runs finished all twelve commands. Three ended early, after a compaction, with a reply that announced the next command without calling it. One of five runs of the earlier `main` (`e70c5c5`, the writer at compaction) ended early in the same way. The cause is in how `pi-claude-bridge` 0.13.2 continues a run after a compaction, not in the index: it starts a new Claude Code query that resumes a rewritten transcript, and Claude Code 2.1.321 sometimes sends that query's first request before it has received the tools and Pi's system prompt. In 51 captured queries, 9 of the 45 that resumed a transcript went out without Pi's system prompt and one of those also without tools, which ended its run; none of the 6 that started from a prompt did. A write sent this way cannot read the session's cache. The bridge's `main` after 0.13.2 (commit `215d6f14`, not yet released) makes Claude Code wait for both: in eight runs on it (31 compactions, 72 captured queries) every query's first request carried the tools and Pi's system prompt, and every run finished all twelve commands. The cache reads did not change: each write read 11.2K tokens, the system prompt and tools, and wrote 23–45K, because the transcript the bridge rebuilds for the write renders tool results as one string where the agent's running query sends them as text blocks.
 
 ## Verification
 
-- **Unit tests** (`npm test`): [state tests](../test/state.test.mjs) use in-memory Pi sessions and a fake model to check the writer's model, request shape, coverage after failure and context edits, answers that are not an index, focus, budget, 429 retries, usage, cancellation and context insertion. [Ahead tests](../test/ahead.test.mjs) and [compact tests](../test/compact.test.mjs) check the background write and the cut that keeps what it has not read. [Extension tests](../test/extension.test.mjs) check failure handling and notifications, settings and retry options, hooks, command and tool registration, exclusion of recall's own calls and source numbers after forking a branched session.
+- **Unit tests** (`npm test`): [state tests](../test/state.test.mjs) use in-memory Pi sessions and a fake model to check the writer's model, request shape, coverage after failure and context edits, answers that are not an index, focus, budget, 429 retries, usage, cancellation and context insertion. [Ahead tests](../test/ahead.test.mjs) and [compact tests](../test/compact.test.mjs) check background compact and the cut that keeps what it has not read. [Extension tests](../test/extension.test.mjs) check failure handling and notifications, settings and retry options, hooks, command and tool registration, exclusion of recall's own calls and source numbers after forking a branched session.
 - **Request equality** (`node test/e2e/live-request.mjs`): runs Pi against a local stand-in for the Anthropic Messages endpoint, without credentials. It checks that the writer's live-conversation request has the agent's system prompt, tools and other fields and begins with the agent's messages, at a manual compaction and at compactions inside a run, and that the run continues afterwards. Set `PI_CLI_PATH` to check another Pi install. It is not part of `npm test`.
 - **Bench equivalence**: [test/bench-equivalence.mjs](../test/bench-equivalence.mjs) replays branches immediately before stored compactions. It compares summary, boundary and details with the stored compaction, and the shared writer input, index format and answer context with the bench adapter using a fake model, apart from the index heading: the adapter keeps v0.1.0's `[Evidence Index]`. Both use the separate request. It checks the extension-only `retained` field separately against the model-visible conversation text from the stored boundary onward. It also compares the tool definition and search, range, expansion and file-list results with `pi-vcc`. The current writer prompt is outside the equivalence check. The original session files are **not distributed**; the published result JSON cannot run this check.
 - **Real-model end-to-end tests**: the [RPC harness](../test/e2e/) stages an installable package in an isolated Pi configuration. It disables skills, context files, prompt templates and MCP and sets a 45K-token compaction threshold. Runs use temporary working directories; scenario assertions and transcripts (including the index at each compaction) are both reviewed. The 11 scenarios cover compaction during a repository repair, changed requirements, standing instructions, contradictions, recalling details absent from the index, facts never mentioned, reopening a session, forking, automatic and manual compaction, long tool output and aborting compaction. The repair must actually compact during work. Terra passed 11/11; DeepSeek Flash and Claude Sonnet each passed scenarios 1, 2, 3 and 5 (4/4). Repeat checks passed for Terra 1, 7, 8 and 11 and Sonnet 1. These are recorded results, not tests invoked by `npm test`.

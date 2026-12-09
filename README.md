@@ -28,15 +28,15 @@ Compaction replaces older conversation in the model's input, not in the session 
 
 1. **Rule-based summary.** Code extracts a recap of the older messages, including files, commands and user requests. No model call is needed for this part.
 2. **State index.** Immediately after the summary, `[State Index]` records decisions, constraints and progress by topic, with source message numbers. The model sees the latest index on this branch, not a stack of earlier indexes. It can open a cited original with `vcc_hybrid_recall`.
-3. **Recent conversation.** Pi includes the retained messages themselves, including tool results. When compaction uses an index written ahead, **everything after the last message the writer saw stays here**. Earlier recent turns can stay too.
+3. **Recent conversation.** Pi includes the retained messages themselves, including tool results. When compaction uses the index from background compact, **everything after the last message the writer saw stays here**. Earlier recent turns can stay too.
 
 ![Three snapshots of the same 272K window: nearly full, compacted into a summary, index and recent messages, then filling again as new turns arrive.](docs/charts/compaction.svg)
 
 **Figure 1. Compaction reduces usage, not the size of the window.** At #17 the index still reports the logout failure as of #15, but the retained output says `12 passed` at #17. New questions, replies and tool results append after it, starting at #18. When usage reaches the threshold again, the cycle repeats. All three bars use the same 272K window as Figure 2. Only conversation content is shown; segment sizes after compaction are illustrative.
 
-### When does the background write start?
+### When does background compact start?
 
-**Only the index is written ahead.** The extension does not replace any messages while the agent is working. At the end of a completed turn, after its tool results are saved, it checks context usage. Pi's compaction threshold is the model's context window minus the reserved tokens. The writer can start one margin earlier: **30,000 tokens or 15% of the full window, whichever is smaller**.
+**Background compact prepares the state index while the agent works.** Pi replaces older messages only when it actually compacts the conversation. At the end of a completed turn, after its tool results are saved, it checks context usage. Pi's compaction threshold is the model's context window minus the reserved tokens. The writer can start one margin earlier: **30,000 tokens or 15% of the full window, whichever is smaller**.
 
 The writer sends the current conversation (including the previous index) to the session model at the session's thinking level, with one extra instruction: return the complete updated index. This is a separate call; its instruction and reply do not become conversation turns. The agent keeps working, so messages that arrive after the snapshot are not in that index.
 
@@ -54,7 +54,7 @@ The lower panel zooms in on the same run from #15. At #17 the agent reaches the 
 | The writer is still running | Wait. If the result is usable, follow the same path; if the write fails, write at compaction instead. |
 | No usable index | Write at compaction. This also applies when a requested focus changes what the index should emphasize, or the cut would remove messages the index never saw. |
 
-A failed background write can retry once on a later turn before compaction. If the update at compaction also fails, the extension keeps the previous index and its coverage marker, so a later update can revisit the missed messages.
+If background compact fails, the extension can retry once on a later turn before compaction. If the update at compaction also fails, the extension keeps the previous index and its coverage marker, so a later update can revisit the missed messages.
 
 To keep two recent user turns explicitly, use `/compact keep:2`. To emphasize a topic, use a prompt such as `/compact focus on deployment constraints`. See the [method](docs/method.md) for thresholds and failure handling.
 

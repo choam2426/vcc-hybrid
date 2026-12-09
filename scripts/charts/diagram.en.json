@@ -9,7 +9,7 @@
   ],
   "timing": [
     "When compaction catches up with the writer",
-    "Snapshot",
+    "Background compact starts",
     "Threshold",
     "Index ready",
     "Agent",
@@ -24,7 +24,7 @@
   "window": {
     "title": "One 272K window, before and after compaction",
     "before": "① Before compaction",
-    "beforeNote": "Snapshot at #15 · compact at #17",
+    "beforeNote": "Background compact at #15 · compaction at #17",
     "history": "Conversation through #15",
     "after": "② After compaction",
     "afterNote": "Summary → index → recent messages",
