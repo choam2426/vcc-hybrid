@@ -34,7 +34,7 @@
     "laterNote": "The retained prefix stays; new turns append to it",
     "added": "#18 onward · questions, replies and tool results",
     "threshold": "Threshold ≈256K",
-    "summary": "Rule-based summary",
+    "summary": "VCC summary",
     "index": "Index (as of #15)",
     "tail": "Recent messages incl. #17",
     "reserve": "Reserve",
