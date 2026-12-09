@@ -1,4 +1,5 @@
 {
+  "timing": ["When compaction catches up with the writer","Snapshot","Threshold","Index ready","Agent","Keep working","Wait","Compact","Resume","Writer","Rewrite index from snapshot","Time →"],
   "stages": [
     "Session history",
     "Compaction",

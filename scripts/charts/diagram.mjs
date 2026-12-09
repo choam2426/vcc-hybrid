@@ -26,7 +26,19 @@ ${process(208,orange,"M340 215l3-9 13-13 6 6-13 13z M343 206l6 6",d.writer)}
 ${slot(108,blue,d.summary,d.s)}${slot(208,orange,d.index,d.i)}${slot(315,teal,d.tail,d.t)}
 </svg>\n`;
 }
+function timeline([title, snapshot, threshold, ready, agent, work, wait, compact, resume, writer, write, time]) {
+  const bar = (x, y, w, color, caption) => rect(x,y,w,40,color,color,4) + label(x+12,y+26,caption,17,"white",true);
+  const guide = (x, caption) => label(x,73,caption,15,muted,true) + `<path d="M${x} 82V216" stroke="#697b84" stroke-dasharray="4 4"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="912" height="245" viewBox="0 0 912 245" font-family="${FONT}" role="img" aria-labelledby="title"><title id="title">${esc(title)}</title>
+${rect(1,1,910,243,"#f8faf9","#d5dce0",9)}${label(22,33,title,21,ink,true)}${label(812,33,time,16,muted)}
+${guide(184,snapshot)}${guide(450,threshold)}${guide(630,ready)}
+${label(22,130,agent,18,ink,true)}${bar(125,104,325,blue,work)}${bar(450,104,180,"#536570",wait)}${bar(630,104,105,teal,compact)}${bar(735,104,150,blue,resume)}
+${label(22,199,writer,18,ink,true)}${bar(184,173,446,orange,write)}${stroke("M630 188V151m-6 7 6-7 6 7",orange)}
+</svg>\n`;
+}
+
 for (const lang of ["en", "ko"]) {
   const data = JSON.parse(readFileSync(new URL(`diagram.${lang}.json`, import.meta.url)));
+  writeFileSync(new URL(`../../docs/charts/compaction-timing${lang === "ko" ? "-ko" : ""}.svg`, import.meta.url), timeline(data.timing));
   writeFileSync(new URL(`../../docs/charts/compaction${lang === "ko" ? "-ko" : ""}.svg`, import.meta.url), figure(data));
 }

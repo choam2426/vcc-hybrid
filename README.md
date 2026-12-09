@@ -12,15 +12,35 @@ pi install npm:vcc-hybrid
 
 Remove `pi-vcc` first if you use it: both extensions handle Pi's compaction. Then work as usual. To inspect the result, run `/compact` and open the index with `/vcc-hybrid state`.
 
-## Which test result survives compaction?
+## What the next turn sees
 
-An agent is fixing a login error. The user asks it to **leave the database schema alone** (#1). One of twelve tests fails (#15); after a fix, all twelve pass (#17). If the index writer starts between those runs, what does the agent see after compaction?
+Compaction replaces older conversation in the model's input, not in the session log. The conversation portion of the next request has three parts, in order:
 
-![Two paths derive a summary and an index from session history; a third carries newer messages directly into the next model input.](docs/charts/compaction.svg)
+1. **Rule-based summary.** Code extracts a recap of the older messages, including files, commands and user requests. No model call is needed for this part.
+2. **State index.** Immediately after the summary, `[State Index]` records decisions, constraints and progress by topic, with source message numbers. The model sees the latest index on this branch, not a stack of earlier indexes. It can open a cited original with `vcc_hybrid_recall`.
+3. **Recent conversation.** Pi includes the retained messages themselves, including tool results. When compaction uses an index written ahead, **everything after the last message the writer saw stays here**. Earlier recent turns can stay too.
 
-**Figure 1. The index stops at #15; the conversation continues.** Follow the bottom arrow: **`#17  12 passed`** reaches the next turn unchanged, so the agent can report that the tests now pass. To check the schema constraint, it can follow the index citation back to the user's words in **#1** with `vcc_hybrid_recall`.
+![Two paths derive a summary and an index from session history; newer messages pass directly into the next model input.](docs/charts/compaction.svg)
 
-Near the compaction threshold, the session model reads the previous index and the current conversation, then rewrites the whole index while the agent keeps working. Compaction waits for a write in progress. If it uses that index, it keeps every later message verbatim; if there is no usable index, it writes one at compaction.
+**Figure 1.** The index says the logout test failed as of #15. The retained test output at #17 says `12 passed`. The agent can answer from #17 without searching; it only needs recall for details no longer in view.
+
+## What runs in the background?
+
+**Only the index is written ahead.** The extension does not replace any messages while the agent is working. At the end of a completed turn, after its tool results are saved, it checks context usage. Pi's compaction threshold is the model's context window minus the reserved tokens. The writer can start one margin earlier: **30,000 tokens or 15% of the full window, whichever is smaller**.
+
+The writer sends the current conversation (including the previous index) to the session model at the session's thinking level, with one extra instruction: return the complete updated index. This is a separate call; its instruction and reply do not become conversation turns. The agent keeps working, so messages that arrive after the snapshot are not in that index.
+
+![Parallel timelines: the agent continues after the snapshot, reaches the compaction threshold, waits for the writer to finish, then resumes with the compacted context.](docs/charts/compaction-timing.svg)
+
+**Figure 2.** If Pi reaches the threshold *during* the write, compaction waits for that same request. It does not start a second writer just because the threshold was crossed.
+
+| At compaction | What happens |
+|---|---|
+| A usable index is ready | Use it immediately, build the rule-based summary and keep the unread messages. |
+| The writer is still running | Wait. If the result is usable, follow the same path; if the write fails, write at compaction instead. |
+| No usable index | Write at compaction. This also applies when a requested focus changes what the index should emphasize, or the cut would remove messages the index never saw. |
+
+A failed background write can retry once on a later turn before compaction. If the update at compaction also fails, the extension keeps the previous index and its coverage marker, so a later update can revisit the missed messages.
 
 To keep two recent user turns explicitly, use `/compact keep:2`. To emphasize a topic, use a prompt such as `/compact focus on deployment constraints`. See the [method](docs/method.md) for thresholds and failure handling.
 
