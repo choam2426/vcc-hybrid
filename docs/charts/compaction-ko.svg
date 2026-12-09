@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="359" viewBox="0 0 900 359" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc"><title id="title">압축 전 · 세션 기록 발췌 → 압축 후 · 다음 요청의 입력</title><desc id="desc">인덱스는 15번의 실패까지 기록한다. 이후 17번의 통과 결과는 원문으로 남아 다음 요청에도 보인다.</desc><rect width="900" height="359" fill="#faf9f5"/><text x="24" y="39" fill="#202c37" font-size="22" font-weight="650">(a)  압축 전 · 세션 기록 발췌</text>
+<text x="479" y="39" fill="#202c37" font-size="22" font-weight="650">(b)  압축 후 · 다음 요청의 입력</text>
+<line x1="24" y1="55" x2="419" y2="55" stroke="#a9b2b6" />
+<line x1="479" y1="55" x2="874" y2="55" stroke="#a9b2b6" />
+<text x="24" y="94" fill="#185963" font-size="16" font-weight="650">#1</text><text x="76" y="94" fill="#202c37" font-size="18" font-weight="400">사용자  ·  로그인 오류를 고쳐 주세요.</text>
+<text x="76" y="121" fill="#202c37" font-size="18" font-weight="400">조건  ·  DB 스키마는 바꾸지 마세요.</text>
+<text x="76" y="154" fill="#a9b2b6" font-size="20" font-weight="400">⋮</text>
+<text x="24" y="190" fill="#185963" font-size="16" font-weight="650">#15</text><text x="76" y="190" fill="#202c37" font-size="18" font-weight="400">테스트  ·  logout 실패 (1/12)</text>
+<line x1="24" y1="207" x2="419" y2="207" stroke="#185963" stroke-dasharray="5 4"/>
+<text x="76" y="231" fill="#185963" font-size="15" font-weight="400">여기까지 읽고 인덱스 작성 시작</text>
+<text x="24" y="298" fill="#185963" font-size="16" font-weight="650">#16</text><text x="76" y="298" fill="#202c37" font-size="18" font-weight="400">수정 후 테스트 재실행</text>
+<text x="24" y="334" fill="#185963" font-size="16" font-weight="650">#17</text><text x="76" y="334" fill="#202c37" font-size="18" font-weight="400">12 passed</text>
+<text x="479" y="88" fill="#185963" font-size="16" font-weight="650">규칙 요약</text>
+<text x="479" y="117" fill="#202c37" font-size="18" font-weight="400">작업: 로그인 오류 수정</text>
+<line x1="479" y1="134" x2="874" y2="134" stroke="#a9b2b6" />
+<text x="479" y="163" fill="#185963" font-size="16" font-weight="650">상태 인덱스  ·  #15 기준</text>
+<text x="479" y="192" fill="#202c37" font-size="18" font-weight="400">DB 스키마 변경 금지 (#1)</text>
+<text x="479" y="219" fill="#202c37" font-size="18" font-weight="400">logout 테스트 실패 (#15)</text>
+<line x1="479" y1="244" x2="874" y2="244" stroke="#a9b2b6" />
+<text x="479" y="275" fill="#185963" font-size="16" font-weight="650">이후 대화  ·  원문 그대로</text>
+<text x="479" y="298" fill="#202c37" font-size="18" font-weight="400">#16   수정 후 테스트 재실행</text>
+<text x="479" y="334" fill="#202c37" font-size="18" font-weight="400">#17   12 passed</text>
+<path d="M429 180h33m-8-7 8 7-8 7" fill="none" stroke="#515f69" stroke-width="2"/></svg>

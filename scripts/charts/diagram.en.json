@@ -1,30 +1,25 @@
 {
-  "title": "How vcc-hybrid compacts a conversation",
-  "tagline": "If a release moves from Friday to Monday, what can the agent see after compaction?",
-  "description": "Older messages become a rule-based summary and a model-written state index; recent conversation is left as is. The original messages are kept and can be opened by number or searched.",
-  "columns": ["Conversation", "What the model sees when answering", "Original messages"],
-  "older": {
-    "title": "Older messages",
-    "note": "compacted",
-    "messages": ["#98   Friday release planned", "⋮", "#412  Moved to Monday"]
-  },
-  "recent": { "title": "Recent conversation", "note": "not compacted at default settings" },
-  "summary": {
-    "title": "Rule-based summary",
-    "lines": ["What was discussed.", "Extracted by rule, without a model call."]
-  },
-  "index": {
-    "title": "State index",
-    "lines": ["One line per topic: the current state and its source message.", "A model updates the previous index using the newly compacted turns."],
-    "example": "Release date — moved to Monday (#412)"
-  },
-  "recentView": { "title": "Recent conversation", "note": "Shown as is." },
-  "arrows": ["by rule", "model rewrites", "as is"],
-  "store": {
-    "title": "Kept and numbered",
-    "note": "after compaction",
-    "messages": ["#98  “Ship on Friday.”", "⋮", "#412 “Let's move the", "      release to Monday.”"]
-  },
-  "recall": ["open #412", "search"],
-  "footer": "The index answers ‘When is the release?’ For the exact wording, the agent can open message #412."
+  "panels": [
+    "Before · session excerpts",
+    "After · input to the next turn"
+  ],
+  "before": [
+    "User  ·  Fix the login error.",
+    "Constraint  ·  Keep the DB schema.",
+    "Tests  ·  logout failed (1 of 12)",
+    "Rerun the tests after the fix",
+    "12 passed"
+  ],
+  "boundary": "Index writer takes its snapshot here",
+  "after": [
+    "Rule-based summary",
+    "Task: fix the login error",
+    "State index  ·  as of #15",
+    "Keep the DB schema (#1)",
+    "Logout test failed (#15)",
+    "Later messages  ·  verbatim",
+    "Rerun the tests after the fix",
+    "12 passed"
+  ],
+  "desc": "The index captures the failure at message 15. The later passing result in message 17 remains in the next request verbatim."
 }

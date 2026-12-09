@@ -12,28 +12,15 @@ pi install npm:vcc-hybrid
 
 Remove `pi-vcc` first if you use it: both extensions handle Pi's compaction. Then work as usual. To inspect the result, run `/compact` and open the index with `/vcc-hybrid state`.
 
-## What survives compaction?
+## Which test result survives compaction?
 
-Suppose the team plans to ship on Friday, then moves the release to Monday in message 412. When someone asks “When do we ship?”, finding the Friday message isn't enough. The agent needs to know which decision still holds.
+An agent is fixing a login error. The user asks it to **leave the database schema alone** (#1). One of twelve tests fails (#15); after a fix, all twelve pass (#17). If the index writer starts between those runs, what does the agent see after compaction?
 
-```text
-[State Index]
-- Release date — moved to Monday; Friday plan cancelled (#412).
-```
+![Before: the index writer reads through the failing test at message 15. After: the next turn sees a rule-based summary, the index as of 15, and the later messages including the passing result at 17.](docs/charts/compaction.svg)
 
-Pi sees **a rule-based summary, an index of current facts with source numbers, and the recent conversation in full**. The agent can answer the release question from that line or use `vcc_hybrid_recall` to open message 412 for the exact wording. To search the source yourself, run `/vcc-hybrid recall release`.
+**Figure 1. One repair, before and after compaction (illustrative excerpts).** The dashed line marks the last message the index writer saw. To answer “Do the tests pass now?”, the agent uses **`12 passed` in #17**, not the older failure in the index. The schema constraint still applies. For the user's exact wording, the agent can open **#1** with `vcc_hybrid_recall`.
 
-![Older messages become a summary and an index; the release-date entry points back to message 412.](docs/charts/how-it-works-dark.svg)
-
-## When does the index get rewritten?
-
-The npm release (v0.1.1) writes the index at compaction. The **development version on `main`** starts that work earlier:
-
-![The writer reads through message 412 while the agent continues from 413. Both parts are available after compaction.](docs/charts/write-ahead-dark.svg)
-
-1. **Write ahead.** Near the compaction threshold, the session model reads the previous index and the current conversation. It rewrites the whole index, so a newer decision can replace an older one rather than just adding another entry.
-2. **Compact.** If the write is still running, compaction waits. When it uses that index, it keeps every message that arrived after the writer's snapshot. If there is no usable index, it writes one at compaction instead.
-3. **Resume.** The index heading identifies the last message the writer saw. If a later message changes the release date again, that message takes precedence.
+The figure shows **write-ahead indexing** on the development branch (`main`). Near the compaction threshold, the session model reads the previous index and the current conversation, then rewrites the whole index while the agent keeps working. Compaction waits for a write in progress. If it uses that index, it keeps every later message verbatim; if there is no usable index, it writes one at compaction. The npm release (v0.1.1) writes at compaction.
 
 To keep two recent user turns explicitly, use `/compact keep:2`. To emphasize a topic, use a prompt such as `/compact focus on deployment constraints`. See the [method](docs/method.md) for thresholds and failure handling.
 
