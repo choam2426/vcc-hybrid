@@ -202,7 +202,6 @@ export function summaryWithoutState(summary: string, branch: readonly SessionEnt
   return section && summary.endsWith(section) ? summary.slice(0, -section.length) : summary;
 }
 
-/** Whether the latest compaction summary on the branch ends with the index the writer will rewrite. */
 function stateInSummary(branch: readonly SessionEntry[], record: StateRecord | undefined): boolean {
   const section = stateSection(record);
   const summary = branch.findLast((entry): entry is CompactionEntry => entry.type === "compaction")?.summary;

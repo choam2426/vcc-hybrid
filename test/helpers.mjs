@@ -18,7 +18,6 @@ export function usage(input, output) {
 }
 
 let clock = 1;
-/** Pi stamps each message with the time it was made, so no two user messages share one. */
 export const user = (text) => ({ role: "user", content: text, timestamp: clock++ });
 export const assistant = (text) => ({
   role: "assistant",

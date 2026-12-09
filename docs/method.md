@@ -71,8 +71,8 @@ The writer does not see the agent's reasoning, only what was said and done.
 
 | Event | Result |
 |---|---|
-| Summary generation throws | Warn and let Pi perform its default compaction. |
-| Nothing or too little to compact | On overflow or retry, defer to Pi; otherwise warn and cancel. |
+| Summary generation throws | Warn and let Pi perform its default compaction. If Pi copies the previous summary and appends to it, the previous index is no longer at the end, and the next compaction by the extension keeps it beside the new one. |
+| Nothing or too little to compact | On overflow or retry, defer to Pi, with the same effect on the previous index; otherwise warn and cancel. |
 | User aborts | Cancel compaction. |
 | No session model is selected | Compact with the `pi-vcc` summary only and warn. |
 | Live-conversation request cannot be used or fails at compaction | Send the separate request, and record the reason. |

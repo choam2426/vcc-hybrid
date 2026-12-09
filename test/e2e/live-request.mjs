@@ -126,7 +126,6 @@ async function run(name, { commands, compaction, manual, ahead, window = 200_000
         if (!["system", "tools", "messages"].includes(key)) assert.deepEqual(writer[key], agent[key], `${name}: ${key}`);
       }
     }
-    // Requests carry message numbers; the session file does not.
     assert.match(textOf(mock.requests[0].messages[0]), /\[#\d+\]$/, `${name}: first request numbers the prompt`);
     const saved = entries.filter((entry) => entry.type === "message" && entry.message.role !== "assistant");
     assert.ok(saved.every((entry) => !/\[#\d+\]$/.test(textOf(entry.message))), `${name}: no number saved`);

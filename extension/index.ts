@@ -200,11 +200,10 @@ async function compact(
   const keepFrom = index && event.reason !== "overflow" ? branchEntries[read + 1]?.id : undefined;
   let vcc: ReturnType<typeof vccCompact>;
   try {
+    // Pi counted the previous summary with its index; the next summary replaces that index.
     const { previousSummary } = event.preparation;
-    const preparation = previousSummary
-      ? { ...event.preparation, previousSummary: summaryWithoutState(previousSummary, branchEntries) }
-      : event.preparation;
-    vcc = vccCompact({ ...event, preparation }, ctx.sessionManager, { ...args, ...(keepFrom ? { keepFrom } : {}) });
+    const merged = previousSummary && summaryWithoutState(previousSummary, branchEntries);
+    vcc = vccCompact(event, ctx.sessionManager, { ...args, ...(keepFrom ? { keepFrom } : {}) }, merged);
   } catch (error) {
     notify(ctx, `vcc-hybrid: summary failed (${errorText(error)}); using Pi's default compaction.`, "warning");
     return undefined;

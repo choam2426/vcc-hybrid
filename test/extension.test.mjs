@@ -565,6 +565,24 @@ describe("message numbers", () => {
     assert.deepEqual(sent.map(number), ["0", undefined, undefined, undefined]);
   });
 
+  it("numbers a message whose text the user wrote as [#0], keeping that text", () => {
+    const { manager } = session(1);
+    manager.appendMessage(user("[#0]"));
+    const { handlers } = load();
+    const sent = request(handlers, manager, context(manager, registry(() => "")).ctx);
+    assert.deepEqual(sent[2].content, [{ type: "text", text: "[#0]" }, { type: "text", text: "[#2]" }]);
+  });
+
+  it("leaves a message unnumbered when the request holds another with its timestamp", () => {
+    const { manager } = session(1);
+    const { handlers } = load();
+    const { ctx } = context(manager, registry(() => ""));
+    const messages = manager.buildSessionProjection().messages;
+    const copy = { ...messages[0], content: "added to this request only" };
+    const sent = handlers.context_with_system({ type: "context_with_system", messages: [...messages, copy] }, ctx).messages;
+    assert.deepEqual([sent[0].content, sent[2].content], [messages[0].content, "added to this request only"]);
+  });
+
   it("does not number a message saved with its number again", () => {
     const { manager } = session(1);
     manager.appendMessage({ role: "user", content: [{ type: "text", text: "saved by 0.2.0" }, { type: "text", text: "[#2]" }], timestamp: 9 });
@@ -611,6 +629,21 @@ describe("state index in the summary", () => {
     assert.match(second.summary, /\n\n\[State Index\]\n- second index line$/);
     assert.equal(second.summary.match(/\[State Index\]/g).length, 1);
     assert.doesNotMatch(second.summary, /first index line/);
+  });
+
+  it("keeps as many recent turns whatever the size of the previous index", async () => {
+    const keptAfter = async (index) => {
+      const { manager } = session(2);
+      const { handlers } = load();
+      const first = await compactWith(handlers, manager, context(manager, registry(() => index)).ctx);
+      appendTurns(manager, 2, 12, `long ${"word ".repeat(400)}`);
+      const chars = manager.buildSessionProjection().messages.reduce((sum, m) => sum + JSON.stringify(m.content ?? m.summary).length, 0);
+      const preparation = { tokensBefore: Math.ceil(chars / 4), previousSummary: first.summary, fileOps: fileOps(), settings: { ...DEFAULT_COMPACTION_SETTINGS, keepRecentTokens: 8000 } };
+      const { compaction } = await handlers.session_before_compact(compactEvent(manager, { preparation }), context(manager, registry(() => "- next")).ctx);
+      return manager.getBranch().findIndex(({ id }) => id === compaction.firstKeptEntryId);
+    };
+    const long = Array.from({ length: 400 }, (_, i) => `- subject ${i} — ${"detail ".repeat(10)}(#0)`).join("\n");
+    assert.equal(await keptAfter(long), await keptAfter("- short (#0)"));
   });
 
   it("carries the previous index into the summary when no writer is selected", async () => {

@@ -1,5 +1,5 @@
 import type { AgentMessage } from "@earendil-works/pi-agent-core";
-import type { ImageContent, TextContent } from "@earendil-works/pi-ai";
+import type { TextContent } from "@earendil-works/pi-ai";
 import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
 import { isNumberBlock } from "./refs";
 import { buildGlobalIndexById } from "./vcc/core/global-indices";
@@ -44,17 +44,26 @@ export function messageNumbers(session: SessionView): MessageNumbers {
 /**
  * `[#N]` appended as a text block of its own to each user and tool-result
  * message that has a number, so the text before it stays byte-identical.
- * Messages saved by 0.2.0 already end with one and are left as they are.
+ * A message saved by 0.2.0 already ends with that block and is left as it is.
+ * A message whose key another message of the request shares gets no number.
  */
 export function withNumbers(messages: AgentMessage[], numbers: MessageNumbers): AgentMessage[] {
+  const seen = new Map<string, number>();
+  for (const message of messages) {
+    const key = keyOf(message);
+    if (key) seen.set(key, (seen.get(key) ?? 0) + 1);
+  }
   return messages.map((message) => {
     if (message.role !== "user" && message.role !== "toolResult") return message;
-    const number = numbers.of(message);
+    const key = keyOf(message);
+    const number = key && seen.get(key) === 1 ? numbers.of(message) : undefined;
     if (number === undefined) return message;
-    const blocks: (TextContent | ImageContent)[] =
-      typeof message.content === "string" ? [{ type: "text", text: message.content }] : [...message.content];
-    const last = blocks.at(-1);
-    if (last && isNumberBlock(last)) return message;
-    return { ...message, content: [...blocks, { type: "text", text: `[#${number}]` }] } as AgentMessage;
+    const block: TextContent = { type: "text", text: `[#${number}]` };
+    if (typeof message.content === "string") {
+      return { ...message, content: [{ type: "text", text: message.content }, block] } as AgentMessage;
+    }
+    const last = message.content.at(-1);
+    if (last && isNumberBlock(last) && last.type === "text" && last.text === block.text) return message;
+    return { ...message, content: [...message.content, block] } as AgentMessage;
   });
 }

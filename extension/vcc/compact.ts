@@ -398,6 +398,7 @@ export function vccCompact(
   event: Pick<SessionBeforeCompactEvent, "preparation" | "branchEntries" | "reason" | "willRetry">,
   sessionManager: ExtensionContext["sessionManager"],
   keep: Pick<ParsedCompactionArgs, "keepUserTurns" | "keepUserTurnsExplicit"> & { keepFrom?: string },
+  previousSummary: string | undefined = event.preparation.previousSummary,
 ): VccCompaction {
   const { preparation, reason, willRetry } = event;
   const branchEntries = event.branchEntries as any[];
@@ -456,7 +457,7 @@ export function vccCompact(
   const summary = compileRanked({
     messages: convertedWithIndices.map((x) => x.message),
     sourceIndices: convertedWithIndices.map((x) => x.sourceIndex),
-    previousSummary: preparation.previousSummary,
+    previousSummary,
     fileOps: {
       readFiles: [...preparation.fileOps.read],
       modifiedFiles: [...preparation.fileOps.written, ...preparation.fileOps.edited],
@@ -478,7 +479,7 @@ export function vccCompact(
         version: 2,
         sections: [...summary.matchAll(/^\[(.+?)\]/gm)].map((m) => m[1]),
         sourceMessageCount: agentMessages.length,
-        previousSummaryUsed: Boolean(preparation.previousSummary),
+        previousSummaryUsed: Boolean(previousSummary),
         reason,
         willRetry,
       },
