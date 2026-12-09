@@ -28,7 +28,7 @@
     "beforeNote": "Background compact at #15 · compaction at #17",
     "history": "Conversation through #15",
     "after": "② After compaction",
-    "afterNote": "Summary → index → recent messages",
+    "afterNote": "VCC rule-based summary → state index → recent messages",
     "room": "Room for later turns",
     "later": "③ After more turns",
     "laterNote": "The retained prefix stays; new turns append to it",

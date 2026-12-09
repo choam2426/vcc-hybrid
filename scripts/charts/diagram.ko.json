@@ -28,7 +28,7 @@
     "beforeNote": "#15에서 background compact 시작 · #17에서 압축",
     "history": "#15까지의 대화",
     "after": "② 압축 직후",
-    "afterNote": "요약 → 인덱스 → 최근 원문",
+    "afterNote": "VCC 규칙 요약 → 상태 인덱스 → 최근 원문",
     "room": "다음 턴에 쓸 수 있는 공간",
     "later": "③ 작업 재개 후",
     "laterNote": "앞부분은 그대로 두고 대화를 뒤에 추가",
