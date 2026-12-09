@@ -1,29 +1,31 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { esc, FONT } from "./theme.mjs";
 
-const ink = "#202c37", accent = "#185963", rule = "#a9b2b6";
-const label = (x, y, s, size = 18, color = ink, bold = false) =>
-  `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${bold ? 650 : 400}">${esc(s)}</text>`;
-const line = (x, y, end, color = rule, dashed = false) =>
-  `<line x1="${x}" y1="${y}" x2="${end}" y2="${y}" stroke="${color}" ${dashed ? 'stroke-dasharray="5 4"' : ""}/>`;
+const ink = "#152b3c", muted = "#465969", blue = "#265b92", teal = "#16635b", orange = "#954517";
+const label = (x,y,s,size=17,color=ink,bold=false) => `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${bold?700:400}">${esc(s)}</text>`;
+const rect = (x,y,w,h,fill,stroke,r=7) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}"/>`;
+const stroke = (d,color,arrow=false) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"${arrow?' marker-end="url(#tip)"':""}/>`;
+const circle = (x,y,r,color) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
 
 function figure(d) {
-  const { panels, before: b, after: a } = d;
-  const message = (n, y, s) => label(24, y, "#" + n, 16, accent, true) + label(76, y, s);
-  const out = [
-    label(24, 39, "(a)  " + panels[0], 22, ink, true), label(479, 39, "(b)  " + panels[1], 22, ink, true),
-    line(24, 55, 419), line(479, 55, 874),
-    message(1, 94, b[0]), label(76, 121, b[1]), label(76, 154, "⋮", 20, rule),
-    message(15, 190, b[2]), line(24, 207, 419, accent, true), label(76, 231, d.boundary, 15, accent),
-    message(16, 298, b[3]), message(17, 334, b[4]),
-    label(479, 88, a[0], 16, accent, true), label(479, 117, a[1]), line(479, 134, 874),
-    label(479, 163, a[2], 16, accent, true), label(479, 192, a[3]), label(479, 219, a[4]), line(479, 244, 874),
-    label(479, 275, a[5], 16, accent, true), label(479, 298, "#16   " + a[6]), label(479, 334, "#17   " + a[7]),
-    '<path d="M429 180h33m-8-7 8 7-8 7" fill="none" stroke="#515f69" stroke-width="2"/>',
-  ];
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="359" viewBox="0 0 900 359" font-family="${FONT}" role="img" aria-labelledby="title desc"><title id="title">${panels.map(esc).join(" → ")}</title><desc id="desc">${esc(d.desc)}</desc><rect width="900" height="359" fill="#faf9f5"/>${out.join("\n")}</svg>\n`;
+  const stages = [22,344,638].map((x,i)=>circle(x+12,31,12,ink)+label(x+7,36,String(i+1),15,"white",true)+label(x+33,37,d.stages[i],19,ink,true));
+  const stack = rect(33,102,211,81,"#d4e0ea",blue)+rect(27,97,211,81,"#e5eef5",blue)+rect(21,92,211,81,"white",blue)+label(36,124,d.old,17,ink,true)+label(36,151,d.old2,15,muted);
+  const terminal = rect(21,277,222,77,ink,ink)+circle(36,291,3,"#e4ac73")+circle(47,291,3,"#8ebaae")+label(34,314,d.recent,15,"white")+label(34,338,d.recent2,18,"white",true);
+  const process = (y,color,icon,title) => rect(327,y-26,225,52,"#fff",color)+stroke(icon,color)+label(372,y+6,title,16,color,true);
+  const slot = (y,color,title,body) => rect(638,y-32,246,64,"white","#cbd4d9",4)+rect(638,y-31,4,62,color,color,1)+label(652,y-7,title,15,color,true)+label(652,y+18,body,18,ink);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="912" height="379" viewBox="0 0 912 379" font-family="${FONT}" role="img" aria-labelledby="title desc"><title id="title">${d.stages.map(esc).join(" → ")}</title><desc id="desc">${esc(d.desc)}</desc>
+<defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#526372"/></marker></defs>
+${rect(1,1,910,377,"#f8faf9","#d5dce0",9)}${stages.join("")}
+${rect(627,59,268,302,"#e9eff1","#a7b9c1",10)}
+${stroke("M245 135H277V108H319",blue,true)}${stroke("M277 135V208H319",orange,true)}${circle(277,135,4,ink)}
+${stroke("M553 108H632",blue,true)}${stroke("M553 208H632",orange,true)}
+${stroke("M244 315H632",teal,true)}${rect(372,298,128,32,"#f8faf9","#f8faf9")}${label(379,321,d.keep,16,teal,true)}
+${stack}${terminal}
+${process(108,blue,"M340 100h21m-18 7h15m-12 7h9",d.rule)}
+${process(208,orange,"M340 215l3-9 13-13 6 6-13 13z M343 206l6 6",d.writer)}
+${slot(108,blue,d.summary,d.s)}${slot(208,orange,d.index,d.i)}${slot(315,teal,d.tail,d.t)}
+</svg>\n`;
 }
-
 for (const lang of ["en", "ko"]) {
   const data = JSON.parse(readFileSync(new URL(`diagram.${lang}.json`, import.meta.url)));
   writeFileSync(new URL(`../../docs/charts/compaction${lang === "ko" ? "-ko" : ""}.svg`, import.meta.url), figure(data));

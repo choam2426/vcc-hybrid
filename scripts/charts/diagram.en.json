@@ -1,25 +1,21 @@
 {
-  "panels": [
-    "Before · session excerpts",
-    "After · input to the next turn"
+  "stages": [
+    "Session history",
+    "Compaction",
+    "Next model input"
   ],
-  "before": [
-    "User  ·  Fix the login error.",
-    "Constraint  ·  Keep the DB schema.",
-    "Tests  ·  logout failed (1 of 12)",
-    "Rerun the tests after the fix",
-    "12 passed"
-  ],
-  "boundary": "Index writer takes its snapshot here",
-  "after": [
-    "Rule-based summary",
-    "Task: fix the login error",
-    "State index  ·  as of #15",
-    "Keep the DB schema (#1)",
-    "Logout test failed (#15)",
-    "Later messages  ·  verbatim",
-    "Rerun the tests after the fix",
-    "12 passed"
-  ],
-  "desc": "The index captures the failure at message 15. The later passing result in message 17 remains in the next request verbatim."
+  "old": "Conversation through #15",
+  "old2": "Earlier index + messages",
+  "recent": "Messages after #15",
+  "recent2": "#17   12 passed",
+  "rule": "Rule-based extraction",
+  "writer": "Session model · write ahead",
+  "keep": "Keep verbatim",
+  "summary": "Summary",
+  "s": "Login repair",
+  "index": "Index · as of #15",
+  "i": "Logout test failed (#15)",
+  "tail": "Original messages",
+  "t": "#17   12 passed",
+  "desc": "The snapshot feeds the index writer. At compaction a rule-based summary and the index join the newer raw messages in the next context."
 }

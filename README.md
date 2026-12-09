@@ -16,9 +16,9 @@ Remove `pi-vcc` first if you use it: both extensions handle Pi's compaction. The
 
 An agent is fixing a login error. The user asks it to **leave the database schema alone** (#1). One of twelve tests fails (#15); after a fix, all twelve pass (#17). If the index writer starts between those runs, what does the agent see after compaction?
 
-![Before: the index writer reads through the failing test at message 15. After: the next turn sees a rule-based summary, the index as of 15, and the later messages including the passing result at 17.](docs/charts/compaction.svg)
+![Two paths derive a summary and an index from session history; a third carries newer messages directly into the next model input.](docs/charts/compaction.svg)
 
-**Figure 1. One repair, before and after compaction (illustrative excerpts).** The dashed line marks the last message the index writer saw. To answer “Do the tests pass now?”, the agent uses **`12 passed` in #17**, not the older failure in the index. The schema constraint still applies. For the user's exact wording, the agent can open **#1** with `vcc_hybrid_recall`.
+**Figure 1. The index stops at #15; the conversation continues.** Follow the bottom arrow: **`#17  12 passed`** reaches the next turn unchanged, so the agent can report that the tests now pass. To check the schema constraint, it can follow the index citation back to the user's words in **#1** with `vcc_hybrid_recall`.
 
 Near the compaction threshold, the session model reads the previous index and the current conversation, then rewrites the whole index while the agent keeps working. Compaction waits for a write in progress. If it uses that index, it keeps every later message verbatim; if there is no usable index, it writes one at compaction.
 
