@@ -11,16 +11,17 @@ import { aheadStartTokens, AheadWriter, type AheadMiss } from "./ahead";
 import { runRecallCommand } from "./vcc/commands/recall";
 import { vccCompact, type OwnCutCancelReason } from "./vcc/compact";
 import { parseKeepAndPrompt } from "./vcc/core/compact-args";
-import { buildGlobalIndexById, INHERITED_REFS_TYPE, loadGlobalNumbering, nextMessageNumber, type InheritedRefs } from "./vcc/core/global-indices";
+import { buildGlobalIndexById, INHERITED_REFS_TYPE, loadGlobalNumbering, type InheritedRefs } from "./vcc/core/global-indices";
 import { stripRecallNote } from "./vcc/core/summarize";
 import { RECALL_TOOL_NAME, registerRecallTool } from "./vcc/tools/recall";
-import { withNumber } from "./refs";
+import { messageNumbers, withNumbers } from "./numbers";
 import {
   addState,
   addUsage,
   latestState,
   sessionWriter,
-  withState,
+  summaryWithoutState,
+  withStateSummary,
   writeIndex,
   type LiveRequest,
   type SeparateReason,
@@ -88,13 +89,11 @@ export default function vccHybrid(pi: ExtensionAPI): void {
     checkSetup(pi, ctx);
   });
   pi.on("session_shutdown", () => ahead.reset());
-  pi.on("message_end", (event, ctx) => {
-    const { role } = event.message;
-    if (role !== "user" && role !== "toolResult") return undefined;
-    const message = withNumber(event.message, nextMessageNumber(ctx.sessionManager.getEntries()));
-    return message ? { message } : undefined;
-  });
-  pi.on("context", (event, ctx) => ({ messages: withState(event.messages, ctx.sessionManager.getBranch()) }));
+  // A `context` handler that changes the list makes Pi fold mid-conversation
+  // system messages into the first one; `context_with_system` output is sent as returned.
+  pi.on("context_with_system", (event, ctx) => ({
+    messages: withNumbers(event.messages, messageNumbers(ctx.sessionManager)),
+  }));
   // The agent's last request, to check that the writer's request repeats it.
   // It stops being the start of the next request when the context is rebuilt.
   let lastPayload: unknown;
@@ -201,7 +200,11 @@ async function compact(
   const keepFrom = index && event.reason !== "overflow" ? branchEntries[read + 1]?.id : undefined;
   let vcc: ReturnType<typeof vccCompact>;
   try {
-    vcc = vccCompact(event, ctx.sessionManager, { ...args, ...(keepFrom ? { keepFrom } : {}) });
+    const { previousSummary } = event.preparation;
+    const preparation = previousSummary
+      ? { ...event.preparation, previousSummary: summaryWithoutState(previousSummary, branchEntries) }
+      : event.preparation;
+    vcc = vccCompact({ ...event, preparation }, ctx.sessionManager, { ...args, ...(keepFrom ? { keepFrom } : {}) });
   } catch (error) {
     notify(ctx, `vcc-hybrid: summary failed (${errorText(error)}); using Pi's default compaction.`, "warning");
     return undefined;
@@ -224,14 +227,13 @@ async function compact(
   }
   if (index) {
     notify(ctx, `vcc-hybrid: ${turns}; state index ${describeState(index.record)}.`, "info");
-    return {
-      compaction: { ...vcc.compaction, ...(taken.usage ? { usage: taken.usage } : {}), details: { ...vcc.compaction.details, hybridMemory: index.record } },
-    };
+    const compaction = { ...vcc.compaction, ...(taken.usage ? { usage: taken.usage } : {}), details: { ...vcc.compaction.details, hybridMemory: index.record } };
+    return { compaction: withStateSummary(compaction, index.record) };
   }
   const writer = writerFor(pi, ctx);
   if (!writer) {
     notify(ctx, `vcc-hybrid: ${turns}; state index skipped: no session model is selected.`, "warning");
-    return { compaction: vcc.compaction };
+    return { compaction: withStateSummary(vcc.compaction, latestState(branchEntries)) };
   }
   try {
     const compaction = await addState(
@@ -254,7 +256,7 @@ async function compact(
     notify(ctx, `vcc-hybrid: ${turns}; state index ${describeState(record)}.`, record.status === "failed" ? "warning" : "info");
     // Writes ahead that this compaction did not use were still paid for.
     const usage = addUsage(taken.usage, compaction.usage);
-    return { compaction: { ...compaction, ...(usage ? { usage } : {}) } };
+    return { compaction: withStateSummary({ ...compaction, ...(usage ? { usage } : {}) }, record) };
   } catch (error) {
     if (event.signal.aborted) return { cancel: true };
     throw error;

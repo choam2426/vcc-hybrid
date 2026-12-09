@@ -2,6 +2,7 @@ import { createJiti } from "jiti";
 import { SessionManager } from "@earendil-works/pi-coding-agent";
 
 export const jiti = createJiti(import.meta.url);
+const { withStateSummary } = await jiti.import("../extension/state.ts");
 
 const zeroUsage = () => ({
   input: 0,
@@ -16,7 +17,9 @@ export function usage(input, output) {
   return { ...zeroUsage(), input, output, totalTokens: input + output };
 }
 
-export const user = (text) => ({ role: "user", content: text, timestamp: 1 });
+let clock = 1;
+/** Pi stamps each message with the time it was made, so no two user messages share one. */
+export const user = (text) => ({ role: "user", content: text, timestamp: clock++ });
 export const assistant = (text) => ({
   role: "assistant",
   content: [{ type: "text", text }],
@@ -97,6 +100,8 @@ export const base = (firstKeptEntryId) => ({
   details: { compactor: "vcc-hybrid" },
 });
 
-export function compactInto(manager, compaction) {
+/** Saves the compaction as the extension returns it to Pi: the index ends the summary. */
+export function compactInto(manager, result) {
+  const compaction = withStateSummary(result, result.details?.hybridMemory);
   manager.appendCompaction(compaction.summary, compaction.firstKeptEntryId, compaction.tokensBefore, compaction.details, true);
 }

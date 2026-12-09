@@ -1,28 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { jiti, user } from "./helpers.mjs";
+import { jiti } from "./helpers.mjs";
 
-const { checkCitations, resolveQuotes, withNumber } = await jiti.import("../extension/refs.ts");
+const { checkCitations, resolveQuotes } = await jiti.import("../extension/refs.ts");
 
 const upTo = (max) => (n) => n <= max;
-
-describe("withNumber", () => {
-  it("appends the number as its own block and leaves the text as it was", () => {
-    assert.deepEqual(withNumber(user("hello"), 12).content, [{ type: "text", text: "hello" }, { type: "text", text: "[#12]" }]);
-    const result = { role: "toolResult", toolCallId: "c", toolName: "read", content: [{ type: "text", text: "out" }], isError: false, timestamp: 1 };
-    assert.deepEqual(withNumber(result, 3).content, [{ type: "text", text: "out" }, { type: "text", text: "[#3]" }]);
-    assert.deepEqual(withNumber({ ...result, content: [] }, 3).content, [{ type: "text", text: "[#3]" }]);
-  });
-
-  it("replaces a number copied in from another message", () => {
-    const copied = { role: "user", content: [{ type: "text", text: "again" }, { type: "text", text: "[#4]" }], timestamp: 1 };
-    assert.deepEqual(withNumber(copied, 9).content, [{ type: "text", text: "again" }, { type: "text", text: "[#9]" }]);
-  });
-
-  it("does not number assistant messages", () => {
-    assert.equal(withNumber({ role: "assistant", content: [{ type: "text", text: "a" }] }, 1), undefined);
-  });
-});
 
 describe("resolveQuotes", () => {
   const find = (quote) => ({ "the plan is approved": 8, "ran npm test, all green": 11 })[quote];

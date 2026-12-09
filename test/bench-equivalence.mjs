@@ -4,8 +4,8 @@ import { basename, dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { isDeepStrictEqual, parseArgs } from "node:util";
 import { createJiti } from "jiti";
-import { buildSessionProjection, convertToLlm, DEFAULT_COMPACTION_SETTINGS, getLatestCompactionEntry } from "@earendil-works/pi-coding-agent";
-import { withHybridCompaction, withMemoryIndex } from "../bench/hybrid-compaction.mjs";
+import { buildSessionProjection, convertToLlm, DEFAULT_COMPACTION_SETTINGS } from "@earendil-works/pi-coding-agent";
+import { withHybridCompaction } from "../bench/hybrid-compaction.mjs";
 import { evidenceStateGuidance } from "../bench/pi-baseline.mjs";
 
 const { values, positionals } = parseArgs({
@@ -202,13 +202,6 @@ async function checkCompactions(file, entries) {
       check(where, "retained input equals visible text after stored boundary", isDeepStrictEqual(retained, expected.length ? expected : undefined));
     }
     check(where, "state text equals stored", withMemory.details.hybridMemory.text === storedMemory.text);
-
-    const branchWith = [...branch, { ...stored, details: withMemory.details }];
-    const messages = [{ role: "compactionSummary", summary: ours.compaction.summary, timestamp: 1 }, { role: "user", content: "next", timestamp: 2 }];
-    const benchMessages = withMemoryIndex(messages, getLatestCompactionEntry([...branch, stored]));
-    // The bench adapter keeps the v0.1.0 heading; only the heading differs.
-    const ourMessages = JSON.stringify(state.withState(messages, branchWith)).replace(JSON.stringify(state.STATE_HEADING).slice(1, -1), "[Evidence Index]");
-    check(where, "context equals bench", ourMessages === JSON.stringify(benchMessages));
   }
 }
 

@@ -1,28 +1,8 @@
-import type { AgentMessage } from "@earendil-works/pi-agent-core";
-import type { ImageContent, TextContent } from "@earendil-works/pi-ai";
-
-type Block = TextContent | ImageContent;
-
 const NUMBER_BLOCK = /^\[#(\d+)\]$/;
 const WIDE_RANGE = 5;
 
 export const isNumberBlock = (part: { type: string; text?: string }): boolean =>
   part.type === "text" && NUMBER_BLOCK.test(part.text ?? "");
-
-/**
- * The message with its recall number as a trailing text block of its own, so
- * the original text stays byte-identical. Only user and tool-result messages
- * are numbered: assistant content carries provider signatures. A block copied
- * in from an older message is replaced, so no two messages share a number.
- */
-export function withNumber(message: AgentMessage, number: number): AgentMessage | undefined {
-  if (message.role !== "user" && message.role !== "toolResult") return undefined;
-  const blocks: Block[] = typeof message.content === "string" ? [{ type: "text", text: message.content }] : [...message.content];
-  const last = blocks.at(-1);
-  if (last && isNumberBlock(last)) blocks.pop();
-  blocks.push({ type: "text", text: `[#${number}]` });
-  return { ...message, content: blocks } as AgentMessage;
-}
 
 export interface CitationReport {
   text: string;

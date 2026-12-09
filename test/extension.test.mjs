@@ -213,7 +213,7 @@ describe("compaction", () => {
     const reg = registry(() => "- x");
     const { handlers } = load();
     const { ctx } = context(manager, reg);
-    handlers.before_provider_request({ type: "before_provider_request", payload: { messages: [{ role: "user", content: "turn 0 question about subject0" }] } }, ctx);
+    handlers.before_provider_request({ type: "before_provider_request", payload: { messages: [{ role: "user", content: [{ type: "text", text: "turn 0 question about subject0" }, { type: "text", text: "[#0]" }] }] } }, ctx);
     const { compaction } = await handlers.session_before_compact(compactEvent(manager), ctx);
 
     assert.deepEqual(reg.calls.map((call) => call.live), [true]);
@@ -225,7 +225,7 @@ describe("compaction", () => {
     const reg = registry(() => "- x");
     const { handlers } = load();
     const { ctx } = context(manager, reg);
-    handlers.before_provider_request({ type: "before_provider_request", payload: { messages: [{ role: "user", content: "It is 09:41. turn 0 question about subject0" }] } }, ctx);
+    handlers.before_provider_request({ type: "before_provider_request", payload: { messages: [{ role: "user", content: [{ type: "text", text: "It is 09:41. turn 0 question about subject0" }, { type: "text", text: "[#0]" }] }] } }, ctx);
     const { compaction } = await handlers.session_before_compact(compactEvent(manager), ctx);
 
     assert.deepEqual(reg.calls.map((call) => call.live), [true, false]);
@@ -364,9 +364,7 @@ describe("writing ahead", () => {
     const record = compaction.details.hybridMemory;
     assert.deepEqual([record.status, record.text, record.coveredThrough], ["ready", "- subject0 — decided (#0)", ids[7]]);
     assert.deepEqual([record.written.ahead, record.written.request, record.asOf], [true, "live", 7]);
-    manager.appendCompaction(compaction.summary, compaction.firstKeptEntryId, compaction.tokensBefore, compaction.details, true);
-    const sent = handlers.context({ type: "context", messages: manager.buildSessionContext().messages }, ctx).messages;
-    assert.match(sent.find((m) => m.customType === "vcc-hybrid-memory-index").content, /^\[State Index\] \(as of #7; later messages are newer\)\n- subject0/);
+    assert.match(compaction.summary, /\n\n\[State Index\] \(as of #7; later messages are newer\)\n- subject0 — decided \(#0\)$/);
     assert.deepEqual(compaction.usage, usage(100, 10));
     assert.match(compaction.summary, /subject3/);
     assert.doesNotMatch(compaction.summary, /subject4/);
@@ -529,26 +527,59 @@ describe("writing ahead", () => {
 });
 
 describe("message numbers", () => {
-  it("numbers user and tool-result messages with the number recall will give them", () => {
+  const toolResult = (id, text) => ({ role: "toolResult", toolCallId: id, toolName: "read", content: [{ type: "text", text }], isError: false, timestamp: 1 });
+  const request = (handlers, manager, ctx) =>
+    handlers.context_with_system({ type: "context_with_system", messages: manager.buildSessionProjection().messages }, ctx).messages;
+  const number = (message) => (typeof message.content === "string" ? undefined : message.content.at(-1).text.match(/^\[#(\d+)\]$/)?.[1]);
+
+  it("numbers user and tool-result messages in the request with the number recall gives them, and saves none", () => {
     const { manager } = session(2);
+    manager.appendMessage(user("next question"));
+    manager.appendMessage(assistant("calling a tool"));
+    manager.appendMessage(toolResult("c", "output"));
     const { handlers } = load();
     const { ctx } = context(manager, registry(() => ""));
 
-    const numbered = handlers.message_end({ type: "message_end", message: user("next question") }, ctx);
-    assert.deepEqual(numbered.message.content, [{ type: "text", text: "next question" }, { type: "text", text: "[#4]" }]);
-    manager.appendMessage(numbered.message);
-    manager.appendMessage(assistant("calling a tool"));
-    const result = { role: "toolResult", toolCallId: "c", toolName: "read", content: [{ type: "text", text: "output" }], isError: false, timestamp: 1 };
-    assert.equal(handlers.message_end({ type: "message_end", message: result }, ctx).message.content.at(-1).text, "[#6]");
-    assert.equal(handlers.message_end({ type: "message_end", message: assistant("answer") }, ctx), undefined);
+    const sent = request(handlers, manager, ctx);
+    assert.deepEqual(sent.map(number), ["0", undefined, "2", undefined, "4", undefined, "6"]);
+    assert.deepEqual(sent[4].content, [{ type: "text", text: "next question" }, { type: "text", text: "[#4]" }]);
+    assert.ok(manager.getEntries().every((entry) => entry.type !== "message" || number(entry.message) === undefined));
   });
 
-  it("keeps the numbers out of the summary", async () => {
+  it("keeps the number of a message whose content was edited", () => {
+    const { manager } = session(1);
+    manager.appendMessage(assistant("calling a tool"));
+    const id = manager.appendMessage(toolResult("c", "long output"));
+    manager.appendContextEdit(id, { content: [{ type: "text", text: "pruned" }] });
+    const { handlers } = load();
+    const sent = request(handlers, manager, context(manager, registry(() => "")).ctx);
+    assert.deepEqual(sent.at(-1).content, [{ type: "text", text: "pruned" }, { type: "text", text: "[#3]" }]);
+  });
+
+  it("leaves two user messages with one timestamp unnumbered rather than guess", () => {
+    const { manager } = session(1);
+    manager.appendMessage({ role: "user", content: "same moment a", timestamp: 7 });
+    manager.appendMessage({ role: "user", content: "same moment b", timestamp: 7 });
+    const { handlers } = load();
+    const sent = request(handlers, manager, context(manager, registry(() => "")).ctx);
+    assert.deepEqual(sent.map(number), ["0", undefined, undefined, undefined]);
+  });
+
+  it("does not number a message saved with its number again", () => {
+    const { manager } = session(1);
+    manager.appendMessage({ role: "user", content: [{ type: "text", text: "saved by 0.2.0" }, { type: "text", text: "[#2]" }], timestamp: 9 });
+    const { handlers } = load();
+    const sent = request(handlers, manager, context(manager, registry(() => "")).ctx);
+    assert.deepEqual(sent[2].content, [{ type: "text", text: "saved by 0.2.0" }, { type: "text", text: "[#2]" }]);
+  });
+
+  it("keeps numbers saved by 0.2.0 out of the summary", async () => {
     const { manager } = session(1);
     const { handlers } = load();
     const { ctx } = context(manager, registry(() => "- done"));
     for (let i = 0; i < 4; i++) {
-      manager.appendMessage(handlers.message_end({ type: "message_end", message: user(`numbered question ${i}`) }, ctx).message);
+      const at = manager.getEntries().length;
+      manager.appendMessage({ role: "user", content: [{ type: "text", text: `numbered question ${i}` }, { type: "text", text: `[#${at}]` }], timestamp: 100 + i });
       manager.appendMessage(assistant(`numbered answer ${i}`));
     }
     const result = await handlers.session_before_compact(compactEvent(manager, { customInstructions: "keep:1" }), ctx);
@@ -558,19 +589,38 @@ describe("message numbers", () => {
   });
 });
 
-describe("context", () => {
-  it("adds the latest state index after the compaction summary", async () => {
+describe("state index in the summary", () => {
+  const compactWith = async (handlers, manager, ctx, previousSummary) => {
+    const preparation = { tokensBefore: 50_000, previousSummary, fileOps: fileOps(), settings: DEFAULT_COMPACTION_SETTINGS };
+    const { compaction } = await handlers.session_before_compact(compactEvent(manager, { preparation }), ctx);
+    manager.appendCompaction(compaction.summary, compaction.firstKeptEntryId, compaction.tokensBefore, compaction.details, true);
+    return compaction;
+  };
+
+  it("ends the summary, so the session holds what the model reads, and the next summary does not carry it", async () => {
+    const { manager } = session(4);
+    const answers = ["- first index line", "- second index line"];
+    const { handlers } = load();
+    const { ctx } = context(manager, registry(() => answers.shift()));
+    const first = await compactWith(handlers, manager, ctx);
+    assert.match(first.summary, /\n\n\[State Index\]\n- first index line$/);
+    assert.ok(manager.buildSessionProjection().messages.some((m) => m.role === "compactionSummary" && m.summary.endsWith("- first index line")));
+
+    appendTurns(manager, 4, 4);
+    const second = await compactWith(handlers, manager, ctx, first.summary);
+    assert.match(second.summary, /\n\n\[State Index\]\n- second index line$/);
+    assert.equal(second.summary.match(/\[State Index\]/g).length, 1);
+    assert.doesNotMatch(second.summary, /first index line/);
+  });
+
+  it("carries the previous index into the summary when no writer is selected", async () => {
     const { manager } = session(4);
     const { handlers } = load();
-    const { ctx } = context(manager, registry(() => "- latest"));
-    const { compaction } = await handlers.session_before_compact(compactEvent(manager), ctx);
-    manager.appendCompaction(compaction.summary, compaction.firstKeptEntryId, compaction.tokensBefore, compaction.details, true);
-    appendTurns(manager, 4, 1);
-    const { messages } = manager.buildSessionProjection();
-    const { messages: out } = handlers.context({ messages }, ctx);
-    const at = out.findIndex((m) => m.role === "compactionSummary");
-    assert.equal(out[at + 1].customType, "vcc-hybrid-memory-index");
-    assert.equal(out[at + 1].content, "[State Index]\n- latest");
+    const first = await compactWith(handlers, manager, context(manager, registry(() => "- kept line")).ctx);
+    appendTurns(manager, 4, 4);
+    const second = await compactWith(handlers, manager, context(manager, registry(() => "- unused"), { model: undefined }).ctx, first.summary);
+    assert.match(second.summary, /\n\n\[State Index\]\n- kept line$/);
+    assert.equal(second.summary.match(/\[State Index\]/g).length, 1);
   });
 });
 
@@ -642,6 +692,9 @@ describe("fork", () => {
       const ctx = await fork(loaded, manager);
       const result = await loaded.tools.vcc_hybrid_recall.execute("call", { expand: [5] }, undefined, undefined, ctx);
       assert.match(result.content[0].text, new RegExp(cited));
+      const sent = loaded.handlers.context_with_system({ type: "context_with_system", messages: manager.buildSessionProjection().messages }, ctx).messages;
+      const question = sent.find((m) => m.role === "user" && m.content[0]?.text === "kept 4 question about subject4");
+      assert.equal(question.content.at(-1).text, "[#10]");
 
       manager.appendMessage(user("after the fork"));
       manager.appendMessage(assistant("noted"));

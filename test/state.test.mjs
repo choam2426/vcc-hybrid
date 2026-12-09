@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { appendTurns, base, compactInto, jiti, model, registry, session, usage, user, writer } from "./helpers.mjs";
 
 const state = await jiti.import("../extension/state.ts");
-const { addState, latestState, sessionWriter, withState, writeIndex, stateIndexPrompt, STATE_HEADING } = state;
+const { addState, latestState, sessionWriter, writeIndex, stateIndexPrompt, STATE_HEADING } = state;
 
 const signal = () => new AbortController().signal;
 /** The stored record without the write timing, which differs per run. */
@@ -314,7 +314,7 @@ describe("addState with the live conversation", () => {
     assert.equal(result.details.hybridMemory.written.request, "live");
   });
 
-  it("points at the current index, which is already in the conversation", async () => {
+  it("points at the current index at the end of the summary, and numbers the conversation", async () => {
     const { manager, ids } = session(2);
     compactInto(manager, await live(manager, ids[2], registry(() => "- first (#0)")));
     const later = appendTurns(manager, 2, 2);
@@ -322,9 +322,22 @@ describe("addState with the live conversation", () => {
     await live(manager, later[2], reg);
 
     const { messages } = reg.calls[0].context;
-    assert.equal(messages.filter((m) => typeof m.content !== "string" && m.content.some((part) => part.text?.startsWith(`${STATE_HEADING}\n- first (#0)`))).length, 1);
-    assert.match(messages.at(-1).content, /The current index is the earlier message that starts with \[State Index\]/);
+    const texts = messages.map((m) => (typeof m.content === "string" ? m.content : m.content.map((part) => part.text ?? "").join("")));
+    assert.equal(texts.filter((text) => text.includes(`${STATE_HEADING}\n- first (#0)`)).length, 1);
+    assert.match(messages.at(-1).content, /The current index ends the summary, under \[State Index\]/);
     assert.doesNotMatch(messages.at(-1).content, /removed before any index covered them/);
+    assert.ok(texts.some((text) => text.endsWith("turn 2 question about subject2[#4]")));
+  });
+
+  it("gives the current index in the instruction when the summary does not end with it", async () => {
+    const { manager, ids } = session(2);
+    const first = await live(manager, ids[2], registry(() => "- first (#0)"));
+    manager.appendCompaction(first.summary, first.firstKeptEntryId, first.tokensBefore, first.details, true);
+    const later = appendTurns(manager, 2, 2);
+    const reg = registry(() => "- first (#0)\n- second (#4)");
+    await live(manager, later[2], reg);
+
+    assert.match(reg.calls[0].context.messages.at(-1).content, /The current index:\n- first \(#0\)\n\nReturn the complete new index/);
   });
 
   it("says so when every message leaves", async () => {
@@ -447,26 +460,18 @@ describe("writeIndex ahead of the compaction", () => {
 
     const failed = await compact(manager, appendTurns(manager, 4, 1)[0], registry(() => { throw new Error("503 Service Unavailable"); }));
     assert.deepEqual([failed.details.hybridMemory.status, failed.details.hybridMemory.asOf], ["failed", 5]);
-    const sent = withState([{ role: "compactionSummary", summary: "s", timestamp: 1 }], manager.getBranch());
-    assert.match(sent[1].content, /^\[State Index\] \(as of #5; later messages are newer\)\n- x/);
+    const summary = manager.getBranch().findLast((entry) => entry.type === "compaction").summary;
+    assert.match(summary, /\n\n\[State Index\] \(as of #5; later messages are newer\)\n- x \(#5\)$/);
 
     const written = await compact(manager, appendTurns(manager, 5, 1)[0], registry(() => "- x (#5)\n- y (#7)"));
     assert.equal(written.details.hybridMemory.asOf, undefined);
   });
 });
 
-describe("withState", () => {
-  const messages = [
-    { role: "compactionSummary", summary: "s", timestamp: 5 },
-    { role: "user", content: "next", timestamp: 6 },
-  ];
-
-  it("puts the latest index right after the compaction summary", async () => {
+describe("latestState", () => {
+  it("reads the latest index vcc-hybrid recorded", async () => {
     const { manager, ids } = session(2);
     await compact(manager, ids[2], registry(() => "- latest"));
-    const out = withState(messages, manager.getBranch());
-    assert.equal(out.length, 3);
-    assert.deepEqual(out[1], { role: "custom", customType: "vcc-hybrid-memory-index", display: false, content: `${STATE_HEADING}\n- latest`, timestamp: 5 });
     assert.equal(latestState(manager.getBranch()).text, "- latest");
   });
 
@@ -476,10 +481,6 @@ describe("withState", () => {
     assert.equal(latestState(manager.getBranch()), undefined);
   });
 
-  it("leaves the context alone without an index", () => {
-    const { manager } = session(1);
-    assert.equal(withState(messages, manager.getBranch()), messages);
-  });
 });
 
 describe("sessionWriter", () => {
