@@ -1,6 +1,7 @@
 {
+  "evidence": ["From source messages to a state index","#1  User instruction","Leave the DB schema alone.","#15  Test output","logout: expected 200, got 500","[State Index]  ·  as of #15","– Keep the database schema unchanged (#1)","– Logout test failed (#15)"],
   "capacity": [
-    "A   Full window · tokens",
+    "Where background compact starts in a 272K window",
     "Conversation through #15",
     "Reserve",
     "B   From #15 onward · time",

@@ -20,6 +20,10 @@ If a summary leaves out the answer, the agent can search the original messages. 
 
 Each line records **the last known state of one topic and the message that supports it**. For example, `- Logout test failed (#15)` gives the result; opening #15 gives the exact error. Messages that arrived after the index was written are newer evidence.
 
+![A schema constraint and a test failure become two index entries, each pointing to its original message.](docs/charts/index-sources.svg)
+
+**Figure 1. The index points into the log; it doesn't duplicate it.** The first line settles whether the schema can change. The second doesn't say which HTTP status the test received. Rather than searching the session for “logout,” the agent can open #15 and read the exact value: `500`.
+
 ## How it works
 
 ### What the next turn sees
@@ -32,7 +36,7 @@ Compaction replaces older conversation in the model's input, not in the session 
 
 ![Three snapshots of the same 272K window: nearly full, compacted into a summary, index and recent messages, then filling again as new turns arrive.](docs/charts/compaction.svg)
 
-**Figure 1. Compaction reduces usage, not the size of the window.** At #17 the index still reports the logout failure as of #15, but the retained output says `12 passed` at #17. New questions, replies and tool results append after it, starting at #18. When usage reaches the threshold again, the cycle repeats. All three bars use the same 272K window as Figure 2. Only conversation content is shown; segment sizes after compaction are illustrative.
+**Figure 2. Compaction reduces usage, not the size of the window.** At #17 the index still reports the logout failure as of #15, but the retained output says `12 passed` at #17. New questions, replies and tool results append after it, starting at #18. When usage reaches the threshold again, the cycle repeats. All three bars use the same 272K window as Figure 3. Only conversation content is shown; segment sizes after compaction are illustrative.
 
 ### When does background compact start?
 
@@ -40,13 +44,15 @@ Compaction replaces older conversation in the model's input, not in the session 
 
 The writer sends the current conversation (including the previous index) to the session model at the session's thinking level, with one extra instruction: return the complete updated index. This is a separate call; its instruction and reply do not become conversation turns. The agent keeps working, so messages that arrive after the snapshot are not in that index.
 
-![Parallel timelines: the agent continues after the snapshot, reaches the compaction threshold, waits for the writer to finish, then resumes with the compacted context.](docs/charts/compaction-timing.svg)
+![The writer can start around 226K, before the 256K compaction threshold in a 272K window.](docs/charts/compaction-threshold.svg)
 
-**Figure 2. Tokens above, time below.** The upper bar spans a 272K window. Reserving about 16K puts the compaction threshold near 256K. With a 30K head start, the writer can launch at a turn boundary from about 226K onward. In this example #15 is the last message at launch: the writer sees the current conversation **through #15**, not just messages starting at #15. The 30K margin is not a retention budget.
+**Figure 3. Writing and compaction start at different points.** The bar spans a 272K window. Reserving about 16K puts the compaction threshold near 256K. With a 30K head start, the writer can launch at a turn boundary from about 226K onward. In this example #15 is the last message at launch: the writer sees the current conversation **through #15**, not just messages starting at #15. The 30K margin is not a retention budget.
 
 ### What if compaction starts before the writer finishes?
 
-The lower panel zooms in on the same run from #15. At #17 the agent reaches the threshold and waits for the existing write; it does not launch a second one. The finished index still describes the conversation as of #15, so the result at #17 remains in the recent messages in Figure 1.
+![The agent works alongside the writer until #17, then waits for the existing request to finish.](docs/charts/compaction-timing.svg)
+
+**Figure 4. Compaction waits for the existing request.** The timeline zooms in on the same run from #15. At #17 the agent reaches the threshold and waits for the existing write; it does not launch a second one. The finished index still describes the conversation as of #15, so the result at #17 remains in the recent messages in Figure 2.
 
 | At compaction | What happens |
 |---|---|
@@ -55,6 +61,10 @@ The lower panel zooms in on the same run from #15. At #17 the agent reaches the 
 | No usable index | Write at compaction. This also applies when a requested focus changes what the index should emphasize, or the cut would remove messages the index never saw. |
 
 If background compact fails, the extension can retry once on a later turn before compaction. If the update at compaction also fails, the extension keeps the previous index and its coverage marker, so a later update can revisit the missed messages.
+
+### What changes on the next compaction?
+
+At the next update the writer reads the previous index alongside the current conversation. With #17 in view, it can revise “Logout test failed (#15)” to “Logout test passes after the fix (#15, #17).” The schema constraint still holds. The new index **replaces** the old one; the agent doesn't inherit two indexes that disagree about the latest result.
 
 To keep two recent user turns explicitly, use `/compact keep:2`. To emphasize a topic, use a prompt such as `/compact focus on deployment constraints`. See the [method](docs/method.md) for thresholds and failure handling.
 
@@ -116,20 +126,6 @@ Each arm ran all 35 million-token conversations once with GPT-6.1 Terra at mediu
 | `vcc-hybrid` | $0.150 | 118 s | $0.0169 | 9.8 s |
 
 The hybrid outscored Pi default on 31 of 35 conversations. It outscored `pi-vcc` on 22, which did not meet the sign-test threshold. Compaction took longer than with `pi-vcc`, but the hybrid made fewer recalls and averaged 9.8 rather than 14.3 seconds per answer. [Category scores and paired comparisons](results/beam-1m/README.md)
-
-## Check locally
-
-```sh
-mise install
-mise exec -- npm ci --ignore-scripts
-mise exec -- npm run typecheck
-mise exec -- npm test
-mise exec -- npm run pi:vanilla -- --version
-mise exec -- npm run pi:vcc -- --version
-mise exec -- npm run bench:practice -- --dry-run
-```
-
-Both version checks use Pi 1.6.0 from the [lockfile](package-lock.json). `pi:vanilla` loads no extension; `pi:vcc` loads only `@sting8k/pi-vcc` 0.12.0. The [bench adapter](bench/hybrid-compaction.mjs) connects the hybrid to the [Pi runner](bench/pi-baseline.mjs). The dry run checks the compaction, recall and grading path on one case with a mock model. It downloads data and scorer dependencies on first use but makes no paid model calls. Mock scores are not performance results. [Verification details](docs/method.md#verification) distinguish unit tests, session replay and real-model tests.
 
 ## License
 

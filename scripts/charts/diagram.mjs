@@ -28,28 +28,45 @@ ${label(24,300,"0",14,muted)}${label(windowX(256)-134,300,d.threshold,14,muted)}
 ${key(24,blue,d.summary)}${key(201,orange,d.index)}${key(410,raw,d.tail)}${key(680,"#c8d2d7",d.reserve)}
 </svg>\n`;
 }
-function timeline([title, snapshot, threshold, ready, agent, work, wait, compact, resume, writer, write, time],
-  [capacity, history, , zoom, margin, reserved]) {
-  const bar = (x, y, w, color, caption) => rect(x,y,w,40,color,color,4) + label(x+12,y+26,caption,17,"white",true);
-  const guide = (x, caption) => label(x,243,caption,15,muted,true) + `<path d="M${x} 251V381" stroke="#697b84" stroke-dasharray="4 4"/>`;
+function panel(title,height,body) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="912" height="${height}" viewBox="0 0 912 ${height}" font-family="${FONT}" role="img" aria-labelledby="title"><title id="title">${esc(title)}</title>
+${rect(1,1,910,height-2,"#f8faf9","#d5dce0",9)}${label(24,35,title,20,ink,true)}
+${body}</svg>\n`;
+}
+
+function evidence([title, older, decision, result, failed, index, constraint, status]) {
+  const card = (x,y,w,h) => rect(x,y,w,h,"white","#bac5cb",6);
+  return panel(title,224,
+    card(24,55,295,69)+label(38,81,older,15,blue,true)+label(38,106,decision)+
+    card(24,139,295,69)+label(38,165,result,15,blue,true)+label(38,190,failed)+
+    stroke("M320 90h44v42h28 M320 173h44v-41 M384 126l8 6-8 6",muted)+
+    card(398,70,488,128)+label(417,100,index,17,orange,true)+
+    label(417,139,constraint)+label(417,173,status));
+}
+
+function capacity([title, history, , , margin, reserved]) {
   const x = windowX;
   const segment = (lo,hi,color) => rect(x(lo),93,x(hi)-x(lo),30,color,color,0);
   const tick = (k,dx,value) => stroke(`M${x(k)} 87v6`,muted) + label(x(k)+dx,80,value,14,ink,true);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="912" height="400" viewBox="0 0 912 400" font-family="${FONT}" role="img" aria-labelledby="title desc"><title id="title">${esc(title)}</title><desc id="desc">${esc(capacity)}: 0 → #15 (~226K) → #17 (~256K) → 272K. ${esc(reserved)}.</desc>
-${rect(1,1,910,398,"#f8faf9","#d5dce0",9)}${label(24,38,capacity,20,ink,true)}
-${segment(0,226,blue)}${segment(226,256,orange)}${segment(256,272,"#c8d2d7")}
+  return panel(title,166,`${segment(0,226,blue)}${segment(226,256,orange)}${segment(256,272,"#c8d2d7")}
 ${tick(0,0,"0")}${tick(226,-80,"#15 · ~226K")}${tick(256,-65,"#17 · ~256K")}${tick(272,-30,"272K")}
 ${label(36,114,history,16,"white",true)}${label(x(226)+7,114,margin,13,"white",true)}
-${stroke(`M${x(264)} 124v13h-16`,muted)}${label(x(264)-116,153,reserved,15,muted)}
-${label(24,200,zoom,20,ink,true)}${label(810,200,time,16,muted)}
-${guide(184,"#15 · "+snapshot)}${guide(450,"#17 · "+threshold)}${guide(668,ready)}
-${label(24,296,agent,18,ink,true)}${bar(184,270,266,blue,work)}${bar(450,270,218,"#536570",wait)}${bar(668,270,105,teal,compact)}${bar(773,270,115,blue,resume)}
-${label(24,365,writer,18,ink,true)}${bar(184,339,484,orange,write)}${stroke("M668 354V317m-6 7 6-7 6 7",orange)}
-</svg>\n`;
+${stroke(`M${x(264)} 124v13h-16`,muted)}${label(x(264)-116,153,reserved,15,muted)}`);
+}
+
+function timeline([title, snapshot, threshold, ready, agent, work, wait, compact, resume, writer, write, time]) {
+  const bar = (x,y,w,color,caption) => rect(x,y,w,40,color,color,4)+label(x+12,y+26,caption,17,"white",true);
+  const guide = (x,caption) => label(x,78,caption,15,muted,true)+`<path d="M${x} 86V218" stroke="#697b84" stroke-dasharray="4 4"/>`;
+  return panel(title,240,`${label(810,35,time,16,muted)}${guide(184,"#15 · "+snapshot)}${guide(450,"#17 · "+threshold)}${guide(668,ready)}
+${label(24,132,agent,18,ink,true)}${bar(184,106,266,blue,work)}${bar(450,106,218,"#536570",wait)}${bar(668,106,105,teal,compact)}${bar(773,106,115,blue,resume)}
+${label(24,201,writer,18,ink,true)}${bar(184,175,484,orange,write)}${stroke("M668 190V153m-6 7 6-7 6 7",orange)}`);
 }
 
 for (const lang of ["en", "ko"]) {
   const data = JSON.parse(readFileSync(new URL(`diagram.${lang}.json`, import.meta.url)));
-  writeFileSync(new URL(`../../docs/charts/compaction-timing${lang === "ko" ? "-ko" : ""}.svg`, import.meta.url), timeline(data.timing, data.capacity));
+  const suffix = lang === "ko" ? "-ko" : "";
+  writeFileSync(new URL(`../../docs/charts/index-sources${suffix}.svg`, import.meta.url), evidence(data.evidence));
+  writeFileSync(new URL(`../../docs/charts/compaction-threshold${suffix}.svg`, import.meta.url), capacity(data.capacity));
+  writeFileSync(new URL(`../../docs/charts/compaction-timing${lang === "ko" ? "-ko" : ""}.svg`, import.meta.url), timeline(data.timing));
   writeFileSync(new URL(`../../docs/charts/compaction${lang === "ko" ? "-ko" : ""}.svg`, import.meta.url), figure(data));
 }
