@@ -30,9 +30,9 @@ Compaction replaces older conversation in the model's input, not in the session 
 2. **State index.** Immediately after the summary, `[State Index]` records decisions, constraints and progress by topic, with source message numbers. The model sees the latest index on this branch, not a stack of earlier indexes. It can open a cited original with `vcc_hybrid_recall`.
 3. **Recent conversation.** Pi includes the retained messages themselves, including tool results. When compaction uses an index written ahead, **everything after the last message the writer saw stays here**. Earlier recent turns can stay too.
 
-![Two paths derive a summary and an index from session history; newer messages pass directly into the next model input.](docs/charts/compaction.svg)
+![Three snapshots of the same 272K window: nearly full, compacted into a summary, index and recent messages, then filling again as new turns arrive.](docs/charts/compaction.svg)
 
-**Figure 1.** The index says the logout test failed as of #15. The retained test output at #17 says `12 passed`. The agent can answer from #17 without searching; it only needs recall for details no longer in view.
+**Figure 1. Compaction reduces usage, not the size of the window.** At #17 the index still reports the logout failure as of #15, but the retained output says `12 passed` at #17. New questions, replies and tool results append after it, starting at #18. When usage reaches the threshold again, the cycle repeats. All three bars use the same 272K window as Figure 2. Only conversation content is shown; segment sizes after compaction are illustrative.
 
 ### When does the background write start?
 
