@@ -33,7 +33,7 @@ Each line records **the last known state of one topic and the message that suppo
 Compaction replaces older conversation in the model's input, not in the session log. The conversation portion of the next request has three parts, in order:
 
 1. **VCC rule-based summary.** The extension uses summary code derived from [`pi-vcc`](https://github.com/sting8k/pi-vcc), a Pi implementation inspired by [VCC](https://github.com/lllyasviel/VCC). It extracts files, commands and user requests from older messages. No model call is needed for this part.
-2. **State index.** Immediately after the summary, `[State Index]` records decisions, constraints and progress by topic, with source message numbers. The model sees the latest index on this branch, not a stack of earlier indexes. It can open a cited original with `vcc_hybrid_recall`.
+2. **State index.** At the end of the summary, `[State Index]` records decisions, constraints and progress by topic, with source message numbers. The model sees the latest index on this branch, not a stack of earlier indexes. It can open a cited original with `vcc_hybrid_recall`.
 3. **Recent conversation.** Pi includes the retained messages themselves, including tool results. When compaction uses the index from background compact, **everything after the last message the writer saw stays here**. Earlier recent turns can stay too.
 
 ![Three snapshots of the same 272K window: nearly full, compacted into a summary, index and recent messages, then filling again as new turns arrive.](docs/charts/compaction.svg)

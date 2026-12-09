@@ -126,6 +126,11 @@ async function run(name, { commands, compaction, manual, ahead, window = 200_000
         if (!["system", "tools", "messages"].includes(key)) assert.deepEqual(writer[key], agent[key], `${name}: ${key}`);
       }
     }
+    // Requests carry message numbers; the session file does not.
+    assert.match(textOf(mock.requests[0].messages[0]), /\[#\d+\]$/, `${name}: first request numbers the prompt`);
+    const saved = entries.filter((entry) => entry.type === "message" && entry.message.role !== "assistant");
+    assert.ok(saved.every((entry) => !/\[#\d+\]$/.test(textOf(entry.message))), `${name}: no number saved`);
+    assert.ok(compactions.every((entry) => entry.summary.includes("[State Index]")), `${name}: the index ends each summary`);
     // The last assistant message has no number; the quotation resolves to it.
     // An index written ahead is from before that message, so the quotation is dropped.
     assert.match(records.at(-1).text, ahead ? /^- Result$/m : /^- Result \(#\d+\)$/m, name);
