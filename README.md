@@ -12,7 +12,17 @@ pi install npm:vcc-hybrid
 
 Remove `pi-vcc` first if you use it: both extensions handle Pi's compaction. Then work as usual. To inspect the result, run `/compact` and open the index with `/vcc-hybrid state`.
 
-## What the next turn sees
+## Why a state index?
+
+If a summary leaves out the answer, the agent can search the original messages. But it has to know when to look, and a search can return an earlier decision instead of its replacement. Finding a failed test run doesn't establish that the test still fails.
+
+## The state index
+
+Each line records **the last known state of one topic and the message that supports it**. For example, `- Logout test failed (#15)` gives the result; opening #15 gives the exact error. Messages that arrived after the index was written are newer evidence.
+
+## How it works
+
+### What the next turn sees
 
 Compaction replaces older conversation in the model's input, not in the session log. The conversation portion of the next request has three parts, in order:
 
@@ -24,7 +34,7 @@ Compaction replaces older conversation in the model's input, not in the session 
 
 **Figure 1.** The index says the logout test failed as of #15. The retained test output at #17 says `12 passed`. The agent can answer from #17 without searching; it only needs recall for details no longer in view.
 
-## What runs in the background?
+### When does the background write start?
 
 **Only the index is written ahead.** The extension does not replace any messages while the agent is working. At the end of a completed turn, after its tool results are saved, it checks context usage. Pi's compaction threshold is the model's context window minus the reserved tokens. The writer can start one margin earlier: **30,000 tokens or 15% of the full window, whichever is smaller**.
 
@@ -32,7 +42,11 @@ The writer sends the current conversation (including the previous index) to the 
 
 ![Parallel timelines: the agent continues after the snapshot, reaches the compaction threshold, waits for the writer to finish, then resumes with the compacted context.](docs/charts/compaction-timing.svg)
 
-**Figure 2.** If Pi reaches the threshold *during* the write, compaction waits for that same request. It does not start a second writer just because the threshold was crossed.
+**Figure 2. Tokens above, time below.** The upper bar spans a 272K window. Reserving about 16K puts the compaction threshold near 256K. With a 30K head start, the writer can launch at a turn boundary from about 226K onward. In this example #15 is the last message at launch: the writer sees the current conversation **through #15**, not just messages starting at #15. The 30K margin is not a retention budget.
+
+### What if compaction starts before the writer finishes?
+
+The lower panel zooms in on the same run from #15. At #17 the agent reaches the threshold and waits for the existing write; it does not launch a second one. The finished index still describes the conversation as of #15, so the result at #17 remains in the recent messages in Figure 1.
 
 | At compaction | What happens |
 |---|---|
