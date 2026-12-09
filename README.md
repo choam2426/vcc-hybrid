@@ -2,46 +2,42 @@
 
 [한국어](README.ko.md)
 
-A method for compacting agent conversations: it adds a model-written **state index** to a rule-based summary. This repository contains the method's benchmark results and a [Pi](https://github.com/earendil-works/pi) extension for trying it.
+`vcc-hybrid` is a [Pi](https://github.com/earendil-works/pi) extension that keeps track of current decisions and their source messages when a long conversation is compacted.
 
-## Why
+## Install in Pi
 
-When a conversation outgrows the context window, the agent shortens older messages to make room. This is **compaction**. Claude Code, Codex and Pi **have a model write a summary** by default. The summary reads well, but details it leaves out are hard to get back.
-
-[VCC](https://github.com/lllyasviel/VCC) uses rules to organize conversation logs and lets the agent look up the original messages. Inspired by that approach, [`pi-vcc`](https://github.com/sting8k/pi-vcc) builds a summary without a model call. If the summary leaves out an answer, though, the agent has to recognize that it needs to look. On [CompactBench Practice](results/compactbench-practice/README.md#what-the-sessions-showed), default `pi-vcc` answered “not stated” 2,575 times when the answer was in the conversation. Of those, 2,234 came from question batches in which the agent never consulted the source.
-
-Even when the agent searches, **which messages it finds** matters. A search for the release date might turn up the original Friday plan but miss the message postponing it to Monday. The agent could then give an outdated answer despite having checked the source. `vcc-hybrid` records the current decision alongside the summary, with a reference to the message that supports it. The agent can answer from that record or go straight to the decision without having to find it again by search.
-
-## The state index
-
-`vcc-hybrid` keeps the rule-based summary and adds a state index next to it. The index is a list with one line per topic: the **current state** and the **number of the source message** it is based on. At each compaction a model reads the previous index and the messages being compacted, and rewrites the whole index.
-
-Say the team first planned a Friday release, then postponed it to Monday in message 412. The index would read:
-
-```
-Release date — moved to Monday; Friday plan cancelled (#412)
+```sh
+pi install npm:vcc-hybrid
 ```
 
-Asked "When is the release?" after compaction, the model can answer from this line. If it needs more detail, it opens message 412.
+Remove `pi-vcc` first if you use it: both extensions handle Pi's compaction. Then work as usual. To inspect the result, run `/compact` and open the index with `/vcc-hybrid state`.
 
-| | Model summary<br>(Claude Code, Codex, Pi default) | Rule-based summary<br>(`pi-vcc`) | Rule-based summary + state index<br>(`vcc-hybrid`) |
-|---|---|---|---|
-| How the summary is made | A model writes it | Extracted by rule | Summary extracted by rule; index written by a model |
-| Model call at compaction | Yes | No | Yes, to write the index |
-| What holds now | Up to the summarizing model | Not marked | One line per topic |
-| Compacted messages | Replaced by the summary | Searchable | Searchable, or opened by the number in the index |
+## What survives compaction?
 
-## How it works
+Suppose the team plans to ship on Friday, then moves the release to Monday in message 412. When someone asks “When do we ship?”, finding the Friday message isn't enough. The agent needs to know which decision still holds.
 
-![The state index records the new Monday release date. Message 412 gives the original wording.](docs/charts/how-it-works-dark.svg)
+```text
+[State Index]
+- Release date — moved to Monday; Friday plan cancelled (#412).
+```
 
-1. Older messages are summarized by rule, without a model call. Recent conversation is left uncompacted.
-2. A model reads the previous index and the messages compacted this time, and rewrites the whole index within 32,000 characters (about 8K tokens). It also reads the full retained conversation, so the index records the latest state of each subject and keeps the earlier details the recent work relies on.
-3. When answering, the model sees the rule-based summary, the index and the recent conversation. If a missing detail could change the answer, it opens a cited message or searches the source.
+Pi sees **a rule-based summary, an index of current facts with source numbers, and the recent conversation in full**. The agent can answer the release question from that line or use `vcc_hybrid_recall` to open message 412 for the exact wording. To search the source yourself, run `/vcc-hybrid recall release`.
 
-See the [method](docs/method.md) for details.
+![Older messages become a summary and an index; the release-date entry points back to message 412.](docs/charts/how-it-works-dark.svg)
 
-## Results
+## When does the index get rewritten?
+
+The npm release (v0.1.1) writes the index at compaction. The **development version on `main`** starts that work earlier:
+
+![The writer reads through message 412 while the agent continues from 413. Both parts are available after compaction.](docs/charts/write-ahead-dark.svg)
+
+1. **Write ahead.** Near the compaction threshold, the session model reads the previous index and the current conversation. It rewrites the whole index, so a newer decision can replace an older one rather than just adding another entry.
+2. **Compact.** If the write is still running, compaction waits. When it uses that index, it keeps every message that arrived after the writer's snapshot. If there is no usable index, it writes one at compaction instead.
+3. **Resume.** The index heading identifies the last message the writer saw. If a later message changes the release date again, that message takes precedence.
+
+To keep two recent user turns explicitly, use `/compact keep:2`. To emphasize a topic, use a prompt such as `/compact focus on deployment constraints`. See the [method](docs/method.md) for thresholds and failure handling.
+
+## Benchmark results (v0.1.0)
 
 All measurements were made in Pi with the state-index prompt shipped in v0.1.0, against Pi's default summary and `pi-vcc`. We did not compare with Claude Code's or Codex's compaction. The three benchmarks measure different things; their scores should not be combined. See the [evaluation design](docs/evaluation.md).
 
@@ -99,28 +95,6 @@ Each arm ran all 35 million-token conversations once with GPT-6.1 Terra at mediu
 | `vcc-hybrid` | $0.150 | 118 s | $0.0169 | 9.8 s |
 
 The hybrid outscored Pi default on 31 of 35 conversations. It outscored `pi-vcc` on 22, which did not meet the sign-test threshold. Compaction took longer than with `pi-vcc`, but the hybrid made fewer recalls and averaged 9.8 rather than 14.3 seconds per answer. [Category scores and paired comparisons](results/beam-1m/README.md)
-
-## Try it in Pi
-
-The method is available as a Pi extension. If `pi-vcc` is installed, remove it first. With both installed, the extension warns at startup.
-
-Choose one installation source:
-
-| Source | What you get | Command |
-|---|---|---|
-| npm | Latest stable release | `pi install npm:vcc-hybrid` |
-| Git | Development version from `main` | `pi install git:github.com/choam2426/vcc-hybrid@main` |
-| Git | Stable release pinned to a tag, without npm | `pi install git:github.com/choam2426/vcc-hybrid@v0.1.1` |
-
-Remove the existing installation before switching between sources.
-
-- Automatic compaction and `/compact` write a summary and state index. `/compact keep:N` leaves the last N user turns uncompacted; for example, `/compact keep:2` leaves two.
-- Text after `/compact`, such as `/compact focus on the deployment constraints`, tells the writer what to emphasize in the index.
-- `/vcc-hybrid state` shows the index. `/vcc-hybrid recall <query>` searches compacted messages; the model uses `vcc_hybrid_recall`.
-
-On `main`, the writer uses the current session's model and thinking level, and starts in the background shortly before the compaction threshold. The `vccHybrid.model` and `vccHybrid.thinking` settings of v0.1 are no longer read.
-
-The [amount of recent conversation left uncompacted](docs/method.md#recent-conversation-left-uncompacted) scales with Pi's `compaction.keepRecentTokens`, including model-specific settings. Compaction waits for an index write that is still running. See [one compaction](docs/method.md#one-compaction), [failure handling](docs/method.md#failure-handling-and-notifications) and [trade-offs](docs/method.md#implementation-and-trade-offs).
 
 ## Check locally
 

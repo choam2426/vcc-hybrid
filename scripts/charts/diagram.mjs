@@ -111,7 +111,25 @@ ${out.join("\n")}
 `;
 }
 
+function timeline(language) {
+  const ko = language === "ko";
+  const title = ko ? "412번까지 기록하는 동안에도 대화는 계속됩니다" : "The writer takes a snapshot. The conversation keeps going.";
+  const captions = ko ? ["작업 중", "상태 기록 작성 중", "압축 뒤"] : ["Working", "Writing in parallel", "After compaction"];
+  const old = ko ? "#412   배포일을 월요일로 변경" : "#412   Release moved to Monday";
+  const index = ko ? "상태 기록: 월요일 배포 (#412)" : "Index: release on Monday (#412)";
+  const tail = ko ? "#413 이후   새 메시지 원문" : "#413 onward   ·   New messages in full";
+  const desc = ko ? "412번까지 본 모델은 상태 기록을 씁니다. 이후 메시지는 압축 뒤에도 원문으로 남습니다." : "The index describes the conversation through message 412. Later messages remain in full.";
+  const t = themes.dark;
+  const chip = (x, y, label, accent) => box(x, y, 360, 43, t.track, accent) + text(x + 14, y + 27, label, { size: 16, fill: t.text });
+  const rows = captions.map((label, i) => {
+    const y = 82 + i * 66;
+    return text(24, y + 27, `${i + 1}. ${label}`, { size: 17, fill: t.text, weight: 650 }) + chip(235, y, i === 0 ? old : index, t.series["vcc-hybrid"]) + (i === 0 ? "" : chip(620, y, tail, t.series["pi-vcc"]));
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 286" font-family="${FONT}" role="img" aria-labelledby="title desc"><title id="title">${esc(title)}</title><desc id="desc">${esc(desc)}</desc><rect width="1010" height="286" rx="12" fill="${t.bg}"/>${text(24, 44, title, { size: 24, weight: 700, fill: t.text })}${rows.join("")}</svg>\n`;
+}
+
 for (const [language, suffix] of [["en", ""], ["ko", "-ko"]]) {
+  writeFileSync(join(outDir, `write-ahead${suffix}-dark.svg`), timeline(language));
   const d = JSON.parse(readFileSync(join(here, `diagram.${language}.json`), "utf8"));
   for (const theme of Object.keys(themes)) writeFileSync(join(outDir, `how-it-works${suffix}-${theme}.svg`), render(d, theme));
 }
