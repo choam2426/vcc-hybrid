@@ -27,7 +27,7 @@ export const assistant = (text) => ({
   model: "test",
   usage: zeroUsage(),
   stopReason: "stop",
-  timestamp: 1,
+  timestamp: clock++,
 });
 
 /** An in-memory Pi session with `turns` user/assistant pairs. Returns the manager and the ids in order. */

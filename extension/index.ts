@@ -92,7 +92,7 @@ export default function vccHybrid(pi: ExtensionAPI): void {
   // A `context` handler that changes the list makes Pi fold mid-conversation
   // system messages into the first one; `context_with_system` output is sent as returned.
   pi.on("context_with_system", (event, ctx) => ({
-    messages: withNumbers(event.messages, messageNumbers(ctx.sessionManager)),
+    messages: withNumbers(event.messages, messageNumbers(ctx.sessionManager)).messages,
   }));
   // The agent's last request, to check that the writer's request repeats it.
   // It stops being the start of the next request when the context is rebuilt.

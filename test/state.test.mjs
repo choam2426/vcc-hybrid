@@ -310,6 +310,8 @@ describe("addState with the live conversation", () => {
     assert.equal(messages.at(-1).role, "user");
     assert.match(messages.at(-1).content, /Messages numbered below #4 are being removed; #4 and later stay/);
     assert.match(messages.at(-1).content, /There is no index yet/);
+    assert.match(messages.at(-1).content, /\[preceding assistant: #5\]$/);
+    assert.match(messages.at(-1).content, /cite both the proposal and the decision/);
     assert.deepEqual(memory(result), { status: "ready", text: "- subject0 — decided (#0)", coveredThrough: ids[3] });
     assert.equal(result.details.hybridMemory.written.request, "live");
   });
@@ -326,7 +328,7 @@ describe("addState with the live conversation", () => {
     assert.equal(texts.filter((text) => text.includes(`${STATE_HEADING}\n- first (#0)`)).length, 1);
     assert.match(messages.at(-1).content, /The current index ends the summary, under \[State Index\]/);
     assert.doesNotMatch(messages.at(-1).content, /removed before any index covered them/);
-    assert.ok(texts.some((text) => text.endsWith("turn 2 question about subject2[#4]")));
+    assert.ok(texts.some((text) => text.endsWith("turn 2 question about subject2[preceding assistant: #3][#4]")));
   });
 
   it("gives the current index in the instruction when the summary does not end with it", async () => {

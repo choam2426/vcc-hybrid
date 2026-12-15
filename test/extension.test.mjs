@@ -532,7 +532,7 @@ describe("message numbers", () => {
     handlers.context_with_system({ type: "context_with_system", messages: manager.buildSessionProjection().messages }, ctx).messages;
   const number = (message) => (typeof message.content === "string" ? undefined : message.content.at(-1).text.match(/^\[#(\d+)\]$/)?.[1]);
 
-  it("numbers user and tool-result messages in the request with the number recall gives them, and saves none", () => {
+  it("references assistant turns on the next user or tool result without changing the original messages", () => {
     const { manager } = session(2);
     manager.appendMessage(user("next question"));
     manager.appendMessage(assistant("calling a tool"));
@@ -542,7 +542,9 @@ describe("message numbers", () => {
 
     const sent = request(handlers, manager, ctx);
     assert.deepEqual(sent.map(number), ["0", undefined, "2", undefined, "4", undefined, "6"]);
-    assert.deepEqual(sent[4].content, [{ type: "text", text: "next question" }, { type: "text", text: "[#4]" }]);
+    assert.deepEqual(sent[4].content, [{ type: "text", text: "next question" }, { type: "text", text: "[preceding assistant: #3]" }, { type: "text", text: "[#4]" }]);
+    assert.equal(sent[6].content.at(-2).text, "[preceding assistant: #5]");
+    assert.deepEqual(sent[3], manager.buildSessionProjection().messages[3]);
     assert.ok(manager.getEntries().every((entry) => entry.type !== "message" || number(entry.message) === undefined));
   });
 
@@ -553,7 +555,22 @@ describe("message numbers", () => {
     manager.appendContextEdit(id, { content: [{ type: "text", text: "pruned" }] });
     const { handlers } = load();
     const sent = request(handlers, manager, context(manager, registry(() => "")).ctx);
-    assert.deepEqual(sent.at(-1).content, [{ type: "text", text: "pruned" }, { type: "text", text: "[#3]" }]);
+    assert.deepEqual(sent.at(-1).content, [{ type: "text", text: "pruned" }, { type: "text", text: "[preceding assistant: #1, #2]" }, { type: "text", text: "[#3]" }]);
+  });
+
+  it("keeps ambiguous assistant turns distinct from a signed proposal with a known number", () => {
+    const { manager } = session(0);
+    const proposal = assistant("Title only");
+    proposal.content[0].textSignature = "signed";
+    manager.appendMessage({ ...assistant("first"), timestamp: -1 });
+    manager.appendMessage({ ...assistant("second"), timestamp: -1 });
+    manager.appendMessage(proposal);
+    manager.appendMessage(user("yes"));
+    const { handlers } = load();
+    const sent = request(handlers, manager, context(manager, registry(() => "")).ctx);
+    assert.deepEqual(sent[2].content, [{ type: "text", text: "Title only", textSignature: "signed" }]);
+    assert.equal(sent[3].content.at(-2).text, "[preceding assistant: ?, ?, #2]");
+    assert.equal(number(sent[3]), "3");
   });
 
   it("leaves two user messages with one timestamp unnumbered rather than guess", () => {
@@ -570,7 +587,7 @@ describe("message numbers", () => {
     manager.appendMessage(user("[#0]"));
     const { handlers } = load();
     const sent = request(handlers, manager, context(manager, registry(() => "")).ctx);
-    assert.deepEqual(sent[2].content, [{ type: "text", text: "[#0]" }, { type: "text", text: "[#2]" }]);
+    assert.deepEqual(sent[2].content, [{ type: "text", text: "[#0]" }, { type: "text", text: "[preceding assistant: #1]" }, { type: "text", text: "[#2]" }]);
   });
 
   it("leaves a message unnumbered when the request holds another with its timestamp", () => {
@@ -580,7 +597,7 @@ describe("message numbers", () => {
     const messages = manager.buildSessionProjection().messages;
     const copy = { ...messages[0], content: "added to this request only" };
     const sent = handlers.context_with_system({ type: "context_with_system", messages: [...messages, copy] }, ctx).messages;
-    assert.deepEqual([sent[0].content, sent[2].content], [messages[0].content, "added to this request only"]);
+    assert.deepEqual([sent[0].content, number(sent[2])], [messages[0].content, undefined]);
   });
 
   it("does not number a message saved with its number again", () => {
@@ -588,7 +605,7 @@ describe("message numbers", () => {
     manager.appendMessage({ role: "user", content: [{ type: "text", text: "saved by 0.2.0" }, { type: "text", text: "[#2]" }], timestamp: 9 });
     const { handlers } = load();
     const sent = request(handlers, manager, context(manager, registry(() => "")).ctx);
-    assert.deepEqual(sent[2].content, [{ type: "text", text: "saved by 0.2.0" }, { type: "text", text: "[#2]" }]);
+    assert.deepEqual(sent[2].content, [{ type: "text", text: "saved by 0.2.0" }, { type: "text", text: "[preceding assistant: #1]" }, { type: "text", text: "[#2]" }]);
   });
 
   it("keeps numbers saved by 0.2.0 out of the summary", async () => {

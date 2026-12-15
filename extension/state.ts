@@ -25,7 +25,7 @@ const REQUEST_TIMEOUT_MS = 600_000;
 const MAX_RATE_LIMIT_RETRIES = 2;
 
 const LINE_RULE =
-  'Each line records what is established about one subject as of the latest message you receive, followed by the message numbers that establish it: "- Subject — current state (#123, #456)". Lead with the exact name or identifier of the subject. Distinguish approved decisions from proposals, observations from hypotheses, and tests run from checks still planned, and attribute external claims to their source. Do not invent conclusions.';
+  'Each line records what is established about one subject as of the latest message you receive, followed by the message numbers that establish it: "- Subject — current state (#123, #456)". Lead with the exact name or identifier of the subject. Distinguish approved decisions from proposals, observations from hypotheses, and tests run from checks still planned, and attribute external claims to their source. When a decision depends on an earlier proposal, state the agreed scope and any conditions, and cite both the proposal and the decision on the same line. Include the reason if stated. Do not invent conclusions.';
 const RECORD_RULE =
   "When the sources establish them, record the objective and its completion condition, changes by file with how they were verified, and failed approaches with why they failed. Record a plan or next step as what was planned at that message, only as far as it was stated. Do not fill empty categories or present a superseded objective or plan as standing.";
 const ORDER_RULE =
@@ -67,7 +67,7 @@ function liveIndexPrompt(input: {
       ? `${indexShown ? `The current index ends the summary, under ${STATE_HEADING}.` : `The current index:\n${index}\n\n`}Return the complete new index; it replaces the current one. When the conversation changes a subject the index already has, rewrite that line to the new state and keep the reference that shows what it was before. Copy every line the conversation does not affect exactly as it is, except when shortening to fit the budget.`
       : "There is no index yet. Return the complete index.",
     LINE_RULE,
-    "User and tool-result messages end with their message number as [#N], and the summary and the current index cite the same numbers. Cite a message by that number. To cite a message without a number, such as one of your own, cite the numbered message next to it, or quote four to ten consecutive words of it exactly: (#12, \"words copied from the message\"). Write no number you have not seen in the conversation.",
+    "A final [#N] identifies the user or tool result itself. [preceding assistant: #N] identifies the assistant message before it, including before this instruction. Multiple assistant numbers are in order; ? means unknown. Cite the source itself, not its neighbor. If it has no number, quote four to ten consecutive words of it exactly: (#12, \"words copied from the message\"). Write no number you have not seen in the conversation.",
     RECORD_RULE,
     ahead
       ? "The work goes on while you write. The messages so far are removed later, and the messages that come after this point stay in the context, after your index. So record each subject's state as of the last message before this one, and say that progress is as of that message number. Leave out what to do next unless the user stated it: the newer messages will show what happened."
@@ -348,9 +348,9 @@ function request(index: string, newlyCompacted: CompactedMessage[], focus: strin
 
 /** The conversation the agent would send next, followed by the writer's instruction. */
 function liveContext(session: SessionView, prompt: string): Context {
-  const messages = convertToLlm(withNumbers(session.buildSessionProjection().messages, messageNumbers(session)));
-  return { messages: [...messages, { role: "user", content: prompt, timestamp: Date.now() }] };
-}
+  const { messages, trailing } = withNumbers(session.buildSessionProjection().messages, messageNumbers(session));
+  const content = trailing ? `${prompt}\n${trailing}` : prompt;
+  return { messages: [...convertToLlm(messages), { role: "user", content, timestamp: Date.now() }] };}
 
 /** Finds the message a quotation was copied from, comparing words and ignoring how they are spaced. */
 function quoteFinder(messages: readonly RetainedMessage[]): (quote: string) => number | undefined {

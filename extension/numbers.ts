@@ -13,10 +13,10 @@ export interface MessageNumbers {
 
 /**
  * A projected message keyed by what context edits and other extensions leave
- * unchanged: a user message by its timestamp, a tool result by its call id.
+ * unchanged: a conversation turn by role and timestamp, a tool result by its call id.
  */
 function keyOf(message: AgentMessage): string | undefined {
-  if (message.role === "user") return `user:${message.timestamp}`;
+  if (message.role === "user" || message.role === "assistant") return `${message.role}:${message.timestamp}`;
   if (message.role === "toolResult") return `toolResult:${message.toolCallId}`;
   return undefined;
 }
@@ -42,28 +42,35 @@ export function messageNumbers(session: SessionView): MessageNumbers {
 }
 
 /**
- * `[#N]` appended as a text block of its own to each user and tool-result
- * message that has a number, so the text before it stays byte-identical.
- * A message saved by 0.2.0 already ends with that block and is left as it is.
- * A message whose key another message of the request shares gets no number.
+ * Assistant references travel on the next user or tool result, never in signed
+ * assistant content. The writer carries trailing references in its instruction.
  */
-export function withNumbers(messages: AgentMessage[], numbers: MessageNumbers): AgentMessage[] {
+export function withNumbers(messages: AgentMessage[], numbers: MessageNumbers): { messages: AgentMessage[]; trailing: string } {
   const seen = new Map<string, number>();
   for (const message of messages) {
     const key = keyOf(message);
     if (key) seen.set(key, (seen.get(key) ?? 0) + 1);
   }
-  return messages.map((message) => {
-    if (message.role !== "user" && message.role !== "toolResult") return message;
+  const pending: string[] = [];
+  const assistantRefs = () => pending.some((ref) => ref !== "?") ? `[preceding assistant: ${pending.join(", ")}]` : "";
+  const numbered = messages.map((message) => {
     const key = keyOf(message);
     const number = key && seen.get(key) === 1 ? numbers.of(message) : undefined;
-    if (number === undefined) return message;
-    const block: TextContent = { type: "text", text: `[#${number}]` };
-    if (typeof message.content === "string") {
-      return { ...message, content: [{ type: "text", text: message.content }, block] } as AgentMessage;
+    if (message.role === "assistant") {
+      pending.push(number === undefined ? "?" : `#${number}`);
+      return message;
     }
-    const last = message.content.at(-1);
-    if (last && isNumberBlock(last) && last.type === "text" && last.text === block.text) return message;
-    return { ...message, content: [...message.content, block] } as AgentMessage;
+    if (message.role !== "user" && message.role !== "toolResult") return message;
+    const refs = assistantRefs();
+    pending.length = 0;
+    if (!refs && number === undefined) return message;
+    const content = typeof message.content === "string" ? [{ type: "text" as const, text: message.content }] : [...message.content];
+    const last = content.at(-1);
+    const own: TextContent | undefined = number === undefined ? undefined : { type: "text", text: `[#${number}]` };
+    if (own && typeof message.content !== "string" && last?.type === "text" && isNumberBlock(last) && last.text === own.text) content.pop();
+    if (refs) content.push({ type: "text", text: refs });
+    if (own) content.push(own);
+    return { ...message, content } as AgentMessage;
   });
+  return { messages: numbered, trailing: assistantRefs() };
 }

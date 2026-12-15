@@ -127,11 +127,10 @@ async function run(name, { commands, compaction, manual, ahead, window = 200_000
       }
     }
     assert.match(textOf(mock.requests[0].messages[0]), /\[#\d+\]$/, `${name}: first request numbers the prompt`);
-    const saved = entries.filter((entry) => entry.type === "message" && entry.message.role !== "assistant");
-    assert.ok(saved.every((entry) => !/\[#\d+\]$/.test(textOf(entry.message))), `${name}: no number saved`);
+    const saved = entries.filter((entry) => entry.type === "message");
+    assert.ok(saved.every((entry) => !/\[#\d+\]$|\[preceding assistant:/.test(textOf(entry.message))), `${name}: no number saved`);
     assert.ok(compactions.every((entry) => entry.summary.includes("[State Index]")), `${name}: the index ends each summary`);
-    // The last assistant message has no number; the quotation resolves to it.
-    // An index written ahead is from before that message, so the quotation is dropped.
+    assert.ok(mock.requests.some((body) => body.messages.some((message) => textOf(message).includes("[preceding assistant: #"))), name);
     assert.match(records.at(-1).text, ahead ? /^- Result$/m : /^- Result \(#\d+\)$/m, name);
     // After a compaction in the middle of a run the agent goes on to the end.
     assert.equal(textOf(mock.requests.findLast((body) => !textOf(body.messages.at(-1)).includes(WRITER_MARK)).messages.at(-1)).includes(`step-${commands - 1}`), true, name);
