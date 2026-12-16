@@ -810,6 +810,35 @@ describe("commands and tool", () => {
     }
   });
 
+  it("keeps !! command output out of recall, as Pi keeps it out of the model context", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "vcc-hybrid-test-"));
+    try {
+      const manager = SessionManager.create(dir, dir);
+      manager.appendMessage(user("hello"));
+      manager.appendMessage(assistant("hi"));
+      for (const excludeFromContext of [true, false]) {
+        const output = excludeFromContext ? "hidden-output" : "visible-output";
+        manager.appendMessage({ role: "bashExecution", command: `echo ${output}`, output, exitCode: 0, cancelled: false, truncated: false, excludeFromContext, timestamp: 1 });
+      }
+      manager.appendMessage(assistant("after"));
+      manager.appendMessage(user("next"));
+      manager.appendMessage(assistant("checking"));
+      const { tools } = load();
+      const recall = async (params) =>
+        (await tools.vcc_hybrid_recall.execute("call", params, undefined, undefined, { sessionManager: manager })).content[0].text;
+
+      for (const params of [{ query: "hidden-output" }, { query: "hidden-output", scope: "all" }, { range: [0, 10] }, { expand: [2] }, {}]) {
+        const text = await recall(params);
+        assert.doesNotMatch(text, /echo hidden-output|#2\b/, `${JSON.stringify(params)}\n${text}`);
+      }
+      assert.match(await recall({ query: "hidden-output" }), /^No /);
+      assert.match(await recall({ query: "visible-output" }), /#3[\s\S]*visible-output/);
+      assert.match(await recall({ range: [0, 10] }), /#4[\s\S]*after/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it("explains usage for an unknown subcommand", async () => {
     const { manager } = session(1);
     const loaded = load();
