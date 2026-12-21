@@ -11,7 +11,15 @@
     "LICENSE"
   ],
   "keywords": [
-    "pi-package"
+    "pi-package",
+    "pi-extension",
+    "compaction",
+    "context-management",
+    "summarization",
+    "agent-memory",
+    "long-context",
+    "llm",
+    "coding-agent"
   ],
   "pi": {
     "extensions": [
