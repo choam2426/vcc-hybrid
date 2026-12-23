@@ -2,8 +2,13 @@ import type { SessionMessageEntry } from "@earendil-works/pi-coding-agent";
 import type { NormalizedBlock } from "../types";
 import { textOf } from "./content";
 import { sanitize } from "./sanitize";
+import { resultsByCall } from "./tool-results";
 
-const normalizeOne = (msg: SessionMessageEntry["message"], msgIndex: number | undefined): NormalizedBlock[] => {
+const normalizeOne = (
+  msg: SessionMessageEntry["message"],
+  msgIndex: number | undefined,
+  results: ReturnType<typeof resultsByCall>,
+): NormalizedBlock[] => {
   if (msg.role === "user") {
     const blocks: NormalizedBlock[] = [];
     const text = sanitize(textOf(msg.content));
@@ -46,10 +51,12 @@ const normalizeOne = (msg: SessionMessageEntry["message"], msgIndex: number | un
       if (part.type === "text") {
         blocks.push({ kind: "assistant", text: sanitize(part.text), sourceIndex: msgIndex });
       } else if (part.type === "toolCall") {
+        const result = results.get(part);
         blocks.push({
           kind: "tool_call",
           name: part.name,
           args: part.arguments,
+          ...(result ? { result: { text: sanitize(textOf(result.content)), isError: result.isError } } : {}),
           sourceIndex: msgIndex,
         });
       }
@@ -71,7 +78,9 @@ const normalizeOne = (msg: SessionMessageEntry["message"], msgIndex: number | un
 export const normalize = (
   messages: SessionMessageEntry["message"][],
   sourceIndices?: Array<number | undefined>,
-): NormalizedBlock[] =>
-  messages.flatMap((msg, i) => normalizeOne(msg, sourceIndices ? sourceIndices[i] : i));
+): NormalizedBlock[] => {
+  const results = resultsByCall(messages);
+  return messages.flatMap((msg, i) => normalizeOne(msg, sourceIndices ? sourceIndices[i] : i, results));
+};
 
 

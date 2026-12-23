@@ -2,6 +2,7 @@ import type { CompactionResult, ExtensionContext, SessionBeforeCompactEvent } fr
 import * as piCore from "@earendil-works/pi-coding-agent";
 import { compileRanked } from "./core/summarize";
 import { normalize } from "./core/normalize";
+import { succeededFileOps } from "./core/file-ops";
 import { getSessionGlobalIndexById } from "./core/global-indices";
 import { isSkippedCustom, toLiveMessage, toLlmSafe, toSummaryMessage } from "./core/summary-messages";
 import type { ParsedCompactionArgs } from "./core/compact-args";
@@ -458,10 +459,7 @@ export function vccCompact(
     messages: convertedWithIndices.map((x) => x.message),
     sourceIndices: convertedWithIndices.map((x) => x.sourceIndex),
     previousSummary,
-    fileOps: {
-      readFiles: [...preparation.fileOps.read],
-      modifiedFiles: [...preparation.fileOps.written, ...preparation.fileOps.edited],
-    },
+    fileOps: succeededFileOps(preparation.fileOps, event.branchEntries.flatMap((e) => (e.type === "message" ? [e.message] : []))),
     ranking: {
       maxBriefChars: Math.round(RANKED_BRIEF_BUDGET_TOKENS * tokenEstimate.charsPerToken),
       maxBriefCharsCeiling: Math.round(RANKED_BRIEF_CEILING_TOKENS * tokenEstimate.charsPerToken),
