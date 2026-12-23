@@ -18,7 +18,7 @@ export type NormalizedBlock =
   // user. It renders in the brief but is not read into [User Messages].
   | { kind: "user"; text: string; sourceIndex?: number; injected?: boolean }
   | { kind: "assistant"; text: string; sourceIndex?: number }
-  // `result`: what this call returned; absent when the call has no result.
+  // `result`: how this call ended; absent when that is unknown.
   | { kind: "tool_call"; name: string; args: Record<string, unknown>; result?: ToolOutcome; sourceIndex?: number }
   | { kind: "tool_result"; name: string; text: string; sourceIndex?: number }
   | { kind: "bash"; command: string; output: string; exitCode: number | undefined; sourceIndex?: number };

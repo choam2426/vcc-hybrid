@@ -69,6 +69,62 @@ describe("[Commits]", () => {
     ), ["- def4567: add orders"]);
   });
 
+  it("gives each commit in a failed call its own line, also when one subject starts another", () => {
+    const both = "git commit -m 'add orders' && git commit -m 'add' && git push";
+    assert.deepEqual(commitsOf(
+      calls(call("a", both)),
+      result("a", "[main def4567] add orders\n[main 0123abc] add\n\nCommand exited with code 1", true),
+    ), ["- def4567: add orders", "- 0123abc: add"]);
+    assert.deepEqual(commitsOf(
+      calls(call("a", both)),
+      result("a", "[main def4567] add orders\nnothing to commit, working tree clean\n\nCommand exited with code 1", true),
+    ), ["- def4567: add orders"]);
+  });
+
+  it("recognizes a wrapped subject, which git prints on one line", () => {
+    for (const quoted of ["'add orders\nand invoices'", "$'add orders\\nand invoices'"]) {
+      assert.deepEqual(commitsOf(
+        calls(call("a", `git commit -m ${quoted} && git push`)),
+        result("a", "[main def4567] add orders and invoices\n\nCommand exited with code 1", true),
+      ), ["- def4567: add orders"], quoted);
+    }
+  });
+
+  it("does not take a hash alone, or an older commit that starts alike, for a commit in a failed call", () => {
+    assert.deepEqual(commitsOf(
+      calls(call("a", "git log -1 --format=%h; git commit -qm 'add orders' && git rev-parse --short HEAD")),
+      result("a", "abc0123\n\nCommand exited with code 1", true),
+    ), []);
+    assert.deepEqual(commitsOf(
+      calls(call("a", "git log -1 --oneline; git commit -m 'add\ninvoices'")),
+      result("a", "abc0123 add orders\nnothing to commit, working tree clean\n\nCommand exited with code 1", true),
+    ), []);
+  });
+
+  it("keeps a commit whose hash is longer than the summary shows", () => {
+    assert.deepEqual(commitsOf(
+      calls(call("a", `${commit} && git push`)),
+      result("a", "[main b9e8bba7d07f35] add orders\n\nCommand exited with code 1", true),
+    ), ["- add orders"]);
+  });
+
+  it("pairs calls that share an id with their results in order", () => {
+    assert.deepEqual(commitsOf(
+      calls(call("a", "git rev-parse --short HEAD"), call("a", commit)),
+      result("a", "abc0123"),
+      result("a", "[main def4567] add orders"),
+    ), ["- def4567: add orders"]);
+    assert.deepEqual(commitsOf(
+      calls(call("a", commit), call("a", "git rev-parse --short HEAD~1")),
+      result("a", "[main def4567] add orders"),
+      result("a", "abc0123"),
+    ), ["- def4567: add orders"]);
+  });
+
+  it("leaves out a commit in an aborted message, whose calls Pi does not run", () => {
+    assert.deepEqual(commitsOf({ ...calls(call("a", commit)), stopReason: "aborted" }), []);
+  });
+
   it("keeps only the commits a failed call made", () => {
     assert.deepEqual(commitsOf(
       calls(call("a", `${commit} && git commit -m 'add invoices'`)),

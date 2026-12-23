@@ -94,21 +94,31 @@ const hashForSubject = (text: string, message: string): string | undefined => {
   return undefined;
 };
 
-// The line git prints for a commit it made: `[main <hash>] <subject>`, also `[main (root-commit) <hash>]` and `[detached HEAD <hash>]`.
-const COMMITTED_LINE_RE = /^\s*\[[^\]]+ ([0-9a-f]{7,12})\]\s+(.*)/;
+// As HASH_SUBJECT_LINE_RE, with every branch label git prints (`[main (root-commit) <hash>]`, `[detached HEAD <hash>]`) and hashes of any length.
+const COMMITTED_LINE_RE = /^\s*(?:\[[^\]]+ ([0-9a-f]{4,40})\]|([0-9a-f]{7,40})(?:\s+\([^)]*\))?)\s+(.*)/;
+
+const shownHash = (hash: string): string | undefined => (hash.length >= 7 && hash.length <= 12 ? hash : undefined);
 
 /**
- * Hash of a commit whose call failed. The commit may still have been made
- * before a later command failed (`git commit ... && git push`); a line of git's
- * output that names its subject shows that. Git joins the lines of a wrapped
- * subject, so the message's first line can be just its start.
+ * Finds the commits a failed call made before a later command in it failed
+ * (`git commit ... && git push`). Only an output line with the commit's
+ * subject shows that, and each line stands for one commit. A commit the output
+ * does not name is not found: a missing commit misleads less than a false one.
  */
-const hashDespiteFailure = (text: string, message: string): string | undefined => {
-  for (const line of text.split("\n")) {
+const commitsDespiteFailure = (output: string) => {
+  const lines = output.split("\n").flatMap((line) => {
     const m = line.match(COMMITTED_LINE_RE);
-    if (m && m[2].startsWith(message)) return m[1];
-  }
-  return hashForSubject(text, message);
+    return m ? [{ hash: m[1] ?? m[2], subject: m[3].trim(), fromCommit: m[1] !== undefined }] : [];
+  });
+  return (seg: string, message: string): { hash?: string } | undefined => {
+    let at = lines.findIndex((l) => l.subject === message);
+    // Git prints a subject wrapped over several lines as one. A log line that starts alike can be an older commit.
+    const rest = seg.slice(seg.indexOf(message) + message.length);
+    if (at < 0 && /^[ \t]*(?:\r?\n|\\n)[ \t]*\S/.test(rest)) {
+      at = lines.findIndex((l) => l.fromCommit && l.subject.startsWith(`${message} `));
+    }
+    return at < 0 ? undefined : { hash: shownHash(lines.splice(at, 1)[0].hash) };
+  };
 };
 
 /**
@@ -125,16 +135,17 @@ export const extractCommits = (blocks: NormalizedBlock[]): CommitInfo[] => {
     if (segments.length === 0) continue;
 
     const output = b.result?.text ?? "";
-    const failed = b.result?.isError === true;
+    const madeDespiteFailure = b.result?.isError ? commitsDespiteFailure(output) : undefined;
 
     for (const seg of segments) {
       const message = subjectOf(seg);
       if (!message) continue;
       // With several commits one output cannot be split reliably, so a hash is taken only when its line names this subject.
-      const hash = failed
-        ? hashDespiteFailure(output, message)
-        : segments.length === 1 ? hashFromOutput(output) : hashForSubject(output, message);
-      if (failed && !hash) continue;
+      const made = madeDespiteFailure
+        ? madeDespiteFailure(seg, message)
+        : { hash: segments.length === 1 ? hashFromOutput(output) : hashForSubject(output, message) };
+      if (!made) continue;
+      const { hash } = made;
 
       // One entry per commit: the same message seen hashless (`-q` prints no hash) and hashed is one commit, keep the hashed.
       const dup = commits.find((c) => c.message === message && (!c.hash || !hash || c.hash === hash));
