@@ -462,7 +462,6 @@ export function vccCompact(
     fileOps: succeededFileOps(
       preparation.fileOps,
       event.branchEntries.flatMap((e) => (e.type === "message" ? [e.message] : [])),
-      agentMessages,
     ),
     ranking: {
       maxBriefChars: Math.round(RANKED_BRIEF_BUDGET_TOKENS * tokenEstimate.charsPerToken),
