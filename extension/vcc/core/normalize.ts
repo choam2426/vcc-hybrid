@@ -2,12 +2,13 @@ import type { SessionMessageEntry } from "@earendil-works/pi-coding-agent";
 import type { NormalizedBlock } from "../types";
 import { textOf } from "./content";
 import { sanitize } from "./sanitize";
-import { resultsByCall } from "./tool-results";
+import { outcomesByCall } from "./tool-results";
 
 const normalizeOne = (
   msg: SessionMessageEntry["message"],
   msgIndex: number | undefined,
-  results: ReturnType<typeof resultsByCall>,
+  outcomes: ReturnType<typeof outcomesByCall>,
+  resultText: (msg: { content: Parameters<typeof textOf>[0] }) => string,
 ): NormalizedBlock[] => {
   if (msg.role === "user") {
     const blocks: NormalizedBlock[] = [];
@@ -35,7 +36,7 @@ const normalizeOne = (
     return [{
       kind: "tool_result",
       name: msg.toolName,
-      text: sanitize(textOf(msg.content)),
+      text: resultText(msg),
       sourceIndex: msgIndex,
     }];
   }
@@ -51,12 +52,12 @@ const normalizeOne = (
       if (part.type === "text") {
         blocks.push({ kind: "assistant", text: sanitize(part.text), sourceIndex: msgIndex });
       } else if (part.type === "toolCall") {
-        const result = results.get(part);
+        const outcome = outcomes.get(part);
         blocks.push({
           kind: "tool_call",
           name: part.name,
           args: part.arguments,
-          ...(result ? { result: { text: sanitize(textOf(result.content)), isError: result.isError } } : {}),
+          ...(outcome ? { result: { text: outcome.message ? resultText(outcome.message) : "", isError: outcome.isError } } : {}),
           sourceIndex: msgIndex,
         });
       }
@@ -79,8 +80,15 @@ export const normalize = (
   messages: SessionMessageEntry["message"][],
   sourceIndices?: Array<number | undefined>,
 ): NormalizedBlock[] => {
-  const results = resultsByCall(messages);
-  return messages.flatMap((msg, i) => normalizeOne(msg, sourceIndices ? sourceIndices[i] : i, results));
+  const outcomes = outcomesByCall(messages);
+  // A result's text goes on its own block and on its call's; clean it once.
+  const texts = new Map<unknown, string>();
+  const resultText = (msg: { content: Parameters<typeof textOf>[0] }): string => {
+    let text = texts.get(msg);
+    if (text === undefined) texts.set(msg, text = sanitize(textOf(msg.content)));
+    return text;
+  };
+  return messages.flatMap((msg, i) => normalizeOne(msg, sourceIndices ? sourceIndices[i] : i, outcomes, resultText));
 };
 
 
