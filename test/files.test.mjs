@@ -139,6 +139,18 @@ describe("[Files And Changes] in a compaction", () => {
     ), ["- Read: /app/config.ts"]);
   });
 
+  it("leaves out files only unfinished calls of a script name", () => {
+    for (const name of ["read", "write", "edit"]) {
+      const script = result("u", "codemode", true, {
+        nestedCalls: { calls: [{ id: "n", name, arguments: { path: "/app/x.ts" }, status: "unfinished" }], complete: false },
+      });
+      assert.deepEqual(compactFiles(
+        [calls({ type: "toolCall", id: "u", name: "codemode", arguments: { code: "" } }), script],
+        { [{ read: "read", write: "written", edit: "edited" }[name]]: ["/app/x.ts"] },
+      ), []);
+    }
+  });
+
   it("keeps a file as read when Pi lists it only as edited and the edit failed", () => {
     assert.deepEqual(compactFiles(
       [calls(call("a", "read", "/app/config.ts"), call("b", "edit", "/app/config.ts")), result("a", "read"), result("b", "edit", true)],

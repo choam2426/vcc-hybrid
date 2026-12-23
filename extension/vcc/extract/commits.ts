@@ -85,47 +85,15 @@ const subjectOf = (seg: string): Subject | null => {
   return heredoc === null && /^\$\(cat\s+<</.test(subject.message) ? null : subject;
 };
 
-// `[branch <hash>] <subject>` (git commit), `<hash> [(refs)] <subject>` (git log --oneline) or `ok ✓ <hash> <subject>` (rtk).
-const HASH_SUBJECT_LINE_RE = /(?:\[\S+\s+([0-9a-f]{7,12})\]|^\s*(?:ok\s+(?:✓\s+)?)?([0-9a-f]{7,12})(?:\s+\([^)]*\))?)\s+(.*)/;
-
-/**
- * Hash from an output line that names the commit's subject. With `cutShort`
- * the line may hold only the start of the subject (`| cut -c`, a width limit).
- */
-const hashForSubject = (output: string, message: string, cutShort = false): string | undefined => {
-  for (const line of output.split("\n")) {
-    const m = line.match(HASH_SUBJECT_LINE_RE);
-    if (!m) continue;
-    const shown = m[3].trim();
-    if (shown === message) return m[1] ?? m[2];
-    const start = shown.replace(/(?:\.\.\.|…)$/, "").trimEnd();
-    if (cutShort && start && message.startsWith(start)) return m[1] ?? m[2];
-  }
-  return undefined;
-};
-
-// git commit's own line: `[main <hash>]`, `[main (root-commit) <hash>]`, `[detached HEAD <hash>]`.
-const BRACKET_HASH_RE = /\[(?:detached HEAD|\S+)(?: \(root-commit\))? ([0-9a-f]{7,12})\]/;
-const HASH_RANGE_RE = /\b([0-9a-f]{7,12})\.\.([0-9a-f]{7,12})\b/;
-// A line that is only a hash (`git rev-parse --short HEAD`), or rtk's `ok <hash>`.
-const BARE_HASH_LINE_RE = /^\s*(?:ok\s+)?([0-9a-f]{7,12})\s*$/m;
-
-/**
- * Hash of a lone commit, from its call's output. Only output that ties a
- * hash to the commit counts: a hex run elsewhere (a file name, an id, a
- * number) is not taken, and the commit stays without a hash.
- */
-const hashFromOutput = (output: string, message: string): string | undefined =>
-  hashForSubject(output, message, true)
-    ?? output.match(BRACKET_HASH_RE)?.[1]
-    ?? output.match(HASH_RANGE_RE)?.[2]
-    ?? output.match(BARE_HASH_LINE_RE)?.[1];
-
 // git commit's own line, with any branch label (`[main (root-commit) <hash>]`), also behind a label a script printed.
 const COMMIT_LINE_RE = /\[.*? ([0-9a-f]{4,40})\]\s+(.*)/;
 // A `git log --oneline` line, also with `--graph` marks, or rtk's; it can open a JSON string in a script's output.
 const LOG_LINE_RE = /(?:^|[:[,]\s*")[\s*|\\/]*(?:ok\s+(?:✓\s+)?)?([0-9a-f]{7,40})\s+(.*)/;
-const LOG_REFS_RE = /^\([^)]*\)\s+/;
+// Refs git log prints before a subject; any other parenthesis is the subject's own (`(cli) add`).
+const LOG_REFS_RE = /^\((?:HEAD\b|tag: |origin\/)[^)]*\)\s+/;
+// The quote that ends a JSON string, not one inside a printed subject.
+const JSON_STRING_END_RE = /(?<!\\)"\s*(?:[,}\]]|$)/;
+const CUT_MARK_RE = /(?:\.\.\.|…)$/;
 
 const shownHash = (hash: string): string | undefined => (hash.length >= 7 && hash.length <= 12 ? hash : undefined);
 
@@ -143,22 +111,61 @@ const commitsNamedIn = (output: string) => {
     const commit = line.match(COMMIT_LINE_RE);
     const m = commit ?? line.match(LOG_LINE_RE);
     if (!m) return [];
-    // As printed, and up to the quote that ends a JSON string.
-    const shown = [m[2], m[2].split(/(?<!\\)"/)[0]];
+    const shown = [m[2], m[2].split(JSON_STRING_END_RE)[0]];
     return [{
       hash: m[1],
+      own: commit !== null,
       subjects: shown.map(comparable),
       afterRefs: commit ? [] : shown.map((s) => comparable(s.replace(LOG_REFS_RE, ""))),
     }];
   });
-  return (subject: string): { hash?: string } | undefined => {
-    const wanted = comparable(subject);
-    let at = lines.findIndex((l) => l.subjects.includes(wanted));
-    // A subject can itself start with a parenthesis, so refs are skipped only when no line shows it as is.
-    if (at < 0) at = lines.findIndex((l) => l.afterRefs.includes(wanted));
-    return at < 0 ? undefined : { hash: shownHash(lines.splice(at, 1)[0].hash) };
+  type Line = (typeof lines)[number];
+  const take = (...tests: ((line: Line) => boolean)[]): { hash?: string } | undefined => {
+    for (const test of tests) {
+      const at = lines.findIndex(test);
+      if (at >= 0) return { hash: shownHash(lines.splice(at, 1)[0].hash) };
+    }
+    return undefined;
+  };
+  return {
+    /** By the whole subject: git commit's own line first, as a log can show an older commit with the same one. */
+    exact(subject: string) {
+      const wanted = comparable(subject);
+      return take(
+        (l) => l.own && l.subjects.includes(wanted),
+        (l) => l.subjects.includes(wanted),
+        (l) => l.afterRefs.includes(wanted),
+      );
+    },
+    /** By the start of the subject, on a line marked as cut or, with `unmarked`, on any. */
+    cutShort(subject: string, unmarked: boolean) {
+      const wanted = comparable(subject);
+      return take((l) => [...l.subjects, ...l.afterRefs].some((s) => {
+        const start = s.replace(CUT_MARK_RE, "").trimEnd();
+        return start !== "" && (unmarked || start !== s) && wanted.startsWith(start);
+      }));
+    },
   };
 };
+
+// git commit's own line: `[main <hash>]`, `[main (root-commit) <hash>]`, `[detached HEAD <hash>]`.
+const BRACKET_HASH_RE = /\[(?:detached HEAD|\S+)(?: \(root-commit\))? ([0-9a-f]{7,12})\]/;
+const HASH_RANGE_RE = /\b([0-9a-f]{7,12})\.\.([0-9a-f]{7,12})\b/;
+// A line that is only a hash (`git rev-parse --short HEAD`), or rtk's `ok <hash>`.
+const BARE_HASH_LINE_RE = /^\s*(?:ok\s+)?([0-9a-f]{7,12})\s*$/m;
+// Shortens output lines without marking them.
+const CUTS_LINES_RE = /\|\s*cut\b/;
+
+/**
+ * Hash of a lone commit whose whole subject its call's output does not show.
+ * Only output that ties a hash to the commit counts: a hex run elsewhere (a
+ * file name, an id, a number) is not taken, and the commit stays without a hash.
+ */
+const hashFromOutput = (output: string, named: ReturnType<typeof commitsNamedIn>, subject: string, seg: string): string | undefined =>
+  output.match(BRACKET_HASH_RE)?.[1]
+    ?? named.cutShort(subject, CUTS_LINES_RE.test(seg))?.hash
+    ?? output.match(HASH_RANGE_RE)?.[2]
+    ?? output.match(BARE_HASH_LINE_RE)?.[1];
 
 /**
  * Extract git commits from bash tool calls (`git commit -m "..."`) and pair
@@ -177,23 +184,19 @@ export const extractCommits = (input: NormalizedBlock[]): CommitInfo[] => {
     if (segments.length === 0) continue;
 
     const output = b.result?.text ?? "";
-    let named = b.result && finders.get(b.result);
-    if (!named && (b.result?.isError || b.result?.shared)) {
-      named = commitsNamedIn(output);
-      finders.set(b.result, named);
-    }
+    const named = (b.result && finders.get(b.result)) ?? commitsNamedIn(output);
+    if (b.result) finders.set(b.result, named);
 
     for (const seg of segments) {
       const subject = subjectOf(seg);
       if (!subject?.message) continue;
       const { message, full } = subject;
-      const shown = named?.(full);
+      const shown = named.exact(full);
       // A missing commit misleads less than a false one.
       if (b.result?.isError && !shown) continue;
-      // With several commits one output cannot be split reliably, so a hash is taken only when its line names this subject.
-      const hash = named
-        ? shown?.hash
-        : segments.length === 1 ? hashFromOutput(output, message) : hashForSubject(output, message);
+      // Output of several commits or calls cannot be split reliably, so there a hash is taken only from a line that names this subject.
+      const lone = segments.length === 1 && !b.result?.isError && !b.result?.shared;
+      const hash = shown?.hash ?? (lone ? hashFromOutput(output, named, full, seg) : undefined);
 
       // One entry per commit: the same message seen hashless (`-q` prints no hash) and hashed is one commit, keep the hashed.
       const dup = commits.find((c) => c.message === message && (!c.hash || !hash || c.hash === hash));

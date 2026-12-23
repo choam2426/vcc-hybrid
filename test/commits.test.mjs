@@ -143,6 +143,38 @@ describe("[Commits]", () => {
     ), ["- def4567: add orders"]);
   });
 
+  it("does not take a longer subject for a commit that failed", () => {
+    for (const older of ['abc1234 add "typo"', "abc1234 (cli) add"]) {
+      assert.deepEqual(commitsOf(
+        calls(call("a", "git log -1 --oneline; git commit -m 'add'")),
+        result("a", `${older}\nnothing to commit`, true),
+      ), []);
+    }
+    assert.deepEqual(commitsOf(
+      calls(call("a", "git commit -m 'add'; git commit -m 'add \"orders\"' && git push")),
+      result("a", 'nothing to commit\n[main def4567] add "orders"\nfailed to push', true),
+    ), ['- def4567: add "orders"']);
+  });
+
+  it("takes the commit's own line over a log of older commits", () => {
+    for (const older of ["add", "add orders"]) {
+      assert.deepEqual(commitsOf(
+        calls(call("a", `git log -1 --oneline; ${commit}`)),
+        result("a", `abc1234 ${older}\n[main def4567] add orders`),
+      ), ["- def4567: add orders"]);
+    }
+    assert.deepEqual(commitsOf(
+      calls(call("a", "git log -1 --oneline; git commit -qm 'add orders'")),
+      result("a", "abc1234 add"),
+    ), ["- add orders"]);
+  });
+
+  it("reads the log line after a quiet commit", () => {
+    assert.deepEqual(commitsOf(calls(call("a", "git commit -qm '(cli) add' && git log -1 --oneline")), result("a", "def4567 (cli) add")), ["- def4567: (cli) add"]);
+    assert.deepEqual(commitsOf(calls(call("a", "git commit -qm 'add\norders' && git log -1 --oneline")), result("a", "def4567 add orders")), ["- def4567: add"]);
+    assert.deepEqual(commitsOf(calls(call("a", "git commit -qm 'add orders' && git log -1 --oneline | cut -c1-11")), result("a", "def4567 add")), ["- def4567: add orders"]);
+  });
+
   it("keeps only the commits a failed call made", () => {
     assert.deepEqual(commitsOf(
       calls(call("a", `${commit} && git commit -m 'add invoices'`)),

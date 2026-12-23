@@ -36,7 +36,7 @@ export const succeededFileOps = (fileOps: PiFileOps, branch: AgentMessage[]): Fi
       }
     }
     for (const n of nestedCallsOf(msg)) {
-      if (n.status !== "unfinished") note(n.status === "error" ? failed : succeeded, n.name, n.args);
+      note(n.status ? failed : succeeded, n.name, n.args);
     }
   }
 

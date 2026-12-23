@@ -90,6 +90,12 @@ const RECALL_COMMAND_TYPES = new Set([RECALL_COMMAND_TYPE, "vcc-recall"]);
 export const isExtensionMessageEntry = (entry: any): boolean =>
   entry?.type === "custom_message" && !RECALL_COMMAND_TYPES.has(entry.customType);
 
+/** A counted entry recall shows. System entries and the user's `!!` commands only occupy their `#N`. */
+export const isShownMessageEntry = (entry: any): boolean =>
+  isCountedMessageEntry(entry)
+  && entry.message.role !== "system"
+  && !(entry.message.role === "bashExecution" && entry.message.excludeFromContext);
+
 /** Where one entry sits in the `#N` space. */
 export interface EntryPlace {
   /** Its own `#N`, when it is a counted entry. */
@@ -173,9 +179,8 @@ export const createGlobalIndexBuilder = (inherited?: InheritedRefs) => {
       }
       const index = numbering.number(entry);
       if (id) setRef(id, index);
-      // A system entry is counted but recall never shows it, so nothing is
-      // reached through it.
-      if (entry.message.role === "system") {
+      // Nothing is reached through an entry recall never shows.
+      if (!isShownMessageEntry(entry)) {
         setShownAt(id, parentAt);
         if (parentAt === undefined) wait(id, repeated, carried);
         return { index };

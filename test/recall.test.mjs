@@ -61,6 +61,18 @@ describe("recall", () => {
     assert.match(await recall({ expand: [1] }), /the zebracorn job finished/);
   }));
 
+  it("reaches an extension's message after a `!!` command through the entry before the command", () => withSession(async (manager, recall) => {
+    manager.appendMessage(user("start"));
+    manager.appendMessage(assistant("started"));
+    manager.appendMessage({ role: "bashExecution", command: "echo secret", output: "secret", exitCode: 0, cancelled: false, truncated: false, excludeFromContext: true, timestamp: 1 });
+    manager.appendCustomMessageEntry("job-done", "the zebracorn job finished", true);
+    const next = manager.appendMessage(user("next"));
+    manager.appendMessage(assistant("ok"));
+    assert.equal(buildGlobalIndexById(manager.getEntries()).get(next), 3);
+    assert.match(await recall({ query: "zebracorn" }), /#1 .*ext:job-done/s);
+    assert.match(await recall({ expand: [1] }), /the zebracorn job finished/);
+  }));
+
   it("leaves its own command output out, under both names", () => withSession(async (manager, recall) => {
     manager.appendMessage(user("start"));
     manager.appendMessage(assistant("started"));
@@ -87,7 +99,7 @@ describe("summary of scripts", () => {
   it("names the calls on the script's line and counts their files and commits", () => {
     const summary = compile({
       messages: [user("commit it"), ...script("s", "run()", [
-        ["edit", { path: "a.ts" }], ["edit", { path: "b.ts" }, "unfinished"], ["bash", { command: "git commit -m 'add orders'" }], ["bash", { command: "git rev-parse --short HEAD~1" }],
+        ["edit", { path: "a.ts" }], ["edit", { path: "b.ts" }, "unfinished"], ["bash", { command: "git commit -m 'add orders'" }], ["bash", { command: "git commit -m 'add invoices'" }, "unfinished"], ["bash", { command: "git rev-parse --short HEAD~1" }],
       ])],
     });
     assert.match(summary, /\* codemode: edit "a\.ts"/);

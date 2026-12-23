@@ -51,7 +51,9 @@ export const toolCallsOf = (msg: unknown): { name: string; arguments: Record<str
  * (files, commits, tracked commands), so a call made from a script counts
  * like one the model made directly. Pi records what a nested call printed only
  * when it failed (the start of it, as `error`); one that succeeded has the
- * script's result, marked `shared` when the script made other calls too.
+ * script's result, marked `shared` when the script made other calls too. One
+ * still running when the script ended is not known to have done anything, and
+ * counts as failed.
  */
 export const withNestedCalls = (blocks: NormalizedBlock[]): NormalizedBlock[] =>
   blocks.flatMap((b): NormalizedBlock[] => {
@@ -62,6 +64,6 @@ export const withNestedCalls = (blocks: NormalizedBlock[]): NormalizedBlock[] =>
       name: n.name,
       args: n.args,
       sourceIndex: b.sourceIndex,
-      ...(n.status === "unfinished" ? {} : { result: n.status === "error" ? { text: sanitize(n.error ?? ""), isError: true } : succeeded }),
+      result: n.status ? { text: sanitize(n.error ?? ""), isError: true } : succeeded,
     }))];
   });

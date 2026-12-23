@@ -1,7 +1,7 @@
 import type { Message } from "@earendil-works/pi-ai";
 import { extensionMessage, renderExtensionMessage, renderMessage, type RenderedEntry } from "./render-entries";
 import { forEachJsonlLine } from "./jsonl";
-import { createGlobalIndexBuilder, isExtensionMessageEntry, readInheritedRefs } from "./global-indices";
+import { createGlobalIndexBuilder, isExtensionMessageEntry, isShownMessageEntry, readInheritedRefs } from "./global-indices";
 
 export interface LoadedMessages {
   rendered: RenderedEntry[];
@@ -66,7 +66,7 @@ export const loadAllMessages = (
     // Pi >= 1.0 persists the prompt/tool loadout as `role: "system"` message
     // entries. They still occupy a `#N` index (shared counting rule) but are
     // not conversation content, so recall never renders or searches them.
-    if (onPath && entry.message.role !== "system" && !(entry.message.role === "bashExecution" && entry.message.excludeFromContext)) {
+    if (onPath && isShownMessageEntry(entry)) {
       rendered.push(renderMessage(entry.message, place.index, full));
       rawMessages.push(entry.message);
     }

@@ -133,8 +133,10 @@ describe("addState", () => {
     }
     const reg = registry(() => "- done");
     await compact(manager, boundary, reg);
-    const texts = reg.calls[0].input.retained.map(m => m.text);
+    const { retained } = reg.calls[0].input;
+    const texts = retained.map(m => m.text);
     assert.equal(texts.length, 2);
+    assert.equal("ref" in retained[0], false);
     assert.equal(texts[0], "resume here");
     assert.match(texts[1], /visible-output/);
   });
