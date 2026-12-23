@@ -175,6 +175,29 @@ describe("[Commits]", () => {
     assert.deepEqual(commitsOf(calls(call("a", "git commit -qm 'add orders' && git log -1 --oneline | cut -c1-11")), result("a", "def4567 add")), ["- def4567: add orders"]);
   });
 
+  it("takes a pushed range, not one a merge, diff or fetch printed", () => {
+    const quiet = (output) => commitsOf(calls(call("a", "git commit -qm 'add orders' && git push")), result("a", output));
+    for (const other of ["Updating 9ad3ffb..16054d1\nFast-forward", "index c190e8c..b3e5d98 100644", "   9ad3ffb..16054d1  main       -> origin/main"]) {
+      assert.deepEqual(quiet(`${other}\n   9ad3ffb..ee70492  feat/x -> feat/x`), ["- ee70492: add orders"]);
+      assert.deepEqual(quiet(other), ["- add orders"]);
+    }
+    assert.deepEqual(quiet(" + 9ad3ffb...ee70492 topic -> topic (forced update)"), ["- ee70492: add orders"]);
+  });
+
+  it("skips a local branch's name when the command asks for refs", () => {
+    assert.deepEqual(commitsOf(
+      calls(call("a", "git commit -qm 'add orders' && git log -1 --oneline --decorate feature/orders && git push")),
+      result("a", "def4567 (feature/orders) add orders\nfailed to push", true),
+    ), ["- def4567: add orders"]);
+  });
+
+  it("reads the short hash next to a full one, and a log cut by head", () => {
+    const quiet = (log, output) => commitsOf(calls(call("a", `git commit -qm 'add orders' && ${log}`)), result("a", output));
+    const full = "ee70492496099293e7a4dd0324cac613907cd028";
+    assert.deepEqual(quiet("git log -1 --format='%H %s' && git log -1 --oneline", `${full} add orders\nee70492 add orders`), ["- ee70492: add orders"]);
+    assert.deepEqual(quiet("git log -1 --oneline | head -c 11", "ee70492 add"), ["- ee70492: add orders"]);
+  });
+
   it("keeps only the commits a failed call made", () => {
     assert.deepEqual(commitsOf(
       calls(call("a", `${commit} && git commit -m 'add invoices'`)),

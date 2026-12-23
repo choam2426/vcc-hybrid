@@ -107,6 +107,16 @@ describe("summary of scripts", () => {
     assert.match(summary, /\[Commits\]\n- add orders\n/);
   });
 
+  it("reads each commit's hash from JSON the script printed", () => {
+    const commit = (subject) => ["bash", { command: `git commit -qm '${subject}' && git log -1 --oneline` }];
+    const [ran, answer] = script("s", "run()", [commit("add orders"), commit("add invoices")]);
+    const printed = ["abc1234 add orders", "def4567 add invoices"];
+    for (const text of [JSON.stringify(printed), JSON.stringify(printed, null, 2)]) {
+      const summary = compile({ messages: [user("commit it"), ran, { ...answer, content: [{ type: "text", text }] }] });
+      assert.match(summary, /\[Commits\]\n- abc1234: add orders\n- def4567: add invoices\n/);
+    }
+  });
+
   it("does not list a commit that is only text in a heredoc", () => {
     const command = "cat > notes.md <<EOF\nthen run: git commit -m \"Docs\"\nEOF";
     const summary = compile({ messages: [user("write notes"), { ...assistant(""), content: [{ type: "toolCall", id: "a", name: "bash", arguments: { command } }] }] });
