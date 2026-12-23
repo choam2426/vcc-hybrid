@@ -459,7 +459,11 @@ export function vccCompact(
     messages: convertedWithIndices.map((x) => x.message),
     sourceIndices: convertedWithIndices.map((x) => x.sourceIndex),
     previousSummary,
-    fileOps: succeededFileOps(preparation.fileOps, event.branchEntries.flatMap((e) => (e.type === "message" ? [e.message] : []))),
+    fileOps: succeededFileOps(
+      preparation.fileOps,
+      event.branchEntries.flatMap((e) => (e.type === "message" ? [e.message] : [])),
+      agentMessages,
+    ),
     ranking: {
       maxBriefChars: Math.round(RANKED_BRIEF_BUDGET_TOKENS * tokenEstimate.charsPerToken),
       maxBriefCharsCeiling: Math.round(RANKED_BRIEF_CEILING_TOKENS * tokenEstimate.charsPerToken),

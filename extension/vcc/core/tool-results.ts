@@ -3,23 +3,41 @@ import type { SessionMessageEntry } from "@earendil-works/pi-coding-agent";
 type AgentMessage = SessionMessageEntry["message"];
 type ToolResultMessage = Extract<AgentMessage, { role: "toolResult" }>;
 
+export interface CallOutcome {
+  isError: boolean;
+  /** Absent for a call Pi never ran. */
+  message?: ToolResultMessage;
+}
+
 /**
- * The result message of each tool call part. A result comes before the next
- * assistant message; past it, the same id belongs to a later call. A call
- * without a result (interrupted, or cut off) has no entry.
+ * How each tool call part ended. A result comes before the next assistant
+ * message; past it, the same id belongs to a later call. Calls that share an
+ * id within a message take its results in order, as Pi records them. Pi runs
+ * no call of an aborted or errored message. Any other call without a result
+ * has no entry: how it ended is unknown.
  */
-export const resultsByCall = (messages: AgentMessage[]): Map<unknown, ToolResultMessage> => {
-  const results = new Map<unknown, ToolResultMessage>();
-  let open = new Map<string, unknown>();
+export const outcomesByCall = (messages: AgentMessage[]): Map<unknown, CallOutcome> => {
+  const outcomes = new Map<unknown, CallOutcome>();
+  let open = new Map<string, { name: string }[]>();
   for (const msg of messages) {
     if (msg.role === "assistant") {
       open = new Map();
       if (!Array.isArray(msg.content)) continue;
-      for (const part of msg.content) if (part.type === "toolCall") open.set(part.id, part);
+      const neverRan = msg.stopReason === "aborted" || msg.stopReason === "error";
+      for (const part of msg.content) {
+        if (part.type !== "toolCall") continue;
+        if (neverRan) outcomes.set(part, { isError: true });
+        const waiting = open.get(part.id);
+        if (waiting) waiting.push(part);
+        else open.set(part.id, [part]);
+      }
     } else if (msg.role === "toolResult") {
-      const part = open.get(msg.toolCallId);
-      if (part && !results.has(part)) results.set(part, msg);
+      const waiting = open.get(msg.toolCallId);
+      if (!waiting?.length) continue;
+      const sameTool = waiting.findIndex((part) => part.name === msg.toolName);
+      const [part] = waiting.splice(Math.max(0, sameTool), 1);
+      outcomes.set(part, { isError: msg.isError, message: msg });
     }
   }
-  return results;
+  return outcomes;
 };

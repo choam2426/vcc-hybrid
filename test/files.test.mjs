@@ -1,10 +1,15 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { DEFAULT_COMPACTION_SETTINGS, SessionManager } from "@earendil-works/pi-coding-agent";
 import { assistant, jiti, user } from "./helpers.mjs";
 
 const { compile } = await jiti.import("../extension/vcc/core/summarize.ts");
 const { vccCompact } = await jiti.import("../extension/vcc/compact.ts");
+const piCompaction = join(dirname(fileURLToPath(import.meta.resolve("@earendil-works/pi-coding-agent"))), "core/compaction");
+const { prepareCompaction } = await import(pathToFileURL(join(piCompaction, "compaction.js")).href);
+const { computeFileLists } = await import(pathToFileURL(join(piCompaction, "utils.js")).href);
 
 const call = (id, name, path) => ({ type: "toolCall", id, name, arguments: { path } });
 const calls = (...content) => ({ ...assistant(""), content, stopReason: "toolUse" });
@@ -29,6 +34,74 @@ describe("[Files And Changes]", () => {
       calls(call("b", "edit", "/app/config.ts")), result("b", "edit"),
     ];
     assert.deepEqual(filesOf(compile({ messages })), ["- Modified: /app/config.ts"]);
+  });
+});
+
+describe("[Files And Changes] from calls without a clear result", () => {
+  it("pairs calls that share an id with their results in order", () => {
+    const messages = [
+      user("change both"),
+      calls(call("a", "edit", "/app/x.ts"), call("a", "edit", "/app/y.ts")), result("a", "edit", true), result("a", "edit"),
+    ];
+    assert.deepEqual(filesOf(compile({ messages })), ["- Modified: /app/y.ts"]);
+  });
+
+  it("leaves out calls of an aborted message, which Pi does not run", () => {
+    const messages = [user("change it"), { ...calls(call("a", "edit", "/app/x.ts")), stopReason: "aborted" }];
+    assert.deepEqual(filesOf(compile({ messages })), []);
+  });
+});
+
+describe("[Files And Changes] with the file lists Pi prepares", () => {
+  const nested = (id, name, path, status) => [
+    calls({ type: "toolCall", id, name: "codemode", arguments: { code: "" } }),
+    result(id, "codemode", false, { nestedCalls: { calls: [{ id: "n", name, arguments: { path }, status }], complete: true } }),
+  ];
+  const append = (manager, ...messages) => messages.map((m) => manager.appendMessage(m));
+  const prepare = (manager, keepRecentTokens) =>
+    prepareCompaction(manager.getBranch(), { ...DEFAULT_COMPACTION_SETTINGS, keepRecentTokens });
+  const compactWith = (manager, preparation) => {
+    const compacted = vccCompact(
+      { preparation, branchEntries: manager.getBranch(), reason: "manual", willRetry: false },
+      manager,
+      { keepUserTurns: 1, keepUserTurnsExplicit: true },
+    );
+    assert.equal(compacted.ok, true);
+    return filesOf(compacted.compaction.summary);
+  };
+
+  it("keeps a file written before an earlier Pi compaction when a later edit fails", () => {
+    for (const change of [[calls(call("w", "write", "/app/x.ts")), result("w", "write")], nested("w", "write", "/app/x.ts", "ok")]) {
+      const manager = SessionManager.inMemory("/tmp");
+      append(manager, user("write it"), ...change, assistant("written"));
+      const [kept] = append(manager, user("go on"), assistant("ok"));
+      const { readFiles, modifiedFiles } = computeFileLists(prepare(manager, 1).fileOps);
+      assert.deepEqual(modifiedFiles, ["/app/x.ts"]);
+      manager.appendCompaction("earlier summary", kept, 1000, { readFiles, modifiedFiles }, false);
+      append(manager, user("edit it"), calls(call("e", "edit", "/app/x.ts")), result("e", "edit", true), assistant("failed"), user("next"), assistant("ok"));
+
+      const preparation = prepare(manager, 1);
+      assert.deepEqual([[...preparation.fileOps.written], [...preparation.fileOps.edited]], [[], ["/app/x.ts"]]);
+      assert.deepEqual(compactWith(manager, preparation), ["- Modified: /app/x.ts"]);
+    }
+  });
+
+  it("lists what a script changed and read past the point where Pi would cut", () => {
+    const manager = SessionManager.inMemory("/tmp");
+    append(manager,
+      user("edit it"), calls(call("e", "edit", "/app/x.ts")), result("e", "edit", true), assistant(`failed ${"word ".repeat(2000)}`),
+      user("write it"), ...nested("w", "write", "/app/x.ts", "ok"), ...nested("r", "read", "/app/y.ts", "ok"), ...nested("f", "edit", "/app/z.ts", "error"),
+      assistant("written"), user("next"), assistant("ok"));
+    const preparation = prepare(manager, 1000);
+    assert.deepEqual([[...preparation.fileOps.edited], [...preparation.fileOps.written]], [["/app/x.ts"], []]);
+    assert.deepEqual(compactWith(manager, preparation), ["- Modified: x.ts", "- Read: y.ts"]);
+  });
+
+  it("does not take a call that was still running in a script for a success", () => {
+    const manager = SessionManager.inMemory("/tmp");
+    append(manager, user("edit it"), ...nested("u", "edit", "/app/x.ts", "unfinished"), calls(call("e", "edit", "/app/x.ts")), result("e", "edit", true),
+      assistant("failed"), user("next"), assistant("ok"));
+    assert.deepEqual(compactWith(manager, prepare(manager, 1)), []);
   });
 });
 
