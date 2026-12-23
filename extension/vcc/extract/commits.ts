@@ -99,16 +99,16 @@ const COMMITTED_LINE_RE = /^\s*\[[^\]]+ ([0-9a-f]{7,12})\]\s+(.*)/;
 
 /**
  * Hash of a commit whose call failed. The commit may still have been made
- * before a later command failed (`git commit ... && git push`), and only git's
- * own line for it shows that. Git joins the lines of a wrapped subject, so the
- * message's first line can be just its start.
+ * before a later command failed (`git commit ... && git push`); a line of git's
+ * output that names its subject shows that. Git joins the lines of a wrapped
+ * subject, so the message's first line can be just its start.
  */
 const hashDespiteFailure = (text: string, message: string): string | undefined => {
   for (const line of text.split("\n")) {
     const m = line.match(COMMITTED_LINE_RE);
     if (m && m[2].startsWith(message)) return m[1];
   }
-  return undefined;
+  return hashForSubject(text, message);
 };
 
 /**

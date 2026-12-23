@@ -62,6 +62,13 @@ describe("[Commits]", () => {
     }
   });
 
+  it("keeps a quiet commit that a later git log in the failed call shows", () => {
+    assert.deepEqual(commitsOf(
+      calls(call("a", "git commit -qm 'add orders' && git log --oneline -2; git status --short | grep -v '^ M'")),
+      result("a", "def4567 (HEAD -> main) add orders\nabc0123 set up the project\n\nCommand exited with code 1", true),
+    ), ["- def4567: add orders"]);
+  });
+
   it("keeps only the commits a failed call made", () => {
     assert.deepEqual(commitsOf(
       calls(call("a", `${commit} && git commit -m 'add invoices'`)),
