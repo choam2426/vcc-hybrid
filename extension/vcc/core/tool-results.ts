@@ -26,16 +26,19 @@ export const outcomesByCall = (messages: AgentMessage[]): Map<unknown, CallOutco
       const neverRan = msg.stopReason === "aborted" || msg.stopReason === "error";
       for (const part of msg.content) {
         if (part.type !== "toolCall") continue;
-        if (neverRan) outcomes.set(part, { isError: true });
+        if (neverRan) {
+          outcomes.set(part, { isError: true });
+          continue;
+        }
         const waiting = open.get(part.id);
         if (waiting) waiting.push(part);
         else open.set(part.id, [part]);
       }
     } else if (msg.role === "toolResult") {
-      const waiting = open.get(msg.toolCallId);
-      if (!waiting?.length) continue;
-      const sameTool = waiting.findIndex((part) => part.name === msg.toolName);
-      const [part] = waiting.splice(Math.max(0, sameTool), 1);
+      const waiting = open.get(msg.toolCallId) ?? [];
+      const at = waiting.findIndex((part) => part.name === msg.toolName);
+      if (at < 0) continue;
+      const [part] = waiting.splice(at, 1);
       outcomes.set(part, { isError: msg.isError, message: msg });
     }
   }
