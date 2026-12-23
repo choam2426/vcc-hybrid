@@ -299,6 +299,15 @@ describe("addState with the live conversation", () => {
   const live = (manager, firstKeptEntryId, reg, abort = signal()) =>
     addState(base(firstKeptEntryId), { branchEntries: manager.getBranch(), session: manager, live: { options: {} } }, writer(reg), abort);
 
+  it("names the first message that stays when an extension's message comes before it", async () => {
+    const { manager } = session(2);
+    const boundary = manager.appendCustomMessageEntry("job-done", "finished", true);
+    appendTurns(manager, 2, 1);
+    const reg = registry(() => "- done (#0)");
+    await live(manager, boundary, reg);
+    assert.match(reg.calls[0].context.messages.at(-1).content, /Messages numbered below #4 are being removed; #4 and later stay/);
+  });
+
   it("sends the conversation as the agent would, then one instruction naming the first message that stays", async () => {
     const { manager, ids } = session(3);
     const reg = registry(() => "- subject0 — decided (#0)");

@@ -396,7 +396,8 @@ function uncovered(
     });
   };
   return {
-    boundary: branchEntries.slice(boundary).map(({ id }) => refs.get(id)).find((ref) => ref !== undefined),
+    // An extension message has the number of a neighbouring message, which can be before the boundary.
+    boundary: branchEntries.slice(boundary).filter((entry) => entry.type === "message").map(({ id }) => refs.get(id)).find((ref) => ref !== undefined),
     missing: branchEntries.slice(covered + 1, Math.min(liveStart(branchEntries), boundary)).flatMap(read),
     leaving: branchEntries.slice(covered + 1, boundary).flatMap(read),
     retained: branchEntries.slice(boundary).flatMap((entry): RetainedMessage[] => {

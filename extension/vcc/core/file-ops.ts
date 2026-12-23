@@ -1,66 +1,56 @@
 import type { SessionBeforeCompactEvent, SessionMessageEntry } from "@earendil-works/pi-coding-agent";
 import type { FileOps } from "../types";
+import { nestedCallsOf } from "./nested-calls";
 import { outcomesByCall } from "./tool-results";
 
 type AgentMessage = SessionMessageEntry["message"];
 type PiFileOps = SessionBeforeCompactEvent["preparation"]["fileOps"];
 
-interface FileCall {
-  kind: "read" | "modified";
-  path: string;
-  status: "ok" | "error" | "unknown";
-}
-
 // Pi carries the files an earlier compaction listed as modified over as
 // edited, also those that were written, so writes and edits count as one kind.
-const KINDS: Record<string, FileCall["kind"] | undefined> = { read: "read", write: "modified", edit: "modified" };
-
-const fileCall = (name: string, args: Record<string, unknown> | undefined, status: FileCall["status"]): FileCall[] => {
-  const kind = Object.hasOwn(KINDS, name) ? KINDS[name] : undefined;
-  return kind && typeof args?.path === "string" ? [{ kind, path: args.path, status }] : [];
-};
-
-const directCalls = (messages: AgentMessage[]): FileCall[] => {
-  const outcomes = outcomesByCall(messages);
-  return messages.flatMap((msg) =>
-    msg.role === "assistant" && Array.isArray(msg.content)
-      ? msg.content.flatMap((part) => {
-          if (part.type !== "toolCall") return [];
-          const outcome = outcomes.get(part);
-          return fileCall(part.name, part.arguments, outcome ? (outcome.isError ? "error" : "ok") : "unknown");
-        })
-      : []);
-};
-
-/** Calls made from a script, which Pi records on the script's result. */
-const nestedCalls = (messages: AgentMessage[]): FileCall[] =>
-  messages.flatMap((msg) =>
-    msg.role === "toolResult"
-      ? (msg.nestedCalls?.calls ?? []).flatMap((c) => fileCall(c.name, c.arguments, c.status === "unfinished" ? "unknown" : c.status))
-      : []);
+const KINDS = new Map([["read", "read"], ["write", "modified"], ["edit", "modified"]]);
 
 /**
- * Pi's file lists, corrected for a summary of `summarized`. Pi collects the
- * path of every read, write and edit call, whatever its result, up to its own
- * cut. A path stays unless calls for it failed and none in the whole `branch`
- * succeeded, so one that a call before the last compaction changed is kept.
- * Files that scripts in `summarized` read or changed are added, as Pi's cut
- * can come before them.
+ * Pi's file lists, corrected by how the calls in the whole `branch` ended. Pi
+ * collects the path of every read, write and edit call, whatever its result. A
+ * path stays unless calls for it failed and none succeeded. One that goes from
+ * a list moves to the other when a call of that kind succeeded: Pi leaves a
+ * modified file out of the read list it carries over from an earlier
+ * compaction, and a file read before it existed can be written after Pi's cut.
  */
-export const succeededFileOps = (fileOps: PiFileOps, branch: AgentMessage[], summarized: AgentMessage[]): FileOps => {
-  const calls = [...directCalls(branch), ...nestedCalls(branch)];
-  const fromScripts = nestedCalls(summarized).filter((c) => c.status === "ok");
-  const correct = (paths: string[], kind: FileCall["kind"]): string[] => {
-    const named = (status: FileCall["status"]) => new Set(calls.filter((c) => c.kind === kind && c.status === status).map((c) => c.path));
-    const failed = named("error");
-    const succeeded = named("ok");
-    return [
-      ...paths.filter((p) => !failed.has(p) || succeeded.has(p)),
-      ...fromScripts.filter((c) => c.kind === kind).map((c) => c.path),
-    ];
+export const succeededFileOps = (fileOps: PiFileOps, branch: AgentMessage[]): FileOps => {
+  const failed = new Set<string>();
+  const succeeded = new Set<string>();
+  const keyOf = (kind: string, path: string) => `${kind}:${path}`;
+  const note = (into: Set<string>, name: string, args: Record<string, unknown> | undefined) => {
+    const kind = KINDS.get(name);
+    if (kind && typeof args?.path === "string") into.add(keyOf(kind, args.path));
   };
+
+  const outcomes = outcomesByCall(branch);
+  for (const msg of branch) {
+    if (msg.role === "assistant" && Array.isArray(msg.content)) {
+      for (const part of msg.content) {
+        const outcome = part.type === "toolCall" ? outcomes.get(part) : undefined;
+        if (part.type === "toolCall" && outcome) note(outcome.isError ? failed : succeeded, part.name, part.arguments);
+      }
+    }
+    for (const n of nestedCallsOf(msg)) {
+      if (n.status !== "unfinished") note(n.status === "error" ? failed : succeeded, n.name, n.args);
+    }
+  }
+
+  const goes = (kind: string, p: string) => failed.has(keyOf(kind, p)) && !succeeded.has(keyOf(kind, p));
+  const read = [...fileOps.read];
+  const modified = [...fileOps.written, ...fileOps.edited];
   return {
-    readFiles: correct([...fileOps.read], "read"),
-    modifiedFiles: correct([...fileOps.written, ...fileOps.edited], "modified"),
+    readFiles: [
+      ...read.filter((p) => !goes("read", p)),
+      ...modified.filter((p) => goes("modified", p) && succeeded.has(keyOf("read", p))),
+    ],
+    modifiedFiles: [
+      ...modified.filter((p) => !goes("modified", p)),
+      ...read.filter((p) => goes("read", p) && succeeded.has(keyOf("modified", p))),
+    ],
   };
 };

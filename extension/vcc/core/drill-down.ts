@@ -16,6 +16,7 @@
  */
 import { isContentBearing } from "./content";
 import { extractPath } from "./tool-args";
+import { toolCallsOf } from "./nested-calls";
 import { loadAllMessages } from "./load-messages";
 
 // ── Types ─────────────────────────────────────────────────────────────────
@@ -36,16 +37,15 @@ interface ContentBearingCall {
  * one content field (content, edits, oldText, newText).
  * Uses the shared isContentBearing() heuristic from content.ts.
  */
-function findContentBearingCalls(content: unknown[]): ContentBearingCall[] {
-  if (!Array.isArray(content)) return [];
+function findContentBearingCalls(msg: unknown): ContentBearingCall[] {
   const results: ContentBearingCall[] = [];
-  for (const part of content) {
-    if (!part || (part as any).type !== "toolCall") continue;
-    const args = (part as any).arguments ?? {};
+  // An assistant entry's calls, or the calls a script made, recorded on its result entry.
+  for (const part of toolCallsOf(msg)) {
+    const args: Record<string, any> = part.arguments;
     if (!isContentBearing(args)) continue;
     const path = extractPath(args);
     if (!path) continue;
-    const entry: ContentBearingCall = { name: (part as any).name ?? "", path };
+    const entry: ContentBearingCall = { name: part.name, path };
     if (typeof args.content === "string") entry.content = args.content;
     if (Array.isArray(args.edits)) {
       entry.edits = args.edits.filter(
@@ -95,19 +95,9 @@ function formatToolCallContent(
   const allLines = body.split("\n");
   const totalLines = allLines.length;
   const previewLimit = 30;
-  const MAX_FULL_BYTES = 50 * 1024;
 
   if (full) {
-    // Full content: capped at 50KB
-    if (Buffer.byteLength(body, "utf8") > MAX_FULL_BYTES) {
-      const truncated = body.slice(0, MAX_FULL_BYTES);
-      return `File: ${tc.path}
-Tool: ${tc.name}
-
-${truncated}
-
-... (${Buffer.byteLength(body, "utf8") - MAX_FULL_BYTES} more bytes — file exceeds 50KB display limit. Use #${entryIndex}:${tc.path}:${previewLimit} for next page.)`;
-    }
+    // The 50 KB cap on every recall result (runRecall) applies here too.
     return `File: ${tc.path}
 Tool: ${tc.name}
 
@@ -257,9 +247,7 @@ export function expandEntryFile(
     return `Entry #${entryIndex} not found in session history.`;
   }
 
-  const msg = rawMessages[pos];
-  const content = msg.content as unknown[];
-  const calls = findContentBearingCalls(content);
+  const calls = findContentBearingCalls(rawMessages[pos]);
 
   // Special case: #42:file keyword
   if (pathPattern === "file") {

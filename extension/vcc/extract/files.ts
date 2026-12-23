@@ -65,13 +65,18 @@ export const extractFiles = (
     created: new Set(fileOps?.createdFiles ?? []),
   };
 
-  for (const b of blocks) {
-    if (b.kind !== "tool_call" || b.result?.isError) continue;
-    for (const p of extractPaths(b.args)) {
-      if (matches(FILE_READ_TOOLS, b.name)) act.read.add(p);
-      if (matches(FILE_WRITE_TOOLS, b.name)) act.modified.add(p);
-      if (matches(FILE_CREATE_TOOLS, b.name)) act.created.add(p);
+  const add = (name: string, args: Record<string, unknown>) => {
+    for (const p of extractPaths(args)) {
+      if (matches(FILE_READ_TOOLS, name)) act.read.add(p);
+      if (matches(FILE_WRITE_TOOLS, name)) act.modified.add(p);
+      if (matches(FILE_CREATE_TOOLS, name)) act.created.add(p);
     }
+  };
+  for (const b of blocks) {
+    if (b.kind !== "tool_call") continue;
+    if (!b.result?.isError) add(b.name, b.args);
+    // A script's calls have their own status; one still running when the script ended did not succeed.
+    for (const n of b.nested ?? []) if (!n.status) add(n.name, n.args);
   }
 
   const all = [...act.read, ...act.modified, ...act.created];

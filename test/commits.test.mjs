@@ -125,6 +125,24 @@ describe("[Commits]", () => {
     assert.deepEqual(commitsOf({ ...calls(call("a", commit)), stopReason: "aborted" }), []);
   });
 
+  it("does not give a failed commit the line of another that starts alike", () => {
+    assert.deepEqual(commitsOf(
+      calls(call("a", "git commit -m 'add\norders'; git commit -m 'add invoices' && git push")),
+      result("a", "nothing to commit\n[main def4567] add invoices\n\nCommand exited with code 1", true),
+    ), ["- def4567: add invoices"]);
+  });
+
+  it("reads a subject that starts with a parenthesis and a branch name with a bracket", () => {
+    assert.deepEqual(commitsOf(
+      calls(call("a", "git commit -qm '(cli) add' && git log --oneline -1 && git push")),
+      result("a", "def4567 (cli) add\n\nCommand exited with code 1", true),
+    ), ["- def4567: (cli) add"]);
+    assert.deepEqual(commitsOf(
+      calls(call("a", `${commit} && git push`)),
+      result("a", "[bug]fix def4567] add orders\n\nCommand exited with code 1", true),
+    ), ["- def4567: add orders"]);
+  });
+
   it("keeps only the commits a failed call made", () => {
     assert.deepEqual(commitsOf(
       calls(call("a", `${commit} && git commit -m 'add invoices'`)),
