@@ -39,6 +39,7 @@
     "bench:practice": "node bench/practice.mjs",
     "bench:practice:panel": "node bench/practice-panel.mjs",
     "bench:beam": "node bench/beam.mjs",
+    "verify:pi": "node scripts/verify-pi.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test test/*.test.mjs",
     "charts": "node scripts/charts/render.mjs && node scripts/charts/diagram.mjs"
