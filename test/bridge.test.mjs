@@ -312,6 +312,29 @@ it("waits for a cancelled child to close before reclaiming the unchanged writer 
   }
 });
 
+it("preserves ambiguous copies after a failed attempt with no saved pointer", async t => {
+  const { sessions, write, begin, main, p } = fixture(t);
+  for (const condition of ["target remains", "seed replaced", "copy changed"]) {
+    let job, running;
+    await write(context, new AbortController().signal, async (_, key) => {
+      job = key;
+      running = await begin(job);
+      await running.close();
+      if (condition !== "target remains") unlinkSync(p.log(running.target));
+      if (condition === "seed replaced") sessions.states.set(job, { ...sessions.states.get(job) });
+      if (condition === "copy changed") writeFileSync(p.log(running.copy), "\n", { flag: "a" });
+      return { ...answer, stopReason: "error", errorMessage: "429 rate limit" };
+    });
+    await tick();
+    recheck(cwd);
+    assert(existsSync(p.log(running.copy)), condition);
+    assert.equal(existsSync(p.log(running.target)), condition === "target remains");
+    assert(sessions.states.has(job));
+    assert(!existsSync(p.closed(job)));
+    main();
+  }
+});
+
 it("leaves unknown and active files alone and rechecks unchanged closed jobs after interruption", async t => {
   const { sessions, write, begin, p, logs, main } = fixture(t);
   let job, active;
