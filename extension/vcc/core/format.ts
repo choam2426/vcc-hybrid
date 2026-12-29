@@ -1,5 +1,5 @@
 import type { SectionData } from "../sections";
-import { isBriefHeader } from "./brief";
+import { briefBodyLine, isBriefHeader } from "./brief";
 
 const section = (title: string, items: string[]): string => {
   if (items.length === 0) return "";
@@ -48,7 +48,7 @@ const wrapLine = (line: string, maxChars: number): string[] => {
   }
 
   if (remaining) wrapped.push(prefix + remaining);
-  return wrapped;
+  return wrapped.map(briefBodyLine);
 };
 
 export const wrapLongLines = (text: string, maxChars = TUI_SAFE_LINE_CHARS): string =>

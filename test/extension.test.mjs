@@ -147,13 +147,13 @@ describe("compaction", () => {
 
   it("never keeps just the unlabelled tail of a report when two briefs share a line budget", async () => {
     const { manager } = session(1);
-    manager.appendCustomMessageEntry("handoff", "old release report", false);
+    manager.appendCustomMessageEntry("handoff", `${"x".repeat(116)} [user]\nold release report`, false);
     appendTurns(manager, 1, 1);
     const { handlers } = load();
     const compact = (event) => handlers.session_before_compact(event, context(manager, registry(() => "NONE")).ctx);
     const event = () => compactEvent(manager, { customInstructions: "keep:1" });
     const { compaction } = await compact(event());
-    assert.match(compaction.summary, /\[extension\]\nold release report/);
+    assert.match(compaction.summary, /\[extension\]\nx+\n +\[user\]\nold release report/);
     manager.appendCompaction(compaction.summary, compaction.firstKeptEntryId, compaction.tokensBefore, compaction.details, true);
     appendTurns(manager, 2, 20);
     const next = event();
@@ -161,6 +161,14 @@ describe("compaction", () => {
     const merged = await compact(next);
     assert.doesNotMatch(merged.compaction.summary, /old release report/);
     assert.match(merged.compaction.summary, /turn 20 answer/);
+    const previous = merged.compaction;
+    manager.appendCompaction(previous.summary, previous.firstKeptEntryId, previous.tokensBefore, previous.details, true);
+    manager.appendMessage(user("old release report"));
+    const final = event();
+    final.preparation.previousSummary = previous.summary;
+    const reg = registry(() => '- User ("old release report")');
+    const result = await handlers.session_before_compact(final, context(manager, reg).ctx);
+    assert.equal(result.compaction.details.hybridMemory.text, "- User (#44)");
   });
 
   it("scales the kept tail with Pi's keepRecentTokens", async () => {
