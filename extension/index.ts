@@ -319,7 +319,8 @@ function checkSetup(pi: ExtensionAPI, ctx: ExtensionContext): void {
 
 function describeState(record: StateRecord | undefined | null): string {
   if (!record) return "none yet";
-  const size = record.text ? `${record.text.split("\n").length} lines, ~${formatTokens(Math.ceil(record.text.length / 4))} tok` : "empty";
+  const lines = record.text ? record.text.split("\n").length : 0;
+  const size = lines ? `${lines} line${lines === 1 ? "" : "s"}` : "empty";
   const status = record.status === "failed" ? `not updated (${record.reason}); kept ${size}` : `${record.status} (${size})`;
   const dropped = record.written?.dropped ? `; ${record.written.dropped} citations to unknown messages removed` : "";
   return status + (record.written?.ahead ? ", written ahead" : "") + dropped;

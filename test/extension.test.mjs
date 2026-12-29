@@ -617,7 +617,7 @@ describe("writing ahead", () => {
     assert.deepEqual(compaction.usage, usage(100, 10));
     assert.match(compaction.summary, /subject3/);
     assert.doesNotMatch(compaction.summary, /subject4/);
-    assert.match(notes[0].message, /state index ready \(1 lines, ~\d+ tok\), written ahead/);
+    assert.match(notes[0].message, /kept .+ turns, ~[\d.]+k? tok; state index ready \(1 line\), written ahead/);
   });
 
   it("makes the compaction wait for a write that is still running", async () => {

@@ -30,8 +30,6 @@ describe("addState", () => {
     assert.equal(call.context.systemPrompt, stateIndexPrompt);
     assert.deepEqual(call.input, {
       index: "",
-      indexTokens: 0,
-      budgetTokens: 8000,
       newlyCompacted: [
         { ref: 0, role: "user", text: "turn 0 question about subject0" },
         { ref: 1, role: "assistant", text: "turn 0 answer about subject0" },
@@ -61,7 +59,11 @@ describe("addState", () => {
     const reg = registry(() => "- second");
     const result = await compact(manager, later[2], reg);
 
-    assert.equal(reg.calls[0].input.index, "- first");
+    const { input, context } = reg.calls[0];
+    assert.equal(input.index, "- first");
+    assert.match(context.systemPrompt, /32000 UTF-16 code units/);
+    assert.doesNotMatch(context.systemPrompt, /token|35,?000/i);
+    assert.ok(!("indexTokens" in input) && !("budgetTokens" in input));
     assert.deepEqual(textsOf(reg.calls[0]), [
       "turn 1 question about subject1",
       "turn 1 answer about subject1",
@@ -406,6 +408,8 @@ describe("addState with the live conversation", () => {
     const texts = messages.map((m) => (typeof m.content === "string" ? m.content : m.content.map((part) => part.text ?? "").join("")));
     assert.equal(texts.filter((text) => text.includes(`${STATE_HEADING}\n- first (#0)`)).length, 1);
     assert.match(messages.at(-1).content, /The current index ends the summary, under \[State Index\]/);
+    assert.match(messages.at(-1).content, /32000 UTF-16 code units/);
+    assert.doesNotMatch(messages.at(-1).content, /token|35,?000/i);
     assert.doesNotMatch(messages.at(-1).content, /removed before any index covered them/);
     assert.ok(texts.some((text) => text.endsWith("turn 2 question about subject2[preceding assistant: #3][#4]")));
   });
