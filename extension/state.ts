@@ -12,6 +12,7 @@ import {
   type SessionEntry,
 } from "@earendil-works/pi-coding-agent";
 import type { AheadMiss } from "./ahead";
+import type { BridgeWriter } from "./bridge/writer";
 import type { VccHybridCompactionDetails } from "./vcc/details";
 import { buildGlobalIndexById } from "./vcc/core/global-indices";
 import { briefOf, stripRecallNote } from "./vcc/core/summarize";
@@ -103,6 +104,7 @@ export interface LiveRequest {
   /** The last request the agent sent, when the provider reports its requests. */
   lastPayload?: unknown;
   tools?: WriterTools;
+  bridge?: BridgeWriter;
   options: Pick<SimpleStreamOptions, "sessionId" | "transport" | "thinkingBudgets">;
 }
 type StateFailure = WriterFailure | "generation-error";
@@ -284,7 +286,8 @@ export async function writeIndex(input: IndexInput, writer: StateWriter, signal:
           try {
             const indexShown = stateInSummary(input.branchEntries, previous);
             const prompt = liveIndexPrompt({ index: text, indexShown, boundary, missing, focus: input.focus, ahead });
-            const result = await requestLive(writer, input.live, liveContext(input.session, prompt), signal, spend);
+            const bridge = ahead && (!text || indexShown) && !missing.length ? input.live.bridge : undefined;
+            const result = await requestLive(writer, input.live, liveContext(input.session, prompt), signal, spend, bridge);
             lines = indexLines(result.answer);
             written.request = "live";
             written.prefix = result.prefix;
@@ -501,6 +504,7 @@ async function requestLive(
   context: Context,
   signal: AbortSignal,
   spend: (usage: Usage) => void,
+  bridge?: BridgeWriter,
 ): Promise<{ answer: string; prefix: "matched" | "unverified" }> {
   const own = new AbortController();
   let matched = false;
@@ -519,7 +523,7 @@ async function requestLive(
       const projected = withVisibleTools(source, live.tools);
       if (!projected) throw new StateError("prefix-differs");
       matched = false;
-      return { context: projected, options };
+      return { context: projected, options, bridge };
     });
     return { answer, prefix: matched ? "matched" : "unverified" };
   } catch (error) {
@@ -536,7 +540,7 @@ async function requestState(
   context: Context,
   signal: AbortSignal,
   spend: (usage: Usage) => void,
-  prepare: (source: Context) => { context: Context; options: SimpleStreamOptions } = (source) => ({ context: source, options: { cacheRetention: "none" } }),
+  prepare: (source: Context) => { context: Context; options: SimpleStreamOptions; bridge?: BridgeWriter } = (source) => ({ context: source, options: { cacheRetention: "none" } }),
 ): Promise<string> {
   const requestSignal = AbortSignal.any([signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)]);
   try {
@@ -544,7 +548,7 @@ async function requestState(
       requestSignal.throwIfAborted();
       try {
         const request = prepare(context);
-        const result = await writerResponse(writer, request.context, requestSignal, request.options);
+        const result = await writerResponse(writer, request.context, requestSignal, request.options, request.bridge);
         spend(result.usage);
         if (result.stopReason === "error") throw new StateError(modelLimit(result.errorMessage) ?? "provider-error");
         if (result.stopReason !== "stop" || result.content.some((part) => part.type === "toolCall")) {
@@ -564,15 +568,18 @@ async function requestState(
   }
 }
 
-async function writerResponse(writer: StateWriter, context: Context, signal: AbortSignal, options: SimpleStreamOptions): Promise<AssistantMessage> {
+async function writerResponse(
+  writer: StateWriter, context: Context, signal: AbortSignal, options: SimpleStreamOptions, bridge?: BridgeWriter,
+): Promise<AssistantMessage> {
   try {
-    const stream = writer.modelRegistry.streamSimple(writer.model, context, {
+    const send = (request: Context, sessionId?: string) => writer.modelRegistry.streamSimple(writer.model, request, {
       ...writer.retry,
       ...(writer.reasoning ? { reasoning: writer.reasoning } : {}),
       ...options,
+      ...(sessionId ? { sessionId } : {}),
       signal,
-    });
-    return await untilAborted(stream.result(), signal);
+    }).result();
+    return await untilAborted(bridge ? bridge(context, signal, send) : send(context), signal);
   } catch (error) {
     signal.throwIfAborted();
     throw new StateError(modelLimit(error) ?? "provider-error");

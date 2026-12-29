@@ -8,6 +8,8 @@ import type {
 import { DEFAULT_COMPACTION_SETTINGS } from "@earendil-works/pi-coding-agent";
 import { Box, Text } from "@earendil-works/pi-tui";
 import { aheadStartTokens, AheadWriter, type AheadMiss } from "./ahead";
+import { recheck } from "./bridge/records";
+import { bridgeWriter } from "./bridge/writer";
 import { runRecallCommand } from "./vcc/commands/recall";
 import { vccCompact, type OwnCutCancelReason } from "./vcc/compact";
 import { parseKeepAndPrompt } from "./vcc/core/compact-args";
@@ -93,6 +95,7 @@ export default function vccHybrid(pi: ExtensionAPI): void {
   pi.on("session_start", (event, ctx) => {
     startOver();
     if (event.reason === "fork" && event.previousSessionFile) keepForkedRefs(pi, ctx, event.previousSessionFile);
+    recheck(ctx.cwd);
     checkSetup(pi, ctx);
   });
   pi.on("session_shutdown", startOver);
@@ -147,6 +150,7 @@ function writeAhead(pi: ExtensionAPI, ctx: ExtensionContext, ahead: AheadWriter,
   const request = liveRequest(pi, ctx, writer.model, agent, { tokens, working: true });
   if (!("live" in request) || !request.live.tools) return;
   if (toolHistory(ctx.sessionManager.buildSessionProjection().messages) !== request.live.tools.history) return;
+  request.live.bridge = bridgeWriter(pi, ctx);
   ahead.start(through, (signal) => writeIndex({ branchEntries, session: ctx.sessionManager, live: request.live }, writer, signal));
 }
 

@@ -516,6 +516,30 @@ describe("writeIndex ahead of the compaction", () => {
     assert.deepEqual(spent, usage(100, 10));
   });
 
+  it("skips Bridge branching only when the instruction carries the old index or missed messages", async () => {
+    for (const kind of ["first", "shown", "embedded", "missed"]) {
+      const { manager, ids } = session(3);
+      if (kind === "shown" || kind === "embedded") {
+        const first = await addState(base(ids[2]), { branchEntries: manager.getBranch(), session: manager },
+          writer(registry(() => "- first (#0)")), signal());
+        if (kind === "shown") compactInto(manager, first);
+        else manager.appendCompaction(first.summary, first.firstKeptEntryId, first.tokensBefore, first.details, true);
+      }
+      if (kind === "missed") manager.appendCompaction("summary", ids[2], 1000, undefined, false);
+      const reg = registry(() => "- x (#5)");
+      const bridge = (context, signal, send) => send(context, "branch");
+      const { record } = await ahead(manager, reg, { live: { ...liveRequest, bridge } });
+      assert.equal(record.coveredThrough, ids[5]);
+      assert.equal(reg.calls.length, 1);
+      const [{ options, context, live }] = reg.calls;
+      assert.equal(live, true);
+      assert.equal(options.sessionId, kind === "first" || kind === "shown" ? "branch" : liveRequest.options.sessionId);
+      const prompt = context.messages.at(-1).content;
+      assert.equal(prompt.includes("The current index:\n- first"), kind === "embedded");
+      assert.equal(prompt.includes("removed before any index covered"), kind === "missed");
+    }
+  });
+
   it("does not borrow a user number for a still visible report covered ahead", async () => {
     const { manager, ids } = session(2);
     const text = "Deploy the selected build";
