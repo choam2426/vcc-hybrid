@@ -44,13 +44,13 @@
     "charts": "node scripts/charts/render.mjs && node scripts/charts/diagram.mjs"
   },
   "devDependencies": {
-    "@earendil-works/pi-ai": "1.6.0",
-    "@earendil-works/pi-coding-agent": "1.6.0",
+    "@earendil-works/pi-ai": "1.12.0",
+    "@earendil-works/pi-coding-agent": "1.12.0",
     "@sting8k/pi-vcc": "0.12.0",
     "jiti": "2.7.0",
     "typescript": "7.0.2",
-    "@earendil-works/pi-agent-core": "1.6.0",
-    "@earendil-works/pi-tui": "1.6.0",
+    "@earendil-works/pi-agent-core": "1.12.0",
+    "@earendil-works/pi-tui": "1.12.0",
     "typebox": "1.4.7"
   }
 }
