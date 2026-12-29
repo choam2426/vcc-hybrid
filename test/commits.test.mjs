@@ -198,6 +198,35 @@ describe("[Commits]", () => {
     assert.deepEqual(quiet("git log -1 --oneline | head -c 11", "ee70492 add"), ["- ee70492: add orders"]);
   });
 
+  it("does not substitute an earlier short hash when the subject matches a full hash", () => {
+    const command = "git rev-parse --short HEAD; git commit -qm 'add orders' && git log -1 --format='%H %s'";
+    assert.deepEqual(commitsOf(
+      calls(call("a", command)),
+      result("a", "abc1234\nee70492496099293e7a4dd0324cac613907cd028 add orders"),
+    ), ["- add orders"]);
+  });
+
+  it("requires a marked prefix of at least 40 characters for a truncated subject in a failed call", () => {
+    const subject = "add orders and invoices to the monthly CSV export";
+    const failed = (shown) => commitsOf(
+      calls(call("a", `git commit -qm '${subject}' && git log -1 --oneline && git push`)),
+      result("a", `${shown}\nerror: failed to push some refs`, true),
+    );
+    assert.deepEqual(failed("def4567 add orders and invoices to the monthly CSV..."), [`- def4567: ${subject}`]);
+    assert.deepEqual(failed(`def4567 ${subject.slice(0, 40)}…`), [`- def4567: ${subject}`]);
+    assert.deepEqual(failed("abc1234 add orders..."), []);
+    assert.deepEqual(failed(`abc1234 ${subject.slice(0, 40)}`), []);
+    assert.deepEqual(failed("abc1234 add orders and invoices to the monthly PDF..."), []);
+  });
+
+  it("rejects a marked 39-character prefix in a failed call", () => {
+    const subject = "add orders and invoices to the weekly CSV export";
+    assert.deepEqual(commitsOf(
+      calls(call("a", `git commit -qm '${subject}' && git log -1 --oneline && git push`)),
+      result("a", `abc1234 ${subject.slice(0, 39)}...\nerror: failed to push some refs`, true),
+    ), []);
+  });
+
   it("keeps only the commits a failed call made", () => {
     assert.deepEqual(commitsOf(
       calls(call("a", `${commit} && git commit -m 'add invoices'`)),
