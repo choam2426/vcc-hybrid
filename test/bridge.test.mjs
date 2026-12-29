@@ -7,8 +7,10 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { it } from "node:test";
 import { setImmediate as tick } from "node:timers/promises";
-import { assistant, jiti, model, user } from "./helpers.mjs";
+import { SessionManager } from "@earendil-works/pi-coding-agent";
+import { assistant, jiti, model, usage, user } from "./helpers.mjs";
 
+const { default: hybrid } = await jiti.import("../extension/index.ts");
 const { bridgeWriter } = await jiti.import("../extension/bridge/writer.ts");
 const { paths, recheck } = await jiti.import("../extension/bridge/records.ts");
 const { copyHistory } = await jiti.import("../extension/bridge/history.ts");
@@ -82,7 +84,7 @@ it("refuses edits, exclusions, extra records, saved replacements, lossy blocks a
   }
 });
 
-function fixture(t) {
+function fixture(t, session = randomUUID()) {
   const dir = mkdtempSync(join(tmpdir(), "vcc-bridge-"));
   const symbols = new Map();
   const env = { PI_CODING_AGENT_DIR: join(dir, "pi"), CLAUDE_CONFIG_DIR: join(dir, "claude") };
@@ -114,7 +116,6 @@ function fixture(t) {
   const binary = join(`${sdk}-${process.platform}-${process.arch}`, win ? "claude.exe" : "claude");
   mkdirSync(dirname(binary));
   if (win) copyFileSync(process.execPath, binary); else symlinkSync(process.execPath, binary);
-  const session = randomUUID();
   const { parent, records } = history();
   const states = new Map([[session, parent]]);
   const sessions = { states, known: new Set([session]), loaded: new Set([session]), writers: new Map() };
@@ -157,6 +158,51 @@ function fixture(t) {
   };
   return { config, settings, install, manifest, ctx, sessions, write, p, begin, logs, main, parent };
 }
+
+it("branches through turn_end, sends only the writer instruction and retries under a fresh id", { timeout: 6000 }, async t => {
+  const manager = SessionManager.inMemory(cwd);
+  const { ctx, settings, begin, sessions, logs, main } = fixture(t, manager.getSessionId());
+  manager.appendMessage({ role: "system", content: "", timestamp: 0 });
+  manager.appendMessage(user("Task"));
+  const handlers = {};
+  hybrid({
+    on: (type, fn) => { handlers[type] = fn; }, getSettings: () => settings, getActiveTools: () => [],
+    registerTool() {}, registerCommand() {}, registerEntryRenderer() {},
+  });
+  ctx.sessionManager = manager;
+  ctx.getContextUsage = () => ({ tokens: 365_000 });
+  handlers.before_agent_start({ systemPromptOptions: { selectedTools: [], hiddenTools: [] } });
+  const agent = handlers.context_with_system({ messages: manager.buildSessionProjection().messages }, ctx).messages;
+  manager.appendMessage(answer);
+  const unchanged = structuredClone(manager.getBranch());
+  const done = Promise.withResolvers();
+  const calls = [];
+  ctx.modelRegistry.streamSimple = (selected, request, options) => ({ result: async () => {
+    try {
+      assert.equal(selected, ctx.model);
+      assert(options.disableContinuation);
+      assert.deepEqual(request.messages.slice(0, -2), agent);
+      assert.match(request.messages.at(-1).content, /\[preceding assistant: #2\]$/);
+      const job = options.sessionId;
+      assert(job && !calls.includes(job));
+      calls.push(job);
+      const running = await begin(job);
+      running.save();
+      await running.close();
+      if (calls.length === 1) return { ...answer, stopReason: "error", errorMessage: "429 rate limit", usage: usage(10, 1) };
+      options.signal.addEventListener("abort", () => done.resolve(), { once: true });
+      return assistant("- Task (#1)");
+    } catch (error) { done.reject(error); throw error; }
+  } });
+  handlers.turn_end({ outcome: "completed", message: answer }, ctx);
+  await done.promise;
+  await tick();
+  assert.equal(calls.length, 2);
+  assert.equal(sessions.states.size, 1);
+  assert.equal(logs().length, 1);
+  assert.deepEqual(manager.getBranch(), unchanged);
+  main();
+});
 
 it("keeps one unchanged sessionless request for unsupported or ambiguous installations and input", async t => {
   const { config, settings, install, manifest, write, p, logs, main } = fixture(t);
