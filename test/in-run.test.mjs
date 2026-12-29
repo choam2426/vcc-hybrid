@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { checkInRunWrites, writeThrough } from "./e2e/in-run.mjs";
+import { checkInRunWrites, runCommands, writeThrough } from "./e2e/in-run.mjs";
 
 const tool = { type: "message", id: "a", message: { role: "toolResult", toolCallId: "tool_1" } };
 const answer = { role: "assistant", content: [{ type: "text", text: "all commands are done" }] };
@@ -14,6 +14,28 @@ const final = { id: 4, through: writeThrough(answer) };
 test("the final write can be consumed or left unused after the last compaction", () => {
   checkInRunWrites(afterFinal, [first, final]);
   checkInRunWrites(beforeFinal, [first, final]);
+});
+
+test("a duplicate received during shutdown fails before the run can pass", async () => {
+  const pending = [];
+  const session = {
+    say() {},
+    entries: () => beforeFinal,
+    async stop() {
+      await Promise.resolve();
+      pending.push({ ...final, id: 5 });
+    },
+  };
+  const mock = {
+    writes: [first, final],
+    waitForFinalWrite() {},
+    async close() {
+      const received = pending.splice(0);
+      await Promise.resolve();
+      this.writes.push(...received);
+    },
+  };
+  await assert.rejects(runCommands(session, mock, {}), /one write per compaction/);
 });
 
 test("a missing final write fails even when every saved compaction has a write", () => {

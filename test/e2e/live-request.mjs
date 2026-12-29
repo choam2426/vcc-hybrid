@@ -12,7 +12,7 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { PiSession, prepareAgent, stagePackage } from "./harness.mjs";
-import { checkInRunWrites, finalAnswer, writeThrough } from "./in-run.mjs";
+import { finalAnswer, runCommands, writeThrough } from "./in-run.mjs";
 
 const MODEL = { provider: "mock", id: "mock-1" };
 const WRITER_MARK = "[Context manager]";
@@ -79,7 +79,8 @@ async function endpoint(commands, outputChars, writerDelayMs) {
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   return {
-    requests, writes, url: `http://127.0.0.1:${server.address().port}`, close: () => server.close(),
+    requests, writes, url: `http://127.0.0.1:${server.address().port}`,
+    close: () => server[Symbol.asyncDispose](),
     async waitForFinalWrite() {
       if (!writes.some(({ through }) => through === finalAnswer)) {
         await once(server, "finalWrite", { signal: AbortSignal.timeout(10_000) });
@@ -98,10 +99,7 @@ async function run(name, { commands, compaction, manual, ahead, window = 200_000
   }));
   const session = await new PiSession({ agentDir, cwd: dir, sessionDir: join(dir, "sessions"), model: MODEL }).start();
   try {
-    await session.say("run the commands");
-    if (manual) await session.client.compact();
-    if (!manual && !ahead) await mock.waitForFinalWrite();
-    const entries = await session.entries();
+    const entries = await runCommands(session, mock, { manual, ahead });
     const compactions = entries.filter((entry) => entry.type === "compaction");
     const records = compactions.map((entry) => entry.details.hybridMemory);
     const isWriter = (body) => textOf(body.messages.at(-1)).includes(WRITER_MARK);
@@ -128,8 +126,6 @@ async function run(name, { commands, compaction, manual, ahead, window = 200_000
       }
     } else if (manual) {
       assert.equal(writers.length, records.length, `${name}: one writer request per compaction`);
-    } else {
-      checkInRunWrites(entries, mock.writes);
     }
     for (const i of writers) {
       const writer = mock.requests[i];
@@ -153,8 +149,6 @@ async function run(name, { commands, compaction, manual, ahead, window = 200_000
     assert.equal(textOf(mock.requests.findLast((body) => !textOf(body.messages.at(-1)).includes(WRITER_MARK)).messages.at(-1)).includes(`step-${commands - 1}`), true, name);
     console.log(`ok - ${name}: ${records.length} compaction(s), ${mock.requests.length} requests`);
   } finally {
-    await session.stop();
-    mock.close();
     rmSync(dir, { recursive: true, force: true });
   }
 }

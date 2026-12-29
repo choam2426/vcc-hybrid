@@ -7,6 +7,24 @@ export function writeThrough(message) {
   return message.content.find((part) => part.type === "tool_result")?.tool_use_id;
 }
 
+export async function runCommands(session, mock, { manual, ahead }) {
+  let entries;
+  try {
+    await session.say("run the commands");
+    if (manual) await session.client.compact();
+    if (!manual && !ahead) await mock.waitForFinalWrite();
+    entries = await session.entries();
+  } finally {
+    try {
+      await session.stop();
+    } finally {
+      await mock.close();
+    }
+  }
+  if (!manual && !ahead) checkInRunWrites(entries, mock.writes);
+  return entries;
+}
+
 export function checkInRunWrites(entries, writes) {
   const last = entries.findLast((entry) => entry.type === "message");
   assert.equal(last.message.role, "assistant");
