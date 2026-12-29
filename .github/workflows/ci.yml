@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7
+        with:
+          install_args: node
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Check compaction against a local mock endpoint
+        run: node test/e2e/live-request.mjs
