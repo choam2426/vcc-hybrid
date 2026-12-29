@@ -116,11 +116,16 @@ describe("AheadWriter", () => {
     assert.deepEqual(await ahead.take(manager.getBranch(), false, signal()), { miss: "stale" });
   });
 
-  it("does not use it when the user gave the compaction a focus", async () => {
+  it("keeps a focus miss separate from writes after a reset", async () => {
     const { manager, ids } = session(2);
     const ahead = new AheadWriter();
     ahead.start(ids[3], async () => ready());
-    assert.deepEqual(await ahead.take(manager.getBranch(), true, signal()), { miss: "focus" });
+    const taken = await ahead.take(manager.getBranch(), true, signal());
+    assert.equal(taken.miss, "focus");
+    ahead.reset();
+    ahead.start(ids[3], async () => ready("- new", usage(50, 5)));
+    assert.deepEqual((await ahead.take(manager.getBranch(), false, signal())).usage, usage(50, 5));
+    assert.equal(taken.usage, undefined);
   });
 
   it("stops the running write on reset and can start again", async () => {

@@ -26,7 +26,7 @@ export interface AheadIndex {
   through: string;
 }
 
-/** The index or why there is none, with what every write since the last reset has spent. */
+/** Usage on a focus miss includes writes completed by the time it is read, scoped to the same reset interval. */
 export type AheadResult = ({ index: AheadIndex } | { miss: AheadMiss }) & { usage?: Usage };
 
 /**
@@ -73,7 +73,10 @@ export class AheadWriter {
     const { current, spent } = this;
     const miss = (reason: AheadMiss): AheadResult => ({ miss: reason, ...(spent.usage ? { usage: spent.usage } : {}) });
     if (!current) return miss(this.failures ? "failed" : "not-started");
-    if (hasFocus) return miss("focus");
+    if (hasFocus) return {
+      miss: "focus",
+      get usage() { return spent.usage; },
+    };
     const at = branchEntries.findIndex(({ id }) => id === current.through);
     if (at < 0) return miss("stale");
     const later = branchEntries.slice(at + 1);

@@ -779,6 +779,85 @@ describe("writing ahead", () => {
     assert.deepEqual([compaction.usage.input, compaction.usage.output], [300, 30]);
   });
 
+  async function focusedWrite() {
+    const { manager } = session(6);
+    const { handlers } = load();
+    const background = Promise.withResolvers();
+    const foreground = Promise.withResolvers();
+    const reg = registry((call, n) => n === 1 ? background.promise : n === 2 ? foreground.promise : "- next");
+    handlers.turn_end(turnEnd(), context(manager, reg, at(354_000)).ctx);
+    await settle();
+    assert.equal(reg.calls.length, 1);
+    const compact = (signal) => handlers.session_before_compact(
+      compactEvent(manager, { customInstructions: "keep:1 focus on state", signal }), context(manager, reg).ctx,
+    );
+    return { handlers, reg, background, foreground, compact };
+  }
+
+  for (const order of ["before", "during"]) {
+    it(`counts the background write once when it finishes ${order} the focused request`, async () => {
+      const { handlers, reg, background, foreground, compact } = await focusedWrite();
+      const finishBackground = async () => {
+        background.resolve({ ...assistant("- background"), usage: {
+          ...usage(100, 10), cacheRead: 12, cacheWrite: 8, cacheWrite1h: 5, totalTokens: 130,
+          cost: { input: 1, output: 2, cacheRead: 3, cacheWrite: 4, total: 10, totalFromProvider: true },
+        } });
+        await settle();
+      };
+      if (order === "before") await finishBackground();
+      const pending = compact();
+      await settle();
+      assert.equal(reg.calls.length, 2);
+      if (order === "during") await finishBackground();
+      foreground.resolve({ ...assistant("- focused"), usage: {
+        ...usage(100, 10), cacheRead: 3, cacheWrite: 7, cacheWrite1h: 1, totalTokens: 120,
+        cost: { input: 5, output: 6, cacheRead: 7, cacheWrite: 8, total: 26, totalFromProvider: true },
+      } });
+      const { compaction } = await pending;
+      const record = compaction.details.hybridMemory;
+      assert.deepEqual([record.text, record.written.notAhead], ["- focused", "focus"]);
+      assert.deepEqual(compaction.usage, {
+        input: 200, output: 20, cacheRead: 15, cacheWrite: 15, cacheWrite1h: 6, totalTokens: 250,
+        cost: { input: 6, output: 8, cacheRead: 10, cacheWrite: 12, total: 36, totalFromProvider: true },
+      });
+      handlers.session_compact();
+      assert.deepEqual((await compact()).compaction.usage, usage(100, 10));
+    });
+  }
+
+  it("returns the focused index without waiting and drops late usage after compaction", async () => {
+    const { handlers, background, foreground, compact } = await focusedWrite();
+    const pending = compact();
+    foreground.resolve("- focused");
+    await settle();
+    const result = await Promise.race([pending, Promise.resolve(null)]);
+    assert.equal(result?.compaction.details.hybridMemory.text, "- focused");
+    assert.deepEqual(result.compaction.usage, usage(100, 10));
+    handlers.session_compact();
+    background.resolve("- late");
+    await settle();
+    assert.deepEqual((await compact()).compaction.usage, usage(100, 10));
+  });
+
+  it("does not carry a cancelled focus or its background usage to another branch", async () => {
+    const { handlers, background, foreground, compact } = await focusedWrite();
+    const controller = new AbortController();
+    const pending = compact(controller.signal);
+    await settle();
+    background.resolve("- old");
+    await settle();
+    controller.abort();
+    assert.deepEqual(await pending, { cancel: true });
+    handlers.session_tree();
+    foreground.resolve("- cancelled");
+    await settle();
+    const { manager } = session(6, "other");
+    const reg = registry(() => "- new branch");
+    const { compaction } = await handlers.session_before_compact(compactEvent(manager), context(manager, reg).ctx);
+    assert.equal(compaction.details.hybridMemory.text, "- new branch");
+    assert.deepEqual(compaction.usage, usage(100, 10));
+  });
+
   it("writes at the compaction when the user gives it a focus", async () => {
     const { manager } = session(4);
     const reg = registry(() => "- x");
