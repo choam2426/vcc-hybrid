@@ -19,11 +19,15 @@ export function piVersions(published) {
   return [...versions.filter((version) => version !== pinned), pinned];
 }
 
-function npm(...args) {
-  execFileSync(process.execPath, [process.env.npm_execpath, ...args], { stdio: "inherit" });
-}
-
 function check(version) {
+  const cli = resolve("node_modules", agent, "dist/cli.js");
+  const env = { ...process.env, PI_CLI_PATH: cli };
+  delete env.PI_PACKAGE_DIR;
+
+  function npm(...args) {
+    execFileSync(process.execPath, [process.env.npm_execpath, ...args], { env, stdio: "inherit" });
+  }
+
   console.log(`\nChecking Pi ${version}`);
   npm("ci");
   if (version !== pinned) {
@@ -34,14 +38,12 @@ function check(version) {
     assert.equal(installed.version, version, `Installed ${name}`);
     console.log(`${name}@${installed.version}`);
   }
-  const cli = resolve("node_modules", agent, "dist/cli.js");
-  process.env.PI_CLI_PATH = cli;
-  const actual = execFileSync(process.execPath, [cli, "--version"], { encoding: "utf8" }).trim();
+  const actual = execFileSync(process.execPath, [cli, "--version"], { env, encoding: "utf8" }).trim();
   assert.equal(actual, version, "Pi CLI version");
   console.log(`Pi CLI ${actual} (${cli})`);
   npm("run", "typecheck");
   npm("test");
-  execFileSync(process.execPath, ["test/e2e/live-request.mjs"], { stdio: "inherit" });
+  execFileSync(process.execPath, ["test/e2e/live-request.mjs"], { env, stdio: "inherit" });
 }
 
 if (import.meta.main) {
