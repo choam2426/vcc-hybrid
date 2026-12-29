@@ -5,12 +5,14 @@
 export function extendsPayload(last: unknown, next: unknown): boolean {
   if (!isRecord(last) || !isRecord(next)) return false;
   if (declarations(last) !== declarations(next)) return false;
+  if (isRecord(last.context) && Array.isArray(last.context.messages)) {
+    if (!isRecord(next.context) || !startsWith(next.context.messages, last.context.messages)) return false;
+  }
   for (const [key, value] of Object.entries(last)) {
     if (key === "tools") continue;
     const other = next[key];
     if (Array.isArray(value)) {
-      if (!Array.isArray(other) || other.length < value.length) return false;
-      if (value.some((item, i) => canonical(item) !== canonical(other[i]))) return false;
+      if (!startsWith(other, value)) return false;
     } else if (typeof value === "string" && typeof other === "string" && value !== other) {
       return false;
     }
@@ -20,6 +22,10 @@ export function extendsPayload(last: unknown, next: unknown): boolean {
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
+
+function startsWith(next: unknown, last: unknown[]): boolean {
+  return Array.isArray(next) && next.length >= last.length && last.every((item, i) => canonical(item) === canonical(next[i]));
+}
 
 function declarations(payload: Record<string, unknown>): string {
   const { tools, config, toolConfig, context } = payload;

@@ -57,6 +57,13 @@ describe("extendsPayload", () => {
     assert.equal(extendsPayload(last, next({ messages: [...last.messages, change] })), false);
   });
 
+  it("checks the message prefix inside a reported transcript context", () => {
+    const wrap = (messages) => ({ model: "m", context: { messages } });
+    assert.equal(extendsPayload(wrap(last.messages), wrap(next().messages)), true);
+    assert.equal(extendsPayload(wrap(last.messages), wrap([{ role: "user", content: "changed" }])), false);
+    assert.equal(extendsPayload(wrap(last.messages), { model: "m" }), false);
+  });
+
   it("rejects a request with fewer messages, and anything that is not a request object", () => {
     assert.equal(extendsPayload(next(), last), false);
     assert.equal(extendsPayload(undefined, next()), false);

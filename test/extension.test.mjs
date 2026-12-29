@@ -352,6 +352,7 @@ describe("writer tool declarations", () => {
       const systems = reg.calls[0].context.messages.filter(({ role }) => role === "system");
       assert.deepEqual(systems[0].toolsAdded, [tool("first"), tool("direct")]);
       assert.deepEqual(systems[1], { role: "system", content: "Update", timestamp: 2 });
+      systems[0].toolsAdded[0].parameters.properties.changed = { type: "boolean" };
       assert.deepEqual(manager.buildSessionProjection().messages, original);
       assert.deepEqual(activeTools, ["first", "nested", "direct", "indirect"]);
       if (ahead) assert.equal(reg.calls[0].options.sessionId, undefined);
@@ -359,24 +360,47 @@ describe("writer tool declarations", () => {
   }
 
   it("rejects a missing or stale loadout before calling the provider and refreshes it on a new run", async () => {
-    for (const change of ["resume", "session_tree", "model_select", "session_compact", "active", "definition"]) {
+    for (const change of ["resume", "session_tree", "model_select", "session_compact", "active", "definition", "forced"]) {
       const { handlers, manager, activeTools, observe, ahead, compact, reg } = setup();
       if (change !== "resume") startRun(handlers, manager, activeTools, hidden);
-      if (change === "active") activeTools.pop();
+      if (change === "forced") {
+        const options = { selectedTools: activeTools, hiddenTools: hidden };
+        handlers.before_agent_start({ systemPromptOptions: options });
+        options.forceSystemPrompt = "Override";
+        observe();
+      } else if (change === "active") activeTools.pop();
       else if (change === "definition") {
-        manager.appendMessage({ role: "system", content: "", toolsAdded: [{ ...tool("direct"), description: "Changed" }], timestamp: 3 });
+        manager.appendMessage({
+          role: "system", content: "", timestamp: 3,
+          toolsRemoved: [{ name: "direct" }], toolsAdded: [{ ...tool("direct"), description: "Changed" }],
+        });
         observe();
       } else if (change !== "resume") handlers[change]();
       ahead();
       assert.equal(reg.calls.length, 0, change);
       const { written } = (await compact()).details.hybridMemory;
-      assert.deepEqual([written.request, written.reason, written.notAhead], ["separate", "prefix-differs", "failed"], change);
+      assert.deepEqual([written.request, written.reason, written.notAhead], ["separate", "prefix-differs", "not-started"], change);
       assert.deepEqual(reg.calls.map((call) => call.live), [false], change);
       if (change === "active") activeTools.push("indirect");
       startRun(handlers, manager, activeTools, []);
       assert.equal((await compact()).details.hybridMemory.written.request, "live", change);
       assert.deepEqual(reg.calls.at(-1).context.messages[0].toolsAdded, activeTools.map(tool), change);
     }
+  });
+
+  it("keeps the next run eligible after two turns without tool evidence and a model switch during setup", async () => {
+    const { handlers, activeTools, observe, ahead, compact, reg } = setup();
+    for (let i = 0; i < 2; i++) {
+      ahead();
+      await new Promise((resolve) => setImmediate(resolve));
+    }
+    assert.equal(reg.calls.length, 0);
+    handlers.before_agent_start({ systemPromptOptions: { selectedTools: activeTools, hiddenTools: hidden } });
+    handlers.model_select();
+    observe();
+    ahead();
+    const { written } = (await compact()).details.hybridMemory;
+    assert.deepEqual([written.request, written.ahead, written.prefix], ["live", true, "unverified"]);
   });
 
   it("aborts on an observed tool mismatch and never sends a separate request ahead", async () => {

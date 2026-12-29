@@ -110,7 +110,10 @@ export default function vccHybrid(pi: ExtensionAPI): void {
     ahead.reset();
   });
   pi.on("session_tree", startOver);
-  pi.on("model_select", startOver);
+  pi.on("model_select", () => {
+    agent.modelChanged();
+    ahead.reset();
+  });
   pi.on("turn_end", (event, ctx) => {
     // Pi drops a reply cut off at the output limit and compacts before it retries.
     const cutOff = (event.message as { stopReason?: string }).stopReason === "length";
@@ -141,7 +144,7 @@ function writeAhead(pi: ExtensionAPI, ctx: ExtensionContext, ahead: AheadWriter,
   const through = branchEntries.at(-1)?.id;
   if (!through) return;
   const request = liveRequest(pi, ctx, writer.model, agent, { tokens, working: true });
-  if (!("live" in request)) return;
+  if (!("live" in request) || !request.live.tools) return;
   ahead.start(through, (signal) => writeIndex({ branchEntries, session: ctx.sessionManager, live: request.live }, writer, signal));
 }
 
