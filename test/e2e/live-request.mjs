@@ -35,6 +35,7 @@ async function endpoint(commands, outputChars, writerDelayMs) {
   let issued = 0;
   const server = createServer((req, res) => {
     let raw = "";
+    req.setEncoding("utf8");
     req.on("data", (chunk) => (raw += chunk));
     req.on("end", () => {
       const body = JSON.parse(raw);

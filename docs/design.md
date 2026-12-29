@@ -44,6 +44,8 @@ Users customize Pi and combine extensions in ways we can't predict. A local setu
 
 The writer uses the [session model](method.md#writer-model-and-limits) so the provider can reuse the agent's prompt cache. This rules out choosing a cheaper model just for indexing. Cache reuse is an optimization, not a condition for a usable index.
 
+The [Claude Bridge background writer](method.md#claude-bridge-background-writes) is one exception. Rebuilding a Claude Code session can change the prompt prefix, but reusing the agent's session id can send the indexing instruction to a pending tool call. The writer can seed a new id from a checked copy of the recording. This depends on private Bridge state, file formats and CLI behavior. Keep those dependencies in [extension/bridge](../extension/bridge/), never point a writable session at the original, and keep the ordinary live request if the checks fail. No other provider needs Bridge installed.
+
 Use these design criteria when changing [the writer's request](method.md#the-writers-request):
 
 - **Isolate the writer.** The live request aims to repeat the agent's system prompt, tools and messages before adding an indexing instruction. Keep that instruction out of the conversation. Leave the main agent and other extensions alone, even if changing them might improve prompt cache reuse. Treat transformations Pi doesn't expose as unknown; don't guess or replay them.

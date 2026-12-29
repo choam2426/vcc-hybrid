@@ -1,0 +1,157 @@
+import { createHash } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
+import { getCurrentSystemMessage, getCurrentTools, getSystemMessageText, type Context, type Message } from "@earendil-works/pi-ai";
+
+export interface Mirror {
+  ccSessionId: string;
+  cwd: string;
+  model: string;
+  promptDigest: string;
+  digests: string[];
+  uuids: string[];
+  cuttable: boolean[];
+  dirtyTail: boolean;
+}
+
+export function uuid(value: unknown): value is string {
+  return typeof value === "string" && /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/.test(value);
+}
+
+function need(condition: unknown): asserts condition {
+  if (!condition) throw new Error("Unsupported Claude Bridge history");
+}
+
+function text(content: unknown): string {
+  if (typeof content === "string") return content;
+  need(Array.isArray(content));
+  return content.map((block) => {
+    need(block.type === "text" && typeof block.text === "string" && (block.text || content.length === 1));
+    return block.text;
+  }).join("\n");
+}
+
+type Turn = Exclude<Message, { role: "system" }>;
+const mcp = (name: string) => `mcp__custom-tools__${name}`;
+
+function checkCalls(turns: Turn[]) {
+  const ids = new Set<string>();
+  const pending: { id: string; name: string }[] = [];
+  for (const turn of turns) {
+    if (turn.role === "toolResult") {
+      const call = pending.shift();
+      need(call && call.id === turn.toolCallId && call.name === turn.toolName);
+      const result = text(turn.content);
+      need(!result || result.trim());
+      continue;
+    }
+    need(!pending.length);
+    if (turn.role === "user") {
+      need(text(turn.content));
+      continue;
+    }
+    need(turn.role === "assistant" && turn.provider === "claude-bridge");
+    for (const block of turn.content) {
+      if (block.type !== "toolCall") continue;
+      need(/^[a-zA-Z0-9_-]+$/.test(block.id) && !ids.has(block.id) && block.name && !block.name.startsWith("mcp__"));
+      ids.add(block.id);
+      pending.push(block);
+    }
+  }
+  need(!pending.length);
+}
+
+function matchMessage(turn: Turn, payload: { role: string; content: unknown }) {
+  const content = payload.content;
+  need(payload.role === (turn.role === "assistant" ? "assistant" : "user"));
+  if (turn.role === "user") return need(text(content) === text(turn.content));
+  need(Array.isArray(content));
+  if (turn.role === "toolResult") {
+    const [result] = content;
+    need(content.length === 1 && result.type === "tool_result" && result.tool_use_id === turn.toolCallId);
+    need((result.is_error ?? false) === turn.isError && text(result.content) === text(turn.content));
+    return;
+  }
+  need(content.length > 0 && turn.content.length === content.length);
+  for (const [index, block] of turn.content.entries()) {
+    const actual = content[index];
+    if (block.type === "text") need(actual.type === "text" && actual.text === block.text);
+    else if (block.type === "toolCall") {
+      need(actual.type === "tool_use" && actual.id === block.id && actual.name === mcp(block.name));
+      need(isDeepStrictEqual(actual.input, block.arguments));
+    } else need(block.type === "thinking" && actual.type === "thinking" && actual.thinking === block.thinking &&
+      block.thinkingSignature && actual.signature === block.thinkingSignature);
+  }
+}
+
+/** Accept a linear, fully attributable recording. The writer may have one newer tool turn.
+ * https://github.com/elidickinson/pi-claude-bridge/blob/d4d0d217/src/session-transcript.ts#L82-L155
+ */
+export function copyHistory(context: Context, parent: Mirror, raw: string, copy: string, owner: string) {
+  const { messages } = context;
+  const head = getCurrentSystemMessage(messages);
+  const system = head ? getSystemMessageText(head) : context.systemPrompt ?? "";
+  const tools = head ? getCurrentTools(messages) : context.tools ?? [];
+  need(["claude_code", null].some(preset => parent.promptDigest ===
+    createHash("sha256").update(JSON.stringify([preset, system])).digest("hex")));
+  const turns = messages.filter(m => m.role !== "system");
+  const instruction = turns.pop();
+  need(instruction?.role === "user" && typeof instruction.content === "string");
+  const n = parent.uuids.length;
+  need(n >= 2 && n <= turns.length && parent.uuids.every(uuid) && new Set(parent.uuids).size === n);
+  need(parent.cuttable.length === n && parent.cuttable.at(-1) === true && parent.cuttable.every(b => typeof b === "boolean"));
+  need(parent.digests.length === n && parent.digests.every(d => /^[a-f0-9]{64}$/.test(d)));
+  need(turns[0].role === "user" && turns[n - 1].role === "assistant");
+  checkCalls(turns);
+  const current = turns[n];
+  let request = context;
+  if (current) {
+    const reply = turns[n + 1];
+    need(current.role === "user" && reply?.role === "assistant" && reply.stopReason === "toolUse");
+    need(turns[n + 2] && turns.slice(n + 2).every(turn => turn.role === "toolResult"));
+    need(reply.content.every(block => block.type === "text" || block.type === "toolCall" ||
+      (block.type === "thinking" && block.thinkingSignature)));
+    const joined = [{ type: "text" as const, text: text(current.content) }];
+    request = { ...context, messages: messages.map(m => m === current ? { ...current, content: joined } : m) };
+  }
+  const lines: string[] = [];
+  let previous: string | null = null;
+  let index = 0;
+  for (const line of raw.split("\n")) {
+    if (!line) continue;
+    const row = JSON.parse(line);
+    if (!row.uuid && (["queue-operation", "atis-latch", "cost-state", "last-prompt", "tools-used"].includes(row.type) ||
+        (row.type === "mode" && row.mode === "normal"))) continue;
+    need(uuid(row.uuid) && row.parentUuid === previous && !row.isSidechain);
+    need(row.sessionId === parent.ccSessionId && row.cwd === parent.cwd);
+    previous = row.uuid;
+    if (row.type === "attachment") {
+      const a = row.attachment;
+      need(index > 0 && ["environment", "model", "session_context", "date", "prompt_snapshot"].includes(a.type));
+      if (a.type === "prompt_snapshot") {
+        need(!system || a.systemPrompt.at(-1) === system);
+        if (a.tools) {
+          need(a.tools.length === tools.length);
+          for (const [i, tool] of tools.entries()) {
+            const saved = a.tools[i];
+            need(saved.name === mcp(tool.name) && saved.description === tool.description &&
+              saved.schema.name === saved.name && saved.schema.description === tool.description &&
+              isDeepStrictEqual(saved.schema.input_schema, JSON.parse(JSON.stringify(tool.parameters))));
+          }
+        }
+      }
+    } else {
+      need(row.uuid === parent.uuids[index] && row.type === row.message.role && !row.isMeta);
+      matchMessage(turns[index++], row.message);
+    }
+    row.sessionId = copy;
+    for (const key of ["uuid", "parentUuid", "turnAttributionKey"]) if (row[key] === parent.uuids[0]) row[key] = owner;
+    lines.push(JSON.stringify(row));
+    if (index === n) break;
+  }
+  need(index === n);
+  const mirror: Mirror = {
+    ccSessionId: copy, model: parent.model, cwd: parent.cwd, promptDigest: parent.promptDigest,
+    digests: [...parent.digests], uuids: [owner, ...parent.uuids.slice(1)], cuttable: [...parent.cuttable], dirtyTail: true,
+  };
+  return { request, mirror, content: lines.join("\n") + "\n" };
+}
