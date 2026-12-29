@@ -381,9 +381,8 @@ export const buildBriefSections = (blocks: NormalizedBlock[]): BriefLine[] => {
         const text = truncateTokens(collapseSkillText(b.text), TRUNCATE_USER);
         if (text) {
           const ref = b.sourceIndex != null ? ` (#${b.sourceIndex})` : "";
-          pushText("[user]", text, ref);
+          pushText(`[${b.injected ?? "user"}]`, text, ref);
         }
-        lastHeader = "[user]";
         break;
       }
       case "bash": {
@@ -392,7 +391,6 @@ export const buildBriefSections = (blocks: NormalizedBlock[]): BriefLine[] => {
         if (cmd) {
           push("[user]", `$ ${cmd}${ref}`);
         }
-        lastHeader = "[user]";
         break;
       }
       case "assistant": {

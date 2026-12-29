@@ -19,9 +19,7 @@ export interface NestedCall {
 }
 
 export type NormalizedBlock =
-  // `injected`: the text came from an extension custom_message, not from the
-  // user. It renders in the brief but is not read into [User Messages].
-  | { kind: "user"; text: string; sourceIndex?: number; injected?: boolean }
+  | { kind: "user"; text: string; sourceIndex?: number; injected?: "extension" | "summary" }
   | { kind: "assistant"; text: string; sourceIndex?: number }
   // `result`: how the call ended; absent when the messages do not show it.
   // `shared`: the text is the output of a script that made other calls too.

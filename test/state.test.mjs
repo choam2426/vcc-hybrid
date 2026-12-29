@@ -301,6 +301,72 @@ describe("addState with the live conversation", () => {
   const live = (manager, firstKeptEntryId, reg, abort = signal()) =>
     addState(base(firstKeptEntryId), { branchEntries: manager.getBranch(), session: manager, live: { options: {} } }, writer(reg), abort);
 
+  for (const path of ["live", "separate"]) {
+    it(`separates decisions from unnumbered extension reports on both sides of the ${path} cut`, async () => {
+      const { manager } = session(1);
+      const before = "Approve shipping the first build";
+      const after = "Approve shipping the second build";
+      manager.appendMessage(user(before));
+      const notice = manager.appendCustomMessageEntry("build-report", before, false);
+      manager.appendCustomMessageEntry("dashboard", "private progress", true, { viewOnly: true });
+      const boundary = manager.appendMessage(user(after));
+      manager.appendCustomMessageEntry("build-report", [{ type: "text", text: after }], true);
+      manager.appendCustomMessageEntry("dashboard", "private completion", false, { viewOnly: true });
+      const reg = registry(() => `- Report ("${before}", "${after}")\n- Decision (#2, #3)`);
+      const result = await (path === "live" ? live : compact)(manager, boundary, reg);
+      const [call] = reg.calls;
+      assert.doesNotMatch(JSON.stringify(call.context), /private/);
+      if (path === "live") {
+        const messages = call.context.messages.slice(2, -1);
+        assert.equal(messages.length, 4);
+        for (const [i, text, ref] of [[0, before, 2], [2, after, 3]]) {
+          assert.equal(messages[i].content[0].text, text);
+          assert.equal(messages[i].content.at(-1).text, `[#${ref}]`);
+          const report = messages[i + 1].content.map(part => part.text).join("");
+          assert.match(report, /extension.*build-report.*not.*user/i);
+          assert.ok(report.includes(text));
+          assert.doesNotMatch(report, /#\d/);
+        }
+      } else {
+        for (const [pair, text, ref] of [[call.input.newlyCompacted.slice(2), before, 2], [call.input.retained, after, 3]]) {
+          assert.deepEqual(pair, [{ role: "user", text, ref }, { role: "extension", customType: "build-report", text }]);
+        }
+      }
+      assert.equal(result.details.hybridMemory.text, "- Report\n- Decision (#2, #3)");
+      assert.equal(result.details.hybridMemory.coveredThrough, notice);
+    });
+  }
+
+  it("catches up on edited notices without restoring deleted or view-only content", async () => {
+    const { manager } = session(1);
+    const reports = () => {
+      const edited = manager.appendCustomMessageEntry("handoff", "private original", true);
+      const removed = manager.appendCustomMessageEntry("handoff", "private deleted", true);
+      manager.appendCustomMessageEntry("handoff", "private view", true, { viewOnly: true });
+      manager.appendContextEdit(edited, { content: "public handoff" });
+      manager.appendContextEdit(removed, null);
+    };
+    reports();
+    const [firstKept] = appendTurns(manager, 1, 1);
+    await compact(manager, firstKept, registry(() => { throw new Error("offline"); }));
+    reports();
+    const [boundary] = appendTurns(manager, 2, 1);
+    reports();
+    const reg = registry(() => "- caught up");
+    await live(manager, boundary, reg);
+    const { messages } = reg.calls[0].context;
+    assert.doesNotMatch(JSON.stringify(messages), /private/);
+    const [, json] = messages.at(-1).content.match(/removed before any index covered them\..*?: (\[.*\])\n/);
+    assert.deepEqual(JSON.parse(json).slice(2), [{ role: "extension", customType: "handoff", text: "public handoff" }]);
+    assert.equal(messages.slice(0, -1).filter(m => JSON.stringify(m).includes("public handoff")).length, 2);
+    const separate = registry(() => "- caught up");
+    await compact(manager, boundary, separate);
+    const { newlyCompacted, retained } = separate.calls[0].input;
+    assert.doesNotMatch(JSON.stringify([newlyCompacted, retained]), /private/);
+    assert.equal(newlyCompacted.filter(m => m.text === "public handoff").length, 2);
+    assert.equal(retained.at(-1).text, "public handoff");
+  });
+
   it("names the first message that stays when an extension's message comes before it", async () => {
     const { manager } = session(2);
     const boundary = manager.appendCustomMessageEntry("job-done", "finished", true);
@@ -446,6 +512,21 @@ describe("writeIndex ahead of the compaction", () => {
     assert.deepEqual(rest, { status: "ready", text: "- x (#5)", coveredThrough: ids[5], asOf: 5 });
     assert.deepEqual([written.request, written.ahead], ["live", true]);
     assert.deepEqual(spent, usage(100, 10));
+  });
+
+  it("does not borrow a user number for a still visible report covered ahead", async () => {
+    const { manager, ids } = session(2);
+    const text = "Deploy the selected build";
+    const notice = manager.appendCustomMessageEntry("release", text, true);
+    const { record } = await ahead(manager, registry(() => "- Worker finished"));
+    assert.equal(record.coveredThrough, notice);
+    assert.equal(record.asOf, undefined);
+    compactInto(manager, { ...base(ids[2]), details: { compactor: "vcc-hybrid", hybridMemory: record } });
+    manager.appendMessage(user(text));
+    const reg = registry(() => `- Worker ("${text}")\n- User (#4)`);
+    const next = await ahead(manager, reg);
+    assert.equal(next.record.text, "- Worker\n- User (#4)");
+    assert.equal(next.record.asOf, 4);
   });
 
   it("sends the live conversation only: the separate request would call these messages removed", async () => {
