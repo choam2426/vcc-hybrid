@@ -476,23 +476,24 @@ async function requestLive(
   signal: AbortSignal,
   spend: (usage: Usage) => void,
 ): Promise<{ answer: string; prefix: "matched" | "unverified" }> {
-  const projected = withVisibleTools(context, live.tools);
-  if (!projected) throw new StateError("prefix-differs");
   const own = new AbortController();
   let matched = false;
   try {
-    const answer = await requestState(writer, projected, AbortSignal.any([signal, own.signal]), spend, () => {
+    const options: SimpleStreamOptions = {
+      ...live.options,
+      disableContinuation: true,
+      onPayload: (payload) => {
+        if (live.lastPayload === undefined) return undefined;
+        matched = extendsPayload(live.lastPayload, payload);
+        if (!matched) own.abort();
+        return undefined;
+      },
+    };
+    const answer = await requestState(writer, context, AbortSignal.any([signal, own.signal]), spend, (source) => {
+      const projected = withVisibleTools(source, live.tools);
+      if (!projected) throw new StateError("prefix-differs");
       matched = false;
-      return {
-        ...live.options,
-        disableContinuation: true,
-        onPayload: (payload) => {
-          if (live.lastPayload === undefined) return undefined;
-          matched = extendsPayload(live.lastPayload, payload);
-          if (!matched) own.abort();
-          return undefined;
-        },
-      };
+      return { context: projected, options };
     });
     return { answer, prefix: matched ? "matched" : "unverified" };
   } catch (error) {
@@ -509,14 +510,15 @@ async function requestState(
   context: Context,
   signal: AbortSignal,
   spend: (usage: Usage) => void,
-  attemptOptions: () => SimpleStreamOptions = () => ({ cacheRetention: "none" }),
+  prepare: (source: Context) => { context: Context; options: SimpleStreamOptions } = (source) => ({ context: source, options: { cacheRetention: "none" } }),
 ): Promise<string> {
   const requestSignal = AbortSignal.any([signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)]);
   try {
     for (let attempt = 0; ; attempt++) {
       requestSignal.throwIfAborted();
       try {
-        const result = await writerResponse(writer, context, requestSignal, attemptOptions());
+        const request = prepare(context);
+        const result = await writerResponse(writer, request.context, requestSignal, request.options);
         spend(result.usage);
         if (result.stopReason === "error") throw new StateError(modelLimit(result.errorMessage) ?? "provider-error");
         if (result.stopReason !== "stop" || result.content.some((part) => part.type === "toolCall")) {

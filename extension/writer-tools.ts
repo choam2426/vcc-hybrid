@@ -9,7 +9,7 @@ export interface WriterTools {
   history: string;
 }
 
-function history(messages: readonly AgentMessage[]): string {
+export function toolHistory(messages: readonly AgentMessage[]): string {
   return JSON.stringify(messages.flatMap((message) =>
     message.role === "system" && (message.toolsAdded || message.toolsRemoved)
       ? [{ toolsAdded: message.toolsAdded, toolsRemoved: message.toolsRemoved }]
@@ -54,7 +54,7 @@ export class AgentRequest {
       if (selected.size !== tools.length || !tools.every((tool) => selected.has(tool.name))) return;
       this.run = { active: JSON.stringify(selectedTools), definitions, hidden: new Set(hiddenTools) };
     }
-    const current = history(messages);
+    const current = toolHistory(messages);
     if (this.run && (
       this.run.active !== JSON.stringify(active) ||
       this.run.definitions !== definitions ||
@@ -72,7 +72,7 @@ export class AgentRequest {
 
 /** Apply Pi's visibility rule to the writer's copy of the entire tool history. */
 export function withVisibleTools(context: Context, tools: WriterTools | undefined): Context | undefined {
-  if (!tools || history(context.messages) !== tools.history) return undefined;
+  if (!tools || toolHistory(context.messages) !== tools.history) return undefined;
   const visible = (tool: { name: string }) => !tools.hidden.has(tool.name);
   const messages = context.messages.map((message) => {
     if (message.role !== "system" || (!message.toolsAdded && !message.toolsRemoved)) return message;

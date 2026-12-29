@@ -35,6 +35,7 @@ function declarations(payload: Record<string, unknown>): string {
     toolConfig: isRecord(toolConfig) ? toolConfig.tools : undefined,
     input: inlineTools(payload.input),
     messages: inlineTools(payload.messages),
+    contextTools: isRecord(context) ? context.tools : undefined,
     context: isRecord(context) ? inlineTools(context.messages) : [],
   });
 }

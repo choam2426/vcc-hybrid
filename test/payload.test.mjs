@@ -47,7 +47,7 @@ describe("extendsPayload", () => {
   });
 
   it("checks nested and inline declarations without treating tool results as declarations", () => {
-    for (const key of ["config", "toolConfig"]) {
+    for (const key of ["config", "toolConfig", "context"]) {
       assert.equal(extendsPayload({ [key]: { tools: [] } }, { [key]: { tools: last.tools } }), false);
     }
     const input = [{ type: "additional_tools", tools: last.tools }];
@@ -58,7 +58,9 @@ describe("extendsPayload", () => {
   });
 
   it("checks the message prefix inside a reported transcript context", () => {
-    const wrap = (messages) => ({ model: "m", context: { messages } });
+    const wrap = (messages, tools = last.tools) => ({ model: "m", context: { messages, tools } });
+    assert.equal(extendsPayload(wrap(last.messages), wrap(next().messages, [])), false);
+    assert.equal(extendsPayload(wrap(last.messages), wrap(next().messages, [{ name: "other" }])), false);
     assert.equal(extendsPayload(wrap(last.messages), wrap(next().messages)), true);
     assert.equal(extendsPayload(wrap(last.messages), wrap([{ role: "user", content: "changed" }])), false);
     assert.equal(extendsPayload(wrap(last.messages), { model: "m" }), false);

@@ -14,7 +14,7 @@ import { parseKeepAndPrompt } from "./vcc/core/compact-args";
 import { buildGlobalIndexById, INHERITED_REFS_TYPE, loadGlobalNumbering, type InheritedRefs } from "./vcc/core/global-indices";
 import { stripRecallNote } from "./vcc/core/summarize";
 import { RECALL_TOOL_NAME, registerRecallTool } from "./vcc/tools/recall";
-import { AgentRequest } from "./writer-tools";
+import { AgentRequest, toolHistory } from "./writer-tools";
 import { messageNumbers, withNumbers } from "./numbers";
 import {
   addState,
@@ -145,6 +145,7 @@ function writeAhead(pi: ExtensionAPI, ctx: ExtensionContext, ahead: AheadWriter,
   if (!through) return;
   const request = liveRequest(pi, ctx, writer.model, agent, { tokens, working: true });
   if (!("live" in request) || !request.live.tools) return;
+  if (toolHistory(ctx.sessionManager.buildSessionProjection().messages) !== request.live.tools.history) return;
   ahead.start(through, (signal) => writeIndex({ branchEntries, session: ctx.sessionManager, live: request.live }, writer, signal));
 }
 

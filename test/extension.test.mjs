@@ -316,7 +316,7 @@ describe("compaction", () => {
 describe("writer tool declarations", () => {
   const tool = (name) => ({ name, description: `${name} description`, parameters: { type: "object", properties: {} } });
   const hidden = ["nested", "indirect"];
-  function setup(reportPayload = false) {
+  function setup(reportPayload = false, reply = () => "- done") {
     const activeTools = ["first", "nested", "direct", "indirect"];
     const { manager } = session(0);
     manager.appendMessage({ role: "system", content: "Initial", toolsAdded: activeTools.map(tool), timestamp: 1 });
@@ -324,7 +324,7 @@ describe("writer tool declarations", () => {
     manager.appendMessage({ role: "system", content: "Update", toolsRemoved: [{ name: "indirect" }], toolsAdded: [tool("indirect")], timestamp: 2 });
     appendTurns(manager, 2, 3);
     const { handlers } = load({ activeTools });
-    const reg = registry(() => "- done", { reportPayload });
+    const reg = registry(reply, { reportPayload });
     const { ctx } = context(manager, reg, { getContextUsage: () => ({ tokens: 360_000 }) });
     const observe = () => handlers.context_with_system({ messages: manager.buildSessionProjection().messages }, ctx);
     const ahead = () => handlers.turn_end({ outcome: "completed", message: assistant("working") }, ctx);
@@ -401,6 +401,35 @@ describe("writer tool declarations", () => {
     ahead();
     const { written } = (await compact()).details.hybridMemory;
     assert.deepEqual([written.request, written.ahead, written.prefix], ["live", true, "unverified"]);
+  });
+
+  it("keeps a provider's changes to one attempt out of a retry", async () => {
+    const { handlers, activeTools, manager, compact, reg } = setup(false, (call, attempt) => {
+      if (attempt === 1) {
+        call.context.messages[0].toolsAdded[0].description = "Changed by provider";
+        throw new Error("429 Too Many Requests");
+      }
+      return "- done";
+    });
+    startRun(handlers, manager, activeTools, hidden);
+    assert.equal((await compact()).details.hybridMemory.written.prefix, "unverified");
+    assert.deepEqual(reg.calls[1].context.messages[0].toolsAdded, [tool("first"), tool("direct")]);
+  });
+
+  it("skips unreproducible declarations without consuming either background attempt", async () => {
+    const { handlers, manager, activeTools, ahead, compact, reg } = setup();
+    handlers.before_agent_start({ systemPromptOptions: { selectedTools: activeTools, hiddenTools: hidden } });
+    const messages = structuredClone(manager.buildSessionProjection().messages);
+    messages[0].toolsAdded[0].description = "Changed by extension";
+    for (let i = 0; i < 2; i++) {
+      handlers.context_with_system({ messages }, { sessionManager: manager });
+      ahead();
+      await new Promise((resolve) => setImmediate(resolve));
+    }
+    assert.equal(reg.calls.length, 0);
+    startRun(handlers, manager, activeTools, hidden);
+    ahead();
+    assert.equal((await compact()).details.hybridMemory.written.ahead, true);
   });
 
   it("aborts on an observed tool mismatch and never sends a separate request ahead", async () => {
