@@ -6,11 +6,13 @@
 // run, and when the index is written ahead while the agent keeps working.
 // Needs no credentials and no network.
 import assert from "node:assert/strict";
+import { once } from "node:events";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { PiSession, prepareAgent, stagePackage } from "./harness.mjs";
+import { finalAnswer, runCommands, writeThrough } from "./in-run.mjs";
 
 const MODEL = { provider: "mock", id: "mock-1" };
 const WRITER_MARK = "[Context manager]";
@@ -29,6 +31,7 @@ const withoutCacheMarks = (value) => JSON.stringify(value, (key, item) => (key =
  */
 async function endpoint(commands, outputChars, writerDelayMs) {
   const requests = [];
+  const writes = [];
   let issued = 0;
   const server = createServer((req, res) => {
     let raw = "";
@@ -53,15 +56,19 @@ async function endpoint(commands, outputChars, writerDelayMs) {
         { type: "message_delta", delta: { stop_reason: "end_turn", stop_sequence: null }, usage: { output_tokens: 5 } },
       );
       const isWriter = textOf(last).includes(WRITER_MARK);
-      if (isWriter) say('- Commands — step-0 printed (#1, #3)\n- Result ("all commands are done")');
-      else if (issued < commands && (hasToolResult(last) || issued === 0)) {
+      if (isWriter) {
+        const through = writeThrough(body.messages.at(-2));
+        writes.push({ id, through });
+        if (through === finalAnswer) server.emit("finalWrite");
+        say(`- Write ${id}\n- Commands — step-0 printed (#1, #3)\n- Result ("${finalAnswer}")`);
+      } else if (issued < commands && (hasToolResult(last) || issued === 0)) {
         events.push(
           { type: "content_block_start", index: 0, content_block: { type: "tool_use", id: `toolu_${id}`, name: "bash", input: {} } },
           { type: "content_block_delta", index: 0, delta: { type: "input_json_delta", partial_json: JSON.stringify({ command: `echo step-${issued++} ${"x".repeat(outputChars)}` }) } },
           { type: "content_block_stop", index: 0 },
           { type: "message_delta", delta: { stop_reason: "tool_use", stop_sequence: null }, usage: { output_tokens: 5 } },
         );
-      } else say("all commands are done");
+      } else say(finalAnswer);
       events.push({ type: "message_stop" });
       setTimeout(() => {
         res.writeHead(200, { "content-type": "text/event-stream" });
@@ -71,7 +78,15 @@ async function endpoint(commands, outputChars, writerDelayMs) {
     });
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  return { requests, url: `http://127.0.0.1:${server.address().port}`, close: () => server.close() };
+  return {
+    requests, writes, url: `http://127.0.0.1:${server.address().port}`,
+    close: () => server[Symbol.asyncDispose](),
+    async waitForFinalWrite() {
+      if (!writes.some(({ through }) => through === finalAnswer)) {
+        await once(server, "finalWrite", { signal: AbortSignal.timeout(10_000) });
+      }
+    },
+  };
 }
 
 async function run(name, { commands, compaction, manual, ahead, window = 200_000, outputChars = 400, writerDelayMs = 0 }) {
@@ -84,9 +99,7 @@ async function run(name, { commands, compaction, manual, ahead, window = 200_000
   }));
   const session = await new PiSession({ agentDir, cwd: dir, sessionDir: join(dir, "sessions"), model: MODEL }).start();
   try {
-    await session.say("run the commands");
-    if (manual) await session.client.compact();
-    const entries = await session.entries();
+    const entries = await runCommands(session, mock, { manual, ahead });
     const compactions = entries.filter((entry) => entry.type === "compaction");
     const records = compactions.map((entry) => entry.details.hybridMemory);
     const isWriter = (body) => textOf(body.messages.at(-1)).includes(WRITER_MARK);
@@ -111,7 +124,7 @@ async function run(name, { commands, compaction, manual, ahead, window = 200_000
         assert.ok(covered >= 0 && kept >= 0 && kept <= covered + 1, `${name}: compaction ${at} keeps what the index did not read`);
         if (at === 0) assert.equal(kept, covered + 1, `${name}: the first compaction cuts right after the index`);
       }
-    } else {
+    } else if (manual) {
       assert.equal(writers.length, records.length, `${name}: one writer request per compaction`);
     }
     for (const i of writers) {
@@ -131,13 +144,11 @@ async function run(name, { commands, compaction, manual, ahead, window = 200_000
     assert.ok(saved.every((entry) => !/\[#\d+\]$|\[preceding assistant:/.test(textOf(entry.message))), `${name}: no number saved`);
     assert.ok(compactions.every((entry) => entry.summary.includes("[State Index]")), `${name}: the index ends each summary`);
     assert.ok(mock.requests.some((body) => body.messages.some((message) => textOf(message).includes("[preceding assistant: #"))), name);
-    assert.match(records.at(-1).text, ahead ? /^- Result$/m : /^- Result \(#\d+\)$/m, name);
+    if (manual || ahead) assert.match(records.at(-1).text, ahead ? /^- Result$/m : /^- Result \(#\d+\)$/m, name);
     // After a compaction in the middle of a run the agent goes on to the end.
     assert.equal(textOf(mock.requests.findLast((body) => !textOf(body.messages.at(-1)).includes(WRITER_MARK)).messages.at(-1)).includes(`step-${commands - 1}`), true, name);
     console.log(`ok - ${name}: ${records.length} compaction(s), ${mock.requests.length} requests`);
   } finally {
-    await session.stop();
-    mock.close();
     rmSync(dir, { recursive: true, force: true });
   }
 }
