@@ -1,13 +1,12 @@
 /**
- * True when `next` repeats the provider request `last` and only adds to it:
- * every array of `last` (system blocks, tools, messages) is the start of the
- * same array in `next`, and every string both have is equal. Numbers and
- * objects such as the output limit or thinking settings are not compared;
- * they do not show whether another extension rewrote the conversation.
+ * Compare the observed request prefix. Conversation arrays may grow, but
+ * declarations must match in full, including their order and schemas.
  */
 export function extendsPayload(last: unknown, next: unknown): boolean {
   if (!isRecord(last) || !isRecord(next)) return false;
+  if (declarations(last) !== declarations(next)) return false;
   for (const [key, value] of Object.entries(last)) {
+    if (key === "tools") continue;
     const other = next[key];
     if (Array.isArray(value)) {
       if (!Array.isArray(other) || other.length < value.length) return false;
@@ -21,6 +20,42 @@ export function extendsPayload(last: unknown, next: unknown): boolean {
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
+
+function declarations(payload: Record<string, unknown>): string {
+  const { tools, config, toolConfig, context } = payload;
+  return JSON.stringify({
+    tools: Array.isArray(tools) ? tools.map(withoutMarker) : tools,
+    config: isRecord(config) ? config.tools : undefined,
+    toolConfig: isRecord(toolConfig) ? toolConfig.tools : undefined,
+    input: inlineTools(payload.input),
+    messages: inlineTools(payload.messages),
+    context: isRecord(context) ? inlineTools(context.messages) : [],
+  });
+}
+
+function withoutMarker(tool: unknown): unknown {
+  if (!isRecord(tool) || !("cache_control" in tool)) return tool;
+  const { cache_control, ...definition } = tool;
+  return definition;
+}
+
+function inlineTools(messages: unknown): unknown[] {
+  if (!Array.isArray(messages)) return [];
+  const changes: unknown[] = [];
+  for (const message of messages) {
+    if (!isRecord(message)) continue;
+    if (message.tools !== undefined) changes.push({ tools: message.tools });
+    if (message.role !== "system") continue;
+    const { toolsAdded, toolsRemoved, content } = message;
+    if (toolsAdded || toolsRemoved) changes.push({ toolsAdded, toolsRemoved });
+    if (Array.isArray(content)) {
+      for (const block of content) {
+        if (block?.type === "tool_addition" || block?.type === "tool_removal") changes.push(withoutMarker(block));
+      }
+    }
+  }
+  return changes;
+}
 
 /**
  * Pi moves the cache marker to the newest message on every request, and sends
