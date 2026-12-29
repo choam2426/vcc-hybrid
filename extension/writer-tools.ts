@@ -1,0 +1,81 @@
+import type { AgentMessage } from "@earendil-works/pi-agent-core";
+import { getCurrentTools, type Context } from "@earendil-works/pi-ai";
+import type { NormalizedBuildSystemPromptOptions } from "@earendil-works/pi-coding-agent";
+
+type Loadout = Pick<NormalizedBuildSystemPromptOptions, "selectedTools" | "hiddenTools">;
+
+export interface WriterTools {
+  hidden: ReadonlySet<string>;
+  history: string;
+}
+
+function history(messages: readonly AgentMessage[]): string {
+  return JSON.stringify(messages.flatMap((message) =>
+    message.role === "system" && (message.toolsAdded || message.toolsRemoved)
+      ? [{ toolsAdded: message.toolsAdded, toolsRemoved: message.toolsRemoved }]
+      : [],
+  ));
+}
+
+/** Pi finalizes the run's prompt options after before_agent_start and before the first context hook.
+ * https://github.com/earendil-works/pi/blob/v1.12.0/packages/coding-agent/src/core/agent-session.ts#L1900-L1962
+ */
+export class AgentRequest {
+  private pending?: Loadout;
+  private run?: { active: string; definitions: string; hidden: ReadonlySet<string> };
+  private latest?: string;
+  payload?: unknown;
+
+  start(options: Loadout): void {
+    this.pending = options;
+    this.run = undefined;
+    this.compacted();
+  }
+
+  compacted(): void {
+    this.latest = undefined;
+    this.payload = undefined;
+  }
+
+  observe(messages: AgentMessage[], active: string[]): void {
+    this.payload = undefined;
+    const tools = getCurrentTools(messages);
+    const definitions = JSON.stringify(tools);
+    if (this.pending) {
+      const { selectedTools, hiddenTools } = this.pending;
+      this.pending = undefined;
+      if (Array.isArray(hiddenTools) && JSON.stringify(selectedTools) === JSON.stringify(tools.map((tool) => tool.name))) {
+        this.run = { active: JSON.stringify(selectedTools), definitions, hidden: new Set(hiddenTools) };
+      }
+    }
+    const current = history(messages);
+    if (this.run && (this.run.active !== JSON.stringify(active) || this.run.definitions !== definitions ||
+        (this.latest !== undefined && this.latest !== current))) this.run = undefined;
+    this.latest = current;
+  }
+
+  tools(active: string[]): WriterTools | undefined {
+    if (this.run && this.run.active !== JSON.stringify(active)) this.run = undefined;
+    if (!this.run || this.latest === undefined) return undefined;
+    return { hidden: this.run.hidden, history: this.latest };
+  }
+}
+
+/** Apply Pi's visibility rule to the writer's copy of the entire tool history. */
+export function withVisibleTools(context: Context, tools: WriterTools | undefined): Context | undefined {
+  if (!tools || history(context.messages) !== tools.history) return undefined;
+  if (!tools.hidden.size) return context;
+  const visible = (tool: { name: string }) => !tools.hidden.has(tool.name);
+  const messages = context.messages.map((message) => {
+    if (message.role !== "system" || (!message.toolsAdded && !message.toolsRemoved)) return message;
+    const { toolsAdded, toolsRemoved, ...rest } = message;
+    const added = toolsAdded?.filter(visible);
+    const removed = toolsRemoved?.filter(visible);
+    return {
+      ...rest,
+      ...(added?.length ? { toolsAdded: added } : {}),
+      ...(removed?.length ? { toolsRemoved: removed } : {}),
+    };
+  });
+  return { ...context, messages };
+}

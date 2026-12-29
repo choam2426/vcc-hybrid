@@ -15,6 +15,7 @@ import type { AheadMiss } from "./ahead";
 import type { VccHybridCompactionDetails } from "./vcc/details";
 import { buildGlobalIndexById } from "./vcc/core/global-indices";
 import { extendsPayload } from "./payload";
+import { withVisibleTools, type WriterTools } from "./writer-tools";
 import { messageNumbers, withNumbers } from "./numbers";
 import { checkCitations, isNumberBlock, resolveQuotes } from "./refs";
 
@@ -95,6 +96,7 @@ export type SeparateReason = "overflow" | "no-room" | "images-blocked";
 export interface LiveRequest {
   /** The last request the agent sent, when the provider reports its requests. */
   lastPayload?: unknown;
+  tools?: WriterTools;
   options: Pick<SimpleStreamOptions, "sessionId" | "transport" | "thinkingBudgets">;
 }
 type StateFailure = WriterFailure | "generation-error";
@@ -121,6 +123,7 @@ export interface WriteRecord {
   model: string;
   ms: number;
   request: "live" | "separate";
+  prefix?: "matched" | "unverified";
   reason?: SeparateReason | WriterFailure;
   ahead?: true;
   notAhead?: AheadMiss;
@@ -278,8 +281,10 @@ export async function writeIndex(input: IndexInput, writer: StateWriter, signal:
           try {
             const indexShown = stateInSummary(input.branchEntries, previous);
             const prompt = liveIndexPrompt({ index: text, indexShown, boundary, missing, focus: input.focus, ahead });
-            lines = indexLines(await requestLive(writer, input.live, liveContext(input.session, prompt), signal, spend));
+            const result = await requestLive(writer, input.live, liveContext(input.session, prompt), signal, spend);
+            lines = indexLines(result.answer);
             written.request = "live";
+            written.prefix = result.prefix;
           } catch (error) {
             signal.throwIfAborted();
             if (!(error instanceof StateError) || ahead || FINAL_FAILURES.has(error.reason)) throw error;
@@ -470,23 +475,29 @@ async function requestLive(
   context: Context,
   signal: AbortSignal,
   spend: (usage: Usage) => void,
-): Promise<string> {
+): Promise<{ answer: string; prefix: "matched" | "unverified" }> {
+  const projected = withVisibleTools(context, live.tools);
+  if (!projected) throw new StateError("prefix-differs");
   const own = new AbortController();
-  let differs = false;
+  let matched = false;
   try {
-    return await requestState(writer, context, AbortSignal.any([signal, own.signal]), spend, {
-      ...live.options,
-      disableContinuation: true,
-      onPayload: (payload) => {
-        if (live.lastPayload === undefined || extendsPayload(live.lastPayload, payload)) return undefined;
-        differs = true;
-        own.abort();
-        return undefined;
-      },
+    const answer = await requestState(writer, projected, AbortSignal.any([signal, own.signal]), spend, () => {
+      matched = false;
+      return {
+        ...live.options,
+        disableContinuation: true,
+        onPayload: (payload) => {
+          if (live.lastPayload === undefined) return undefined;
+          matched = extendsPayload(live.lastPayload, payload);
+          if (!matched) own.abort();
+          return undefined;
+        },
+      };
     });
+    return { answer, prefix: matched ? "matched" : "unverified" };
   } catch (error) {
     signal.throwIfAborted();
-    if (differs) throw new StateError("prefix-differs");
+    if (own.signal.aborted) throw new StateError("prefix-differs");
     throw error;
   } finally {
     own.abort();
@@ -498,14 +509,14 @@ async function requestState(
   context: Context,
   signal: AbortSignal,
   spend: (usage: Usage) => void,
-  options: SimpleStreamOptions = { cacheRetention: "none" },
+  attemptOptions: () => SimpleStreamOptions = () => ({ cacheRetention: "none" }),
 ): Promise<string> {
   const requestSignal = AbortSignal.any([signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)]);
   try {
     for (let attempt = 0; ; attempt++) {
       requestSignal.throwIfAborted();
       try {
-        const result = await writerResponse(writer, context, requestSignal, options);
+        const result = await writerResponse(writer, context, requestSignal, attemptOptions());
         spend(result.usage);
         if (result.stopReason === "error") throw new StateError(modelLimit(result.errorMessage) ?? "provider-error");
         if (result.stopReason !== "stop" || result.content.some((part) => part.type === "toolCall")) {

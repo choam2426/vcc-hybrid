@@ -297,9 +297,11 @@ describe("addState", () => {
   });
 });
 
+const liveRequest = { options: {}, tools: { hidden: new Set(), history: "[]" } };
+
 describe("addState with the live conversation", () => {
   const live = (manager, firstKeptEntryId, reg, abort = signal()) =>
-    addState(base(firstKeptEntryId), { branchEntries: manager.getBranch(), session: manager, live: { options: {} } }, writer(reg), abort);
+    addState(base(firstKeptEntryId), { branchEntries: manager.getBranch(), session: manager, live: liveRequest }, writer(reg), abort);
 
   it("names the first message that stays when an extension's message comes before it", async () => {
     const { manager } = session(2);
@@ -433,7 +435,7 @@ describe("addState with the live conversation", () => {
 });
 
 describe("writeIndex ahead of the compaction", () => {
-  const ahead = (manager, reg, input = { live: { options: {} } }) =>
+  const ahead = (manager, reg, input = { live: liveRequest }) =>
     writeIndex({ branchEntries: manager.getBranch(), session: manager, ...input }, writer(reg), signal());
 
   it("reads the whole conversation and records the last message it read", async () => {

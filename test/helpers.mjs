@@ -63,7 +63,7 @@ export const model = (overrides = {}) => ({
  * A model registry whose streamSimple answers from `reply(context, call)`.
  * reply returns a string (text answer), an assistant-message object, or throws.
  */
-export function registry(reply) {
+export function registry(reply, { reportPayload = true } = {}) {
   const calls = [];
   return {
     calls,
@@ -76,7 +76,7 @@ export function registry(reply) {
       return {
         result: async () => {
           // A provider reports its request body before sending; aborting there stops the request.
-          await options?.onPayload?.({ messages: context.messages.map(({ role, content }) => ({ role, content })) });
+          if (reportPayload) await options?.onPayload?.({ messages: context.messages.map(({ role, content }) => ({ role, content })) });
           options?.signal?.throwIfAborted();
           const answer = await reply(call, calls.length);
           if (typeof answer !== "string") return answer;

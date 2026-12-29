@@ -11,7 +11,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { PiSession, prepareAgent, stagePackage } from "./harness.mjs";
+import { packageManifest, PiSession, prepareAgent, stagePackage } from "./harness.mjs";
 import { finalAnswer, runCommands, writeThrough } from "./in-run.mjs";
 
 const MODEL = { provider: "mock", id: "mock-1" };
@@ -93,7 +93,21 @@ async function run(name, { commands, compaction, manual, ahead, window = 200_000
   const dir = mkdtempSync(join(tmpdir(), "vcc-hybrid-live-"));
   const agentDir = join(dir, "agent");
   const mock = await endpoint(commands, outputChars, writerDelayMs);
-  prepareAgent(agentDir, { packageDir: stagePackage(join(dir, "package")), providerNames: [], settings: { compaction } });
+  const packageDir = stagePackage(join(dir, "package"));
+  const extensions = [...packageManifest.pi.extensions, "./probe.ts"];
+  writeFileSync(join(packageDir, "package.json"), JSON.stringify({ ...packageManifest, pi: { extensions } }));
+  writeFileSync(join(packageDir, "probe.ts"), `export default function (pi) {
+    for (const name of ["hidden_middle", "visible_probe", "hidden_end"]) {
+      pi.registerTool({
+        name, label: name, description: "Original", parameters: { type: "object", properties: {} },
+        prepareLoadout() {
+          return { hiddenDeclarations: ["hidden_middle", "hidden_end"], descriptions: { visible_probe: "Visible" } };
+        },
+        async execute() { throw new Error("not called"); },
+      });
+    }
+  }`);
+  prepareAgent(agentDir, { packageDir, providerNames: [], settings: { compaction } });
   writeFileSync(join(agentDir, "models.json"), JSON.stringify({
     providers: { mock: { baseUrl: mock.url, api: "anthropic-messages", apiKey: "none", models: [{ id: MODEL.id, contextWindow: window, maxTokens: 8000, reasoning: false }] } },
   }));
@@ -112,7 +126,12 @@ async function run(name, { commands, compaction, manual, ahead, window = 200_000
       console.log(session.events.filter((e) => /compaction|error|retry/.test(e.type)).map((e) => JSON.stringify(e).slice(0, 300)).join("\n"));
     }
     assert.ok(records.length >= (manual ? 1 : 2), `${name}: compactions ${records.length}`);
-    for (const record of records) assert.deepEqual([record.written.request, record.written.reason], ["live", undefined], name);
+    const savedTools = entries.flatMap(({ message }) => message?.toolsAdded?.map((tool) => tool.name) ?? []);
+    assert.deepEqual(savedTools.slice(-3), ["hidden_middle", "visible_probe", "hidden_end"], `${name}: active tools`);
+    for (const record of records) {
+      assert.deepEqual([record.written.request, record.written.reason], ["live", undefined], name);
+      assert.equal(record.written.prefix, "matched", name);
+    }
     if (ahead) {
       // The run may end with one more index written and no compaction to use it.
       assert.ok(writers.length === records.length || writers.length === records.length + 1, `${name}: writer requests ${writers.length}`);
@@ -132,6 +151,8 @@ async function run(name, { commands, compaction, manual, ahead, window = 200_000
       // While the agent works, its next request can arrive before the writer's.
       const agent = mock.requests.slice(0, i).findLast((body) => !isWriter(body) && body.messages.length < writer.messages.length);
       assert.equal(withoutCacheMarks(writer.system), withoutCacheMarks(agent.system), `${name}: system prompt`);
+      assert.equal(agent.tools.some(({ name }) => name.startsWith("hidden_")), false, name);
+      assert.equal(agent.tools.find(({ name }) => name === "visible_probe")?.description, "Visible", name);
       assert.equal(withoutCacheMarks(writer.tools), withoutCacheMarks(agent.tools), `${name}: tools`);
       assert.ok(writer.messages.length > agent.messages.length, `${name}: writer adds messages`);
       agent.messages.forEach((message, at) => assert.equal(withoutCacheMarks(writer.messages[at]), withoutCacheMarks(message), `${name}: message ${at}`));
