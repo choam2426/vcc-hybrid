@@ -1,4 +1,5 @@
 import { convertToLlm } from "@earendil-works/pi-coding-agent";
+import { isViewOnly } from "../../notices";
 
 /** convertToLlm for one message, as the summarizer input path runs it: a message
  * it rejects or drops yields []. */
@@ -10,9 +11,8 @@ export const toLlmSafe = (message: unknown): any[] => {
   }
 };
 
-/** A custom_message the user listed in skipCustomTypes; dropped before summarizing. */
-export const isSkippedCustom = (m: any, skipCustomTypes: readonly string[]): boolean =>
-  m?.role === "custom" && skipCustomTypes.includes(m?.customType);
+export const isSkippedCustom = (m: any, skipCustomTypes: readonly string[] = []): boolean =>
+  m?.role === "custom" && (isViewOnly(m.details) || skipCustomTypes.includes(m.customType));
 
 // Convert a non-message entry that carries LLM-context text (custom_message /
 // branch_summary) into its agent-message form, mirroring pi-core's
@@ -43,6 +43,7 @@ export const toLiveMessage = (entry: any): { role: string; content: unknown; [ke
 
 /** Convert a single message so its persisted entry id stays aligned. */
 export const toSummaryMessage = (message: any) => {
+  if (isSkippedCustom(message)) return undefined;
   const [converted] = toLlmSafe(message);
   if (!converted) return undefined;
   // Keep ! commands in their original form for the brief transcript.
@@ -50,7 +51,7 @@ export const toSummaryMessage = (message: any) => {
   // Extension messages and earlier summaries become user-role messages, but
   // the user did not write them: they must not be counted as user requests.
   if (message.role === "custom" || message.role === "branchSummary" || message.role === "compactionSummary") {
-    return { ...converted, injected: true };
+    return { ...converted, injected: message.role === "custom" ? "extension" : "summary" };
   }
   return converted;
 };

@@ -213,23 +213,12 @@ const mergeBriefTranscript = (prev: string, fresh: string): string => {
 const briefLineCount = (text: string): number =>
   text ? text.split("\n").length : 0;
 
-const capBriefToLineBudget = (text: string, maxLines: number): string => {
-  if (!text || maxLines <= 0) return "";
-  const lines = text.split("\n");
-  if (lines.length <= maxLines) return text;
-  const kept = lines.slice(-maxLines);
-  const firstHeader = kept.findIndex((l) => /^\[.+\]/.test(l));
-  const clean = firstHeader > 0 ? kept.slice(firstHeader) : kept;
-  const omitted = lines.length - clean.length;
-  return `...(${omitted} earlier lines omitted)\n\n${clean.join("\n")}`;
-};
-
 const mergeBriefTranscriptWithFreshBudget = (prev: string, fresh: string): string => {
   if (!prev) return fresh;
   if (!fresh) return capBrief(prev);
   const freshLines = briefLineCount(fresh);
   const remainingPrevLines = Math.max(0, BRIEF_MAX_LINES - freshLines);
-  const prevTail = capBriefToLineBudget(prev, remainingPrevLines);
+  const prevTail = capBrief(prev, remainingPrevLines);
   return prevTail ? `${prevTail}\n\n${fresh}` : fresh;
 };
 

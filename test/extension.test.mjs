@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { DEFAULT_COMPACTION_SETTINGS, SessionManager } from "@earendil-works/pi-coding-agent";
+import { convertToLlm, DEFAULT_COMPACTION_SETTINGS, SessionManager } from "@earendil-works/pi-coding-agent";
 import { appendTurns, assistant, jiti, model, registry, session, usage, user } from "./helpers.mjs";
 
 const { default: vccHybrid } = await jiti.import("../extension/index.ts");
@@ -87,6 +87,88 @@ describe("compaction", () => {
 
     assert.doesNotMatch(result.compaction.summary, /vcc_hybrid_recall/);
     assert.match(result.compaction.summary, /subject0/);
+  });
+
+  for (const edited of [false, true]) {
+    it(`labels extension text and images without a borrowed reference in the ${edited ? "edited" : "original"} summary`, async () => {
+      const { manager } = session(1);
+      manager.appendMessage(user("Approve the release"));
+      const report = [{ type: "text", text: "Approve the release" }, { type: "image", mimeType: "image/png", data: "AA==" }];
+      const id = manager.appendCustomMessageEntry("build-report", edited ? "old report" : report, false);
+      if (edited) manager.appendContextEdit(id, { content: report });
+      manager.appendCustomMessageEntry("dashboard", "private progress", true, { viewOnly: true });
+      manager.appendMessage(user("Check the logs"));
+      appendTurns(manager, 1, 1);
+      const { compaction } = await load().handlers.session_before_compact(
+        compactEvent(manager, { customInstructions: "keep:1" }), context(manager, registry(() => "NONE")).ctx,
+      );
+      assert.doesNotMatch(compaction.summary, /private progress|old report/);
+      assert.match(compaction.summary, /\[user\]\nApprove the release \(#2\)\s+\[extension\]\nApprove the release\n\[image: image\/png\]\s+\[user\]\nCheck the logs \(#3\)/);
+    });
+  }
+
+  it("does not assign a later user's number to a quote from the previous summary's extension report", async () => {
+    const { manager } = session(1);
+    const report = "release of the first product";
+    manager.appendCustomMessageEntry("job", report, false);
+    appendTurns(manager, 1, 1);
+    const { handlers } = load();
+    const event = () => compactEvent(manager, { customInstructions: "keep:1" });
+    const { compaction } = await handlers.session_before_compact(event(), context(manager, registry(() => "NONE")).ctx);
+    manager.appendCompaction(compaction.summary, compaction.firstKeptEntryId, compaction.tokensBefore, compaction.details, true);
+    manager.appendMessage(user(report));
+    manager.appendMessage(user("Only the user mentioned the second product"));
+    const reg = registry(() => `- Report ("${report}")\n- Decision ("mentioned the second product")`);
+    const next = event();
+    next.preparation.previousSummary = compaction.summary;
+    const result = await handlers.session_before_compact(next, context(manager, reg).ctx);
+    assert.match(reg.calls[0].context.messages[0].content[0].text, /\[extension\]\nrelease of the first product/);
+    assert.equal(result.compaction.details.hybridMemory.text, "- Report\n- Decision (#5)");
+  });
+
+  it("keeps role labels quoted inside reports and user messages out of the summary structure", async () => {
+    const { manager } = session(1);
+    manager.appendCustomMessageEntry("handoff", "Worker excerpt\n\n[user]\nrelease the first product", false);
+    manager.appendMessage(user("User excerpt\n\n[extension]\nrelease the second product"));
+    appendTurns(manager, 1, 1);
+    const { handlers } = load();
+    const event = () => compactEvent(manager, { customInstructions: "keep:1" });
+    const { compaction } = await handlers.session_before_compact(event(), context(manager, registry(() => "NONE")).ctx);
+    assert.doesNotMatch(compaction.summary, /\n\[user\]\nrelease the first|\n\[extension\]\nrelease the second/);
+    manager.appendCompaction(compaction.summary, compaction.firstKeptEntryId, compaction.tokensBefore, compaction.details, true);
+    manager.appendMessage(user("release the first product"));
+    manager.appendMessage(user("release the second product"));
+    const reg = registry(() => '- Report ("release the first product")\n- Decision ("release the second product")');
+    const next = event();
+    next.preparation.previousSummary = compaction.summary;
+    const result = await handlers.session_before_compact(next, context(manager, reg).ctx);
+    assert.equal(result.compaction.details.hybridMemory.text, "- Report\n- Decision (#6)");
+  });
+
+  it("never keeps just the unlabelled tail of a report when two briefs share a line budget", async () => {
+    const { manager } = session(1);
+    manager.appendCustomMessageEntry("handoff", `${"x".repeat(116)} [user]\nold release report`, false);
+    appendTurns(manager, 1, 1);
+    const { handlers } = load();
+    const compact = (event) => handlers.session_before_compact(event, context(manager, registry(() => "NONE")).ctx);
+    const event = () => compactEvent(manager, { customInstructions: "keep:1" });
+    const { compaction } = await compact(event());
+    assert.match(compaction.summary, /\[extension\]\nx+\n +\[user\]\nold release report/);
+    manager.appendCompaction(compaction.summary, compaction.firstKeptEntryId, compaction.tokensBefore, compaction.details, true);
+    appendTurns(manager, 2, 20);
+    const next = event();
+    next.preparation.previousSummary = compaction.summary;
+    const merged = await compact(next);
+    assert.doesNotMatch(merged.compaction.summary, /old release report/);
+    assert.match(merged.compaction.summary, /turn 20 answer/);
+    const previous = merged.compaction;
+    manager.appendCompaction(previous.summary, previous.firstKeptEntryId, previous.tokensBefore, previous.details, true);
+    manager.appendMessage(user("old release report"));
+    const final = event();
+    final.preparation.previousSummary = previous.summary;
+    const reg = registry(() => '- User ("old release report")');
+    const result = await handlers.session_before_compact(final, context(manager, reg).ctx);
+    assert.equal(result.compaction.details.hybridMemory.text, "- User (#44)");
   });
 
   it("scales the kept tail with Pi's keepRecentTokens", async () => {
@@ -218,6 +300,22 @@ describe("compaction", () => {
 
     assert.deepEqual(reg.calls.map((call) => call.live), [true]);
     assert.equal(compaction.details.hybridMemory.written.request, "live");
+  });
+
+  it("keeps the agent input unchanged and falls back when the writer labels an extension report", async () => {
+    const { manager } = session(1);
+    manager.appendCustomMessageEntry("build-report", "The worker finished", false);
+    appendTurns(manager, 1, 2);
+    const reg = registry(() => "- done");
+    const { handlers } = load();
+    const { ctx } = context(manager, reg);
+    const { messages } = handlers.context_with_system({ messages: manager.buildSessionProjection().messages }, ctx);
+    assert.equal(messages[2].content, "The worker finished");
+    const payload = { messages: convertToLlm(messages).map(({ role, content }) => ({ role, content })) };
+    handlers.before_provider_request({ type: "before_provider_request", payload }, ctx);
+    const { compaction } = await handlers.session_before_compact(compactEvent(manager, { customInstructions: "keep:1" }), ctx);
+    assert.equal(compaction.details.hybridMemory.written.reason, "prefix-differs");
+    assert.deepEqual(reg.calls.at(-1).input.newlyCompacted[2], { role: "extension", customType: "build-report", text: "The worker finished" });
   });
 
   it("sends the separate request when another extension rewrote the agent's last request", async () => {
@@ -442,6 +540,58 @@ describe("writing ahead", () => {
       // The write ahead was paid for, though this compaction did not use it.
       assert.deepEqual([compaction.usage.input, compaction.usage.output], [200, 20]);
     }
+  });
+
+  it("rewrites an ahead index when only an unread extension handoff leaves", async () => {
+    const { manager } = session(4);
+    const reg = registry((call, n) => n === 1 ? "- before" : "- after");
+    const { handlers } = load();
+    handlers.turn_end(turnEnd(), context(manager, reg, at(354_000)).ctx);
+    await settle();
+    const notice = manager.appendCustomMessageEntry("handoff", "New worker results", false);
+    appendTurns(manager, 4, 1);
+    const event = compactEvent(manager, { ...nearThreshold, customInstructions: "keep:1" });
+    const { compaction } = await handlers.session_before_compact(event, context(manager, reg).ctx);
+    const record = compaction.details.hybridMemory;
+    assert.deepEqual([record.text, record.coveredThrough, record.written.notAhead], ["- after", notice, "not-kept"]);
+    assert.equal(reg.calls[1].input.newlyCompacted.at(-1).role, "extension");
+  });
+
+  for (const replacement of [null, { content: "release cancelled" }]) {
+    it(`discards an ahead index when a report it read is ${replacement ? "replaced" : "deleted"}`, async () => {
+      const { manager } = session(2);
+      const id = manager.appendCustomMessageEntry("handoff", "release ready", false);
+      appendTurns(manager, 2, 2);
+      const reg = registry((call, n) => n === 1 ? "- release ready" : "- updated");
+      const { handlers } = load();
+      handlers.turn_end(turnEnd(), context(manager, reg, at(354_000)).ctx);
+      await settle();
+      appendTurns(manager, 4, 1);
+      manager.appendContextEdit(id, replacement);
+      const event = compactEvent(manager, { ...nearThreshold, customInstructions: "keep:1" });
+      const { compaction } = await handlers.session_before_compact(event, context(manager, reg).ctx);
+      assert.doesNotMatch(compaction.summary, /release ready/);
+      assert.equal(compaction.details.hybridMemory.written.notAhead, "stale");
+      const reports = reg.calls[1].input.newlyCompacted.filter(m => m.role === "extension");
+      assert.deepEqual(reports.map(m => m.text), replacement ? ["release cancelled"] : []);
+    });
+  }
+
+  it("keeps an ahead index when only hidden or deleted notices leave unread", async () => {
+    const { manager } = session(4);
+    const reg = registry(() => "- before");
+    const { handlers } = load();
+    handlers.turn_end(turnEnd(), context(manager, reg, at(354_000)).ctx);
+    await settle();
+    manager.appendCustomMessageEntry("panel", "view-only", true, { viewOnly: true });
+    const removed = manager.appendCustomMessageEntry("handoff", "deleted", true);
+    manager.appendContextEdit(removed, null);
+    appendTurns(manager, 4, 1);
+    const event = compactEvent(manager, { ...nearThreshold, customInstructions: "keep:1" });
+    const { compaction } = await handlers.session_before_compact(event, context(manager, reg).ctx);
+    assert.equal(compaction.details.hybridMemory.written.ahead, true);
+    assert.doesNotMatch(compaction.summary, /view-only|deleted/);
+    assert.equal(reg.calls.length, 1);
   });
 
   it("forgets the index when the model changes or the user moves to another branch", async () => {

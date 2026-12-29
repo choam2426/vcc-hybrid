@@ -1,6 +1,7 @@
 import type { Usage } from "@earendil-works/pi-ai";
 import type { SessionEntry } from "@earendil-works/pi-coding-agent";
 import { addUsage, untilAborted, type IndexWrite, type StateRecord } from "./state";
+import { isViewOnly } from "./notices";
 
 /** The writer starts this many tokens before the compaction threshold, or at this share of a small window. */
 const AHEAD_MARGIN_TOKENS = 30_000;
@@ -74,9 +75,17 @@ export class AheadWriter {
     if (!current) return miss(this.failures ? "failed" : "not-started");
     if (hasFocus) return miss("focus");
     const at = branchEntries.findIndex(({ id }) => id === current.through);
-    if (at < 0 || branchEntries.slice(at + 1).some((entry) => entry.type === "compaction")) return miss("stale");
+    if (at < 0) return miss("stale");
+    const later = branchEntries.slice(at + 1);
+    if (later.some((entry) => entry.type === "compaction")) return miss("stale");
     const record = await untilAborted(current.job, signal);
     if (!record) return miss("failed");
+    const edited = new Set(later.filter((entry) => entry.type === "context_edit").map((entry) => entry.targetId));
+    if (edited.size && branchEntries.some((entry, i) => {
+      if (i > at || !edited.has(entry.id)) return false;
+      if (entry.type === "custom_message") return !isViewOnly(entry.details);
+      return entry.type === "message" && entry.message.role === "custom" && !isViewOnly(entry.message.details);
+    })) return miss("stale");
     return { index: { record, through: current.through }, ...(spent.usage ? { usage: spent.usage } : {}) };
   }
 

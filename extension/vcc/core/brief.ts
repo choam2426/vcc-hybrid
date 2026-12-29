@@ -342,6 +342,10 @@ const toolOneLiner = (b: Extract<NormalizedBlock, { kind: "tool_call" }>): strin
   return line;
 };
 
+export const isBriefHeader = (line: string): boolean => /^\[(?:user|assistant|summary|extension)\]$/.test(line);
+
+export const briefBodyLine = (line: string): string => isBriefHeader(line) ? `  ${line}` : line;
+
 export interface BriefLine {
   /** Section header like "[user]" or "[assistant]" */
   header: string;
@@ -370,7 +374,7 @@ export const buildBriefSections = (blocks: NormalizedBlock[]): BriefLine[] => {
     if (ref && lines.length > 0) {
       lines[lines.length - 1] = `${lines[lines.length - 1]}${ref}`;
     }
-    for (const line of lines) push(header, line);
+    for (const line of lines) push(header, briefBodyLine(line));
   };
 
   for (let blockIndex = 0; blockIndex < blocks.length; blockIndex++) {
@@ -381,9 +385,8 @@ export const buildBriefSections = (blocks: NormalizedBlock[]): BriefLine[] => {
         const text = truncateTokens(collapseSkillText(b.text), TRUNCATE_USER);
         if (text) {
           const ref = b.sourceIndex != null ? ` (#${b.sourceIndex})` : "";
-          pushText("[user]", text, ref);
+          pushText(`[${b.injected ?? "user"}]`, text, ref);
         }
-        lastHeader = "[user]";
         break;
       }
       case "bash": {
@@ -392,7 +395,6 @@ export const buildBriefSections = (blocks: NormalizedBlock[]): BriefLine[] => {
         if (cmd) {
           push("[user]", `$ ${cmd}${ref}`);
         }
-        lastHeader = "[user]";
         break;
       }
       case "assistant": {

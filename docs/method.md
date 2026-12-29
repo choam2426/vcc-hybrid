@@ -4,16 +4,16 @@
 
 ## One compaction
 
-1. The compactor selects the boundary and summarizes the older messages without calling a model. Smart tail retention is on; it does not exclude any message type or track commands.
+1. The compactor selects the boundary and summarizes the older messages without calling a model. Smart tail retention is on. The summary labels extension reports separately from user messages, leaves out view-only reports and does not track commands.
 2. The writer rewrites the index, one line per topic, with source message numbers (`#N`) and a 32,000-character budget (about 8K tokens). Each line states its subject as of the latest message and may cite messages that stay in the context. When a decision depends on a proposal, the writer is asked to cite both sources together and record the agreed scope, conditions and stated rationale. It preserves standing decisions and constraints, plus objectives, verified changes and dead ends when supported by the sources, and records a plan as what was planned at the cited message. Text after `/compact` other than `keep:N` becomes the writer's focus. The writer gets one of two requests, described under [The writer's request](#the-writers-request).
-3. Code checks the citations. A quotation in a citation list, `(#12, "words copied from a message")`, is replaced with the number of the message that contains those words, or removed when none does. A parenthesized list made only of message numbers is rewritten to `(#1, #4~#6)`, including lists written as `(refs 1, 4~6)`. Numbers that are not messages of the session are removed, and a list left empty is dropped. Numbers elsewhere in a line are not touched.
+3. Code checks the citations. A quotation in a citation list, `(#12, "words copied from a message")`, is replaced with the number of the message that contains those words, or removed when none does. If the same words appear in an extension report in the writer input, the code drops the quotation rather than attributing it to a numbered message. A parenthesized list made only of message numbers is rewritten to `(#1, #4~#6)`, including lists written as `(refs 1, 4~6)`. Numbers that are not messages of the session are removed, and a list left empty is dropped. Numbers elsewhere in a line are not touched.
 4. Pi stores the result with the compaction entry. `details.hybridMemory.written` records the model that answered, the time the requests took, which request answered and why the live conversation was not used, and how many citations were removed or span more than five messages. The index ends the compaction summary, under `[State Index]`, so the session file holds the summary and the index the model reads. When the write fails or no session model is selected, the previous index ends the new summary instead. Before pi-vcc builds the next summary from this one, the extension removes the index, which the next one replaces. The model can use both before deciding whether to recall the source.
 
 The latest usable index comes from a `vcc-hybrid` compaction with `details.hybridMemory` on the branch. Its `coveredThrough` marker identifies the start of the next update; the end is just before the new compaction boundary. A failed write or a compaction handled by Pi need not leave a permanent gap. For messages no longer projected by Pi, the writer applies the branch's `context_edit` entries so removed or replaced content stays that way.
 
 ## Background compact
 
-Background compact prepares the state index without replacing any messages in the active context. After each assistant response and its tool results are saved, the extension checks the context size. Within 30K tokens of Pi's compaction threshold (or 15% of the context window, if that is smaller) it starts the writer in the background on the conversation as it stands, with the live-conversation request. The agent keeps working. When compaction arrives it takes that index, waiting if the write is still running, and keeps every message after the last one the index read, however many there are. The index is then shown under `[State Index] (as of #N; later messages are newer)`.
+Background compact prepares the state index without replacing any messages in the active context. After each assistant response and its tool results are saved, the extension checks the context size. Within 30K tokens of Pi's compaction threshold (or 15% of the context window, if that is smaller) it starts the writer in the background on the conversation as it stands, with the live-conversation request. The agent keeps working. When compaction arrives it takes that index, waiting if the write is still running, and keeps every message after the last one the index read, however many there are. When the last message it read has a number, the index is shown under `[State Index] (as of #N; later messages are newer)`. An unnumbered handoff can advance coverage without supplying an `as of` number.
 
 Background compact does not start when the live-conversation request cannot be used, or after a reply that the output limit cut off, which Pi drops before it compacts.
 
@@ -21,21 +21,30 @@ A failed background write is retried once, with the live-conversation request ag
 
 - background compact did not start, or both attempts failed;
 - `/compact` is given a focus;
+- a context edit replaces or removes an extension report the writer already read (`stale`);
 - the cut removes messages the index has not read, as `/compact keep:N` and an overflow can (`not-kept`).
 
 A model change, a move to another branch with `/tree` and a compaction each discard the index from background compact and stop a write that is running. `details.hybridMemory.written` records `ahead`, or the reason as `notAhead`.
 
 ## The writer's request
 
-**The live conversation.** The request repeats what the agent would send next (the same system prompt, tools and messages, with the session model and thinking level) and adds one user message with the instructions. The previous index is already in that conversation, at the end of the summary. When the latest summary does not end with it, as in sessions saved by 0.2.0 or after a compaction Pi handled itself, the instruction includes it as text. The instruction names the first message number that stays in the context, and includes as text any messages that left the context before an index covered them. Because the request starts like the agent's own, the provider can read the session's prompt cache. Nothing from the request is saved to the session.
+**The live conversation.** The writer tries to repeat the agent's next request with the same system prompt, tools, messages, session model and thinking level. It adds one user message with the instructions. The previous index is already in that conversation, at the end of the summary. When the latest summary does not end with it, as in sessions saved by 0.2.0 or after a compaction Pi handled itself, the instruction includes it as text. The instruction names the first message number that stays in the context, and includes as text any messages that left the context before an index covered them. A matching prefix lets the provider read the session's prompt cache. Nothing from the request is saved to the session.
 
 The extension rebuilds this request from the saved session. Before it is sent, the extension compares it with the last request the agent sent: the system prompt, tools and messages of that request must be the start of the new one. If another extension rewrites the agent's requests, they differ and the writer gets the separate request. A provider that does not report its requests is not checked. The request carries the session id for cache routing, without advancing the session's server-side thread. While the agent is working, a provider registered by an extension gets no session id, because it may tie the id to the run in progress. A reply that calls a tool, or that has no index line, is discarded.
 
-**The separate request.** The writer receives a system prompt and one JSON message: the previous index, the messages newly covered by this compaction, and the full conversation that stays, each with its number. It does not see the rule-based summary. This request is sent uncached. It is used when:
+**The separate request.** The writer receives a system prompt and one JSON message: the previous index, the messages newly covered by this compaction, and the conversation that stays, with source numbers where available. It does not see the rule-based summary. This request is sent uncached. It is used when:
 
 - the context overflowed, or fewer than 24K tokens of the context window are free;
 - `images.blockImages` is set, so the agent's requests differ from the saved conversation;
 - the live request did not extend the agent's last request, failed, or was answered with a tool call or with text that has no index line. It is not sent after a timeout or an exhausted quota, which it would meet again, and never for background compact, whose messages are not leaving yet.
+
+### Extension reports
+
+Pi converts a custom message to a user-role message for the model. The live writer marks the start and end of the report and names its `customType` before that conversion. The agent's input does not get those markers. If this changes the reported prefix, the writer uses the separate request at compaction; background compact cannot use that prefix. The writer does not try to reproduce other extensions' transformations.
+
+In `newlyCompacted`, `retained` and the earlier messages supplied after a missed write, reports have `role: "extension"`, a `customType` and text, but no `ref`. Both prompts tell the writer to attribute results to the extension, not to treat them as user instructions or approvals. In a new rule-based summary, reports appear under `[extension]` without a citation.
+
+`vcc-hybrid` treats `details.viewOnly === true` on a custom message as a request to omit it from the writer, new summaries and recall. This is a convention of this extension, not a Pi standard. `display: false` alone hides a message from the UI, not the model. The extension does not rewrite existing summaries or session files.
 
 ## Recent conversation left uncompacted
 
@@ -47,7 +56,7 @@ Pi checks its own `keepRecentTokens` boundary *before* dispatching manual `/comp
 
 User messages and tool results end with their own recall number, `[#N]`. The next user message or tool result after an assistant turn also carries `[preceding assistant: #M]` before its own number. This keeps the assistant's signed content intact. Consecutive assistant turns are listed in order. If the conversation ends with an assistant turn, the live writer's instruction carries its number. These labels exist only in requests, not in the session file or transcript.
 
-The extension adds the blocks in a `context_with_system` handler. A `context` handler that changes the message list makes Pi fold mid-conversation system messages into the first one; `context_with_system` output is sent as returned. It finds each message's session entry in Pi's projection, by role and timestamp for user and assistant messages and by call id for a tool result, which context edits leave unchanged. Ambiguous matches get no number. The writer's live request is built from the same projection with the same numbers, so it repeats the agent's request.
+The extension adds the blocks in a `context_with_system` handler. A `context` handler that changes the message list makes Pi fold mid-conversation system messages into the first one; `context_with_system` output is sent as returned. It finds each message's session entry in Pi's projection, by role and timestamp for user and assistant messages and by call id for a tool result, which context edits leave unchanged. Ambiguous matches get no number. The live writer uses the same projection and numbers, with [extension reports](#extension-reports) marked or omitted as described above.
 
 Sessions saved by 0.2.0 hold the blocks in the file. Such a message is not numbered again, and the summary, recall output and the writer's input leave the block out. Their compaction summaries have no index; the index returns to the context at their next compaction.
 
@@ -57,7 +66,7 @@ Use `/vcc-hybrid state` to inspect the index and `/vcc-hybrid recall <query>` to
 
 `#N` refers to a message's ordinal in the session file. Pi copies only the active branch to a fork, which can change ordinals when other branches exist. At fork startup the extension records the original ordinals in a `vcc-hybrid-refs` entry **only if they changed**. Compaction and recall both use this mapping, and new messages count from the next number in the original file. A fork made before the extension was installed does not have this mapping.
 
-A message another extension added, such as a background job result, has no number of its own. Recall shows it under the number of the message it came after, or of the first one after it when it opens the session.
+A message another extension added, such as a background job result, has no number of its own. Recall shows it under the number of the message it came after, or of the first one after it when it opens the session. That number locates the report for lookup; it does not identify its author. View-only reports are excluded from both search and direct lookup without renumbering later messages.
 
 ## Writer model and limits
 
