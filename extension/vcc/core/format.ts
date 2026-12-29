@@ -1,4 +1,5 @@
 import type { SectionData } from "../sections";
+import { isBriefHeader } from "./brief";
 
 const section = (title: string, items: string[]): string => {
   if (items.length === 0) return "";
@@ -53,14 +54,15 @@ const wrapLine = (line: string, maxChars: number): string[] => {
 export const wrapLongLines = (text: string, maxChars = TUI_SAFE_LINE_CHARS): string =>
   text.split("\n").flatMap((line) => wrapLine(line, maxChars)).join("\n");
 
-export const capBrief = (text: string): string => {
+export const capBrief = (text: string, maxLines = BRIEF_MAX_LINES): string => {
+  if (maxLines <= 0) return "";
   const lines = text.split("\n");
-  if (lines.length <= BRIEF_MAX_LINES) return text;
-  const omitted = lines.length - BRIEF_MAX_LINES;
-  const kept = lines.slice(-BRIEF_MAX_LINES);
-  // Find first section header to avoid cutting mid-section
-  const firstHeader = kept.findIndex((l) => /^\[.+\]/.test(l));
+  if (lines.length <= maxLines) return text;
+  const kept = lines.slice(-maxLines);
+  const firstHeader = kept.findIndex(isBriefHeader);
+  if (firstHeader < 0 && lines.findLast(isBriefHeader) === "[extension]") return "";
   const clean = firstHeader > 0 ? kept.slice(firstHeader) : kept;
+  const omitted = lines.length - clean.length;
   return `...(${omitted} earlier lines omitted)\n\n${clean.join("\n")}`;
 };
 
