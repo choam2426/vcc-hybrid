@@ -16,6 +16,7 @@ import { stripRecallNote } from "./vcc/core/summarize";
 import { RECALL_TOOL_NAME, registerRecallTool } from "./vcc/tools/recall";
 import { AgentRequest, toolHistory } from "./writer-tools";
 import { messageNumbers, withNumbers } from "./numbers";
+import { isViewOnly } from "./notices";
 import {
   addState,
   addUsage,
@@ -227,7 +228,11 @@ async function compact(
     // The index stands in for the removed messages only if it has read them all.
     const kept = branchEntries.findIndex(({ id }) => id === vcc.compaction.firstKeptEntryId);
     const unread = branchEntries.slice(read + 1, kept < 0 ? branchEntries.length : kept);
-    if (unread.some((entry) => entry.type === "message")) {
+    const notices = new Set(unread.filter((entry) => entry.type === "custom_message").map(({ id }) => id));
+    const missedNotice = notices.size > 0 && ctx.sessionManager.buildSessionProjection().entries.some(({ sourceEntry, messages }) =>
+      notices.has(sourceEntry.id) && messages.some((message) => message.role === "custom" && !isViewOnly(message.details)),
+    );
+    if (missedNotice || unread.some((entry) => entry.type === "message")) {
       index = undefined;
       miss = "not-kept";
     }

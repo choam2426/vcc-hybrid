@@ -73,6 +73,26 @@ describe("recall", () => {
     assert.match(await recall({ expand: [1] }), /the zebracorn job finished/);
   }));
 
+  it("excludes view-only notices from search, range and expansion without moving references", () => withSession(async (manager, recall) => {
+    const hidden = manager.appendCustomMessageEntry("panel", "zebracorn private start", true, { viewOnly: true });
+    manager.appendMessage(user("start"));
+    manager.appendMessage(assistant("working"));
+    manager.appendCustomMessageEntry("panel", "zebracorn private result", false, { viewOnly: true });
+    manager.appendCustomMessageEntry("panel", "zebracorn published", false, { viewOnly: false });
+    const next = manager.appendMessage(user("next"));
+    manager.appendMessage(assistant("ok"));
+    const refs = buildGlobalIndexById(manager.getEntries());
+    assert.equal(refs.has(hidden), false);
+    assert.equal(refs.get(next), 2);
+    for (const scope of ["lineage", "all"]) {
+      for (const request of [{ query: "zebracorn" }, { range: [0, 2] }, { expand: [0, 1] }]) {
+        const output = await recall({ ...request, scope });
+        assert.match(output, /zebracorn published/);
+        assert.doesNotMatch(output, /private/);
+      }
+    }
+  }));
+
   it("leaves its own command output out, under both names", () => withSession(async (manager, recall) => {
     manager.appendMessage(user("start"));
     manager.appendMessage(assistant("started"));

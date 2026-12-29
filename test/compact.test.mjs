@@ -4,6 +4,14 @@ import { assistant, jiti, session, user } from "./helpers.mjs";
 
 const { buildOwnCut, keepUncovered } = await jiti.import("../extension/vcc/compact.ts");
 
+it("does not cut a prefix consisting only of a view-only notice", () => {
+  const { manager } = session(0);
+  manager.appendCustomMessageEntry("panel", "not for the model", true, { viewOnly: true });
+  manager.appendMessage(user("first"));
+  manager.appendMessage(assistant("ok"));
+  assert.equal(buildOwnCut(manager.getBranch(), 1).compactAll, true);
+});
+
 describe("keepUncovered", () => {
   it("moves the cut back to the first entry the index has not read", () => {
     const { manager, ids } = session(4);

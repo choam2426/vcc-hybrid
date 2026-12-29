@@ -16,16 +16,17 @@ const normalizeOne = (
   if (msg.role === "user") {
     const blocks: NormalizedBlock[] = [];
     const text = sanitize(textOf(msg.content));
-    const injected = (msg as { injected?: boolean }).injected === true;
-    if (text) blocks.push({ kind: "user", text, sourceIndex: msgIndex, ...(injected ? { injected } : {}) });
+    const injected = "injected" in msg ? msg.injected : undefined;
+    const source = injected === "extension" || injected === "summary" ? { injected } as const : { sourceIndex: msgIndex };
+    if (text) blocks.push({ kind: "user", text, ...source });
     if (msg.content && typeof msg.content !== "string") {
       for (const part of msg.content) {
         if (part.type === "image") {
-          blocks.push({ kind: "user", text: `[image: ${part.mimeType}]`, sourceIndex: msgIndex });
+          blocks.push({ kind: "user", text: `[image: ${part.mimeType}]`, ...source });
         }
       }
     }
-    return blocks.length > 0 ? blocks : [{ kind: "user", text: "", sourceIndex: msgIndex }];
+    return blocks.length > 0 ? blocks : [{ kind: "user", text: "", ...source }];
   }
 
   if (msg.role === "bashExecution") {

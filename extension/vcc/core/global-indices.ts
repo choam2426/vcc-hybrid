@@ -11,6 +11,7 @@
  * fallback streams via forEachJsonlLine instead of readFileSync so giant
  * sessions stay within PR #26's memory bounds.
  */
+import { isViewOnly } from "../../notices";
 import { forEachJsonlLine } from "./jsonl";
 import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
 
@@ -88,12 +89,13 @@ const RECALL_COMMAND_TYPES = new Set([RECALL_COMMAND_TYPE, "vcc-recall"]);
  * same words.
  */
 export const isExtensionMessageEntry = (entry: any): boolean =>
-  entry?.type === "custom_message" && !RECALL_COMMAND_TYPES.has(entry.customType);
+  entry?.type === "custom_message" && !isViewOnly(entry.details) && !RECALL_COMMAND_TYPES.has(entry.customType);
 
 /** A counted entry recall shows. System entries and the user's `!!` commands only occupy their `#N`. */
 export const isShownMessageEntry = (entry: any): boolean =>
   isCountedMessageEntry(entry)
   && entry.message.role !== "system"
+  && !(entry.message.role === "custom" && isViewOnly(entry.message.details))
   && !(entry.message.role === "bashExecution" && entry.message.excludeFromContext);
 
 /** Where one entry sits in the `#N` space. */
