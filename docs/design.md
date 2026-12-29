@@ -4,6 +4,8 @@ After compaction, the agent needs to know **what still holds** and **where to ch
 
 Even a perfect search can't help if the agent never thinks to look. In [CompactBench Practice](../results/compactbench-practice/README.md#what-the-sessions-showed), default `pi-vcc` sometimes answered “not stated” without consulting the source. The state index puts the current answer and a way to check it in front of the agent. It isn't a substitute for the session log.
 
+Use this guide to judge proposed changes. The design criteria are not guarantees about every release. See [Method](method.md) for how the extension works on `main` and [Evaluation](evaluation.md) for what the benchmarks measure.
+
 ## What belongs in the next request?
 
 Pi decides when to compact and keeps the session log. `vcc-hybrid` changes what the agent sees in place of older messages.
@@ -48,4 +50,10 @@ Use these design criteria when changing [the writer's request](method.md#the-wri
 - **Distinguish missing evidence from a mismatch.** If Pi exposes enough to reconstruct the prefix and there's no observable change to it, a missing provider payload alone shouldn't prevent a background live request. The match is unverified. If the prefix can't be reproduced or a comparison shows a mismatch, don't use it. Even an observed match doesn't prove a cache hit.
 - **Wait for the cut before using a separate request.** If the live prefix can't be reproduced, skip the early write. At compaction the writer can send the previous index, the messages leaving the context and those staying in it as a separate request. Only then does it know which messages belong in each group.
 
-Test with synthetic inputs that need no particular extension. Change a tool definition, withhold the payload, or replace a user instruction with an extension notice. The [mock endpoint](../test/e2e/live-request.mjs) illustrates how to compare requests and check that the agent continues working.
+Test with synthetic inputs that need no particular extension. The [mock endpoint](../test/e2e/live-request.mjs) illustrates how to compare requests and check that the agent continues working.
+
+| Change one input | Expected result |
+|---|---|
+| Change a visible tool's definition in the writer's copy only. | Reject the mismatch, even if every message matches. |
+| Withhold the provider payload but keep the initial tool visibility information and all observable inputs unchanged. | Allow an otherwise eligible live write. Treat the match as unverified. |
+| Replace the user's “Move it to Monday” with the same words in an extension notice. | Preserve the notice's origin. It no longer establishes that the user approved Monday. |
