@@ -1,7 +1,7 @@
-import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
+import { existsSync, lstatSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
-import { getAgentDir, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
+import { CONFIG_DIR_NAME, getAgentDir, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
 import type { Mirror } from "./history";
 
 export interface Registry {
@@ -41,12 +41,14 @@ export function installation(pi: ExtensionAPI, ctx: ExtensionContext, session: s
   if (!sessions || !(cwds instanceof Map) || cwds.get(session) !== cwd || !sessions.loaded.has(session) || !sessions.known.has(session)) return;
   const settings = pi.getSettings();
   const packages = (settings.packages ?? []).map(p => typeof p === "string" ? p : p.source).filter(p => p.includes(key));
-  if (packages.length !== 1 || !/^npm:pi-claude-bridge(?:@[^/]+)?$/.test(packages[0]) ||
-      settings.extensions?.some(path => path.includes(key))) return;
+  if (packages.length !== 1 || settings.extensions?.some(path => path.includes(key))) return;
   const dir = getAgentDir();
-  const root = realpathSync(join(dir, "npm", "node_modules", "pi-claude-bridge"));
+  const location = join("npm", "node_modules", "pi-claude-bridge");
+  if (lstatSync(join(cwd, CONFIG_DIR_NAME, location), { throwIfNoEntry: false })) return;
+  const root = realpathSync(join(dir, location));
   const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-  if (manifest.name !== "pi-claude-bridge" || !supported(manifest.version) ||
+  if (!["npm:pi-claude-bridge", `npm:pi-claude-bridge@${manifest.version}`].includes(packages[0]) ||
+      manifest.name !== "pi-claude-bridge" || !supported(manifest.version) ||
       manifest.repository?.url !== "git+https://github.com/elidickinson/pi-claude-bridge.git" ||
       JSON.stringify(manifest.pi?.extensions) !== '["./src/index.ts"]') return;
   const file = join(dir, "claude-bridge.json");

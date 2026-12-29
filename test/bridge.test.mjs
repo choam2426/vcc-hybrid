@@ -5,9 +5,9 @@ import { once } from "node:events";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { it } from "node:test";
+import { after, before, it } from "node:test";
 import { setImmediate as tick } from "node:timers/promises";
-import { SessionManager } from "@earendil-works/pi-coding-agent";
+import { CONFIG_DIR_NAME, SessionManager } from "@earendil-works/pi-coding-agent";
 import { assistant, jiti, model, usage, user } from "./helpers.mjs";
 
 const { default: hybrid } = await jiti.import("../extension/index.ts");
@@ -15,7 +15,13 @@ const { bridgeWriter } = await jiti.import("../extension/bridge/writer.ts");
 const { paths, recheck } = await jiti.import("../extension/bridge/records.ts");
 const { copyHistory } = await jiti.import("../extension/bridge/history.ts");
 const id = "claude-bridge";
-const cwd = process.cwd();
+const original = process.cwd();
+const cwd = realpathSync(mkdtempSync(join(tmpdir(), "vcc-bridge-project-")));
+before(() => process.chdir(cwd));
+after(() => {
+  process.chdir(original);
+  rmSync(cwd, { recursive: true, force: true });
+});
 const hash = value => createHash("sha256").update(value).digest("hex");
 const block = text => ({ type: "text", text });
 const answer = { ...assistant("Answer"), provider: id };
@@ -48,7 +54,7 @@ it("copies only the approved prefix, preserving the suffix, error and empty resu
   const before = structuredClone({ toolContext, parent });
   const owner = randomUUID(), copy = randomUUID();
   const { request, content, mirror } = copyHistory(toolContext, parent, rows([...records, { type: "user", text: "private" }]), copy, owner);
-  assert.equal(content.includes("private"), false);
+  assert.deepEqual(content.trim().split("\n").map(line => JSON.parse(line).message), records.map(r => r.message));
   assert.equal(content.includes(parent.ccSessionId), false);
   assert.equal(JSON.parse(content.split("\n")[1]).parentUuid, owner);
   assert.equal(mirror.uuids[0], owner);
@@ -161,7 +167,7 @@ function fixture(t, session = randomUUID()) {
 
 it("branches through turn_end, sends only the writer instruction and retries under a fresh id", { timeout: 6000 }, async t => {
   const manager = SessionManager.inMemory(cwd);
-  const { ctx, settings, begin, sessions, logs, main } = fixture(t, manager.getSessionId());
+  const { ctx, settings, begin, sessions, logs, main, p } = fixture(t, manager.getSessionId());
   manager.appendMessage({ role: "system", content: "", timestamp: 0 });
   manager.appendMessage(user("Task"));
   const handlers = {};
@@ -187,9 +193,13 @@ it("branches through turn_end, sends only the writer instruction and retries und
       assert(job && !calls.includes(job));
       calls.push(job);
       const running = await begin(job);
+      if (calls.length === 1) {
+        await running.close();
+        unlinkSync(p.log(running.target));
+        return { ...answer, stopReason: "error", errorMessage: "429 rate limit", usage: usage(10, 1) };
+      }
       running.save();
       await running.close();
-      if (calls.length === 1) return { ...answer, stopReason: "error", errorMessage: "429 rate limit", usage: usage(10, 1) };
       options.signal.addEventListener("abort", () => done.resolve(), { once: true });
       return assistant("- Task (#1)");
     } catch (error) { done.reject(error); throw error; }
@@ -202,6 +212,37 @@ it("branches through turn_end, sends only the writer instruction and retries und
   assert.equal(logs().length, 1);
   assert.deepEqual(manager.getBranch(), unchanged);
   main();
+});
+
+it("declines project shadowing and contradictory pins before branching replies or tool turns", async t => {
+  const { settings, write, p, logs, install, begin } = fixture(t);
+  const project = join(cwd, CONFIG_DIR_NAME, "npm", "node_modules", "pi-claude-bridge");
+  t.after(() => rmSync(project, { recursive: true, force: true }));
+  install("0.13.4");
+  for (const source of [context, toolContext]) {
+    for (const version of ["0.13.2", "0.13.4"]) {
+      settings.packages = [`npm:pi-claude-bridge@${version}`];
+      const send = async (request, session) => {
+        assert.equal(request, source);
+        assert.equal(session, undefined);
+        return answer;
+      };
+      if (version === "0.13.2") await write(source, new AbortController().signal, send);
+      mkdirSync(project, { recursive: true });
+      writeFileSync(join(project, "package.json"), JSON.stringify({ name: "pi-claude-bridge", version }));
+      await write(source, new AbortController().signal, send);
+      rmSync(project, { recursive: true });
+    }
+    await write(source, new AbortController().signal, async (_, session) => {
+      const running = await begin(session, source === context ? "fork" : "prefix");
+      running.save();
+      await running.close();
+      return answer;
+    });
+    await tick();
+    assert.deepEqual(readdirSync(p.tickets), []);
+    assert.equal(logs().length, 1);
+  }
 });
 
 it("keeps one unchanged sessionless request for unsupported or ambiguous installations and input", async t => {

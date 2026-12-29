@@ -38,11 +38,12 @@ async function run(attempt: NonNullable<ReturnType<typeof prepare>>, signal: Abo
   let target: string | undefined;
   let closed = false;
   let settled = false;
+  let failed = false;
   const finish = () => {
     if (!settled || !closed || count !== 1 || !target) return;
     const id = target;
     setImmediate(() => {
-      try { records.finish(id, signal.aborted); } catch {}
+      try { records.finish(id, failed || signal.aborted); } catch {}
     });
   };
   const observe = (event: unknown) => {
@@ -61,7 +62,12 @@ async function run(attempt: NonNullable<ReturnType<typeof prepare>>, signal: Abo
   };
   subscribe("child_process", observe);
   try {
-    return await scope.run(job, () => send(request, job));
+    const result = await scope.run(job, () => send(request, job));
+    failed = result.stopReason === "error" || result.stopReason === "aborted";
+    return result;
+  } catch (error) {
+    failed = true;
+    throw error;
   } finally {
     unsubscribe("child_process", observe);
     scope.disable();

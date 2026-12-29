@@ -157,11 +157,11 @@ export function reserve(p: Paths, sessions: Registry, job: string, parent: strin
       if (fork ? resume !== copy || at !== seed.uuids.at(-1) || target === copy : id || at || !marked(p.log(target), target, owner)) return;
       return target;
     },
-    finish(target: string, aborted: boolean) {
+    finish(target: string, failed: boolean) {
       const current = sessions.states.get(job);
       if (!current) return;
       const copyOnly = absent(p.pointer(job));
-      if (copyOnly ? !aborted || current !== seed : current.ccSessionId !== target) return;
+      if (copyOnly ? !failed || current !== seed : current.ccSessionId !== target) return;
       const proof = evidence(p, sessions, ticket, target, copyOnly);
       if (!proof) return;
       create(p.closed(job), JSON.stringify({ ticket, target, copyOnly, files: proof.stamps } satisfies Receipt));
