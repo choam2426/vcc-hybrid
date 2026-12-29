@@ -107,6 +107,25 @@ describe("compaction", () => {
     });
   }
 
+  it("does not assign a later user's number to a quote from the previous summary's extension report", async () => {
+    const { manager } = session(1);
+    const report = "release of the first product";
+    manager.appendCustomMessageEntry("job", report, false);
+    appendTurns(manager, 1, 1);
+    const { handlers } = load();
+    const event = () => compactEvent(manager, { customInstructions: "keep:1" });
+    const { compaction } = await handlers.session_before_compact(event(), context(manager, registry(() => "NONE")).ctx);
+    manager.appendCompaction(compaction.summary, compaction.firstKeptEntryId, compaction.tokensBefore, compaction.details, true);
+    manager.appendMessage(user(report));
+    manager.appendMessage(user("Only the user mentioned the second product"));
+    const reg = registry(() => `- Report ("${report}")\n- Decision ("mentioned the second product")`);
+    const next = event();
+    next.preparation.previousSummary = compaction.summary;
+    const result = await handlers.session_before_compact(next, context(manager, reg).ctx);
+    assert.match(reg.calls[0].context.messages[0].content[0].text, /\[extension\]\nrelease of the first product/);
+    assert.equal(result.compaction.details.hybridMemory.text, "- Report\n- Decision (#5)");
+  });
+
   it("scales the kept tail with Pi's keepRecentTokens", async () => {
     const manager = SessionManager.inMemory();
     for (let i = 0; i < 40; i++) {
@@ -492,6 +511,26 @@ describe("writing ahead", () => {
     assert.deepEqual([record.text, record.coveredThrough, record.written.notAhead], ["- after", notice, "not-kept"]);
     assert.equal(reg.calls[1].input.newlyCompacted.at(-1).role, "extension");
   });
+
+  for (const replacement of [null, { content: "release cancelled" }]) {
+    it(`discards an ahead index when a report it read is ${replacement ? "replaced" : "deleted"}`, async () => {
+      const { manager } = session(2);
+      const id = manager.appendCustomMessageEntry("handoff", "release ready", false);
+      appendTurns(manager, 2, 2);
+      const reg = registry((call, n) => n === 1 ? "- release ready" : "- updated");
+      const { handlers } = load();
+      handlers.turn_end(turnEnd(), context(manager, reg, at(354_000)).ctx);
+      await settle();
+      appendTurns(manager, 4, 1);
+      manager.appendContextEdit(id, replacement);
+      const event = compactEvent(manager, { ...nearThreshold, customInstructions: "keep:1" });
+      const { compaction } = await handlers.session_before_compact(event, context(manager, reg).ctx);
+      assert.doesNotMatch(compaction.summary, /release ready/);
+      assert.equal(compaction.details.hybridMemory.written.notAhead, "stale");
+      const reports = reg.calls[1].input.newlyCompacted.filter(m => m.role === "extension");
+      assert.deepEqual(reports.map(m => m.text), replacement ? ["release cancelled"] : []);
+    });
+  }
 
   it("keeps an ahead index when only hidden or deleted notices leave unread", async () => {
     const { manager } = session(4);

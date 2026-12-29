@@ -21,6 +21,7 @@ A failed background write is retried once, with the live-conversation request ag
 
 - background compact did not start, or both attempts failed;
 - `/compact` is given a focus;
+- a context edit replaces or removes an extension report the writer already read (`stale`);
 - the cut removes messages the index has not read, as `/compact keep:N` and an overflow can (`not-kept`).
 
 A model change, a move to another branch with `/tree` and a compaction each discard the index from background compact and stop a write that is running. `details.hybridMemory.written` records `ahead`, or the reason as `notAhead`.

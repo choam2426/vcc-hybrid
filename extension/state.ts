@@ -14,6 +14,7 @@ import {
 import type { AheadMiss } from "./ahead";
 import type { VccHybridCompactionDetails } from "./vcc/details";
 import { buildGlobalIndexById } from "./vcc/core/global-indices";
+import { briefOf, stripRecallNote } from "./vcc/core/summarize";
 import { extendsPayload } from "./payload";
 import { messageNumbers, withNumbers } from "./numbers";
 import { forLiveWriter, isViewOnly } from "./notices";
@@ -294,8 +295,8 @@ export async function writeIndex(input: IndexInput, writer: StateWriter, signal:
       }
       if (lines) {
         const numbers = new Set(refs.values());
-        const sources = written.request === "live" ? [...coveredNotices, ...leaving, ...retained] : [...leaving, ...retained];
-        const quoted = resolveQuotes(lines, quoteFinder(sources));
+        const reports = written.request === "live" ? coveredNotices : [];
+        const quoted = resolveQuotes(lines, quoteFinder([...leaving, ...retained], reports));
         const checked = checkCitations(quoted.text, (number) => numbers.has(number));
         checked.dropped += quoted.dropped;
         if (checked.dropped) written.dropped = checked.dropped;
@@ -355,10 +356,19 @@ function liveContext(session: SessionView, prompt: string): Context {
   return { messages: [...convertToLlm(messages.flatMap(forLiveWriter)), { role: "user", content, timestamp: Date.now() }] };
 }
 
+function summaryReports(summary: string, branch: readonly SessionEntry[]): string[] {
+  if (!summary.includes("[extension]")) return [];
+  const brief = briefOf(stripRecallNote(summaryWithoutState(summary, branch)));
+  const header = "[extension]\n";
+  return brief.split(/\n\n(?=\[(?:user|assistant|summary|extension)\]\n)/)
+    .filter((section) => section.startsWith(header))
+    .map((section) => section.slice(header.length));
+}
+
 /** Finds the message a quotation was copied from, comparing words and ignoring how they are spaced. */
-function quoteFinder(messages: readonly WriterMessage[]): (quote: string) => number | undefined {
+function quoteFinder(messages: readonly WriterMessage[], coveredNotices: readonly string[]): (quote: string) => number | undefined {
   const words = (text: string) => text.split(/\s+/).filter(Boolean).join(" ");
-  const reports = messages.filter((m) => m.role === "extension").map((m) => words(m.text));
+  const reports = [...coveredNotices, ...messages.filter((m) => m.role === "extension").map((m) => m.text)].map(words);
   const texts = messages.flatMap(({ ref, text }) => (ref === undefined ? [] : [{ ref, text: words(text) }]));
   return (quote) => {
     const wanted = words(quote);
@@ -413,15 +423,18 @@ function uncovered(
   const leaving: WriterMessage[] = [];
   const retained: WriterMessage[] = [];
   const missing: WriterMessage[] = [];
-  const coveredNotices: WriterMessage[] = [];
+  const coveredNotices: string[] = [];
   let lastRead: SessionEntry | undefined;
   for (let i = 0; i < branchEntries.length; i++) {
     const entry = branchEntries[i];
+    if (entry.type === "compaction" && projected.get(entry.id)?.some((m) => m.role === "compactionSummary")) {
+      coveredNotices.push(...summaryReports(entry.summary, branchEntries));
+    }
     if (i >= boundary) {
       retained.push(...read(entry, i));
     } else if (i <= covered) {
       if (i >= start && (entry.type === "custom_message" || (entry.type === "message" && entry.message.role === "custom"))) {
-        coveredNotices.push(...read(entry, i));
+        coveredNotices.push(...read(entry, i).map((m) => m.text));
       }
     } else {
       const messages = read(entry, i);
