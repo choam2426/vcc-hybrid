@@ -68,7 +68,7 @@ If background compact fails, the extension can retry once on a later turn before
 
 At the next update the writer reads the previous index alongside the current conversation. With #17 in view, it can revise “Logout test failed (#15)” to “Logout test passes after the fix (#15, #17).” The schema constraint still holds. The new index **replaces** the old one; the agent doesn't inherit two indexes that disagree about the latest result.
 
-To keep two recent user turns explicitly, use `/compact keep:2`. To emphasize a topic, use a prompt such as `/compact focus on deployment constraints`. See the [method](docs/method.md) for thresholds and failure handling.
+To keep two recent user turns explicitly, use `/compact keep:2`. To emphasize a topic, use a prompt such as `/compact focus on deployment constraints`. See the [method](docs/method.md) for thresholds and failure handling, or the [design](docs/design.md) for what to preserve when changing compaction or recall.
 
 ## Benchmark results (v0.1.0)
 
