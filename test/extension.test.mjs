@@ -407,13 +407,18 @@ describe("writer tool declarations", () => {
     const { handlers, activeTools, manager, compact, reg } = setup(false, (call, attempt) => {
       if (attempt === 1) {
         call.context.messages[0].toolsAdded[0].description = "Changed by provider";
+        call.context.messages.find((message) => message.content === "No declarations").toolsAdded = [tool("inserted")];
         throw new Error("429 Too Many Requests");
       }
       return "- done";
     });
+    const update = { role: "system", content: "No declarations", timestamp: 3 };
+    manager.appendMessage({ ...update });
     startRun(handlers, manager, activeTools, hidden);
     assert.equal((await compact()).details.hybridMemory.written.prefix, "unverified");
     assert.deepEqual(reg.calls[1].context.messages[0].toolsAdded, [tool("first"), tool("direct")]);
+    assert.deepEqual(reg.calls[1].context.messages.find((message) => message.content === update.content), update);
+    assert.deepEqual(manager.buildSessionProjection().messages.at(-1), update);
   });
 
   it("skips unreproducible declarations without consuming either background attempt", async () => {

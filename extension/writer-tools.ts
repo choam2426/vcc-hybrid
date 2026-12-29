@@ -75,7 +75,7 @@ export function withVisibleTools(context: Context, tools: WriterTools | undefine
   if (!tools || toolHistory(context.messages) !== tools.history) return undefined;
   const visible = (tool: { name: string }) => !tools.hidden.has(tool.name);
   const messages = context.messages.map((message) => {
-    if (message.role !== "system" || (!message.toolsAdded && !message.toolsRemoved)) return message;
+    if (message.role !== "system") return message;
     const { toolsAdded, toolsRemoved, ...rest } = structuredClone(message);
     const added = toolsAdded?.filter(visible);
     const removed = toolsRemoved?.filter(visible);
