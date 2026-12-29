@@ -2,6 +2,8 @@
 
 After compaction, the agent needs to know **what still holds** and **where to check it**. Suppose the user says “Release on Friday” at #12, then “Move it to Monday. The audit won't be done in time” at #18. Searching for “Friday” can miss the reversal. A summary that lists both dates still leaves the agent to decide which one applies.
 
+Even a perfect search can't help if the agent never thinks to look. In [CompactBench Practice](../results/compactbench-practice/README.md#what-the-sessions-showed), default `pi-vcc` sometimes answered “not stated” without consulting the source. The state index puts the current answer and a way to check it in front of the agent. It isn't a substitute for the session log.
+
 ## What belongs in the next request?
 
 Pi decides when to compact and keeps the session log. `vcc-hybrid` changes what the agent sees in place of older messages.
@@ -12,7 +14,7 @@ Pi decides when to compact and keeps the session log. `vcc-hybrid` changes what 
 | [Index writer](../extension/state.ts) | Previous index and conversation, including recent messages | A replacement state index with sources for each topic |
 | Pi | Compaction result and session entries | The next request's conversation: summary, index, then retained and new messages |
 
-Rules can extract requests without a model call. Connecting “it” to the release takes interpretation. The writer asks a model to replace the previous index so only one plan reads as current:
+Rules can extract requests without a model call. Connecting “it” to the release takes interpretation. The writer asks a model to rewrite the index rather than append another plan. It reads the retained conversation too: even if the cut falls between #12 and #18, Monday is already the current decision when both messages are available to the writer.
 
 > Release — moved from Friday to Monday because the audit needs more time (#12, #18).
 
@@ -30,7 +32,7 @@ The model can miss a reversal. [Citation checks](../extension/refs.ts) can rejec
 
 [Background compact](method.md#background-compact) can start the writer after a completed turn near Pi's compaction threshold. That head start lets work continue during the model call. It doesn't set the cut. Compaction may still wait for the writer, and even an unused write can cost money. Account for [time and cost](evaluation.md#measurement-units) separately.
 
-Suppose the writer's snapshot ends at #16. Friday is correct **as of #16**. To use that index, the [compaction handler](../extension/index.ts) must [keep every message after #16](../test/compact.test.mjs), including the reversal at #18. It can keep earlier messages too. If the actual cut would remove any unread message, write at compaction instead.
+Suppose the writer's snapshot ends at #16. Friday is correct **as of #16**. To use that index, the [compaction handler](../extension/index.ts) must [keep every message after #16](../test/extension.test.mjs), including the reversal at #18. This can leave more context than the usual retention target. If the actual cut would remove any unread message, discard the early result and write at compaction instead.
 
 Compaction can succeed even if the index update fails. Keep the previous index and its `coveredThrough` marker together. Advancing the marker to the cut would make the next writer skip the missed messages. When [catching up](../test/state.test.mjs), apply the branch's context edits even to messages Pi no longer includes: use replacements and leave removed text out.
 
@@ -38,10 +40,12 @@ Compaction can succeed even if the index update fails. Keep the previous index a
 
 Users customize Pi and combine extensions in ways we can't predict. A local setup helps reproduce a problem; it isn't a requirement. Base changes on Pi's public APIs and observable behavior, not on extension, tool or provider names, private message formats, load order or local settings.
 
+The writer uses the [session model](method.md#writer-model-and-limits) so the provider can reuse the agent's prompt cache. This rules out choosing a cheaper model just for indexing. Cache reuse is an optimization, not a condition for a usable index.
+
 Use these design criteria when changing [the writer's request](method.md#the-writers-request):
 
 - **Isolate the writer.** The live request aims to repeat the agent's system prompt, tools and messages before adding an indexing instruction. Keep that instruction out of the conversation. Leave the main agent and other extensions alone, even if changing them might improve prompt cache reuse. Treat transformations Pi doesn't expose as unknown; don't guess or replay them.
 - **Distinguish missing evidence from a mismatch.** If Pi exposes enough to reconstruct the prefix and there's no observable change to it, a missing provider payload alone shouldn't prevent a background live request. The match is unverified. If the prefix can't be reproduced or a comparison shows a mismatch, don't use it. Even an observed match doesn't prove a cache hit.
-- **Don't substitute a separate request while writing ahead.** That request describes which messages are leaving, but the cut isn't known yet.
+- **Wait for the cut before using a separate request.** If the live prefix can't be reproduced, skip the early write. At compaction the writer can send the previous index, the messages leaving the context and those staying in it as a separate request. Only then does it know which messages belong in each group.
 
 Test with synthetic inputs that need no particular extension. Change a tool definition, withhold the payload, or replace a user instruction with an extension notice. The [mock endpoint](../test/e2e/live-request.mjs) illustrates how to compare requests and check that the agent continues working.
