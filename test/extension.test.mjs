@@ -8,7 +8,7 @@ import { appendTurns, assistant, jiti, model, registry, session, usage, user } f
 
 const { default: vccHybrid } = await jiti.import("../extension/index.ts");
 
-function load({ settings = {}, commands = [], activeTools } = {}) {
+function load({ settings = {}, commands = [], activeTools = [] } = {}) {
   const handlers = {};
   const tools = {};
   const registered = {};
@@ -20,10 +20,16 @@ function load({ settings = {}, commands = [], activeTools } = {}) {
     registerEntryRenderer: () => {},
     getSettings: () => settings,
     getCommands: () => commands,
-    getActiveTools: () => activeTools ?? Object.keys(tools),
+    getActiveTools: () => [...activeTools],
     appendEntry: (type, data) => appended.push({ type, data }),
   });
+  if (!activeTools.length) startRun(handlers, session(0).manager, []);
   return { handlers, tools, commands: registered, appended };
+}
+
+function startRun(handlers, manager, selectedTools, hiddenTools = []) {
+  handlers.before_agent_start({ systemPromptOptions: { selectedTools: [...selectedTools], hiddenTools } });
+  handlers.context_with_system({ messages: manager.buildSessionProjection().messages }, { sessionManager: manager });
 }
 
 function context(manager, reg, overrides = {}) {
@@ -66,7 +72,6 @@ describe("compaction", () => {
     const { ctx, notes } = context(manager, reg);
     const result = await handlers.session_before_compact(compactEvent(manager, { customInstructions: "keep:1 next is deployment" }), ctx);
 
-    assert.match(result.compaction.summary, /vcc_hybrid_recall/);
     assert.equal(result.compaction.details.compactor, "vcc-hybrid");
     assert.equal(result.compaction.details.hybridMemory.status, "ready");
     assert.equal(reg.calls.length, 1);
@@ -77,6 +82,14 @@ describe("compaction", () => {
     assert.equal(notes.length, 1);
     assert.equal(notes[0].level, "info");
     assert.match(notes[0].message, /kept 1\/6 turns.*state index ready/);
+  });
+
+  it("includes the recall note when the recall tool is active", async () => {
+    const { manager } = session(6);
+    const { handlers } = load({ activeTools: ["vcc_hybrid_recall"] });
+    const { ctx } = context(manager, registry(() => "- subject0 (#0)"));
+    const result = await handlers.session_before_compact(compactEvent(manager), ctx);
+    assert.match(result.compaction.summary, /vcc_hybrid_recall/);
   });
 
   it("leaves the recall note out of the summary when the recall tool is not active", async () => {
@@ -300,6 +313,7 @@ describe("compaction", () => {
 
     assert.deepEqual(reg.calls.map((call) => call.live), [true]);
     assert.equal(compaction.details.hybridMemory.written.request, "live");
+    assert.equal(compaction.details.hybridMemory.written.prefix, "matched");
   });
 
   it("keeps the agent input unchanged and falls back when the writer labels an extension report", async () => {
@@ -339,6 +353,7 @@ describe("compaction", () => {
       const { ctx } = context(manager, reg);
       handlers.before_provider_request({ type: "before_provider_request", payload: { messages: [{ role: "user", content: "from before" }] } }, ctx);
       handlers[event]({ type: event }, ctx);
+      startRun(handlers, manager, []);
       await handlers.session_before_compact(compactEvent(manager), ctx);
       assert.deepEqual(reg.calls.map((call) => call.live), [true], event);
     }
@@ -393,6 +408,142 @@ describe("compaction", () => {
     const { ctx, notes } = context(manager, registry(() => "- x"), { hasUI: false });
     await handlers.session_before_compact(compactEvent(manager), ctx);
     assert.equal(notes.length, 0);
+  });
+});
+
+describe("writer tool declarations", () => {
+  const tool = (name) => ({ name, description: `${name} description`, parameters: { type: "object", properties: {} } });
+  const hidden = ["nested", "indirect"];
+  function setup(reportPayload = false, reply = () => "- done") {
+    const activeTools = ["first", "nested", "direct", "indirect"];
+    const { manager } = session(0);
+    manager.appendMessage({ role: "system", content: "Initial", toolsAdded: activeTools.map(tool), timestamp: 1 });
+    appendTurns(manager, 0, 2);
+    manager.appendMessage({ role: "system", content: "Update", toolsRemoved: [{ name: "indirect" }], toolsAdded: [tool("indirect")], timestamp: 2 });
+    appendTurns(manager, 2, 3);
+    const { handlers } = load({ activeTools });
+    const reg = registry(reply, { reportPayload });
+    const { ctx } = context(manager, reg, { getContextUsage: () => ({ tokens: 360_000 }) });
+    const observe = () => handlers.context_with_system({ messages: manager.buildSessionProjection().messages }, ctx);
+    const ahead = () => handlers.turn_end({ outcome: "completed", message: assistant("working") }, ctx);
+    const compact = async () => (await handlers.session_before_compact(compactEvent(manager), ctx)).compaction;
+    return { manager, activeTools, handlers, reg, observe, ahead, compact };
+  }
+
+  for (const ahead of [false, true]) {
+    it(`filters additions and removals without payload reporting (${ahead ? "ahead" : "manual"})`, async () => {
+      const fixture = setup();
+      const { manager, handlers, activeTools, reg } = fixture;
+      const original = structuredClone(manager.buildSessionProjection().messages);
+      const options = { selectedTools: [...activeTools], hiddenTools: [] };
+      handlers.before_agent_start({ systemPromptOptions: options });
+      options.hiddenTools = hidden;
+      fixture.observe();
+      const agent = fixture.observe().messages;
+      assert.deepEqual(agent[0].toolsAdded, activeTools.map(tool));
+      if (ahead) fixture.ahead();
+      const compaction = await fixture.compact();
+      const { written } = compaction.details.hybridMemory;
+      assert.deepEqual([written.request, written.prefix, !!written.ahead], ["live", "unverified", ahead]);
+      assert.deepEqual(compaction.usage, usage(100, 10));
+      assert.equal(reg.calls.length, 1);
+      const systems = reg.calls[0].context.messages.filter(({ role }) => role === "system");
+      assert.deepEqual(systems[0].toolsAdded, [tool("first"), tool("direct")]);
+      assert.deepEqual(systems[1], { role: "system", content: "Update", timestamp: 2 });
+      systems[0].toolsAdded[0].parameters.properties.changed = { type: "boolean" };
+      assert.deepEqual(manager.buildSessionProjection().messages, original);
+      assert.deepEqual(activeTools, ["first", "nested", "direct", "indirect"]);
+      if (ahead) assert.equal(reg.calls[0].options.sessionId, undefined);
+    });
+  }
+
+  it("rejects a missing or stale loadout before calling the provider and refreshes it on a new run", async () => {
+    for (const change of ["resume", "session_tree", "model_select", "session_compact", "active", "definition", "forced"]) {
+      const { handlers, manager, activeTools, observe, ahead, compact, reg } = setup();
+      if (change !== "resume") startRun(handlers, manager, activeTools, hidden);
+      if (change === "forced") {
+        const options = { selectedTools: activeTools, hiddenTools: hidden };
+        handlers.before_agent_start({ systemPromptOptions: options });
+        options.forceSystemPrompt = "Override";
+        observe();
+      } else if (change === "active") activeTools.pop();
+      else if (change === "definition") {
+        manager.appendMessage({
+          role: "system", content: "", timestamp: 3,
+          toolsRemoved: [{ name: "direct" }], toolsAdded: [{ ...tool("direct"), description: "Changed" }],
+        });
+        observe();
+      } else if (change !== "resume") handlers[change]();
+      ahead();
+      assert.equal(reg.calls.length, 0, change);
+      const { written } = (await compact()).details.hybridMemory;
+      assert.deepEqual([written.request, written.reason, written.notAhead], ["separate", "prefix-differs", "not-started"], change);
+      assert.deepEqual(reg.calls.map((call) => call.live), [false], change);
+      if (change === "active") activeTools.push("indirect");
+      startRun(handlers, manager, activeTools, []);
+      assert.equal((await compact()).details.hybridMemory.written.request, "live", change);
+      assert.deepEqual(reg.calls.at(-1).context.messages[0].toolsAdded, activeTools.map(tool), change);
+    }
+  });
+
+  it("keeps the next run eligible after two turns without tool evidence and a model switch during setup", async () => {
+    const { handlers, activeTools, observe, ahead, compact, reg } = setup();
+    for (let i = 0; i < 2; i++) {
+      ahead();
+      await new Promise((resolve) => setImmediate(resolve));
+    }
+    assert.equal(reg.calls.length, 0);
+    handlers.before_agent_start({ systemPromptOptions: { selectedTools: activeTools, hiddenTools: hidden } });
+    handlers.model_select();
+    observe();
+    ahead();
+    const { written } = (await compact()).details.hybridMemory;
+    assert.deepEqual([written.request, written.ahead, written.prefix], ["live", true, "unverified"]);
+  });
+
+  it("keeps a provider's changes to one attempt out of a retry", async () => {
+    const { handlers, activeTools, manager, compact, reg } = setup(false, (call, attempt) => {
+      if (attempt === 1) {
+        call.context.messages[0].toolsAdded[0].description = "Changed by provider";
+        call.context.messages.find((message) => message.content === "No declarations").toolsAdded = [tool("inserted")];
+        throw new Error("429 Too Many Requests");
+      }
+      return "- done";
+    });
+    const update = { role: "system", content: "No declarations", timestamp: 3 };
+    manager.appendMessage({ ...update });
+    startRun(handlers, manager, activeTools, hidden);
+    assert.equal((await compact()).details.hybridMemory.written.prefix, "unverified");
+    assert.deepEqual(reg.calls[1].context.messages[0].toolsAdded, [tool("first"), tool("direct")]);
+    assert.deepEqual(reg.calls[1].context.messages.find((message) => message.content === update.content), update);
+    assert.deepEqual(manager.buildSessionProjection().messages.at(-1), update);
+  });
+
+  it("skips unreproducible declarations without consuming either background attempt", async () => {
+    const { handlers, manager, activeTools, ahead, compact, reg } = setup();
+    handlers.before_agent_start({ systemPromptOptions: { selectedTools: activeTools, hiddenTools: hidden } });
+    const messages = structuredClone(manager.buildSessionProjection().messages);
+    messages[0].toolsAdded[0].description = "Changed by extension";
+    for (let i = 0; i < 2; i++) {
+      handlers.context_with_system({ messages }, { sessionManager: manager });
+      ahead();
+      await new Promise((resolve) => setImmediate(resolve));
+    }
+    assert.equal(reg.calls.length, 0);
+    startRun(handlers, manager, activeTools, hidden);
+    ahead();
+    assert.equal((await compact()).details.hybridMemory.written.ahead, true);
+  });
+
+  it("aborts on an observed tool mismatch and never sends a separate request ahead", async () => {
+    const { handlers, manager, activeTools, ahead, compact, reg } = setup(true);
+    startRun(handlers, manager, activeTools, hidden);
+    handlers.before_provider_request({ payload: { tools: [tool("other")] } });
+    ahead();
+    const { written } = (await compact()).details.hybridMemory;
+    assert.deepEqual(reg.calls.map((call) => call.live), [true, true, false]);
+    assert.deepEqual([written.request, written.reason, written.notAhead], ["separate", "prefix-differs", "failed"]);
+    assert.equal(written.prefix, undefined);
   });
 });
 
@@ -605,6 +756,7 @@ describe("writing ahead", () => {
       const { compaction } = await handlers.session_before_compact(compactEvent(manager, nearThreshold), context(manager, reg).ctx);
       assert.equal(compaction.details.hybridMemory.written.notAhead, "not-started", event);
 
+      startRun(handlers, manager, []);
       handlers.turn_end(turnEnd(), context(manager, reg, at(354_000)).ctx);
       await settle();
       assert.equal(reg.calls.filter((call) => call.context.messages.at(-1).content.includes("The work goes on")).length, 2, event);
@@ -670,6 +822,7 @@ describe("writing ahead", () => {
     handlers.turn_end(turnEnd(), context(manager, reg, at(354_000)).ctx);
     await settle();
     handlers.session_compact({ type: "session_compact" }, context(manager, reg).ctx);
+    handlers.context_with_system({ messages: manager.buildSessionProjection().messages }, { sessionManager: manager });
     handlers.turn_end(turnEnd(), context(manager, reg, at(354_000)).ctx);
     await settle();
     assert.equal(reg.calls.length, 2);

@@ -14,6 +14,7 @@ import { parseKeepAndPrompt } from "./vcc/core/compact-args";
 import { buildGlobalIndexById, INHERITED_REFS_TYPE, loadGlobalNumbering, type InheritedRefs } from "./vcc/core/global-indices";
 import { stripRecallNote } from "./vcc/core/summarize";
 import { RECALL_TOOL_NAME, registerRecallTool } from "./vcc/tools/recall";
+import { AgentRequest, toolHistory } from "./writer-tools";
 import { messageNumbers, withNumbers } from "./numbers";
 import { isViewOnly } from "./notices";
 import {
@@ -84,37 +85,42 @@ export default function vccHybrid(pi: ExtensionAPI): void {
     return box;
   });
   const ahead = new AheadWriter();
-  pi.on("session_start", (event, ctx) => {
+  let agent = new AgentRequest();
+  const startOver = () => {
+    agent = new AgentRequest();
     ahead.reset();
+  };
+  pi.on("session_start", (event, ctx) => {
+    startOver();
     if (event.reason === "fork" && event.previousSessionFile) keepForkedRefs(pi, ctx, event.previousSessionFile);
     checkSetup(pi, ctx);
   });
-  pi.on("session_shutdown", () => ahead.reset());
+  pi.on("session_shutdown", startOver);
+  pi.on("before_agent_start", (event) => agent.start(event.systemPromptOptions));
   // A `context` handler that changes the list makes Pi fold mid-conversation
   // system messages into the first one; `context_with_system` output is sent as returned.
-  pi.on("context_with_system", (event, ctx) => ({
-    messages: withNumbers(event.messages, messageNumbers(ctx.sessionManager)).messages,
-  }));
-  // The agent's last request, to check that the writer's request repeats it.
-  // It stops being the start of the next request when the context is rebuilt.
-  let lastPayload: unknown;
-  pi.on("before_provider_request", (event) => {
-    lastPayload = event.payload;
+  pi.on("context_with_system", (event, ctx) => {
+    agent.observe(event.messages, pi.getActiveTools());
+    return { messages: withNumbers(event.messages, messageNumbers(ctx.sessionManager)).messages };
   });
-  // An index written ahead belongs to one context, one branch and one model's window.
-  const startOver = () => {
-    lastPayload = undefined;
+  pi.on("before_provider_request", (event) => {
+    agent.payload = event.payload;
+  });
+  pi.on("session_compact", () => {
+    agent.compacted();
     ahead.reset();
-  };
-  pi.on("session_compact", startOver);
+  });
   pi.on("session_tree", startOver);
-  pi.on("model_select", startOver);
+  pi.on("model_select", () => {
+    agent.modelChanged();
+    ahead.reset();
+  });
   pi.on("turn_end", (event, ctx) => {
     // Pi drops a reply cut off at the output limit and compacts before it retries.
     const cutOff = (event.message as { stopReason?: string }).stopReason === "length";
-    if (event.outcome === "completed" && !cutOff) writeAhead(pi, ctx, ahead, lastPayload);
+    if (event.outcome === "completed" && !cutOff) writeAhead(pi, ctx, ahead, agent);
   });
-  pi.on("session_before_compact", (event, ctx) => compact(pi, event, ctx, ahead, lastPayload));
+  pi.on("session_before_compact", (event, ctx) => compact(pi, event, ctx, ahead, agent));
 }
 
 /**
@@ -123,7 +129,7 @@ export default function vccHybrid(pi: ExtensionAPI): void {
  * Without the live-conversation request nothing is written ahead, and the
  * compaction writes the index itself.
  */
-function writeAhead(pi: ExtensionAPI, ctx: ExtensionContext, ahead: AheadWriter, lastPayload: unknown): void {
+function writeAhead(pi: ExtensionAPI, ctx: ExtensionContext, ahead: AheadWriter, agent: AgentRequest): void {
   if (!ahead.canStart || !ctx.model) return;
   const { compaction } = pi.getSettings();
   if (compaction?.enabled === false) return;
@@ -138,8 +144,9 @@ function writeAhead(pi: ExtensionAPI, ctx: ExtensionContext, ahead: AheadWriter,
   const branchEntries = ctx.sessionManager.getBranch();
   const through = branchEntries.at(-1)?.id;
   if (!through) return;
-  const request = liveRequest(pi, ctx, writer.model, lastPayload, { tokens, working: true });
-  if (!("live" in request)) return;
+  const request = liveRequest(pi, ctx, writer.model, agent, { tokens, working: true });
+  if (!("live" in request) || !request.live.tools) return;
+  if (toolHistory(ctx.sessionManager.buildSessionProjection().messages) !== request.live.tools.history) return;
   ahead.start(through, (signal) => writeIndex({ branchEntries, session: ctx.sessionManager, live: request.live }, writer, signal));
 }
 
@@ -158,7 +165,7 @@ function liveRequest(
   pi: ExtensionAPI,
   ctx: ExtensionContext,
   model: StateWriter["model"],
-  lastPayload: unknown,
+  agent: AgentRequest,
   context: { tokens: number; working: boolean; overflow?: boolean },
 ): { live: LiveRequest } | { separate: SeparateReason } {
   const settings = pi.getSettings();
@@ -168,7 +175,8 @@ function liveRequest(
   const sessionId = !context.working || BUILT_IN_APIS.has(model.api) ? ctx.sessionManager.getSessionId() : undefined;
   return {
     live: {
-      lastPayload,
+      lastPayload: agent.payload,
+      tools: agent.tools(pi.getActiveTools()),
       options: {
         ...(sessionId ? { sessionId } : {}),
         ...(settings.transport ? { transport: settings.transport } : {}),
@@ -183,7 +191,7 @@ async function compact(
   event: SessionBeforeCompactEvent,
   ctx: ExtensionContext,
   ahead: AheadWriter,
-  lastPayload: unknown,
+  agent: AgentRequest,
 ): Promise<SessionBeforeCompactResult | undefined> {
   const args = parseKeepAndPrompt(event.customInstructions);
   const { branchEntries } = event;
@@ -246,7 +254,7 @@ async function compact(
         branchEntries,
         session: ctx.sessionManager,
         focus: args.followUpPrompt || undefined,
-        ...liveRequest(pi, ctx, writer.model, lastPayload, {
+        ...liveRequest(pi, ctx, writer.model, agent, {
           tokens: event.preparation.tokensBefore,
           working: !ctx.isIdle(),
           overflow: event.reason === "overflow",
