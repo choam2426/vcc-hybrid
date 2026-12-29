@@ -18,8 +18,5 @@ jobs:
       - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7
         with:
           install_args: node
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
-      - name: Check compaction against a local mock endpoint
-        run: node test/e2e/live-request.mjs
+      - name: Check all stable Pi releases since 1.10.0
+        run: npm run verify:pi

@@ -17,7 +17,19 @@ node test/e2e/live-request.mjs
 
 The last command is separate from `npm test`. It runs Pi against a local mock endpoint. Look for three `ok` lines: manual compaction, compaction during a run, and an index written ahead of compaction. None of these checks need provider credentials or saved conversations.
 
-To reproduce a report from another Pi version, set `PI_CLI_PATH` to that installation's `dist/cli.js` and repeat the last command. Report which version you tried. The [verification notes](docs/method.md#verification) distinguish these checks from real-model runs and benchmark replay.
+To try just the mock scenarios with another CLI, set `PI_CLI_PATH` to that installation's `dist/cli.js` and repeat the last command. This does not switch the packages used for type checking or unit tests. The [verification notes](docs/method.md#verification) distinguish these checks from real-model runs and benchmark replay.
+
+### Reproduce the PR check
+
+From the repository root, run:
+
+```sh
+npm run verify:pi
+```
+
+The [compatibility check](scripts/verify-pi.mjs) asks npm for every stable release of `@earendil-works/pi-coding-agent` from 1.10.0 onward, including patches. New releases enter the next run automatically. Prereleases are excluded. A failed lookup, a missing baseline release or a failure on any version fails the `verify` job.
+
+For each version, the command runs `npm ci` and, if needed, installs all four Pi packages at that version without saving changes. It prints and checks their versions and the local CLI version, then runs the type check, unit tests and three mock scenarios. It overrides `PI_CLI_PATH` for this run. Use a separate checkout if another process needs `node_modules`: the command replaces it for each version and checks the pinned development version last. If interrupted, run `npm ci` to restore the pinned packages.
 
 ## Send a change
 
