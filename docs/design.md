@@ -28,7 +28,7 @@ The model can miss a reversal. [Citation checks](../extension/refs.ts) can rejec
 
 **Number by session, interpret by branch.** If #18 belongs to a different branch, Monday doesn't supersede Friday here. Preserve inherited numbers when a fork copies only one path, even if that leaves gaps. Excluding a message from recall must neither shift later numbers nor expose its content through another lookup. See [recall and forks](method.md#recall-and-forks) and the [recall tests](../test/recall.test.mjs).
 
-**Check who spoke.** Recall can show an extension notice under a neighboring message's number. That number tells the agent where to look, not who wrote the notice. Don't treat a notice announcing Monday as a user decision.
+**Check who spoke.** Recall can show an extension notice under a neighboring message's number. That number tells the agent where to look, not who wrote the notice. Don't treat a notice announcing Monday as a user decision. In a live write, identify [plain reports in the final instruction](method.md#extension-reports) so their text can stay in place. When the order is ambiguous, keep explicit labels around the reports even if that prevents prefix reuse.
 
 ## When is an early index safe to use?
 
@@ -59,4 +59,5 @@ Test with synthetic inputs that need no particular extension. The [mock endpoint
 | Change a visible tool's definition in the session after the agent's request. | Skip the background write if the tool history no longer matches. |
 | Change a tool only in the reported agent payload. | Continue the background write with Pi's visible declarations. At compaction, a foreground live request with that mismatch switches to the separate request. |
 | Withhold the provider payload but keep the initial tool visibility information and all observable inputs unchanged. | Allow an otherwise eligible live write. Treat the match as unverified. |
+| Wrap a report in extra text only on the agent's request. | Keep the session text. Even an observed wrapper can be removed before the agent's request is sent. |
 | Replace the user's “Move it to Monday” with the same words in an extension notice. | Preserve the notice's origin. It no longer establishes that the user approved Monday. |

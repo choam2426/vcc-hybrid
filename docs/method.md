@@ -50,7 +50,11 @@ The request carries the session id for cache routing, without advancing the sess
 
 ### Extension reports
 
-Pi converts a custom message to a user-role message for the model. The live writer marks the start and end of the report and names its `customType` before that conversion. The agent's input does not get those markers. If the markers change the reported prefix, the background writer keeps them and continues. A foreground live write with the same mismatch switches to the separate request.
+Pi presents custom messages and summaries to the model in the user role. For plain text reports, the live writer leaves the conversation intact and puts the sources in order in its final instruction. For example, `[0,{"extension":"build"},1]` means user #0, one unnumbered build report, then user #1. Only the numbered messages establish what the user approved or reversed, even if the report repeats the same words. Each report gets its own entry, without copying its text. `"summary"` marks a Pi compaction or branch summary. Tool results and the writing instruction aren't part of the list.
+
+If the writer can't reliably pair the entries with messages, it labels each report inline instead, marking both ends and naming its `customType`. Examples include an unnumbered user, visible shell output, images in user messages or reports, empty reports and text that resembles a source marker. Shell output excluded from the context doesn't count. With no visible reports the writer adds no source list.
+
+Another extension can wrap a report only in the agent's request. The writer uses the session text, not those additions. Even if the writer observes them, a later handler can remove them before transmission. If the reported requests differ, the background write continues; a foreground live write switches to the separate request.
 
 In `newlyCompacted`, `retained` and the earlier messages supplied after a missed write, reports have `role: "extension"`, a `customType` and text, but no `ref`. Both prompts tell the writer to attribute results to the extension, not to treat them as user instructions or approvals. In a new rule-based summary, reports appear under `[extension]` without a citation.
 
@@ -66,7 +70,7 @@ Pi checks its own `keepRecentTokens` boundary *before* dispatching manual `/comp
 
 User messages and tool results end with their own recall number, `[#N]`. The next user message or tool result after an assistant turn also carries `[preceding assistant: #M]` before its own number. This keeps the assistant's signed content intact. Consecutive assistant turns are listed in order. If the conversation ends with an assistant turn, the live writer's instruction carries its number. These labels exist only in requests, not in the session file or transcript.
 
-The extension adds the blocks in a `context_with_system` handler. A `context` handler that changes the message list makes Pi fold mid-conversation system messages into the first one; `context_with_system` output is sent as returned. It finds each message's session entry in Pi's projection, by role and timestamp for user and assistant messages and by call id for a tool result, which context edits leave unchanged. Ambiguous matches get no number. The live writer uses the same projection and numbers, with [extension reports](#extension-reports) marked or omitted as described above.
+The extension adds the blocks in a `context_with_system` handler. A `context` handler that changes the message list makes Pi fold mid-conversation system messages into the first one; `context_with_system` output is sent as returned. It finds each message's session entry in Pi's projection, by role and timestamp for user and assistant messages and by call id for a tool result, which context edits leave unchanged. Ambiguous matches get no number. The live writer uses the same projection and numbers, with [extension reports](#extension-reports) identified in the instruction, labeled inline or omitted as described above.
 
 Sessions saved by 0.2.0 hold the blocks in the file. Such a message is not numbered again, and the summary, recall output and the writer's input leave the block out. Their compaction summaries have no index; the index returns to the context at their next compaction.
 
