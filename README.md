@@ -12,6 +12,8 @@ pi install npm:vcc-hybrid
 
 Remove `pi-vcc` first if you use it: both extensions handle Pi's compaction. Then work as usual. To inspect the result, run `/compact` and open the index with `/vcc-hybrid state`.
 
+**What gets sent:** When the [background writer](#when-does-background-compact-start) starts, it sends the conversation to the session model with Pi's edits and deletions applied. **Text another extension masks only in the agent's outgoing request may still reach the model.** The writer can proceed even when the two requests differ. This can increase costs, even if compaction never uses the index.
+
 ## Why a state index?
 
 If a summary leaves out the answer, the agent can search the original messages. But it has to know when to look, and a search can return an earlier decision instead of its replacement. Finding a failed test run doesn't establish that the test still fails.

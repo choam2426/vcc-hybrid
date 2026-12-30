@@ -17,24 +17,28 @@ Background compact prepares the state index without replacing any messages in th
 
 Background compact does not start when the live-conversation request cannot be used, or after a reply that the output limit cut off, which Pi drops before it compacts.
 
-A failed background write is retried once, with the live-conversation request again. The writer runs at compaction instead when:
+After a failure, the next eligible turn can start one more background write with the live conversation. The writer runs at compaction instead when:
 
-- background compact did not start, or both attempts failed;
+- background compact did not start, or no attempt succeeded;
 - `/compact` is given a focus;
 - a context edit replaces or removes an extension report the writer already read (`stale`);
 - the cut removes messages the index has not read, as `/compact keep:N` and an overflow can (`not-kept`).
 
-A model change, a move to another branch with `/tree` and a compaction each discard the index from background compact and stop a write that is running. `details.hybridMemory.written` records `ahead`, or the reason as `notAhead`.
+A model change, a move to another branch with `/tree` and a compaction each discard the index from background compact and stop a write that is running. `details.hybridMemory.written` records `ahead`, or the reason as `notAhead`. For example, `notAhead: "failed"` means a background job failed or was rejected. It doesn't identify the cause or count attempts. A separate request with `reason: "no-room"` describes the space left **at compaction**, not why the background job failed.
 
 ## The writer's request
 
 **The live conversation.** The writer tries to repeat the agent's next request with the same system prompt, tools, messages, session model and thinking level. It adds one user message with the instructions. The previous index is already in that conversation, at the end of the summary. When the latest summary does not end with it, as in sessions saved by 0.2.0 or after a compaction Pi handled itself, the instruction includes it as text. The instruction names the first message number that stays in the context, and includes as text any messages that left the context before an index covered them. A matching prefix lets the provider read the session's prompt cache. Nothing from the request is saved to the session.
 
-The extension rebuilds this request from the saved session. Pi saves active tools even when it hides their declarations from the model. At the first request of a run, the extension reads the selected and hidden names from Pi's prompt options. It filters both additions and removals throughout the writer's copy of the conversation, without changing which tools the agent can call. The writer skips the live request if the run's tool information is missing (for example, immediately after reopening a session), if it observes a change in the active tools or definitions during the run, or if an extension forces a system prompt that makes Pi merge the tool history into one message.
+The writer uses Pi's session with edits and deletions applied when the write starts. It doesn't replay transformations made only to the agent's outgoing request. **Text masked only on that request can still be sent in a background write or a separate request at compaction.**
 
-When the provider reports both payloads, the writer checks the agent's last request against its own. Messages can follow the original conversation, but the ordered tool definitions must match in full. A mismatch or a request the extension cannot reproduce fails with `prefix-differs`. At compaction the writer switches to the separate request; background compact never makes that switch.
+Pi saves active tools even when it hides their declarations from the model. At the first request of a run, the extension reads the selected and hidden names from Pi's prompt options. It filters both additions and removals throughout the writer's copy of the conversation, without changing which tools the agent can call. The writer skips the live request if the run's tool information is missing (for example, immediately after reopening a session), if it observes a change in the active tools or definitions during the run, or if an extension forces a system prompt that makes Pi merge the tool history into one message.
 
-For a successful live write, `details.hybridMemory.written.prefix` records `matched` if the observed payloads passed the check, or `unverified` if either payload was unavailable. In the latter case, the writer can still run across multiple turns using the initial visibility rules. If only visibility changes during the run, the writer may miss that change. Another extension can also rewrite a request after the check. Neither status proves a cache hit. `written.ms` measures time spent writing the index, not time saved; the compaction's `usage` includes what the provider reported for unused attempts too.
+When the provider reports both payloads, the writer compares the agent's last request with its own. The check allows additional messages but requires the same ordered tool definitions. **Background writes still proceed if the comparison fails**, even for a difference in tools or message content. A foreground live write at compaction still stops on a mismatch and switches to the separate request with `prefix-differs`.
+
+For a successful live write, `details.hybridMemory.written.prefix` is `matched` if the observed payloads passed the check, or `unverified` if either payload was unavailable or the background comparison raised an error. Any observed mismatch in a successful background attempt takes precedence: the writer omits `prefix` even if a later report matches. These observations describe the successful attempt only. They don't prove a cache hit or identical inputs. The writer can miss a change in visibility alone during a run, and another extension can rewrite the request after the check.
+
+A background request that would have stopped before transmission can now incur a charge, even if the index goes unused. This doesn't add a retry or a separate request to background compact. `written.ms` measures writing time, not time saved. The compaction's `usage` includes what the provider reported for unused attempts too.
 
 The request carries the session id for cache routing, without advancing the session's server-side thread. While the agent is working, a provider registered by an extension gets no session id, because it may tie the id to the run in progress. The [Claude Bridge exception](#claude-bridge-background-writes) uses a new id, never the agent's. A reply that calls a tool, or that has no index line, is discarded.
 
@@ -46,7 +50,7 @@ The request carries the session id for cache routing, without advancing the sess
 
 ### Extension reports
 
-Pi converts a custom message to a user-role message for the model. The live writer marks the start and end of the report and names its `customType` before that conversion. The agent's input does not get those markers. If this changes the reported prefix, the writer uses the separate request at compaction; background compact cannot use that prefix. The writer does not try to reproduce other extensions' transformations.
+Pi converts a custom message to a user-role message for the model. The live writer marks the start and end of the report and names its `customType` before that conversion. The agent's input does not get those markers. If the markers change the reported prefix, the background writer keeps them and continues. A foreground live write with the same mismatch switches to the separate request.
 
 In `newlyCompacted`, `retained` and the earlier messages supplied after a missed write, reports have `role: "extension"`, a `customType` and text, but no `ref`. Both prompts tell the writer to attribute results to the extension, not to treat them as user instructions or approvals. In a new rule-based summary, reports appear under `[extension]` without a citation.
 
