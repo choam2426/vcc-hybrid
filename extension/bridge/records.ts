@@ -136,7 +136,7 @@ export function recheck(cwd: string) {
 }
 
 export function reserve(p: Paths, sessions: Registry, job: string, seed: Mirror,
-  plan: { prefixWrite: boolean; slot: number; instruction: string; seen: Set<string> }) {
+  plan: { prefixWrite: boolean; forkAt: string; slot: number; instruction: string; seen: Set<string> }) {
   const parent = seed.ccSessionId;
   const before = new Set(readdirSync(p.project));
   if (!absent(p.pointer(job)) || sessions.states.has(job) || sessions.known.has(job) || sessions.loaded.has(job) ||
@@ -166,7 +166,7 @@ export function reserve(p: Paths, sessions: Registry, job: string, seed: Mirror,
         if (forks.length || id !== undefined || at !== undefined) return;
         inline = instructionId(p.log(target), target, ticket.instruction);
         if (!inline) return;
-      } else if (forks.length !== 1 || forks[0] !== "--fork-session" || resume !== parent || at !== seed.uuids.at(-1)) return;
+      } else if (forks.length !== 1 || forks[0] !== "--fork-session" || resume !== parent || at !== plan.forkAt) return;
       return target;
     },
     finish(target: string) {

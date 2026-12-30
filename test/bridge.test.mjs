@@ -54,7 +54,11 @@ function history() {
   return { parent, records };
 }
 
-function login({ parent, records }, { owner = true, org = true, tools = false } = {}) {
+const prompt = { systemPrompt: "Use the sample", tools: [
+  { name: "read", description: "Read a file", parameters: { type: "object", properties: {} } },
+] };
+
+function login({ parent, records }, { owner = true, org = true, tools = false, snapshot = false } = {}) {
   const sessionId = parent.ccSessionId;
   const organizationUuid = randomUUID();
   if (org) {
@@ -64,9 +68,23 @@ function login({ parent, records }, { owner = true, org = true, tools = false } 
       attachment: { type: "credential_org", organizationUuid } });
   }
   if (owner) records.unshift({ type: "session-owner", sessionId, accountUuid: randomUUID(), organizationUuid });
+  if (snapshot) {
+    parent.promptDigest = hash(JSON.stringify(["claude_code", prompt.systemPrompt]));
+    const reply = records.pop();
+    const systemPrompt = ["preset", prompt.systemPrompt];
+    const before = { type: "attachment", uuid: randomUUID(), parentUuid: reply.parentUuid, cwd, sessionId,
+      attachment: { type: "prompt_snapshot", systemPrompt } };
+    reply.parentUuid = before.uuid;
+    const name = "mcp__custom-tools__read";
+    const [{ description, parameters }] = prompt.tools;
+    const schema = { name, description, input_schema: parameters };
+    records.push(before, { ...records[0] }, reply, { type: "atis-latch", sessionId },
+      { ...before, uuid: randomUUID(), parentUuid: reply.uuid,
+        attachment: { type: "prompt_snapshot", systemPrompt: [...systemPrompt], tools: [{ name, description, schema }] } });
+  }
   if (tools) {
     const uuid = randomUUID();
-    records.push({ type: "user", uuid, cwd, sessionId, parentUuid: parent.uuids[1],
+    records.push({ type: "user", uuid, cwd, sessionId, parentUuid: records.at(-1).uuid,
       message: { role: "user", content: suffix[0].content.map(b => b.text).join("\n") } });
     const calls = (tools === "single" ? toolContext : parallelContext).messages[3].content;
     const messageId = randomUUID();
@@ -184,9 +202,11 @@ function fixture(t, session = randomUUID(), shape) {
     assert.equal(seed.dirtyTail, true);
     assert.notEqual(seed.uuids, parent.uuids);
     const prefix = shape?.tools === "single";
+    const boundary = records.findIndex(row => shape?.snapshot
+      ? row.attachment?.type === "prompt_snapshot" && row.parentUuid === parent.uuids.at(-1)
+      : row.uuid === parent.uuids.at(-1));
     const args = prefix ? [`--resume=${target}`] : [`--resume=${seed.ccSessionId}`, "--fork-session",
-      `--resume-session-at=${seed.uuids.at(-1)}`, `--session-id=${target}`];
-    const boundary = records.findIndex(row => row.uuid === parent.uuids.at(-1));
+      `--resume-session-at=${records[boundary].uuid}`, `--session-id=${target}`];
     const log = records.slice(0, boundary + 1).map(row => ({ ...row, sessionId: target }));
     const append = (role, content) => log.push({ type: role, uuid: randomUUID(), sessionId: target, cwd,
       parentUuid: log.at(-1).uuid, message: { role, content } });
@@ -339,6 +359,91 @@ it("uses only the two supported originals and refuses a project shadow or a cont
   await refuse();
 });
 
+it("checks the snapshot after the reply against the previous system and the current tools", () => {
+  const h = history();
+  login(h, { snapshot: true });
+  const source = { ...context, ...prompt };
+  const check = records => checkHistory(source, h.parent, rows(records));
+  const plan = check(h.records);
+  assert.equal(plan.forkAt, h.records.at(-1).uuid);
+  assert.equal(plan.slot, 2);
+  assert.equal(h.parent.uuids.at(-1), h.records.at(-1).parentUuid);
+  for (const mutate of [
+    r => { r.at(-1).attachment.systemPrompt[0] = "other preset"; },
+    r => { delete r.at(-1).attachment.tools; },
+    r => { r.at(-1).attachment.tools[0].schema.input_schema = {}; },
+    r => { r.at(-1).attachment.tools = []; },
+    r => { r.at(-1).rendered = "extra"; },
+    r => { r.at(-1).attachment.restricted = true; },
+    r => { r.at(-2).attachment = { type: "queued_command" }; },
+    r => r.push({ ...r.at(-1), uuid: randomUUID(), parentUuid: r.at(-1).uuid }),
+    r => r.push({ ...r[0] }),
+  ]) {
+    const copy = structuredClone(h.records);
+    mutate(copy);
+    assert.throws(() => check(copy), String(mutate));
+  }
+});
+
+it("only accepts a third identical owner between the checked snapshot and the current single tool turn", async t => {
+  const { write, records, parent, p, put, main } = fixture(t, randomUUID(), { snapshot: true, tools: "single" });
+  const source = { ...toolContext, ...prompt };
+  const path = p.log(parent.ccSessionId);
+  const owner = records[0];
+  const tail = records.slice(0, -2);
+  const current = records.slice(-2);
+  const repeated = [...tail, { ...owner }, ...current];
+  const plan = checkHistory(source, parent, rows(repeated));
+  assert.equal(plan.forkAt, tail.at(-1).uuid);
+  assert.equal(plan.prefixWrite, true);
+  for (const log of [
+    [...tail.slice(0, -1), owner, tail.at(-1), ...current],
+    [...tail, current[0], owner, current[1]],
+    [...records, owner],
+    [...tail.slice(1), owner, ...current],
+    [...tail, owner, owner, ...current],
+    [...tail, { ...owner, via: "login" }, ...current],
+    [...tail, { ...owner, restricted: ["ldr"] }, ...current],
+    [...tail, { ...owner, accountUuid: randomUUID() }, ...current],
+  ]) {
+    put(path, rows(log));
+    const calls = [];
+    await write(source, new AbortController().signal, async (request, job) => {
+      calls.push({ request, job });
+      return answer;
+    });
+    assert.deepEqual(calls, [{ request: source, job: undefined }]);
+    assert.equal(readFileSync(path, "utf8"), rows(log));
+    assert(!existsSync(p.tickets));
+  }
+  put(path, rows(records));
+  main();
+  const parallel = history();
+  login(parallel, { snapshot: true, tools: "grouped" });
+  parallel.records.splice(-2, 0, parallel.records[0]);
+  assert.throws(() => checkHistory({ ...parallelContext, ...prompt }, parallel.parent, rows(parallel.records)));
+});
+
+it("keeps a fork at the logical reply when Bridge should have forked at its snapshot", async t => {
+  const { parent, write, begin, p, main } = fixture(t, randomUUID(), { snapshot: true });
+  const target = randomUUID();
+  const command = [`--resume=${parent.ccSessionId}`, "--fork-session",
+    `--resume-session-at=${parent.uuids.at(-1)}`, `--session-id=${target}`];
+  let job;
+  await write({ ...context, ...prompt }, new AbortController().signal, async (request, key) => {
+    job = key;
+    assert(job);
+    const active = await begin(job, request, { command, target });
+    return active.complete();
+  });
+  await tick();
+  recheck(cwd);
+  assert(existsSync(p.log(target)));
+  assert(existsSync(p.pointer(job)));
+  assert(!existsSync(p.closed(job)));
+  main();
+});
+
 it("sends split parallel calls once without a session, even with a common assistant message id", async t => {
   const { install, write, main, p } = fixture(t, randomUUID(), { tools: "split" });
   for (const version of ["0.13.3", "0.13.4"]) {
@@ -358,12 +463,14 @@ for (const tools of [false, "single"]) {
   const source = tools ? toolContext : context;
   const mode = tools ? "single tool call in one row" : "reply";
   it(`branches a ${mode} with either or both login records, without copying the parent`, async t => {
-    for (const version of ["0.13.3", "0.13.4"]) for (const [owner, org] of [[true, false], [false, true], [true, true]]) {
-      await t.test(`${version} owner=${owner} org=${org}`, async t => {
-        const { install, write, main, begin, logs, sessions, p } = fixture(t, randomUUID(), { owner, org, tools });
+    for (const version of ["0.13.3", "0.13.4"]) for (const [owner, org, snapshot = false] of [
+      [true, false], [false, true], [true, true], [true, true, true],
+    ]) {
+      await t.test(`${version} owner=${owner} org=${org} repeated owner with snapshot=${snapshot}`, async t => {
+        const { install, write, main, begin, logs, sessions, p } = fixture(t, randomUUID(), { owner, org, tools, snapshot });
         install(version);
         let sent = 0;
-        await write(source, new AbortController().signal, async (request, job) => {
+        await write(snapshot ? { ...source, ...prompt } : source, new AbortController().signal, async (request, job) => {
           assert.equal(logs().length, 1);
           assert(job);
           sent++;
@@ -401,7 +508,9 @@ for (const tools of [false, "single"]) {
       r => { r[2].attachment.renderedRole = "user"; },
       r => { r[2].rendered = "extra"; },
       r => { r[2].attachment.restricted = true; },
-      r => r.unshift(r[0]),
+      r => r.unshift({ ...r[0], accountUuid: randomUUID() }),
+      r => r.unshift({ ...r[0], via: "different" }),
+      r => r.unshift(r[0], r[0]),
       r => r.push(r.shift()),
       r => r.push({ ...r[2], uuid: randomUUID(), parentUuid: r.at(-1).uuid }),
       r => r.push({ ...r[2], uuid: randomUUID(), parentUuid: r.at(-1).uuid, attachment: { type: "date" } }),

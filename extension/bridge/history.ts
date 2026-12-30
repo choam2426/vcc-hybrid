@@ -117,7 +117,13 @@ export function checkHistory(context: Context, parent: Mirror, raw: string) {
     request = { ...context, messages: messages.map(m => m === current ? { ...current, content: joined } : m) };
   }
   const seen = new Set<string>();
-  let owner = false, org = false;
+  const singleToolTurn = turns.length === n + 3;
+  const owners: unknown[] = [];
+  const firstReply = turns.findIndex(turn => turn.role === "assistant");
+  const lastReply = parent.uuids[n - 1];
+  let forkAt = lastReply;
+  let previousSystem: unknown;
+  let org = false;
   const organizations = new Set<string>();
   function scope(record: Record<string, unknown>) {
     need(!("restricted" in record) && !("message" in record) &&
@@ -135,11 +141,15 @@ export function checkHistory(context: Context, parent: Mirror, raw: string) {
   for (const line of raw.split("\n")) {
     if (!line) continue;
     const row = JSON.parse(line);
+    need(row.attachment?.type !== "queued_command");
     if (row.type === "session-owner") {
-      need(index < n && !owner && !("uuid" in row) && !("parentUuid" in row) && !row.isSidechain);
+      need(!("uuid" in row) && !("parentUuid" in row) && !row.isSidechain);
       need(row.sessionId === parent.ccSessionId && uuid(row.accountUuid));
       scope(row);
-      owner = true;
+      if (index < n) need(!owners.length || (owners.length === 1 && index <= firstReply));
+      else need(index === n && singleToolTurn && forkAt !== lastReply && owners.length === 2);
+      if (owners.length) need(isDeepStrictEqual(row, owners[0]));
+      owners.push(row);
       continue;
     }
     if (!row.uuid && (["queue-operation", "atis-latch", "cost-state", "last-prompt", "tools-used"].includes(row.type) ||
@@ -150,7 +160,15 @@ export function checkHistory(context: Context, parent: Mirror, raw: string) {
     previous = row.uuid;
     if (row.type === "attachment") {
       const a = row.attachment;
-      need(index > 0 && index < n);
+      need(index > 0 && index <= n);
+      if (index === n) {
+        need(row.parentUuid === lastReply && !row.isMeta && a.type === "prompt_snapshot");
+        scope(row);
+        scope(a);
+        need(Array.isArray(previousSystem) && previousSystem.length && previousSystem.every(part => typeof part === "string"));
+        need(isDeepStrictEqual(a.systemPrompt, previousSystem) && Array.isArray(a.tools));
+        forkAt = row.uuid;
+      }
       if (a.type === "credential_org") {
         need(!org);
         scope(row);
@@ -159,6 +177,7 @@ export function checkHistory(context: Context, parent: Mirror, raw: string) {
       } else need(["environment", "model", "session_context", "date", "prompt_snapshot"].includes(a.type));
       if (a.type === "prompt_snapshot") {
         need(!system || a.systemPrompt.at(-1) === system);
+        previousSystem = a.systemPrompt;
         if (a.tools) {
           need(a.tools.length === tools.length);
           for (const [i, tool] of tools.entries()) {
@@ -177,5 +196,5 @@ export function checkHistory(context: Context, parent: Mirror, raw: string) {
     }
   }
   need(index === n + (current ? 2 : 0));
-  return { request, slot: turns.length, instruction: instruction.content, prefixWrite: !!current, seen };
+  return { request, slot: turns.length, instruction: instruction.content, prefixWrite: !!current, forkAt, seen };
 }
