@@ -28,7 +28,7 @@ The model can miss a reversal. [Citation checks](../extension/refs.ts) can rejec
 
 **Number by session, interpret by branch.** If #18 belongs to a different branch, Monday doesn't supersede Friday here. Preserve inherited numbers when a fork copies only one path, even if that leaves gaps. Excluding a message from recall must neither shift later numbers nor expose its content through another lookup. See [recall and forks](method.md#recall-and-forks) and the [recall tests](../test/recall.test.mjs).
 
-**Check who spoke.** Recall can show an extension notice under a neighboring message's number. That number tells the agent where to look, not who wrote the notice. Don't treat a notice announcing Monday as a user decision.
+**Check who spoke.** Recall can show an extension notice under a neighboring message's number. That number tells the agent where to look, not who wrote the notice. Don't treat a notice announcing Monday as a user decision. In a live write, identify [plain reports in the final instruction](method.md#extension-reports) so their text can stay in place. When the order is ambiguous, keep explicit labels around the reports even if that prevents prefix reuse.
 
 ## When is an early index safe to use?
 
@@ -49,13 +49,15 @@ The [Claude Bridge background writer](method.md#claude-bridge-background-writes)
 Use these design criteria when changing [the writer's request](method.md#the-writers-request):
 
 - **Isolate the writer.** The live request aims to repeat the agent's system prompt, tools and messages before adding an indexing instruction. Keep that instruction out of the conversation. Leave the main agent and other extensions alone, even if changing them might improve prompt cache reuse. Treat transformations Pi doesn't expose as unknown; don't guess or replay them.
-- **Distinguish missing evidence from a mismatch.** If Pi exposes enough to reconstruct the prefix and there's no observable change to it, a missing provider payload alone shouldn't prevent a background live request. The match is unverified. If the prefix can't be reproduced or a comparison shows a mismatch, don't use it. Even an observed match doesn't prove a cache hit.
-- **Wait for the cut before using a separate request.** If the live prefix can't be reproduced, skip the early write. At compaction the writer can send the previous index, the messages leaving the context and those staying in it as a separate request. Only then does it know which messages belong in each group.
+- **Use Pi's session for background writes.** Apply the edits, deletions and tool visibility rules in effect when the write starts. Keep extension reports distinct from user messages. Don't cancel an eligible background write because the provider reports a different prefix or doesn't report one. A match doesn't prove cache reuse. A difference may cost more, and text another extension masks only on the agent's outgoing request can still reach the writer.
+- **Wait for the cut before using a separate request.** Skip the early write if the writer can't determine which tool declarations to show. At compaction a reported prefix mismatch still rules out the live request. The writer can then send the previous index, the messages leaving the context and those staying in it as a separate request. Only then does it know which messages belong in each group.
 
 Test with synthetic inputs that need no particular extension. The [mock endpoint](../test/e2e/live-request.mjs) illustrates how to compare requests and check that the agent continues working.
 
 | Change one input | Expected result |
 |---|---|
-| Change a visible tool's definition in the writer's copy only. | Reject the mismatch, even if every message matches. |
+| Change a visible tool's definition in the session after the agent's request. | Skip the background write if the tool history no longer matches. |
+| Change a tool only in the reported agent payload. | Continue the background write with Pi's visible declarations. At compaction, a foreground live request with that mismatch switches to the separate request. |
 | Withhold the provider payload but keep the initial tool visibility information and all observable inputs unchanged. | Allow an otherwise eligible live write. Treat the match as unverified. |
+| Wrap a report in extra text only on the agent's request. | Keep the session text. Even an observed wrapper can be removed before the agent's request is sent. |
 | Replace the user's “Move it to Monday” with the same words in an extension notice. | Preserve the notice's origin. It no longer establishes that the user approved Monday. |
