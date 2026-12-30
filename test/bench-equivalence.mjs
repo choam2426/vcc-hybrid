@@ -197,7 +197,10 @@ async function checkCompactions(file, entries) {
     check(where, "one state request", contexts.length === 1, String(contexts.length));
     if (contexts.length === 1) {
       const { retained, ...shared } = JSON.parse(contexts[0].messages[0].content);
-      check(where, "shared state input equals bench", isDeepStrictEqual(shared, benchInput));
+      const { indexTokens, budgetTokens, ...benchShared } = benchInput ?? {};
+      check(where, "bench index budget", budgetTokens === 8000);
+      check(where, "bench index estimate", typeof benchShared.index === "string" && indexTokens === Math.ceil(benchShared.index.length / 4));
+      check(where, "shared state input equals bench", isDeepStrictEqual(shared, benchShared));
       const expected = expectedRetained(before, branch, stored.firstKeptEntryId);
       check(where, "retained input equals visible text after stored boundary", isDeepStrictEqual(retained, expected.length ? expected : undefined));
     }
