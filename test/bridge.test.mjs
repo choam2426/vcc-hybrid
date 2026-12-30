@@ -7,13 +7,15 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, before, it } from "node:test";
 import { setImmediate as tick } from "node:timers/promises";
-import { CONFIG_DIR_NAME, SessionManager } from "@earendil-works/pi-coding-agent";
+import { CONFIG_DIR_NAME, SessionManager, ModelRegistry, ModelRuntime } from "@earendil-works/pi-coding-agent";
 import { assistant, jiti, model, usage, user } from "./helpers.mjs";
 
 const { default: hybrid } = await jiti.import("../extension/index.ts");
 const { bridgeWriter } = await jiti.import("../extension/bridge/writer.ts");
 const { paths, recheck } = await jiti.import("../extension/bridge/records.ts");
-const { copyHistory } = await jiti.import("../extension/bridge/history.ts");
+const { createAssistantMessageEventStream } = await import("@earendil-works/pi-ai");
+const { digest } = await jiti.import("../extension/bridge/digest.ts");
+const { checkHistory } = await jiti.import("../extension/bridge/history.ts");
 const id = "claude-bridge";
 const original = process.cwd();
 const cwd = realpathSync(mkdtempSync(join(tmpdir(), "vcc-bridge-project-")));
@@ -40,7 +42,7 @@ const rows = records => records.map(row => JSON.stringify(row) + "\n").join("");
 function history() {
   const parent = {
     ccSessionId: randomUUID(), cwd, model: "test", promptDigest: hash('["claude_code",""]'),
-    digests: [hash("a"), hash("b")], uuids: [randomUUID(), randomUUID()], cuttable: [true, true], dirtyTail: false,
+    digests: [input, answer].map(digest), uuids: [randomUUID(), randomUUID()], cuttable: [true, true], dirtyTail: false,
   };
   const records = [input, answer].map(({ role, content }, i) => ({
     cwd, type: role, message: { role, content }, sessionId: parent.ccSessionId,
@@ -49,28 +51,46 @@ function history() {
   return { parent, records };
 }
 
-it("copies only the approved prefix, preserving the suffix, error and empty results and the original", () => {
-  const { parent, records } = history();
-  const before = structuredClone({ toolContext, parent });
-  const owner = randomUUID(), copy = randomUUID();
-  const { request, content, mirror } = copyHistory(toolContext, parent, rows([...records, { type: "user", text: "private" }]), copy, owner);
-  assert.deepEqual(content.trim().split("\n").map(line => JSON.parse(line).message), records.map(r => r.message));
-  assert.equal(content.includes(parent.ccSessionId), false);
-  assert.equal(JSON.parse(content.split("\n")[1]).parentUuid, owner);
-  assert.equal(mirror.uuids[0], owner);
-  assert.equal(mirror.dirtyTail, true);
+function login({ parent, records }, { owner = true, org = true, tools = false } = {}) {
+  const sessionId = parent.ccSessionId;
+  const organizationUuid = randomUUID();
+  if (org) {
+    const uuid = randomUUID();
+    records[1].parentUuid = uuid;
+    records.splice(1, 0, { type: "attachment", uuid, cwd, sessionId, parentUuid: records[0].uuid,
+      attachment: { type: "credential_org", organizationUuid } });
+  }
+  if (owner) records.unshift({ type: "session-owner", sessionId, accountUuid: randomUUID(), organizationUuid });
+  if (tools) {
+    const uuid = randomUUID();
+    records.push({ type: "user", uuid, cwd, sessionId, parentUuid: parent.uuids[1],
+      message: { role: "user", content: suffix[0].content.map(b => b.text).join("\n") } },
+    { type: "assistant", uuid: randomUUID(), cwd, sessionId, parentUuid: uuid,
+      message: { role: "assistant", content: suffix[1].content.map(b => ({
+        type: "tool_use", id: b.id, name: "mcp__custom-tools__read", input: b.arguments,
+      })) } });
+  }
+}
+
+it("checks the actual cut and preserves the approved input without rewriting its recording", () => {
+  const h = history();
+  login(h, { tools: true });
+  const before = structuredClone({ toolContext, h });
+  const { request, prefixWrite, slot } = checkHistory(toolContext, h.parent, rows(h.records));
+  assert.equal(prefixWrite, true);
+  assert.equal(slot, toolContext.messages.length - 1);
   assert.deepEqual(request.messages[2].content, [block("Next\n[preceding assistant: #2]\n[#3]")]);
   assert.deepEqual(request.messages.slice(3), toolContext.messages.slice(3));
-  mirror.digests.pop();
-  assert.deepEqual({ toolContext, parent }, before);
+  assert.deepEqual({ toolContext, h }, before);
 });
 
 it("refuses edits, exclusions, extra records, saved replacements, lossy blocks and repaired tool calls", () => {
   const { parent, records } = history();
+  login({ parent, records }, { tools: true, owner: false, org: false });
   const changed = { ...records[0], message: { role: "user", content: "Task" } };
   const extra = { ...records[0], uuid: randomUUID(), type: "attachment", attachment: { type: "file" } };
   const check = (messages = toolContext.messages, log = records) => assert.throws(() =>
-    copyHistory({ messages }, parent, rows(log), randomUUID(), randomUUID()));
+    checkHistory({ messages }, parent, rows(log)));
   check(undefined, [changed, records[1]]);
   check(undefined, [records[0], extra, { ...records[1], parentUuid: extra.uuid }]);
   check(undefined, [records[0], { ...records[1], parentUuid: null }]);
@@ -90,7 +110,7 @@ it("refuses edits, exclusions, extra records, saved replacements, lossy blocks a
   }
 });
 
-function fixture(t, session = randomUUID()) {
+function fixture(t, session = randomUUID(), shape) {
   const dir = mkdtempSync(join(tmpdir(), "vcc-bridge-"));
   const symbols = new Map();
   const env = { PI_CODING_AGENT_DIR: join(dir, "pi"), CLAUDE_CONFIG_DIR: join(dir, "claude") };
@@ -123,6 +143,7 @@ function fixture(t, session = randomUUID()) {
   mkdirSync(dirname(binary));
   if (win) copyFileSync(process.execPath, binary); else symlinkSync(process.execPath, binary);
   const { parent, records } = history();
+  if (shape) login({ parent, records }, shape);
   const states = new Map([[session, parent]]);
   const sessions = { states, known: new Set([session]), loaded: new Set([session]), writers: new Map() };
   const selected = model({ id: "test", baseUrl: id, provider: id, api: id });
@@ -132,7 +153,7 @@ function fixture(t, session = randomUUID()) {
   share("sessionRegistry", sessions);
   share("sessionCwds", new Map([[session, cwd]]));
   share("activeStreamSimple", config.streamSimple);
-  const write = bridgeWriter({ getSettings: () => settings }, ctx);
+  const rawWrite = bridgeWriter({ getSettings: () => settings }, ctx);
   mkdirSync(join(env.CLAUDE_CONFIG_DIR, "projects", realpathSync(cwd).normalize("NFC").replace(/[^a-zA-Z0-9]/g, "-")), { recursive: true });
   const p = paths(cwd);
   put(p.log(parent.ccSessionId), rows(records));
@@ -143,26 +164,39 @@ function fixture(t, session = randomUUID()) {
     assert.equal(readFileSync(p.log(parent.ccSessionId), "utf8"), rows(records));
     assert.equal(readFileSync(p.pointer(session), "utf8"), JSON.stringify({ version: 1, ...parent }));
   };
-  const begin = async (job, kind = "fork") => {
+  const write = (source, signal, send) => rawWrite(source, signal, async (request, job, options) => {
+    options?.transformHeaders({});
+    return send(request, job);
+  });
+  const begin = async (job, request = context, { direct = false, target = randomUUID(), command } = {}) => {
     const seed = states.get(job);
     assert.notEqual(job, session);
-    const copy = seed.ccSessionId;
-    assert.notEqual(copy, parent.ccSessionId);
-    const target = kind === "direct" ? copy : randomUUID();
-    if (target !== copy) put(p.log(target), readFileSync(p.log(copy), "utf8").replaceAll(copy, target));
-    const args = kind === "fork" ? [`--resume=${copy}`, "--fork-session", `--resume-session-at=${parent.uuids[1]}`, `--session-id=${target}`] : [`--resume=${target}`];
-    const child = spawn(binary, ["-e", "process.stdin.resume()", "--", ...args]);
+    assert.notEqual(seed, parent);
+    assert.equal(seed.ccSessionId, parent.ccSessionId);
+    assert.equal(seed.dirtyTail, true);
+    assert.notEqual(seed.uuids, parent.uuids);
+    const prefix = request.messages.length > context.messages.length;
+    const args = prefix ? [`--resume=${target}`] : [`--resume=${seed.ccSessionId}`, "--fork-session",
+      `--resume-session-at=${seed.uuids.at(-1)}`, `--session-id=${target}`];
+    const uuid = randomUUID();
+    const instruction = request.messages.at(-1);
+    const log = records.map(row => ({ ...row, sessionId: target }));
+    log.push({ type: "user", uuid, cwd, sessionId: target, parentUuid: log.at(-1).uuid, message: instruction });
+    put(p.log(target), rows(log));
+    const child = spawn(binary, ["-e", "process.stdin.resume()", "--", ...(command ?? (direct ? [`--resume=${parent.ccSessionId}`] : args))]);
     const closed = once(child, "close");
     await once(child, "spawn");
     const save = () => {
-      const current = { ...seed, ccSessionId: target };
+      const current = { ...seed, ccSessionId: target, dirtyTail: false,
+        uuids: [...parent.uuids, ...request.messages.slice(2, -1).map(() => randomUUID()), uuid],
+        digests: request.messages.map(digest) };
       states.set(job, current);
       put(p.pointer(job), { version: 1, ...current });
     };
     const close = async () => { child.stdin.end(); await closed; await tick(); };
-    return { copy, target, save, close, child, closed };
+    return { target, save, close, child, closed };
   };
-  return { config, settings, install, manifest, ctx, sessions, write, p, begin, logs, main, parent };
+  return { config, settings, install, manifest, ctx, sessions, write, rawWrite, p, begin, logs, main, parent, records, put };
 }
 
 it("branches through turn_end, sends only the writer instruction and retries under a fresh id", { timeout: 6000 }, async t => {
@@ -189,10 +223,11 @@ it("branches through turn_end, sends only the writer instruction and retries und
       assert(options.disableContinuation);
       assert.deepEqual(request.messages.slice(0, -2), agent);
       assert.match(request.messages.at(-1).content, /\[preceding assistant: #2\]$/);
+      options.transformHeaders({});
       const job = options.sessionId;
       assert(job && !calls.includes(job));
       calls.push(job);
-      const running = await begin(job);
+      const running = await begin(job, { messages: request.messages.filter(m => m.role !== "system") });
       if (calls.length === 1) {
         await running.close();
         unlinkSync(p.log(running.target));
@@ -208,41 +243,11 @@ it("branches through turn_end, sends only the writer instruction and retries und
   await done.promise;
   await tick();
   assert.equal(calls.length, 2);
-  assert.equal(sessions.states.size, 1);
+  assert(sessions.states.has(calls[0]));
+  assert(!sessions.states.has(calls[1]));
   assert.equal(logs().length, 1);
   assert.deepEqual(manager.getBranch(), unchanged);
   main();
-});
-
-it("declines project shadowing and contradictory pins before branching replies or tool turns", async t => {
-  const { settings, write, p, logs, install, begin } = fixture(t);
-  const project = join(cwd, CONFIG_DIR_NAME, "npm", "node_modules", "pi-claude-bridge");
-  t.after(() => rmSync(project, { recursive: true, force: true }));
-  install("0.13.4");
-  for (const source of [context, toolContext]) {
-    for (const version of ["0.13.2", "0.13.4"]) {
-      settings.packages = [`npm:pi-claude-bridge@${version}`];
-      const send = async (request, session) => {
-        assert.equal(request, source);
-        assert.equal(session, undefined);
-        return answer;
-      };
-      if (version === "0.13.2") await write(source, new AbortController().signal, send);
-      mkdirSync(project, { recursive: true });
-      writeFileSync(join(project, "package.json"), JSON.stringify({ name: "pi-claude-bridge", version }));
-      await write(source, new AbortController().signal, send);
-      rmSync(project, { recursive: true });
-    }
-    await write(source, new AbortController().signal, async (_, session) => {
-      const running = await begin(session, source === context ? "fork" : "prefix");
-      running.save();
-      await running.close();
-      return answer;
-    });
-    await tick();
-    assert.deepEqual(readdirSync(p.tickets), []);
-    assert.equal(logs().length, 1);
-  }
 });
 
 it("keeps one unchanged sessionless request for unsupported or ambiguous installations and input", async t => {
@@ -257,7 +262,7 @@ it("keeps one unchanged sessionless request for unsupported or ambiguous install
   for (const version of ["0.13.2", "0.13.3-beta.1", "garbage"]) { install(version); await fallback(); }
   unlinkSync(manifest);
   await fallback();
-  install("0.14.0");
+  install("0.13.4");
   await fallback({ messages: [user("edited"), answer, instruction] });
   settings.packages.push("npm:another-claude-bridge");
   await fallback();
@@ -270,98 +275,252 @@ it("keeps one unchanged sessionless request for unsupported or ambiguous install
   main();
 });
 
-it("keeps the parent, isolates concurrent attempts and waits for close even with an early save", async t => {
-  const { write, begin, p, logs, main, sessions, install } = fixture(t);
-  install("1.0.0");
-  const start = async kind => {
-    let active;
-    await write(kind === "prefix" ? toolContext : context, new AbortController().signal, async (request, job) => {
-      active = await begin(job, kind);
-      active.save();
+it("uses only the two supported originals and refuses a project shadow or a contradictory pin", async t => {
+  const { settings, write, install, main } = fixture(t);
+  const project = join(cwd, CONFIG_DIR_NAME, "npm", "node_modules", "pi-claude-bridge");
+  t.after(() => rmSync(project, { recursive: true, force: true }));
+  async function refuse() {
+    let sent = 0;
+    await write(context, new AbortController().signal, async (request, job) => {
+      assert.equal(request, context);
+      assert.equal(job, undefined);
+      sent++;
       return answer;
+    });
+    assert.equal(sent, 1);
+    main();
+  }
+  for (const version of ["0.13.2", "0.13.3-beta.1", "0.13.5", "0.14.0", "1.0.0"]) {
+    install(version);
+    await refuse();
+  }
+  install("0.13.4");
+  settings.packages = ["npm:pi-claude-bridge@0.13.3"];
+  await refuse();
+  settings.packages = ["npm:pi-claude-bridge@0.13.4"];
+  mkdirSync(project, { recursive: true });
+  await refuse();
+});
+
+for (const tools of [false, true]) {
+  const source = tools ? toolContext : context;
+  const mode = tools ? "tool batch" : "reply";
+  it(`branches a ${mode} with either or both login records, without copying the parent`, async t => {
+    for (const version of ["0.13.3", "0.13.4"]) for (const [owner, org] of [[true, false], [false, true], [true, true]]) {
+      await t.test(`${version} owner=${owner} org=${org}`, async t => {
+        const { install, write, main, begin, logs, sessions, p } = fixture(t, randomUUID(), { owner, org, tools });
+        install(version);
+        let sent = 0;
+        await write(source, new AbortController().signal, async (request, job) => {
+          assert.equal(logs().length, 1);
+          assert(job);
+          sent++;
+          main();
+          const active = await begin(job, request);
+          active.save();
+          assert.equal(logs().length, 2);
+          recheck(cwd);
+          assert.equal(logs().length, 2);
+          await active.close();
+          return answer;
+        });
+        await tick();
+        assert.equal(sent, 1);
+        assert.equal(logs().length, 1);
+        assert.deepEqual(readdirSync(p.tickets), []);
+        for (const map of [sessions.known, sessions.loaded, sessions.states]) assert.equal(map.size, 1);
+        main();
+      });
+    }
+  });
+
+  it(`rejects ambiguous login, boundary and suffix changes before sending a ${mode}`, async t => {
+    const { write, records, p, put, parent, main } = fixture(t, randomUUID(), { tools });
+    const variants = [
+      r => { r[0].restricted = ["ldr"]; },
+      r => { r[0].sessionId = randomUUID(); },
+      r => { r[0].accountUuid = ""; },
+      r => { r[2].attachment.organizationUuid = randomUUID(); },
+      r => { r[2].attachment.renderedRole = "user"; },
+      r => { r[2].rendered = "extra"; },
+      r => { r[2].attachment.restricted = true; },
+      r => r.unshift(r[0]),
+      r => r.push(r.shift()),
+      r => r.push({ ...r[2], uuid: randomUUID(), parentUuid: r.at(-1).uuid }),
+      r => r.push({ ...r[2], uuid: randomUUID(), parentUuid: r.at(-1).uuid, attachment: { type: "date" } }),
+      r => r.push({ ...r[2], uuid: randomUUID(), parentUuid: r[1].uuid, attachment: { type: "file" } }),
+      r => { r[3].message.content = [block("replacement")]; },
+      ...(tools ? [r => r.pop(), r => { r[4].message.content = "unrelated"; },
+        r => { r[5].message.content[0].id = "other"; }] : []),
+    ];
+    for (const mutate of variants) {
+      const copy = structuredClone(records);
+      mutate(copy);
+      const path = p.log(parent.ccSessionId);
+      put(path, rows(copy));
+      let calls = 0;
+      await write(source, new AbortController().signal, async (request, job) => {
+        calls++;
+        assert.equal(request, source);
+        assert.equal(job, undefined, String(mutate));
+        return answer;
+      });
+      assert.equal(calls, 1);
+      assert.equal(readFileSync(path, "utf8"), rows(copy));
+      assert(!existsSync(p.tickets));
+      put(path, rows(records));
+      main();
+    }
+  });
+}
+
+it("waits for both settlement and the observed CLI close, including cancellation and concurrent writers", async t => {
+  const { write, begin, logs, main } = fixture(t);
+  const run = async cancel => {
+    const controller = new AbortController();
+    let active;
+    await write(context, controller.signal, async (request, job) => {
+      active = await begin(job, request);
+      active.save();
+      if (cancel) controller.abort();
+      return cancel ? { ...answer, stopReason: "aborted" } : answer;
     });
     return active;
   };
-  const pending = await Promise.all(["fork", "prefix", "direct"].map(start));
-  recheck(cwd);
-  assert.equal(logs().length, 6);
-  for (const job of pending.reverse()) await job.close();
+  const active = await Promise.all([run(true), run(false)]);
+  assert.equal(logs().length, 3);
+  await active[0].close();
+  assert.equal(logs().length, 2);
+  await active[1].close();
   assert.equal(logs().length, 1);
-  assert.deepEqual(readdirSync(p.tickets), []);
-  for (const map of [sessions.known, sessions.loaded, sessions.states]) assert.equal(map.size, 1);
   main();
 });
 
-it("waits for a cancelled child to close before reclaiming the unchanged writer copy", async t => {
-  const { write, begin, logs, main, p } = fixture(t);
-  for (const kind of ["fork", "prefix"]) {
+it("preserves ambiguous ownership, changes, interruptions, missing pointers and additional children", async t => {
+  const { write, sessions, p, begin, main } = fixture(t);
+  for (const condition of ["no pointer", "wrong slot", "wrong text", "later user", "foreign state", "two children", "parent resume", "other writer"]) {
+    let active, job;
     const controller = new AbortController();
-    let running;
-    await write(context, controller.signal, async (_, job) => {
-      running = await begin(job, kind);
-      controller.abort();
-      return { ...answer, stopReason: "aborted" };
-    });
-    assert.equal(logs().length, 3);
-    unlinkSync(p.log(running.target));
-    running.child.kill();
-    await running.closed;
-    await tick();
-    assert.equal(logs().length, 1);
-    main();
-  }
-});
-
-it("preserves ambiguous copies after a failed attempt with no saved pointer", async t => {
-  const { sessions, write, begin, main, p } = fixture(t);
-  for (const condition of ["target remains", "seed replaced", "copy changed"]) {
-    let job, running;
-    await write(context, new AbortController().signal, async (_, key) => {
+    await write(context, controller.signal, async (request, key) => {
       job = key;
-      running = await begin(job);
-      await running.close();
-      if (condition !== "target remains") unlinkSync(p.log(running.target));
-      if (condition === "seed replaced") sessions.states.set(job, { ...sessions.states.get(job) });
-      if (condition === "copy changed") writeFileSync(p.log(running.copy), "\n", { flag: "a" });
-      return { ...answer, stopReason: "error", errorMessage: "429 rate limit" };
+      active = await begin(job, request, { direct: condition === "parent resume" });
+      if (condition === "no pointer") controller.abort();
+      else active.save();
+      if (condition === "wrong slot") sessions.states.get(job).uuids[2] = randomUUID();
+      if (condition === "wrong text") {
+        const path = p.log(active.target);
+        writeFileSync(path, readFileSync(path, "utf8").replace("Index", "Different"));
+      }
+      if (condition === "later user") writeFileSync(p.log(active.target), rows([{ type: "user" }]), { flag: "a" });
+      if (condition === "foreign state") sessions.states.set("other", { ccSessionId: active.target });
+      if (condition === "other writer") sessions.writers.set(active.target, Promise.resolve());
+      if (condition === "two children") await once(spawn(process.execPath, ["-e", ""]), "close");
+      await active.close();
+      return controller.signal.aborted ? { ...answer, stopReason: "aborted" } : answer;
     });
     await tick();
     recheck(cwd);
-    assert(existsSync(p.log(running.copy)), condition);
-    assert.equal(existsSync(p.log(running.target)), condition === "target remains");
+    assert(existsSync(p.log(active.target)), condition);
+    assert(!existsSync(p.closed(job)), condition);
     assert(sessions.states.has(job));
-    assert(!existsSync(p.closed(job)));
     main();
   }
 });
 
-it("leaves unknown and active files alone and rechecks unchanged closed jobs after interruption", async t => {
-  const { sessions, write, begin, p, logs, main } = fixture(t);
-  let job, active;
-  await write(context, new AbortController().signal, async (_, key) => {
-    job = key;
-    active = await begin(key);
-    active.save();
-    writeFileSync(`${p.closed(job)}.lock`, "");
-    await active.close();
-    return answer;
-  });
-  await tick();
-  assert(existsSync(p.closed(job)));
-  unlinkSync(`${p.closed(job)}.lock`);
-  for (const map of [sessions.known, sessions.loaded, sessions.states]) map.delete(job);
-  sessions.states.set("other", { ccSessionId: active.target });
-  recheck(cwd);
-  assert.equal(logs().length, 3);
-  sessions.states.delete("other");
-  recheck(cwd);
-  assert.equal(logs().length, 1);
-  await write(context, new AbortController().signal, async (_, key) => {
-    job = key;
-    return answer;
-  });
-  assert(existsSync(p.start(job)));
-  recheck(cwd);
-  assert.equal(logs().length, 2);
-  main();
+it("only reclaims unchanged proven receipts, never old tickets, replaced files or new references", async t => {
+  const { write, begin, p, sessions, main, put } = fixture(t);
+  for (const condition of ["legacy", "replacement", "active", "unchanged"]) {
+    let active, job;
+    await write(context, new AbortController().signal, async (request, key) => {
+      job = key;
+      active = await begin(job, request);
+      active.save();
+      put(`${p.closed(job)}.lock`, "");
+      await active.close();
+      return answer;
+    });
+    await tick();
+    assert(existsSync(p.closed(job)));
+    unlinkSync(`${p.closed(job)}.lock`);
+    for (const map of [sessions.known, sessions.loaded, sessions.states]) map.delete(job);
+    if (condition === "active") sessions.states.set("other", { ccSessionId: active.target });
+    if (condition === "legacy") {
+      const receipt = JSON.parse(readFileSync(p.closed(job), "utf8"));
+      delete receipt.ticket.version;
+      put(p.start(job), receipt.ticket);
+      put(p.closed(job), receipt);
+    }
+    if (condition === "replacement") {
+      const path = p.log(active.target);
+      const bytes = readFileSync(path, "utf8");
+      unlinkSync(path);
+      put(path, bytes);
+    }
+    recheck(cwd);
+    assert.equal(existsSync(p.log(active.target)), condition !== "unchanged");
+    assert.equal(existsSync(p.pointer(job)), condition !== "unchanged");
+    main();
+  }
 });
+
+for (const tools of [false, true]) {
+  it(`checks the ${tools ? "tool" : "reply"} recording after Pi prepares auth and dispatches at most once`, async t => {
+    const { rawWrite, ctx, config, p, records, parent, put, main } = fixture(t, randomUUID(), { tools });
+    const source = tools ? toolContext : context;
+    const runtime = await ModelRuntime.create({ modelsPath: null, refreshOnCreate: false,
+      authPath: join(process.env.PI_CODING_AGENT_DIR, "synthetic.json") });
+    t.after(() => runtime.dispose());
+    const registry = new ModelRegistry(runtime);
+    const calls = [];
+    const stream = (_model, request, options) => {
+      calls.push({ request, job: options.sessionId, headers: options.headers });
+      const out = createAssistantMessageEventStream();
+      out.end({ ...answer, stopReason: "error", errorMessage: "provider error", usage: usage(9, 3) });
+      return out;
+    };
+    globalThis[Symbol.for("claude-bridge:activeStreamSimple")] = stream;
+    registry.registerProvider(id, { ...config, streamSimple: stream });
+    ctx.modelRegistry = registry;
+    const path = p.log(parent.ccSessionId);
+    for (const change of ["none", "file", "dirty", "digest", "abort", "auth error"]) {
+      const controller = new AbortController();
+      const gate = Promise.withResolvers();
+      const entered = Promise.withResolvers();
+      let prepared = 0;
+      runtime.getAuth = async () => {
+        prepared++;
+        entered.resolve();
+        await gate.promise;
+        if (change === "auth error") throw new Error("synthetic auth error");
+        return { auth: { apiKey: "not-used", headers: { "X-Test": "synthetic" } } };
+      };
+      calls.length = 0;
+      const pending = rawWrite(source, controller.signal, (request, job, transforms) =>
+        registry.streamSimple(ctx.model, request, { sessionId: job, ...transforms, signal: controller.signal }).result());
+      await entered.promise;
+      assert.equal(calls.length, 0);
+      if (change === "file") put(path, rows([...records, { type: "session-owner", restricted: ["ldr"] }]));
+      if (change === "dirty") parent.dirtyTail = true;
+      if (change === "digest") parent.digests[0] = hash("changed");
+      if (change === "abort") controller.abort();
+      gate.resolve();
+      const response = await pending;
+      if (change === "abort" || change === "auth error") {
+        assert.equal(calls.length, 0);
+        assert.equal(prepared, 1);
+        assert.equal(response.stopReason, change === "abort" ? "aborted" : "error");
+      } else {
+        assert.equal(calls.length, 1);
+        assert.equal(!!calls[0].job, change === "none", change);
+        assert.equal(prepared, change === "none" ? 1 : 2);
+        assert.equal(response.usage.input, 9);
+        assert.deepEqual(calls[0].headers, { "X-Test": "synthetic" });
+        if (change !== "none") assert.deepEqual(calls[0].request.messages.filter(m => m.role !== "system"), source.messages);
+      }
+      parent.dirtyTail = false;
+      parent.digests[0] = digest(input);
+      put(path, rows(records));
+      main();
+    }
+  });
+}

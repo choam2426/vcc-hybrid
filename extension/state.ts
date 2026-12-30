@@ -571,11 +571,12 @@ async function writerResponse(
   writer: StateWriter, context: Context, signal: AbortSignal, options: SimpleStreamOptions, bridge?: BridgeWriter,
 ): Promise<AssistantMessage> {
   try {
-    const send = (request: Context, sessionId?: string) => writer.modelRegistry.streamSimple(writer.model, request, {
+    const send: Parameters<BridgeWriter>[2] = (request, sessionId, transforms) => writer.modelRegistry.streamSimple(writer.model, request, {
       ...writer.retry,
       ...(writer.reasoning ? { reasoning: writer.reasoning } : {}),
       ...options,
       ...(sessionId ? { sessionId } : {}),
+      ...transforms,
       signal,
     }).result();
     return await untilAborted(bridge ? bridge(context, signal, send) : send(context), signal);

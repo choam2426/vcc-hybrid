@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { getCurrentSystemMessage, getCurrentTools, getSystemMessageText, type Context, type Message } from "@earendil-works/pi-ai";
+import { digest } from "./digest";
 
 export interface Mirror {
   ccSessionId: string;
@@ -86,7 +87,7 @@ function matchMessage(turn: Turn, payload: { role: string; content: unknown }) {
 /** Accept a linear, fully attributable recording. The writer may have one newer tool turn.
  * https://github.com/elidickinson/pi-claude-bridge/blob/d4d0d217/src/session-transcript.ts#L82-L155
  */
-export function copyHistory(context: Context, parent: Mirror, raw: string, copy: string, owner: string) {
+export function checkHistory(context: Context, parent: Mirror, raw: string) {
   const { messages } = context;
   const head = getCurrentSystemMessage(messages);
   const system = head ? getSystemMessageText(head) : context.systemPrompt ?? "";
@@ -99,9 +100,11 @@ export function copyHistory(context: Context, parent: Mirror, raw: string, copy:
   const n = parent.uuids.length;
   need(n >= 2 && n <= turns.length && parent.uuids.every(uuid) && new Set(parent.uuids).size === n);
   need(parent.cuttable.length === n && parent.cuttable.at(-1) === true && parent.cuttable.every(b => typeof b === "boolean"));
-  need(parent.digests.length === n && parent.digests.every(d => /^[a-f0-9]{64}$/.test(d)));
-  need(turns[0].role === "user" && turns[n - 1].role === "assistant");
+  const boundary = turns[n - 1];
+  need(turns[0].role === "user" && boundary.role === "assistant" && boundary.content.some(block =>
+    block.type === "text" && !["", "(no content)", "[Empty text removed]"].includes(block.text.trim())));
   checkCalls(turns);
+  need(parent.digests.length === n && parent.digests.every((d, i) => digest(turns[i]) === d));
   const current = turns[n];
   let request = context;
   if (current) {
@@ -113,20 +116,47 @@ export function copyHistory(context: Context, parent: Mirror, raw: string, copy:
     const joined = [{ type: "text" as const, text: text(current.content) }];
     request = { ...context, messages: messages.map(m => m === current ? { ...current, content: joined } : m) };
   }
-  const lines: string[] = [];
+  const seen = new Set<string>();
+  let owner = false, org = false;
+  const organizations = new Set<string>();
+  function scope(record: Record<string, unknown>) {
+    need(!("restricted" in record) && !("message" in record) &&
+      !Object.keys(record).some(key => key.startsWith("rendered")));
+    for (const key of ["organizationUuid", "orgUuid"]) {
+      if (!(key in record)) continue;
+      const value = record[key];
+      need(uuid(value));
+      organizations.add(value);
+      need(organizations.size === 1);
+    }
+  }
   let previous: string | null = null;
   let index = 0;
   for (const line of raw.split("\n")) {
     if (!line) continue;
     const row = JSON.parse(line);
+    if (row.type === "session-owner") {
+      need(index < n && !owner && !("uuid" in row) && !("parentUuid" in row) && !row.isSidechain);
+      need(row.sessionId === parent.ccSessionId && uuid(row.accountUuid));
+      scope(row);
+      owner = true;
+      continue;
+    }
     if (!row.uuid && (["queue-operation", "atis-latch", "cost-state", "last-prompt", "tools-used"].includes(row.type) ||
         (row.type === "mode" && row.mode === "normal"))) continue;
-    need(uuid(row.uuid) && row.parentUuid === previous && !row.isSidechain);
+    need(uuid(row.uuid) && !seen.has(row.uuid) && row.parentUuid === previous && !row.isSidechain);
+    seen.add(row.uuid);
     need(row.sessionId === parent.ccSessionId && row.cwd === parent.cwd);
     previous = row.uuid;
     if (row.type === "attachment") {
       const a = row.attachment;
-      need(index > 0 && ["environment", "model", "session_context", "date", "prompt_snapshot"].includes(a.type));
+      need(index > 0 && index < n);
+      if (a.type === "credential_org") {
+        need(!org);
+        scope(row);
+        scope(a);
+        org = true;
+      } else need(["environment", "model", "session_context", "date", "prompt_snapshot"].includes(a.type));
       if (a.type === "prompt_snapshot") {
         need(!system || a.systemPrompt.at(-1) === system);
         if (a.tools) {
@@ -140,18 +170,12 @@ export function copyHistory(context: Context, parent: Mirror, raw: string, copy:
         }
       }
     } else {
-      need(row.uuid === parent.uuids[index] && row.type === row.message.role && !row.isMeta);
+      need(index < n || (current && index < n + 2));
+      if (index < n) need(row.uuid === parent.uuids[index]);
+      need(row.type === row.message.role && !row.isMeta);
       matchMessage(turns[index++], row.message);
     }
-    row.sessionId = copy;
-    for (const key of ["uuid", "parentUuid", "turnAttributionKey"]) if (row[key] === parent.uuids[0]) row[key] = owner;
-    lines.push(JSON.stringify(row));
-    if (index === n) break;
   }
-  need(index === n);
-  const mirror: Mirror = {
-    ccSessionId: copy, model: parent.model, cwd: parent.cwd, promptDigest: parent.promptDigest,
-    digests: [...parent.digests], uuids: [owner, ...parent.uuids.slice(1)], cuttable: [...parent.cuttable], dirtyTail: true,
-  };
-  return { request, mirror, content: lines.join("\n") + "\n" };
+  need(index === n + (current ? 2 : 0));
+  return { request, slot: turns.length, instruction: instruction.content, prefixWrite: !!current, seen };
 }

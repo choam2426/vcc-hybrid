@@ -19,13 +19,6 @@ export function registry(): Registry | undefined {
   if (value?.states instanceof Map && value.known instanceof Set && value.loaded instanceof Set && value.writers instanceof Map) return value;
 }
 
-function supported(version: string): boolean {
-  const match = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.exec(version);
-  if (!match) return false;
-  const [, major, minor, patch] = match.map(Number);
-  return major > 0 || minor > 13 || (minor === 13 && patch >= 3);
-}
-
 /** Only the direct, bundled CLI has an observable lifetime. Never import the extension again.
  * https://github.com/elidickinson/pi-claude-bridge/blob/d4d0d217/src/index.ts#L2479-L2504
  */
@@ -48,7 +41,7 @@ export function installation(pi: ExtensionAPI, ctx: ExtensionContext, session: s
   const root = realpathSync(join(dir, location));
   const manifest = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
   if (!["npm:pi-claude-bridge", `npm:pi-claude-bridge@${manifest.version}`].includes(packages[0]) ||
-      manifest.name !== "pi-claude-bridge" || !supported(manifest.version) ||
+      manifest.name !== "pi-claude-bridge" || !["0.13.3", "0.13.4"].includes(manifest.version) ||
       manifest.repository?.url !== "git+https://github.com/elidickinson/pi-claude-bridge.git" ||
       JSON.stringify(manifest.pi?.extensions) !== '["./src/index.ts"]') return;
   const file = join(dir, "claude-bridge.json");
@@ -66,5 +59,5 @@ export function installation(pi: ExtensionAPI, ctx: ExtensionContext, session: s
   if (binaries.length !== 1) return;
   const binary = realpathSync(binaries[0]);
   if (!statSync(binary).isFile()) return;
-  return { sessions, binary };
+  return { sessions, binary, version: manifest.version as string };
 }
