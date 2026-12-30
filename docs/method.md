@@ -86,7 +86,7 @@ A request has a 600-second timeout and allows two retries on transient HTTP 429 
 
 An answer is taken as an index only if it has a line that starts with `- `; what comes before the first such line is left out. `NONE` leaves the index as it is. Any other answer fails the write, so it cannot replace an index. The coverage marker moves only when a write answered, and the next write reads again what a failed one did not record. Waiting ends on timeout or cancellation even if the provider ignores the abort signal.
 
-The writer does not see the agent's reasoning, only what was said and done.
+The separate request omits the agent's `thinking` blocks. A live request can include them, depending on how Pi and the provider convert the conversation.
 
 **Index length.** The writer gets a 32,000-unit limit for the entire replacement index. To allow for small overruns, the extension keeps up to 35,000 units after checking citations. Both limits count UTF-16 code units (JavaScript string length), including line breaks. If the index is longer, the extension drops whole items from the end. An item starts with `- ` at the beginning of a line and includes any continuation lines.
 
