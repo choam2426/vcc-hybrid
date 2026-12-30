@@ -368,10 +368,16 @@ it("checks the snapshot after the reply against the previous system and the curr
   assert.equal(plan.forkAt, h.records.at(-1).uuid);
   assert.equal(plan.slot, 2);
   assert.equal(h.parent.uuids.at(-1), h.records.at(-1).parentUuid);
+  const earlier = structuredClone(h.records);
+  const first = earlier.find(r => r.attachment?.type === "prompt_snapshot");
+  first.attachment.tools = structuredClone(earlier.at(-1).attachment.tools);
+  first.attachment.tools[0].schema.defer_loading = true;
+  assert.equal(check(earlier).forkAt, plan.forkAt);
   for (const mutate of [
     r => { r.at(-1).attachment.systemPrompt[0] = "other preset"; },
     r => { delete r.at(-1).attachment.tools; },
     r => { r.at(-1).attachment.tools[0].schema.input_schema = {}; },
+    r => { r.at(-1).attachment.tools[0].schema.defer_loading = true; },
     r => { r.at(-1).attachment.tools = []; },
     r => { r.at(-1).rendered = "extra"; },
     r => { r.at(-1).attachment.restricted = true; },

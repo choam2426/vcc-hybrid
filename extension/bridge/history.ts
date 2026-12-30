@@ -182,9 +182,13 @@ export function checkHistory(context: Context, parent: Mirror, raw: string) {
           need(a.tools.length === tools.length);
           for (const [i, tool] of tools.entries()) {
             const saved = a.tools[i];
-            need(saved.name === mcp(tool.name) && saved.description === tool.description &&
-              saved.schema.name === saved.name && saved.schema.description === tool.description &&
-              isDeepStrictEqual(saved.schema.input_schema, JSON.parse(JSON.stringify(tool.parameters))));
+            const name = mcp(tool.name);
+            const description = tool.description;
+            const input = JSON.parse(JSON.stringify(tool.parameters));
+            need(saved.name === name && saved.description === description);
+            if (index === n) need(isDeepStrictEqual(saved.schema, { name, description, input_schema: input }));
+            else need(saved.schema.name === name && saved.schema.description === description &&
+              isDeepStrictEqual(saved.schema.input_schema, input));
           }
         }
       }
