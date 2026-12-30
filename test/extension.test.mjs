@@ -316,21 +316,32 @@ describe("compaction", () => {
     assert.equal(compaction.details.hybridMemory.written.prefix, "matched");
   });
 
-  it("keeps the agent input unchanged and falls back when the writer labels an extension report", async () => {
-    const { manager } = session(1);
-    manager.appendCustomMessageEntry("build-report", "The worker finished", false);
-    appendTurns(manager, 1, 2);
-    const reg = registry(() => "- done");
-    const { handlers } = load();
-    const { ctx } = context(manager, reg);
-    const { messages } = handlers.context_with_system({ messages: manager.buildSessionProjection().messages }, ctx);
-    assert.equal(messages[2].content, "The worker finished");
-    const payload = { messages: convertToLlm(messages).map(({ role, content }) => ({ role, content })) };
-    handlers.before_provider_request({ type: "before_provider_request", payload }, ctx);
-    const { compaction } = await handlers.session_before_compact(compactEvent(manager, { customInstructions: "keep:1" }), ctx);
-    assert.equal(compaction.details.hybridMemory.written.reason, "prefix-differs");
-    assert.deepEqual(reg.calls.at(-1).input.newlyCompacted[2], { role: "extension", customType: "build-report", text: "The worker finished" });
-  });
+  for (const wrapped of [false, true]) {
+    it(`uses ${wrapped ? "a separate request for an agent-only wrapper" : "the live request for a plain report"} at compaction`, async () => {
+      const { manager } = session(1);
+      manager.appendCustomMessageEntry("build-report", "The worker finished", false);
+      appendTurns(manager, 1, 2);
+      const reg = registry(() => "- done");
+      const { handlers } = load();
+      const { ctx } = context(manager, reg);
+      const agent = structuredClone(manager.buildSessionProjection().messages);
+      if (wrapped) agent[2].content = "Notice: The worker finished. End.";
+      const { messages } = handlers.context_with_system({ messages: agent }, ctx);
+      const payload = { messages: convertToLlm(messages).map(({ role, content }) => ({ role, content })) };
+      handlers.before_provider_request({ type: "before_provider_request", payload }, ctx);
+      const { compaction } = await handlers.session_before_compact(compactEvent(manager, { customInstructions: "keep:1" }), ctx);
+      const { written } = compaction.details.hybridMemory;
+      assert.deepEqual(reg.calls.map(({ live }) => live), wrapped ? [true, false] : [true]);
+      assert.deepEqual(reg.calls[0].context.messages[2].content, [{ type: "text", text: "The worker finished" }]);
+      assert.ok(reg.calls[0].context.messages.at(-1).content.includes('[0,{"extension":"build-report"},2,4]'));
+      if (wrapped) {
+        assert.equal(written.reason, "prefix-differs");
+        assert.deepEqual(reg.calls[1].input.newlyCompacted[2], { role: "extension", customType: "build-report", text: "The worker finished" });
+      } else {
+        assert.deepEqual([written.request, written.prefix], ["live", "matched"]);
+      }
+    });
+  }
 
   it("sends the separate request when another extension rewrote the agent's last request", async () => {
     const { manager } = session(4);
@@ -630,7 +641,7 @@ describe("writing ahead", () => {
   });
 
   for (const wrapped of [false, true]) {
-    it(`uses the session report ahead even when ${wrapped ? "the agent has its own wrapper" : "only the writer labels it"}`, async () => {
+    it(`writes ahead with the session report ${wrapped ? "despite an agent-only wrapper" : "and a matching prefix"}`, async () => {
       const { manager } = session(4);
       manager.appendCustomMessageEntry("build", "Tests passed", true);
       const { handlers } = load();
@@ -651,12 +662,14 @@ describe("writing ahead", () => {
       assert.deepEqual(sent, [true]);
       assert.equal(reg.calls.length, 1);
       assert.deepEqual([record.text, record.coveredThrough, record.written.ahead], ["- Build passed", through, true]);
-      assert.ok(!("prefix" in record.written));
+      if (wrapped) assert.ok(!("prefix" in record.written));
+      else assert.equal(record.written.prefix, "matched");
       const branch = manager.getBranch().map(({ id }) => id);
       assert.ok(branch.slice(0, branch.indexOf(later) + 1).includes(compaction.firstKeptEntryId));
-      assert.deepEqual(reg.calls[0].context.messages.at(-3).content.map((part) => part.text), [
-        '[Extension report "build"; not from the user]\n', "Tests passed", "\n[End of extension report]",
-      ]);
+      const writerMessages = reg.calls[0].context.messages;
+      assert.deepEqual(writerMessages.at(-3).content, [{ type: "text", text: "Tests passed" }]);
+      assert.ok(writerMessages.at(-1).content.includes('[0,2,4,6,{"extension":"build"}]'));
+      assert.match(writerMessages.at(-1).content, /\[preceding assistant: #7, #8\]$/);
       assert.deepEqual(payload, original);
       assert.deepEqual(compaction.usage, usage(100, 10));
     });
