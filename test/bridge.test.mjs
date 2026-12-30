@@ -36,7 +36,10 @@ const suffix = [
   ...["a", "b"].map((toolCallId, i) => ({ role: "toolResult", toolCallId, toolName: "read", isError: i === 0,
     content: i ? [block("")] : [block("Failed"), block("[#5]")] })),
 ];
-const toolContext = { messages: [input, answer, ...suffix, instruction] };
+const parallelContext = { messages: [input, answer, ...suffix, instruction] };
+const toolContext = { messages: [input, answer, suffix[0],
+  { ...suffix[1], content: [suffix[1].content[0]] },
+  { ...suffix[2], isError: false, content: [block("Result"), block("[#5]")] }, instruction] };
 const rows = records => records.map(row => JSON.stringify(row) + "\n").join("");
 
 function history() {
@@ -64,17 +67,21 @@ function login({ parent, records }, { owner = true, org = true, tools = false } 
   if (tools) {
     const uuid = randomUUID();
     records.push({ type: "user", uuid, cwd, sessionId, parentUuid: parent.uuids[1],
-      message: { role: "user", content: suffix[0].content.map(b => b.text).join("\n") } },
-    { type: "assistant", uuid: randomUUID(), cwd, sessionId, parentUuid: uuid,
-      message: { role: "assistant", content: suffix[1].content.map(b => ({
-        type: "tool_use", id: b.id, name: "mcp__custom-tools__read", input: b.arguments,
-      })) } });
+      message: { role: "user", content: suffix[0].content.map(b => b.text).join("\n") } });
+    const calls = (tools === "single" ? toolContext : parallelContext).messages[3].content;
+    const messageId = randomUUID();
+    for (const group of tools === "split" ? calls.map(call => [call]) : [calls]) {
+      records.push({ type: "assistant", uuid: randomUUID(), cwd, sessionId, parentUuid: records.at(-1).uuid,
+        message: { role: "assistant", id: messageId, content: group.map(b => ({
+          type: "tool_use", id: b.id, name: "mcp__custom-tools__read", input: b.arguments,
+        })) } });
+    }
   }
 }
 
 it("checks the actual cut and preserves the approved input without rewriting its recording", () => {
   const h = history();
-  login(h, { tools: true });
+  login(h, { tools: "single" });
   const before = structuredClone({ toolContext, h });
   const { request, prefixWrite, slot } = checkHistory(toolContext, h.parent, rows(h.records));
   assert.equal(prefixWrite, true);
@@ -86,10 +93,11 @@ it("checks the actual cut and preserves the approved input without rewriting its
 
 it("refuses edits, exclusions, extra records, saved replacements, lossy blocks and repaired tool calls", () => {
   const { parent, records } = history();
-  login({ parent, records }, { tools: true, owner: false, org: false });
+  login({ parent, records }, { tools: "grouped", owner: false, org: false });
+  assert.doesNotThrow(() => checkHistory(parallelContext, parent, rows(records)));
   const changed = { ...records[0], message: { role: "user", content: "Task" } };
   const extra = { ...records[0], uuid: randomUUID(), type: "attachment", attachment: { type: "file" } };
-  const check = (messages = toolContext.messages, log = records) => assert.throws(() =>
+  const check = (messages = parallelContext.messages, log = records) => assert.throws(() =>
     checkHistory({ messages }, parent, rows(log)));
   check(undefined, [changed, records[1]]);
   check(undefined, [records[0], extra, { ...records[1], parentUuid: extra.uuid }]);
@@ -104,7 +112,7 @@ it("refuses edits, exclusions, extra records, saved replacements, lossy blocks a
     m => { [m[4], m[5]] = [m[5], m[4]]; },
     m => m.splice(4, 1),
   ]) {
-    const messages = structuredClone(toolContext.messages);
+    const messages = structuredClone(parallelContext.messages);
     mutate(messages);
     check(messages);
   }
@@ -175,26 +183,57 @@ function fixture(t, session = randomUUID(), shape) {
     assert.equal(seed.ccSessionId, parent.ccSessionId);
     assert.equal(seed.dirtyTail, true);
     assert.notEqual(seed.uuids, parent.uuids);
-    const prefix = request.messages.length > context.messages.length;
+    const prefix = shape?.tools === "single";
     const args = prefix ? [`--resume=${target}`] : [`--resume=${seed.ccSessionId}`, "--fork-session",
       `--resume-session-at=${seed.uuids.at(-1)}`, `--session-id=${target}`];
-    const uuid = randomUUID();
-    const instruction = request.messages.at(-1);
-    const log = records.map(row => ({ ...row, sessionId: target }));
-    log.push({ type: "user", uuid, cwd, sessionId: target, parentUuid: log.at(-1).uuid, message: instruction });
-    put(p.log(target), rows(log));
+    const boundary = records.findIndex(row => row.uuid === parent.uuids.at(-1));
+    const log = records.slice(0, boundary + 1).map(row => ({ ...row, sessionId: target }));
+    const append = (role, content) => log.push({ type: role, uuid: randomUUID(), sessionId: target, cwd,
+      parentUuid: log.at(-1).uuid, message: { role, content } });
+    if (prefix) {
+      const [next, call, result] = request.messages.slice(2, -1);
+      assert.deepEqual(next.content, [block("Next\n[preceding assistant: #2]\n[#3]")]);
+      assert.deepEqual([call, result], toolContext.messages.slice(3, -1));
+      append("user", next.content);
+      const [read] = call.content;
+      append("assistant", [{ type: "tool_use", name: `mcp__custom-tools__${read.name}`, id: read.id, input: read.arguments }]);
+      append("user", [{ type: "tool_result", tool_use_id: result.toolCallId, content: result.content.map(b => b.text).join("\n") }]);
+    }
+    append("user", request.messages.at(-1).content);
+    if (prefix) put(p.log(target), rows(log));
     const child = spawn(binary, ["-e", "process.stdin.resume()", "--", ...(command ?? (direct ? [`--resume=${parent.ccSessionId}`] : args))]);
     const closed = once(child, "close");
     await once(child, "spawn");
-    const save = () => {
-      const current = { ...seed, ccSessionId: target, dirtyTail: false,
-        uuids: [...parent.uuids, ...request.messages.slice(2, -1).map(() => randomUUID()), uuid],
-        digests: request.messages.map(digest) };
-      states.set(job, current);
-      put(p.pointer(job), { version: 1, ...current });
-    };
+    if (!prefix) put(p.log(target), rows(log));
     const close = async () => { child.stdin.end(); await closed; await tick(); };
-    return { target, save, close, child, closed };
+    const record = output => {
+      append("assistant", output.content);
+      put(p.log(target), rows(log));
+      const messages = [...request.messages, output];
+      const uuids = log.filter(row => row.message).map(row => row.uuid);
+      assert.equal(uuids.length, messages.length);
+      assert.equal(new Set(uuids).size, messages.length);
+      const current = { cwd, model: seed.model, promptDigest: seed.promptDigest, ccSessionId: target,
+        uuids, digests: messages.map(digest), cuttable: messages.map(m => m.stopReason !== "toolUse") };
+      states.set(job, { ...current, dirtyTail: false });
+      return { version: 1, ...current };
+    };
+    const saveEarly = () => put(p.pointer(job), record(answer));
+    const complete = async (output = answer) => {
+      const pointer = record(output);
+      const released = Promise.withResolvers();
+      sessions.writers.set(target, released.promise);
+      assert(!existsSync(p.pointer(job)));
+      await close();
+      assert(existsSync(p.log(target)));
+      put(p.pointer(job), pointer);
+      setImmediate(() => {
+        sessions.writers.delete(target);
+        released.resolve();
+      });
+      return output;
+    };
+    return { target, saveEarly, complete, close };
   };
   return { config, settings, install, manifest, ctx, sessions, write, rawWrite, p, begin, logs, main, parent, records, put };
 }
@@ -233,10 +272,8 @@ it("branches through turn_end, sends only the writer instruction and retries und
         unlinkSync(p.log(running.target));
         return { ...answer, stopReason: "error", errorMessage: "429 rate limit", usage: usage(10, 1) };
       }
-      running.save();
-      await running.close();
       options.signal.addEventListener("abort", () => done.resolve(), { once: true });
-      return assistant("- Task (#1)");
+      return await running.complete(assistant("- Task (#1)"));
     } catch (error) { done.reject(error); throw error; }
   } });
   handlers.turn_end({ outcome: "completed", message: answer }, ctx);
@@ -302,9 +339,24 @@ it("uses only the two supported originals and refuses a project shadow or a cont
   await refuse();
 });
 
-for (const tools of [false, true]) {
+it("sends split parallel calls once without a session, even with a common assistant message id", async t => {
+  const { install, write, main, p } = fixture(t, randomUUID(), { tools: "split" });
+  for (const version of ["0.13.3", "0.13.4"]) {
+    install(version);
+    const calls = [];
+    await write(parallelContext, new AbortController().signal, async (request, job) => {
+      calls.push({ request, job });
+      return answer;
+    });
+    assert.deepEqual(calls, [{ request: parallelContext, job: undefined }]);
+    assert(!existsSync(p.tickets));
+    main();
+  }
+});
+
+for (const tools of [false, "single"]) {
   const source = tools ? toolContext : context;
-  const mode = tools ? "tool batch" : "reply";
+  const mode = tools ? "single tool call in one row" : "reply";
   it(`branches a ${mode} with either or both login records, without copying the parent`, async t => {
     for (const version of ["0.13.3", "0.13.4"]) for (const [owner, org] of [[true, false], [false, true], [true, true]]) {
       await t.test(`${version} owner=${owner} org=${org}`, async t => {
@@ -317,12 +369,17 @@ for (const tools of [false, true]) {
           sent++;
           main();
           const active = await begin(job, request);
-          active.save();
           assert.equal(logs().length, 2);
+          if (tools) {
+            const log = readFileSync(p.log(active.target), "utf8").trim().split("\n").map(JSON.parse);
+            assert.deepEqual(log.slice(-3).map(r => r.message.content), [
+              [{ type: "tool_use", name: "mcp__custom-tools__read", id: "a", input: {} }],
+              [{ type: "tool_result", tool_use_id: "a", content: "Result\n[#5]" }], instruction.content,
+            ]);
+          }
           recheck(cwd);
           assert.equal(logs().length, 2);
-          await active.close();
-          return answer;
+          return active.complete();
         });
         await tick();
         assert.equal(sent, 1);
@@ -374,14 +431,14 @@ for (const tools of [false, true]) {
   });
 }
 
-it("waits for both settlement and the observed CLI close, including cancellation and concurrent writers", async t => {
+it("does not treat an early save as CLI close, including cancellation and concurrent writers", async t => {
   const { write, begin, logs, main } = fixture(t);
   const run = async cancel => {
     const controller = new AbortController();
     let active;
     await write(context, controller.signal, async (request, job) => {
       active = await begin(job, request);
-      active.save();
+      active.saveEarly();
       if (cancel) controller.abort();
       return cancel ? { ...answer, stopReason: "aborted" } : answer;
     });
@@ -405,7 +462,7 @@ it("preserves ambiguous ownership, changes, interruptions, missing pointers and 
       job = key;
       active = await begin(job, request, { direct: condition === "parent resume" });
       if (condition === "no pointer") controller.abort();
-      else active.save();
+      else active.saveEarly();
       if (condition === "wrong slot") sessions.states.get(job).uuids[2] = randomUUID();
       if (condition === "wrong text") {
         const path = p.log(active.target);
@@ -434,10 +491,8 @@ it("only reclaims unchanged proven receipts, never old tickets, replaced files o
     await write(context, new AbortController().signal, async (request, key) => {
       job = key;
       active = await begin(job, request);
-      active.save();
       put(`${p.closed(job)}.lock`, "");
-      await active.close();
-      return answer;
+      return active.complete();
     });
     await tick();
     assert(existsSync(p.closed(job)));
@@ -463,7 +518,7 @@ it("only reclaims unchanged proven receipts, never old tickets, replaced files o
   }
 });
 
-for (const tools of [false, true]) {
+for (const tools of [false, "single"]) {
   it(`checks the ${tools ? "tool" : "reply"} recording after Pi prepares auth and dispatches at most once`, async t => {
     const { rawWrite, ctx, config, p, records, parent, put, main } = fixture(t, randomUUID(), { tools });
     const source = tools ? toolContext : context;
