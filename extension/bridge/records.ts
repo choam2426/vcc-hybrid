@@ -2,24 +2,27 @@ import { createHash } from "node:crypto";
 import { lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, unlinkSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import { getAgentDir } from "@earendil-works/pi-coding-agent";
+import { digest } from "./digest";
 import { uuid, type Mirror } from "./history";
 import { registry, type Registry } from "./installation";
 
 interface Ticket {
+  version: 2;
   job: string;
   parent: string;
-  copy: string;
-  owner: string;
   cwd: string;
   project: string;
-  original: string;
+  slot: number;
+  instruction: string;
+  digest: string;
 }
 
 interface Receipt {
   ticket: Ticket;
   target: string;
-  copyOnly: boolean;
+  instructionId: string;
   files: string[];
 }
 
@@ -27,19 +30,29 @@ function create(path: string, content: string) {
   writeFileSync(path, content, { flag: "wx", mode: 0o600 });
 }
 
-function snapshot(path: string) {
+export function snapshot(path: string) {
   const s = lstatSync(path, { bigint: true });
   if (!s.isFile() || s.nlink !== 1n) throw new Error("Ambiguous Bridge file");
   return [s.dev, s.ino, s.ctimeNs, s.size, createHash("sha256").update(readFileSync(path)).digest("hex")].join(":");
 }
 
-function marked(path: string, session: string, owner: string) {
+const hash = (value: string) => createHash("sha256").update(value).digest("hex");
+
+function instructionId(path: string, target: string, expected: string) {
+  let found: string | undefined;
   for (const line of readFileSync(path, "utf8").split("\n")) {
     if (!line) continue;
     const row = JSON.parse(line);
-    if (row.uuid) return row.type === "user" && row.uuid === owner && row.sessionId === session;
+    if (row.type !== "user") continue;
+    if (found || row.sessionId !== target) return;
+    const content = row.message?.content;
+    const text = Array.isArray(content) && content.length === 1 && content[0].type === "text" ? content[0].text : content;
+    if (typeof text === "string" && hash(text) === expected) {
+      if (!uuid(row.uuid) || row.isMeta || row.isSidechain || row.message.role !== "user") return;
+      found = row.uuid;
+    }
   }
-  return false;
+  return found;
 }
 
 /** Claude's per-project directory and the Bridge's Pi-id pointer.
@@ -69,28 +82,23 @@ export function paths(cwd: string) {
 type Paths = ReturnType<typeof paths>;
 const absent = (path: string) => !lstatSync(path, { throwIfNoEntry: false });
 
-function evidence(p: Paths, sessions: Registry, ticket: Ticket, target: string, copyOnly: boolean) {
-  const { job, parent, copy, owner, cwd, project, original } = ticket;
-  if (project !== p.project || cwd !== p.cwd || ![job, parent, copy, owner, target].every(uuid) ||
-      new Set([job, parent, copy, owner]).size !== 4 || [parent, job, owner].includes(target)) return;
-  if (registry() !== sessions || sessions.writers.has(target) || sessions.writers.has(copy)) return;
-  for (const [key, state] of sessions.states) {
-    if (key !== job && [copy, target].includes(state.ccSessionId)) return;
-  }
-  const pointer = p.pointer(job);
-  const files = [p.log(copy)];
-  if (copyOnly) {
-    if (target === copy || !absent(pointer) || !absent(p.log(target))) return;
-  } else {
-    const saved = JSON.parse(readFileSync(pointer, "utf8"));
-    if (saved.version !== 1 || saved.cwd !== cwd || saved.ccSessionId !== target) return;
-    if (target !== copy) files.push(p.log(target));
-    files.push(pointer);
-  }
-  const stamps = files.map(snapshot);
-  if ((target !== copy && stamps[0] !== original) || !marked(p.log(copy), copy, owner) ||
-      (!copyOnly && !marked(p.log(target), target, owner))) return;
-  return { files, stamps };
+function evidence(p: Paths, sessions: Registry, ticket: Ticket, target: string, current?: Mirror) {
+  const { job, parent, cwd, project, slot } = ticket;
+  if (ticket.version !== 2 || project !== p.project || cwd !== p.cwd || ![job, parent, target].every(uuid) ||
+      new Set([job, parent, target]).size !== 3 || !Number.isSafeInteger(slot) || slot < 2) return;
+  if (registry() !== sessions || sessions.writers.has(target)) return;
+  if (current ? sessions.states.get(job) !== current : sessions.states.has(job) || sessions.loaded.has(job) || sessions.known.has(job)) return;
+  for (const [key, state] of sessions.states) if (key !== job && state.ccSessionId === target) return;
+  const paths = [p.log(target), p.pointer(job)];
+  const files = paths.map(snapshot);
+  const saved = JSON.parse(readFileSync(p.pointer(job), "utf8"));
+  if (saved.version !== 1 || saved.cwd !== cwd || saved.ccSessionId !== target) return;
+  if (current && (current.ccSessionId !== target || current.cwd !== cwd ||
+      !isDeepStrictEqual(saved.uuids, current.uuids) || !isDeepStrictEqual(saved.digests, current.digests))) return;
+  if (!Array.isArray(saved.uuids) || !Array.isArray(saved.digests) || saved.digests[slot] !== ticket.digest) return;
+  const id = instructionId(p.log(target), target, ticket.instruction);
+  if (!id || saved.uuids[slot] !== id || saved.uuids.indexOf(id) !== slot) return;
+  return { paths, files, id };
 }
 
 function reclaim(p: Paths, sessions: Registry, job: string, current?: Mirror) {
@@ -98,12 +106,11 @@ function reclaim(p: Paths, sessions: Registry, job: string, current?: Mirror) {
   const lock = `${closed}.lock`;
   create(lock, "");
   try {
-    const { ticket, target, copyOnly, files }: Receipt = JSON.parse(readFileSync(closed, "utf8"));
+    const { ticket, target, instructionId, files }: Receipt = JSON.parse(readFileSync(closed, "utf8"));
     if (ticket.job !== job || JSON.stringify(ticket) !== readFileSync(p.start(job), "utf8")) return;
-    if (current ? sessions.states.get(job) !== current : sessions.states.has(job) || sessions.loaded.has(job) || sessions.known.has(job)) return;
-    const proof = evidence(p, sessions, ticket, target, copyOnly);
-    if (!proof || JSON.stringify(proof.stamps) !== JSON.stringify(files)) return;
-    for (const file of [...proof.files, p.start(job), closed]) unlinkSync(file);
+    const proof = evidence(p, sessions, ticket, target, current);
+    if (!proof || proof.id !== instructionId || !isDeepStrictEqual(proof.files, files)) return;
+    for (const file of [...proof.paths, p.start(job), closed]) unlinkSync(file);
     if (current) {
       sessions.states.delete(job);
       sessions.loaded.delete(job);
@@ -128,19 +135,20 @@ export function recheck(cwd: string) {
   } catch {}
 }
 
-export function reserve(p: Paths, sessions: Registry, job: string, parent: string, seed: Mirror, content: string) {
-  const copy = seed.ccSessionId;
-  const owner = seed.uuids[0];
+export function reserve(p: Paths, sessions: Registry, job: string, seed: Mirror,
+  plan: { prefixWrite: boolean; forkAt: string; slot: number; instruction: string; seen: Set<string> }) {
+  const parent = seed.ccSessionId;
   const before = new Set(readdirSync(p.project));
   if (!absent(p.pointer(job)) || sessions.states.has(job) || sessions.known.has(job) || sessions.loaded.has(job) ||
-      sessions.writers.has(copy) || [...sessions.states.values()].some(s => s.ccSessionId === copy)) return;
+      sessions.writers.has(parent) || job === parent) return;
+  const ticket: Ticket = { version: 2, job, parent, cwd: p.cwd, project: p.project, slot: plan.slot,
+    instruction: hash(plan.instruction), digest: digest({ role: "user", content: plan.instruction, timestamp: 0 }) };
   mkdirSync(p.tickets, { recursive: true, mode: 0o700 });
-  create(p.log(copy), content);
-  const ticket: Ticket = { job, parent, copy, owner, cwd: p.cwd, project: p.project, original: snapshot(p.log(copy)) };
   create(p.start(job), JSON.stringify(ticket));
   sessions.states.set(job, seed);
   sessions.loaded.add(job);
   sessions.known.add(job);
+  let inline: string | undefined;
   return {
     target(args: string[]) {
       const flag = (key: string) => {
@@ -151,20 +159,22 @@ export function reserve(p: Paths, sessions: Registry, job: string, parent: strin
       const resume = flag("--resume");
       const id = flag("--session-id");
       const at = flag("--resume-session-at");
-      const fork = args.includes("--fork-session");
-      const target = fork ? id : resume;
-      if (!uuid(target) || target === parent || before.has(`${target}.jsonl`)) return;
-      if (fork ? resume !== copy || at !== seed.uuids.at(-1) || target === copy : id || at || !marked(p.log(target), target, owner)) return;
+      const forks = args.filter(arg => arg === "--fork-session" || arg.startsWith("--fork-session="));
+      const target = plan.prefixWrite ? resume : id;
+      if (!uuid(target) || target === parent || target === job || before.has(`${target}.jsonl`)) return;
+      if (plan.prefixWrite) {
+        if (forks.length || id !== undefined || at !== undefined) return;
+        inline = instructionId(p.log(target), target, ticket.instruction);
+        if (!inline) return;
+      } else if (forks.length !== 1 || forks[0] !== "--fork-session" || resume !== parent || at !== plan.forkAt) return;
       return target;
     },
-    finish(target: string, failed: boolean) {
+    finish(target: string) {
       const current = sessions.states.get(job);
-      if (!current) return;
-      const copyOnly = absent(p.pointer(job));
-      if (copyOnly ? !failed || current !== seed : current.ccSessionId !== target) return;
-      const proof = evidence(p, sessions, ticket, target, copyOnly);
-      if (!proof) return;
-      create(p.closed(job), JSON.stringify({ ticket, target, copyOnly, files: proof.stamps } satisfies Receipt));
+      if (!current || current === seed) return;
+      const proof = evidence(p, sessions, ticket, target, current);
+      if (!proof || plan.seen.has(proof.id) || (plan.prefixWrite && proof.id !== inline)) return;
+      create(p.closed(job), JSON.stringify({ ticket, target, instructionId: proof.id, files: proof.files } satisfies Receipt));
       reclaim(p, sessions, job, current);
     },
   };
