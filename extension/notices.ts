@@ -6,6 +6,7 @@ export function isViewOnly(details: unknown): boolean {
 }
 
 type Source = number | "summary" | { extension: string };
+const loneSurrogate = /\p{Surrogate}/u;
 const marker = /\[\s*(?:#\d+\]|preceding assistant:|(?:end of )?extension report\b|context manager\]|state index\]|user\]|extension\])|source order for the preceding|\{\s*"extension"\s*:/i;
 
 function sourceOrder(original: AgentMessage[], numbered: AgentMessage[], numbers: MessageNumbers): Source[] | undefined {
@@ -18,11 +19,13 @@ function sourceOrder(original: AgentMessage[], numbered: AgentMessage[], numbers
     if (message.role === "bashExecution" && !message.excludeFromContext) return undefined;
     if (message.role !== "user" && message.role !== "custom") continue;
     const { content } = message;
-    const text = typeof content === "string" ? content :
-      content.every((part) => part.type === "text") ? content.map((part) => part.text).join("") : undefined;
-    if (!text?.trim() || marker.test(text)) return undefined;
+    const parts = typeof content === "string" ? [content] :
+      content.every((part) => part.type === "text") ? content.map((part) => part.text) : undefined;
+    if (!parts || parts.some((part) => loneSurrogate.test(part))) return undefined;
+    const text = parts.join("");
+    if (!text.trim() || marker.test(text)) return undefined;
     if (message.role === "custom") {
-      if (!message.customType.trim() || marker.test(message.customType)) return undefined;
+      if (!message.customType.trim() || loneSurrogate.test(message.customType) || marker.test(message.customType)) return undefined;
       order.push({ extension: message.customType });
     } else {
       const ref = numbers.of(message);
