@@ -524,7 +524,7 @@ for (const tools of [false, "single"]) {
     const source = tools ? toolContext : context;
     const runtime = await ModelRuntime.create({ modelsPath: null, refreshOnCreate: false,
       authPath: join(process.env.PI_CODING_AGENT_DIR, "synthetic.json") });
-    t.after(() => runtime.dispose());
+    t.after(() => runtime.dispose?.());
     const registry = new ModelRegistry(runtime);
     const calls = [];
     const stream = (_model, request, options) => {
