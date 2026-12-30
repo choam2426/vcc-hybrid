@@ -547,6 +547,41 @@ describe("writeIndex ahead of the compaction", () => {
     assert.deepEqual(spent, usage(100, 10));
   });
 
+  it("distinguishes missing evidence, comparison errors and observed differences across payload reports", async () => {
+    const { manager } = session(3);
+    const match = { messages: [] };
+    const different = { tools: [{ name: "other" }] };
+    const unreadable = { tools: [1n] };
+    for (const [reports, prefix] of [
+      [[], "unverified"], [[match], "matched"], [[unreadable], "unverified"],
+      [[unreadable, match], "unverified"], [[match, unreadable], "unverified"],
+      [[different, match], undefined], [[match, different], undefined],
+    ]) {
+      const reg = registry(({ options }) => {
+        for (const payload of reports) options.onPayload(payload);
+        options.signal.throwIfAborted();
+        return "- x";
+      }, { reportPayload: false });
+      const { record } = await ahead(manager, reg, { live: { ...liveRequest, lastPayload: match } });
+      assert.equal(record.status, "ready");
+      assert.equal(record.written.prefix, prefix);
+      assert.equal(reg.calls[0].options.signal.aborted, true);
+    }
+  });
+
+  it("reports only the successful attempt's prefix after a rate limit", async () => {
+    const { manager } = session(3);
+    const reg = registry(({ options }, attempt) => {
+      options.onPayload(attempt === 1 ? { tools: [{ name: "other" }] } : { messages: [] });
+      options.signal.throwIfAborted();
+      if (attempt === 1) throw new Error("429 Too Many Requests");
+      return "- x";
+    }, { reportPayload: false });
+    const { record } = await ahead(manager, reg, { live: { ...liveRequest, lastPayload: { messages: [] } } });
+    assert.equal(reg.calls.length, 2);
+    assert.equal(record.written.prefix, "matched");
+  });
+
   it("skips Bridge branching only when the instruction carries the old index or missed messages", async () => {
     for (const kind of ["first", "shown", "embedded", "missed"]) {
       const { manager, ids } = session(3);

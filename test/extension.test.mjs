@@ -535,16 +535,25 @@ describe("writer tool declarations", () => {
     assert.equal((await compact()).details.hybridMemory.written.ahead, true);
   });
 
-  it("aborts on an observed tool mismatch and never sends a separate request ahead", async () => {
-    const { handlers, manager, activeTools, ahead, compact, reg } = setup(true);
-    startRun(handlers, manager, activeTools, hidden);
-    handlers.before_provider_request({ payload: { tools: [tool("other")] } });
-    ahead();
-    const { written } = (await compact()).details.hybridMemory;
-    assert.deepEqual(reg.calls.map((call) => call.live), [true, true, false]);
-    assert.deepEqual([written.request, written.reason, written.notAhead], ["separate", "prefix-differs", "failed"]);
-    assert.equal(written.prefix, undefined);
-  });
+  for (const background of [true, false]) {
+    it(`${background ? "writes ahead" : "falls back at compaction"} on an observed tool mismatch`, async () => {
+      const sent = [];
+      const { handlers, manager, activeTools, ahead, compact, reg } = setup(true, ({ live }) => {
+        sent.push(live);
+        return "- done";
+      });
+      startRun(handlers, manager, activeTools, hidden);
+      handlers.before_provider_request({ payload: { tools: [tool("other")] } });
+      if (background) ahead();
+      const compaction = await compact();
+      const { written } = compaction.details.hybridMemory;
+      assert.deepEqual(sent, [background]);
+      assert.deepEqual(reg.calls.map((call) => call.live), background ? [true] : [true, false]);
+      assert.deepEqual([written.request, written.reason, !!written.ahead], background ? ["live", undefined, true] : ["separate", "prefix-differs", false]);
+      assert.ok(!("prefix" in written));
+      assert.deepEqual(compaction.usage, usage(100, 10));
+    });
+  }
 });
 
 describe("writing ahead", () => {
@@ -618,6 +627,63 @@ describe("writing ahead", () => {
     assert.match(compaction.summary, /subject3/);
     assert.doesNotMatch(compaction.summary, /subject4/);
     assert.match(notes[0].message, /kept .+ turns, ~[\d.]+k? tok; state index ready \(1 line\), written ahead/);
+  });
+
+  for (const wrapped of [false, true]) {
+    it(`uses the session report ahead even when ${wrapped ? "the agent has its own wrapper" : "only the writer labels it"}`, async () => {
+      const { manager } = session(4);
+      manager.appendCustomMessageEntry("build", "Tests passed", true);
+      const { handlers } = load();
+      const sent = [];
+      const reg = registry((call) => { sent.push(call.live); return "- Build passed"; });
+      const { ctx } = context(manager, reg, at(354_000));
+      const agent = structuredClone(manager.buildSessionProjection().messages);
+      if (wrapped) agent.at(-1).content = "Automated notice: Tests passed. End of notice.";
+      const { messages } = handlers.context_with_system({ messages: agent }, ctx);
+      const payload = { messages: convertToLlm(messages).map(({ role, content }) => ({ role, content })) };
+      const original = structuredClone(payload);
+      handlers.before_provider_request({ payload });
+      const through = manager.appendMessage(assistant("working"));
+      handlers.turn_end(turnEnd(), ctx);
+      const [later] = appendTurns(manager, 4, 1);
+      const { compaction } = await handlers.session_before_compact(compactEvent(manager, nearThreshold), ctx);
+      const record = compaction.details.hybridMemory;
+      assert.deepEqual(sent, [true]);
+      assert.equal(reg.calls.length, 1);
+      assert.deepEqual([record.text, record.coveredThrough, record.written.ahead], ["- Build passed", through, true]);
+      assert.ok(!("prefix" in record.written));
+      const branch = manager.getBranch().map(({ id }) => id);
+      assert.ok(branch.slice(0, branch.indexOf(later) + 1).includes(compaction.firstKeptEntryId));
+      assert.deepEqual(reg.calls[0].context.messages.at(-3).content.map((part) => part.text), [
+        '[Extension report "build"; not from the user]\n', "Tests passed", "\n[End of extension report]",
+      ]);
+      assert.deepEqual(payload, original);
+      assert.deepEqual(compaction.usage, usage(100, 10));
+    });
+  }
+
+  it("uses session edits, not request-only masking, and counts an unsuccessful background response", async () => {
+    const { manager, ids } = session(4);
+    manager.appendContextEdit(ids[0], { content: "replacement" });
+    manager.appendContextEdit(ids[1], null);
+    manager.appendCustomMessageEntry("panel", "view only", true, { viewOnly: true });
+    const { handlers } = load();
+    const sent = [];
+    const reg = registry(({ live }) => {
+      sent.push(live);
+      return live ? { ...assistant("no index"), usage: usage(52, 7) } : "- recovered";
+    });
+    const { ctx } = context(manager, reg, at(354_000));
+    handlers.before_provider_request({ payload: { messages: [{ role: "user", content: "masked" }] } });
+    handlers.turn_end(turnEnd(), ctx);
+    const { compaction } = await handlers.session_before_compact(compactEvent(manager, nearThreshold), ctx);
+    const { written } = compaction.details.hybridMemory;
+    assert.deepEqual(sent, [true, false]);
+    const input = JSON.stringify(reg.calls[0].context.messages);
+    assert.match(input, /replacement/);
+    assert.doesNotMatch(input, /masked|view only|turn 0 question|turn 0 answer/);
+    assert.deepEqual([written.notAhead, written.request, written.reason], ["failed", "separate", "no-room"]);
+    assert.deepEqual([compaction.usage.input, compaction.usage.output], [152, 17]);
   });
 
   it("makes the compaction wait for a write that is still running", async () => {

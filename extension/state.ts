@@ -288,10 +288,10 @@ export async function writeIndex(input: IndexInput, writer: StateWriter, signal:
             const indexShown = stateInSummary(input.branchEntries, previous);
             const prompt = liveIndexPrompt({ index: text, indexShown, boundary, missing, focus: input.focus, ahead });
             const bridge = ahead && (!text || indexShown) && !missing.length ? input.live.bridge : undefined;
-            const result = await requestLive(writer, input.live, liveContext(input.session, prompt), signal, spend, bridge);
+            const result = await requestLive(writer, input.live, liveContext(input.session, prompt), signal, spend, ahead, bridge);
             lines = indexLines(result.answer);
             written.request = "live";
-            written.prefix = result.prefix;
+            if (result.prefix) written.prefix = result.prefix;
           } catch (error) {
             signal.throwIfAborted();
             if (!(error instanceof StateError) || ahead || FINAL_FAILURES.has(error.reason)) throw error;
@@ -491,40 +491,41 @@ function modelLimit(error: unknown): ModelLimit | undefined {
   return undefined;
 }
 
-/**
- * Sends the live conversation the way the agent does, so the provider can read
- * the session's cache. Fails with `prefix-differs` before sending when the
- * request does not extend the agent's last one. The request is always aborted
- * at the end: a provider that paused on a tool call would otherwise keep it open.
- */
 async function requestLive(
   writer: StateWriter,
   live: LiveRequest,
   context: Context,
   signal: AbortSignal,
   spend: (usage: Usage) => void,
+  ahead: boolean,
   bridge?: BridgeWriter,
-): Promise<{ answer: string; prefix: "matched" | "unverified" }> {
+): Promise<{ answer: string; prefix: WriteRecord["prefix"] }> {
   const own = new AbortController();
-  let matched = false;
+  let observation: WriteRecord["prefix"] | "different";
   try {
     const options: SimpleStreamOptions = {
       ...live.options,
       disableContinuation: true,
       onPayload: (payload) => {
-        if (live.lastPayload === undefined) return undefined;
-        matched = extendsPayload(live.lastPayload, payload);
-        if (!matched) own.abort();
+        if (live.lastPayload === undefined || observation === "different") return undefined;
+        try {
+          if (extendsPayload(live.lastPayload, payload)) observation ??= "matched";
+          else observation = "different";
+        } catch (error) {
+          if (!ahead) throw error;
+          observation = "unverified";
+        }
+        if (!ahead && observation === "different") own.abort();
         return undefined;
       },
     };
     const answer = await requestState(writer, context, AbortSignal.any([signal, own.signal]), spend, (source) => {
       const projected = withVisibleTools(source, live.tools);
       if (!projected) throw new StateError("prefix-differs");
-      matched = false;
+      observation = undefined;
       return { context: projected, options, bridge };
     });
-    return { answer, prefix: matched ? "matched" : "unverified" };
+    return { answer, prefix: observation === "different" ? undefined : observation ?? "unverified" };
   } catch (error) {
     signal.throwIfAborted();
     if (own.signal.aborted) throw new StateError("prefix-differs");
