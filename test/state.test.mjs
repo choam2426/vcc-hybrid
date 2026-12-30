@@ -195,14 +195,25 @@ describe("addState", () => {
     assert.notEqual(reg.calls[0].context.systemPrompt, stateIndexPrompt);
   });
 
-  it("cuts an over-budget answer at a line end", async () => {
+  it("keeps complete indexes through 35000 UTF-16 units after checking citations", async () => {
+    for (const [size, extra] of [[32_001, ""], [35_000, ""], [35_000, "\n- Later (#3)"]]) {
+      const { manager, ids } = session(2);
+      const approval = "\n- deploy() — 운영 배포는 별도 승인 필요 (#2, #3)";
+      const index = "- Release 📦 — Monday (#0, #1)\n- Notes: ".padEnd(size - approval.length, "가") + approval;
+      const answer = index.replace("(#2, #3)", "(refs 2, 3, #999)") + extra;
+      const result = await compact(manager, ids[2], registry(() => answer));
+      assert.equal(result.details.hybridMemory.text, index);
+      assert.ok(manager.getBranch().at(-1).summary.endsWith(index));
+    }
+  });
+
+  it("drops a whole trailing item if its continuation or citation would cross the storage limit", async () => {
     const { manager, ids } = session(2);
-    const line = `- ${"y".repeat(98)}`;
-    const answer = Array.from({ length: 400 }, () => line).join("\n");
+    const kept = "- Release — move to Monday (#0, #1)";
+    const approval = "\n  only after approval (#2, #3)";
+    const answer = `${kept}\n- deploy() 📦`.padEnd(35_001 - approval.length, "가") + approval;
     const result = await compact(manager, ids[2], registry(() => answer));
-    const text = result.details.hybridMemory.text;
-    assert.ok(text.length <= 32_000);
-    assert.ok(text.split("\n").every((l) => l === line));
+    assert.deepEqual(memory(result), { status: "ready", text: kept, coveredThrough: ids[1] });
   });
 
   it("does not take an answer without an index line for an index, and reads those messages again next time", async () => {
@@ -395,6 +406,22 @@ describe("addState with the live conversation", () => {
     assert.match(messages.at(-1).content, /cite both the proposal and the decision/);
     assert.deepEqual(memory(result), { status: "ready", text: "- subject0 — decided (#0)", coveredThrough: ids[3] });
     assert.equal(result.details.hybridMemory.written.request, "live");
+  });
+
+  it("keeps the previous index and coverage without another request if the first item alone is too long", async () => {
+    const { manager, ids } = session(2);
+    const previous = "- Staging only (#0, #1)";
+    await compact(manager, ids[2], registry(() => previous));
+    const later = appendTurns(manager, 2, 1);
+    const first = "- Release — ".padEnd(34_992, "가") + " (#2, #3)";
+    assert.equal(first.length, 35_001);
+    const reg = registry(() => `${first}\n- Small item (#4)`);
+    const failed = await live(manager, later[0], reg);
+
+    assert.equal(reg.calls.length, 1);
+    assert.equal(reg.calls[0].live, true);
+    assert.deepEqual(failed.usage, usage(100, 10));
+    assert.deepEqual(memory(failed), { status: "failed", reason: "model-response", text: previous, coveredThrough: ids[1] });
   });
 
   it("points at the current index at the end of the summary, and numbers the conversation", async () => {

@@ -23,8 +23,7 @@ import { forLiveWriter, isViewOnly } from "./notices";
 import { checkCitations, isNumberBlock, resolveQuotes } from "./refs";
 
 export const STATE_HEADING = "[State Index]";
-const BUDGET_TOKENS = 8000;
-const CHARS_PER_TOKEN = 4;
+const MAX_STORED_INDEX_UNITS = 35_000;
 const REQUEST_TIMEOUT_MS = 600_000;
 const MAX_RATE_LIMIT_RETRIES = 2;
 
@@ -311,7 +310,7 @@ export async function writeIndex(input: IndexInput, writer: StateWriter, signal:
         checked.dropped += quoted.dropped;
         if (checked.dropped) written.dropped = checked.dropped;
         if (checked.wide) written.wide = checked.wide;
-        text = fitToBudget(checked.text, BUDGET_TOKENS);
+        text = fitToStorageLimit(checked.text);
       }
     }
     coveredThrough = lastRead?.id ?? coveredThrough;
@@ -475,11 +474,11 @@ function messageText(message: { content: unknown }): string {
   }).join("\n");
 }
 
-function fitToBudget(text: string, budgetTokens: number): string {
-  const limit = budgetTokens * CHARS_PER_TOKEN;
-  if (text.length <= limit) return text;
-  const lineEnd = text.lastIndexOf("\n", limit);
-  return text.slice(0, lineEnd > 0 ? lineEnd : limit);
+function fitToStorageLimit(text: string): string {
+  if (text.length <= MAX_STORED_INDEX_UNITS) return text;
+  const nextItem = text.lastIndexOf("\n- ", MAX_STORED_INDEX_UNITS);
+  if (nextItem < 0) throw new StateError("model-response");
+  return text.slice(0, nextItem);
 }
 
 function modelLimit(error: unknown): ModelLimit | undefined {

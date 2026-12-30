@@ -5,7 +5,7 @@
 ## One compaction
 
 1. The compactor selects the boundary and summarizes the older messages without calling a model. Smart tail retention is on. The summary labels extension reports separately from user messages, leaves out view-only reports and does not track commands.
-2. The writer rewrites the index, one line per topic, with source message numbers (`#N`) and a 32,000-character budget (about 8K tokens). Each line states its subject as of the latest message and may cite messages that stay in the context. When a decision depends on a proposal, the writer is asked to cite both sources together and record the agreed scope, conditions and stated rationale. It preserves standing decisions and constraints, plus objectives, verified changes and dead ends when supported by the sources, and records a plan as what was planned at the cited message. Text after `/compact` other than `keep:N` becomes the writer's focus. The writer gets one of two requests, described under [The writer's request](#the-writers-request).
+2. The writer rewrites the index, one line per topic, with source message numbers (`#N`). Both requests ask for a [complete index within 32,000 UTF-16 code units](#writer-model-and-limits), with standing decisions, approval conditions and their sources first. Each line states its subject as of the latest message and may cite messages that stay in the context. When a decision depends on a proposal, the writer is asked to cite both sources together and record the agreed scope, conditions and stated rationale. It preserves standing decisions and constraints, plus objectives, verified changes and dead ends when supported by the sources, and records a plan as what was planned at the cited message. Text after `/compact` other than `keep:N` becomes the writer's focus. The writer gets one of two requests, described under [The writer's request](#the-writers-request).
 3. Code checks the citations. A quotation in a citation list, `(#12, "words copied from a message")`, is replaced with the number of the message that contains those words, or removed when none does. If the same words appear in an extension report in the writer input, the code drops the quotation rather than attributing it to a numbered message. A parenthesized list made only of message numbers is rewritten to `(#1, #4~#6)`, including lists written as `(refs 1, 4~6)`. Numbers that are not messages of the session are removed, and a list left empty is dropped. Numbers elsewhere in a line are not touched.
 4. Pi stores the result with the compaction entry. `details.hybridMemory.written` records the model that answered, the time the requests took, which request answered and why the live conversation was not used, and how many citations were removed or span more than five messages. The index ends the compaction summary, under `[State Index]`, so the session file holds the summary and the index the model reads. When the write fails or no session model is selected, the previous index ends the new summary instead. Before pi-vcc builds the next summary from this one, the extension removes the index, which the next one replaces. The model can use both before deciding whether to recall the source.
 
@@ -84,6 +84,12 @@ An answer is taken as an index only if it has a line that starts with `- `; what
 
 The writer does not see the agent's reasoning, only what was said and done.
 
+**Index length.** The writer gets a 32,000-unit limit for the entire replacement index. To allow for small overruns, the extension keeps up to 35,000 units after checking citations. Both limits count UTF-16 code units (JavaScript string length), including line breaks. If the index is longer, the extension drops whole items from the end. An item starts with `- ` at the beginning of a line and includes any continuation lines.
+
+If even the first item exceeds 35,000 units, the write fails with `model-response`. The extension keeps the previous index and coverage marker rather than saving a fragment or skipping ahead to shorter items. There is no extra request for length alone. The usual [background retry](#background-compact) still applies.
+
+The provider reports usage for the response, not a token count for the text that survives citation checks and trimming. The same number of characters can take very different numbers of tokens in English, Korean and code. Without a reliable count for the saved index, the extension uses string length directly rather than converting it to tokens.
+
 ## Failure handling and notifications
 
 | Event | Result |
@@ -92,10 +98,10 @@ The writer does not see the agent's reasoning, only what was said and done.
 | Nothing or too little to compact | On overflow or retry, defer to Pi, with the same effect on the previous index; otherwise warn and cancel. |
 | User aborts | Cancel compaction. |
 | No session model is selected | Compact with the `pi-vcc` summary only and warn. |
-| Live-conversation request cannot be used or fails at compaction | Send the separate request, and record the reason. |
+| Live-conversation request is unavailable or fails before citation checks at compaction | Send the [separate request](#the-writers-request) and record the reason, except on timeout or exhausted quota. |
 | Live-conversation request cannot be used or fails during background compact | If no retry succeeds, write the index at compaction. |
 | Index update fails | Keep the previous index and coverage marker and warn. |
-| Compaction succeeds | Report retained turns, index status and size, and removed citations if any. |
+| Compaction succeeds | Report retained turns and their estimated tokens, index status and line count, and removed citations if any. |
 | `vcc_hybrid_recall` is not an active tool, as in a subagent with a tool allowlist | Leave the recall note out of the summary. |
 | `/pi-vcc` is registered separately | Warn at session start. Uninstall the separate package. |
 | `vccHybrid` settings are present | Warn at session start that they are not used. |
