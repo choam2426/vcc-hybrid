@@ -1,5 +1,5 @@
 import type { AgentMessage } from "@earendil-works/pi-agent-core";
-import { withNumbers, type MessageNumbers } from "./numbers";
+import type { MessageNumbers } from "./numbers";
 
 export function isViewOnly(details: unknown): boolean {
   return typeof details === "object" && details !== null && "viewOnly" in details && details.viewOnly === true;
@@ -38,12 +38,10 @@ function sourceOrder(original: AgentMessage[], numbered: AgentMessage[], numbers
   return order;
 }
 
-export function forLiveWriter(source: AgentMessage[], numbers: MessageNumbers) {
-  const visible = source.filter((m) => m.role !== "custom" || !isViewOnly(m.details));
-  const { messages, trailing } = withNumbers(visible, numbers);
-  if (!visible.some((m) => m.role === "custom")) return { messages, trailing };
+export function forLiveWriter(visible: AgentMessage[], messages: AgentMessage[], numbers: MessageNumbers) {
+  if (!visible.some((m) => m.role === "custom")) return { messages };
   const order = sourceOrder(visible, messages, numbers);
-  return { messages: order ? messages : messages.map(labelReport), trailing, order };
+  return { messages: order ? messages : messages.map(labelReport), order };
 }
 
 function labelReport(message: AgentMessage): AgentMessage {

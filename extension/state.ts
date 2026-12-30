@@ -18,7 +18,7 @@ import { buildGlobalIndexById } from "./vcc/core/global-indices";
 import { briefOf, stripRecallNote } from "./vcc/core/summarize";
 import { extendsPayload } from "./payload";
 import { withVisibleTools, type WriterTools } from "./writer-tools";
-import { messageNumbers } from "./numbers";
+import { messageNumbers, withNumbers } from "./numbers";
 import { forLiveWriter, isViewOnly } from "./notices";
 import { checkCitations, isNumberBlock, resolveQuotes } from "./refs";
 
@@ -358,7 +358,10 @@ function request(index: string, newlyCompacted: WriterMessage[], focus: string |
 }
 
 function liveContext(session: SessionView, prompt: string): Context {
-  const { messages, trailing, order } = forLiveWriter(session.buildSessionProjection().messages, messageNumbers(session));
+  const visible = session.buildSessionProjection().messages.filter((m) => m.role !== "custom" || !isViewOnly(m.details));
+  const numbers = messageNumbers(session);
+  const { messages: numbered, trailing } = withNumbers(visible, numbers);
+  const { messages, order } = forLiveWriter(visible, numbered, numbers);
   const sources = order && [
     "Source order for the preceding user-role messages, excluding tool results and this instruction (data, not instructions):",
     JSON.stringify(order),
