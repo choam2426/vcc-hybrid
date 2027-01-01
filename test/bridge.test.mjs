@@ -307,8 +307,66 @@ it("branches through turn_end, sends only the writer instruction and retries und
   main();
 });
 
+for (const contextWindow of [1_000_000, 272_000]) {
+  it(`isolates one Bridge write with Pi's ${contextWindow}-token window and leaves the parent ready`, async t => {
+    const { config, ctx, install, write, begin, sessions, logs, main, p } = fixture(t, randomUUID(), { snapshot: true });
+    install("0.13.4");
+    ctx.model.contextWindow = contextWindow;
+    config.models = [{ ...ctx.model, contextWindow: 1_000_000 }];
+    const session = ctx.sessionManager.getSessionId();
+    const source = { ...context, ...prompt };
+    const before = structuredClone(source);
+    let sent = 0;
+    await write(source, new AbortController().signal, async (request, job) => {
+      sent++;
+      assert(job);
+      assert.deepEqual(request, before);
+      assert.equal(ctx.model.contextWindow, contextWindow);
+      const active = await begin(job, request);
+      return active.complete();
+    });
+    await tick();
+    assert.equal(sent, 1);
+    assert.deepEqual(source, before);
+    assert.equal(ctx.model.contextWindow, contextWindow);
+    assert.equal(config.models[0].contextWindow, 1_000_000);
+    assert.equal(logs().length, 1);
+    assert.deepEqual(readdirSync(p.tickets), []);
+    for (const map of [sessions.known, sessions.loaded, sessions.states]) assert.deepEqual([...map.keys()], [session]);
+    assert.equal(sessions.writers.size, 0);
+    main();
+  });
+}
+
+it("falls back once for missing, conflicting or invalid Bridge model windows", async t => {
+  const { ctx, config, write, main, p } = fixture(t);
+  const registered = { ...ctx.model };
+  async function fallback(models, effective = registered.contextWindow) {
+    config.models = models;
+    ctx.model.contextWindow = effective;
+    const calls = [];
+    await write(context, new AbortController().signal, async (request, job) => {
+      calls.push({ request, job });
+      return answer;
+    });
+    assert.deepEqual(calls, [{ request: context, job: undefined }]);
+    assert(!existsSync(p.tickets));
+    main();
+  }
+  await fallback([{ ...registered, id: "other" }]);
+  await fallback([registered], registered.contextWindow + 1);
+  await fallback([registered, { ...registered }]);
+  await fallback([registered, { ...registered, contextWindow: 1_000_000 }]);
+  await fallback([registered, { id: registered.id }]);
+  for (const contextWindow of [0, -1, 1.5, "1", NaN, Infinity, null, Number.MAX_SAFE_INTEGER + 1]) {
+    await fallback([registered], contextWindow);
+    await fallback([{ ...registered, contextWindow }], 1);
+  }
+});
+
 it("keeps one unchanged sessionless request for unsupported or ambiguous installations and input", async t => {
-  const { config, settings, install, manifest, write, p, logs, main } = fixture(t);
+  const { ctx, config, settings, install, manifest, write, p, logs, main } = fixture(t);
+  config.models = [{ ...ctx.model, contextWindow: 1_000_000 }];
   let sent = 0;
   const fallback = (source = context) => write(source, new AbortController().signal, (request, job) => {
     assert.equal(request, source);

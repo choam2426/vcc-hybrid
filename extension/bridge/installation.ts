@@ -27,8 +27,12 @@ export function installation(pi: ExtensionAPI, ctx: ExtensionContext, session: s
   if (model?.provider !== key || model.api !== key || model.baseUrl !== key || cwd !== process.cwd()) return;
   const config = modelRegistry.getRegisteredProviderConfig(key);
   if (config?.api !== key || config.baseUrl !== key || config.apiKey !== "not-used" ||
-      typeof config.streamSimple !== "function" || config.streamSimple !== shared("activeStreamSimple") ||
-      config.models?.filter(m => m.id === model.id && "contextWindow" in m && m.contextWindow === model.contextWindow).length !== 1) return;
+      typeof config.streamSimple !== "function" || config.streamSimple !== shared("activeStreamSimple")) return;
+  const matches = config.models?.filter(m => m.id === model.id);
+  if (matches?.length !== 1 || !("contextWindow" in matches[0])) return;
+  const registered = matches[0].contextWindow;
+  if (!Number.isSafeInteger(registered) || !Number.isSafeInteger(model.contextWindow) ||
+      model.contextWindow <= 0 || model.contextWindow > registered) return;
   const sessions = registry();
   const cwds = shared("sessionCwds");
   if (!sessions || !(cwds instanceof Map) || cwds.get(session) !== cwd || !sessions.loaded.has(session) || !sessions.known.has(session)) return;
