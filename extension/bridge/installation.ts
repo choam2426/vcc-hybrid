@@ -28,7 +28,6 @@ export function installation(pi: ExtensionAPI, ctx: ExtensionContext, session: s
   const config = modelRegistry.getRegisteredProviderConfig(key);
   if (config?.api !== key || config.baseUrl !== key || config.apiKey !== "not-used" ||
       typeof config.streamSimple !== "function" || config.streamSimple !== shared("activeStreamSimple")) return;
-  // Pi can lower its effective window without changing the provider registration.
   const matches = config.models?.filter(m => m.id === model.id);
   if (matches?.length !== 1 || !("contextWindow" in matches[0])) return;
   const registered = matches[0].contextWindow;
